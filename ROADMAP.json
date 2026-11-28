@@ -6,7 +6,7 @@
     "zh": "澄光",
     "branch_prefix": "lumen/"
   },
-  "status": "pre_research_initialized",
+  "status": "l0_in_progress",
   "baseline_0_x_reference": {
     "description": "MIX (SM8250 / Adreno 650) 0.x Alpha measured production path via SteamVR vrcompositor",
     "opaque_desktop_75s_gpu_active_ms_per_s": {
@@ -162,14 +162,18 @@
       "id": "L0",
       "title": "契约冻结、性能探针与预研沙箱",
       "depends_on": [],
-      "status": "ready_for_codex",
+      "status": "in_progress",
       "acceptance_level": "spec_and_unit_verified",
       "tasks": [
         "L0.1",
         "L0.2",
         "L0.3",
         "L0.4"
-      ]
+      ],
+      "verified_tasks": {
+        "L0.1": "spec_and_unit_verified",
+        "L0.3": "spec_and_unit_verified"
+      }
     },
     {
       "id": "L1",
@@ -270,9 +274,7 @@
     }
   ],
   "next_task_ids": [
-    "L0.1",
     "L0.2",
-    "L0.3",
     "L0.4"
   ],
   "brand_matrix": {
