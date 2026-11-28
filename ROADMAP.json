@@ -332,5 +332,12 @@
       "target": "Ultra-Thin Micro-OLED + Pancake Headsets (<150g, dual 2.5K-4K high PPD)",
       "positioning": "Immunity to dual-4K eye-buffer bandwidth explosion via single-pass ray-cast; Low-APL thermal control, sub-millimeter spatial pixel orbit anti-burn-in, and Pancake vignette/glare compensation"
     }
-  ]
+  ],
+  "codex_code_hygiene_gates": {
+    "fail_fast_no_silent_fallback": "Never swallow I/O, IPC, DMA-BUF, syncobj, Vulkan, KMS or pose errors with ok()/unwrap_or_default() or silently fall back to CPU SHM / identity poses",
+    "no_legacy_shims_or_flags": "Delete replaced structures/code directly in lumen/* branches; ban *_legacy, *_compat, *_v2 wrappers and unrequested escape-hatch env vars",
+    "zero_production_stubs": "Ban mock/stub/placeholder/todo!()/hardcoded fake data in src/; stop and report concrete blockers instead of faking completion",
+    "parse_once_at_boundary": "Validate once at IPC/file/network entry into strong types; ban redundant internal guard checks, defensive hot-loop clone(), Arc<Mutex<T>> abuse, and non-shutdown vkQueueWaitIdle/vkDeviceWaitIdle",
+    "immutable_test_thresholds": "Never weaken, delete, or relax failing test assertions or benchmark gates to force green checks; ban trivial getter/mock-only test bloat"
+  }
 }
