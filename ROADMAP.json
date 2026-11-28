@@ -185,7 +185,7 @@
             "complete_live_alpha_baseline_json",
             "combined_probe_cpu_below_0.5_percent"
           ],
-          "blocker": "Shared target hardware window is held by another trial."
+          "blocker": "VR700 openKylin exposes no power_supply entries. The Alpha compositor is inactive and the packaged vr-timing observer is absent at its expected path."
         }
       }
     },
@@ -354,5 +354,10 @@
     "zero_production_stubs": "Ban mock/stub/placeholder/todo!()/hardcoded fake data in src/; stop and report concrete blockers instead of faking completion",
     "parse_once_at_boundary": "Validate once at IPC/file/network entry into strong types; ban redundant internal guard checks, defensive hot-loop clone(), Arc<Mutex<T>> abuse, and non-shutdown vkQueueWaitIdle/vkDeviceWaitIdle",
     "immutable_test_thresholds": "Never weaken, delete, or relax failing test assertions or benchmark gates to force green checks; ban trivial getter/mock-only test bloat"
+  },
+  "development_targets": {
+    "primary": "VR700",
+    "follow_up": "MIX when its shared hardware window is free",
+    "baseline_scope": "Record each device and Alpha runtime independently."
   }
 }
