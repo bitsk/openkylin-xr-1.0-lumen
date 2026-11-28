@@ -31,10 +31,15 @@ openKylin XR 1.0（Project Lumen）定位为**跨硬件形态的通用空间操�
   "angular_ppd_estimate": 49.0,
   "supported_blend_modes": ["ADDITIVE"],
   "passthrough_owner": "local_camera | remote_client | optical_see_through",
-  "input_capabilities": ["host_keyboard_pointer", "head_ray"],
+  "input_capabilities": ["host_keyboard_pointer", "head_ray", "eye_gaze"],
+  "panel_tech": "LCD | MICRO_OLED",
+  "optics_type": "FRESNEL | PANCAKE | BIRDBATH | WAVEGUIDE",
+  "electrochromic_dimming": false,
   "system_controls_scope": ["audio", "network", "aether_theme"]
 }
 ```
+
+*(扩展字段还涵盖：`has_eye_tracking` 硬件眼动能力、`panel_tech` (`LCD` | `MICRO_OLED`)、`optics_type` (`FRESNEL` | `PANCAKE` | `BIRDBATH` | `WAVEGUIDE`) 以及可选的 `electrochromic_dimming` 电致变色镜片档位控制。)*
 
 ### 能力诚实暴露原则
 - **不伪造不可用开关**：如在 `wireless_stream_hmd`（WiVRn + Quest）模式下，头显自身管理守护边界、本地双敲与手柄配对，`xr-settings` 自动隐藏一体机专属的板载传感器/CDSP 校准页，转而展示 **WiVRn 串流码率、编码格式（AV1/HEVC/H.264）、端到端网络/解码延迟遥测与配对管理**（整合原 `openkylin-wivrn-dashboard` 能力进空间原生设置！）。
@@ -73,3 +78,30 @@ WiVRn 服务端与 XROS 同源于 Monado `xrt` 架构，1.0 对其做一等公�
 2. **`openkylin-xr-companion`（工作站共生套件 —— 面向带物理显示器的 PC 与笔记本）**：
    - 不卸载宿主现有的物理屏幕登录与办公环境；
    - HyperSpace、`xr-wayland`（使用独立私有 `WAYLAND_DISPLAY` socket）、`xr-settingsd` 与 `DSH` 运行在完全隔离的空间会话作用域中——**插入 DP AR 眼镜或连上 Quest WiVRn 时秒级激活三维空间工作台，拔下眼镜或断开串流时自动归还资源，宿主物理屏幕上的原有工作毫发无损**。
+
+---
+
+## 5. 面向新一代前沿 XR 硬件的战略延伸与原生架构红利
+
+### 5.1 作为 Valve Steam Frame 的第三方原生空间生产力系统（「双栖工作站」形态）
+Steam Frame 具备顶级开放 ARM64 硬件底座（骁龙 8 Gen 3 `SM8650`、16 GB LPDDR5X、`2160×2160` 72~144 Hz、内置硬件眼动追踪、主线化 Linux 驱动与**物理 microSD 卡槽**），但其官方桌面路径采用 `gamescope --backend openvr` 将传统 2D KDE Plasma 整体塞作单个 SteamVR Overlay，并非原生多窗口三维空间操作系统。openKylin XR 1.0 可在其上发挥独特代际优势：
+1. **microSD 零刷机双系统即插即启**：依托开放引导与 microSD 卡槽提供独立可启动 `openkylin-xr-appliance` 镜像——不动机内原厂游戏系统，插卡即变身 `120/144 Hz` 原生 Linux 空间智能工作站，拔卡即回原厂游戏环境；
+2. **眼动追踪驱动的零抬手 `AG-XRUI` 与注视点单遍投射（Eye-Tracked Foveated Ray-Cast）**：
+   - **眼看即指代**：将硬件 `eye_gaze` 接入 `AG-XRUI` 上行指代帧，用户注视目标窗口（边框浮现克制的 Fresnel 微高光响应）配合手指轻捏或语音即可由 DSH 完成操控，彻底解放双手；
+   - **注视点单遍采样**：在 `vultra-compositor` 单遍畸变光线投射中，仅对注视点中心 `15°` 锥角执行满分辨率超清各向异性采样，外围余光区平滑降采样，大幅压降像素带宽以稳跑 `120 / 144 Hz`；
+3. **16 GB 大内存端侧满血智能体**：充足内存与 NPU/GPU 余量允许在头显本机 `xr-cognitive.slice` 内离线常驻量化端侧大模型，实现断网环境下的全功能 DSH 空间智能。
+
+### 5.2 分体式设备（`<100g` 超轻头显/眼镜 + 口袋算力盒 Compute Puck）
+面对行业将电池、散热与主芯片外置为口袋算力盒（Puck）、将面部重量压入 `80g ~ 110g` 的分体式演进趋势：
+1. **开放 Linux 空间算力魔盒（Open Spatial Puck）**：任何支持全功能 USB-C（DP Alt-Mode + 高速 USB3 传感器回传）的便携 ARM64 / x86 主机刷入 `openkylin-xr-appliance` 后即成为标准空间算力盒，实现**“算力主机与头戴光学显示器解耦升级”**；
+2. **三态热流转与“摘镜无头随身 Agent（Headless Pocket Agent）”**：
+   - **移动态**：口袋算力盒直驱 `<100g` 分体头显移动办公；
+   - **桌面态**：回工位接入扩展坞，空间窗口不断连，无缝接管桌面机械键鼠与局域网算力；
+   - **摘镜伴侣态**：摘下或拔出超轻头显时，口袋算力盒不强制关机中断任务，而是自动关闭图形合成进入极低功耗**无头 DSH 守护态**，后台继续完成编译或 `dsh-goal` 长任务并通过耳机语音交互，重戴头显瞬时恢复最新空间微件；
+3. **物理电致变色镜片联动（Electrochromic Aether Sync）**：通过 USB HID 将分体眼镜的电致变色遮光档位（`0% ~ 100%`）纳入「天象 · Aether」统一曲线——切「晶透」自动变透看清现实桌面，切「星野」或打开 `xr-cinema` 自动将物理镜片调至全暗沉浸态。
+
+### 5.3 超薄 Pancake + 双 2.5K~4K Micro-OLED 头显（高 PPD 超轻形态）
+针对采用硅基 Micro-OLED（`35 ~ 50+ PPD`）与折叠光路 Pancake 镜头的 `<150g` 超薄头显，`Vultra-Direct` 架构拥有三项物理级先天契合度：
+1. **天然免疫双 4K 超采样显存雪崩**：传统两遍合成在双 4K 头显上必须先渲染并读写两张约 `5K×5K` 的未畸变巨图，移动芯片与轻薄主机带宽极易崩溃；而 `Vultra-Direct` 单遍畸变光线投射不分配未畸变中间巨图，按需采样原始窗口 `DMA-BUF`，使双 4K 头显也能轻松跑出视网膜级文字；
+2. **Micro-OLED 自发光热控与亚毫米防烧屏（OLED-Aware Aether & Spatial Orbit）**：识别到 `MICRO_OLED` 面板时，默认优先采用低平均图像电平（Low-APL）深邃材质以削减超薄机身前端发热；对常驻三岛 `xr-panel-shell` 启用用户无感的**亚毫米球面慢速呼吸微移（每分钟缓移 `1~2 mm`）**，从物理上消除静态 UI 像素老化烧屏；
+3. **Pancake 边缘平场与反偏振鬼影（Anti-Glare Tuning）**：在单遍畸变 Shader 中支持按光学标定补偿 Pancake 边缘亮度衰减（Vignetting），并由 `aether-compiler` 抑制极端纯黑底配刺白块的高反差跳变，显著减轻折叠光路内部的多重偏振眩光（Glare）。
