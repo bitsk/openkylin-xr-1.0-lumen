@@ -70,9 +70,9 @@
       "summary": "Extend AG-UI with relational spatial anchors, deictic ray/gaze context, constrained xr-spatial-kit generative cards, Ghost Dry-Run preview, and compositor-enforced Trusted Spatial Gate"
     },
     {
-      "id": "qingkong-lumen-aesthetics",
-      "name": "晴空·澄光空间美学",
-      "summary": "Ambient light cues over avatars, 3-tier material density, spherical geodesic critically-damped choreography (40ms stagger, no bounce), proxemic safety zones"
+      "id": "aether-lumen-aesthetics",
+      "name": "澄光美学与「天象 · Aether」连续光谱主题系统",
+      "summary": "Replace binary Light/Dark toggle with Aether Continuum (Qingkong/Liuxia/Xingye/Lingtou + XDG Portal sync) and <100ms DSH live theme synthesis guarded by OKLCH/APCA (Lc>=75) aether-compiler"
     }
   ],
   "repository_impact_map": {
@@ -104,6 +104,10 @@
       {
         "repo": "xr-files + xr-cinema",
         "role_in_1_0": "Upgrade to zero-copy DMA-BUF output (drop CPU wl_shm readback), extract reusable SIMD/glyph/radial-menu primitives into xr-app-sdk, and standardize xr-app-control.v1 (.ctl socket)"
+      },
+      {
+        "repo": "xr-environments",
+        "role_in_1_0": "Evolve into xr-aether/1.0 theme packages (retaining qingkong as daylight preset, adding liuxia/xingye/lingtou and procedural atmospheric sky parameters)"
       }
     ],
     "planned_new_components": [
@@ -120,12 +124,12 @@
       {
         "id": "xr-agxrui-bridge",
         "language": "Rust",
-        "responsibility": "AG-XRUI v0.1 protocol daemon: read-only telemetry debouncer, relational spatial constraint compiler, aesthetic guardrail validator, and gated sealed-memfd single-frame snapshot broker"
+        "responsibility": "AG-XRUI v0.1 daemon: read-only telemetry debouncer, relational spatial geometry solver, aether-compiler (OKLCH/APCA contrast & zero-muddy-film live theme compiler), and gated sealed-memfd snapshot broker"
       },
       {
         "id": "xr-agent-dsh",
         "language": "TypeScript (Cordis / DSH Profile)",
-        "responsibility": "Managed xros profile for @deepseek-ai/dsh replacing raw bash tools with typed Cordis plugins + automatic discovery of native app .ctl sockets"
+        "responsibility": "Managed xros profile for @deepseek-ai/dsh with 4 typed Cordis plugins (vultra-scene, aether-theme, xros-session, xros-doctor) + automatic discovery of native app .ctl sockets"
       }
     ]
   },
@@ -243,5 +247,11 @@
     "L0.2",
     "L0.3",
     "L0.4"
-  ]
+  ],
+  "brand_matrix": {
+    "desktop": "HyperSpace (hyperspace-wm)",
+    "compositor": "Vultra (vultra-compositor)",
+    "theme_engine": "Aether · 天象 (xr-aether/1.0, replacing legacy binary Light/Dark with Qingkong/Liuxia/Xingye/Lingtou + live Agent synthesis)",
+    "cognitive_plane": "AG-XRUI + DSH (xr-agxrui-bridge + xr-agent-dsh)"
+  }
 }

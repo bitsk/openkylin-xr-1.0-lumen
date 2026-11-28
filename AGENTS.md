@@ -19,7 +19,8 @@
 3. **空间安全与美学门卫**：
    - 严禁让大模型直接输出裸三维笛卡尔坐标或四元数上屏；Agent 仅输出 `AG-XRUI` 关系型语义意图，由 `xr-agxrui-bridge` 与 `hyperspace-scene` 强制约束在 `[-25°, +10°]` 俯仰舒适区、`>= 0.6m` 安全距离、`>= 3.0°` 视角防遮挡间隙及 `>= 2.2°` 有效命中角尺寸内。
    - Tier 2 敏感操作必须走合成器级 **Trusted Spatial Gate（可信物理输入确认）**，协议层拒绝 Agent 自发事件伪造确认。
-   - 严禁引入彩色霓虹外发光、双层脏暗晕或弹性过冲（Bouncy Overshoot）动画。
+   - **`xr-shell` 模块化与零 C 图形库铁律**：1.0 合成微内核 `vultra-compositor` 严禁链接 `Cairo / Pango / librsvg`；协议独立为 `xr-protocols`，窗口与频段槽位策略独立为 `hyperspace-wm`。
+   - **「天象 · Aether」主题与实时生成铁律**：全面废除传统 2D 明/暗二元开关，统一由 `xr-aether/1.0` 连续光谱主题系统（内置晴空、流霞、星野、灵透四相及 Agent 实时生成）驱动；任何 Agent 实时生成的空间主题必须经过 `aether-compiler` 的 `OKLCH / APCA (Lc >= 75)` 对比度硬钳位与“面板内部零阴影衰减”校验，严禁引入彩色霓虹外发光、双层脏暗晕或弹性过冲（Bouncy Overshoot）动画。
 
 ## 3. 分级验收与状态更新纪律
 
