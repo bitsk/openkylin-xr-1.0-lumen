@@ -1,6 +1,6 @@
-# AG-XRUI v0.1 协议与 DSH 认知控制面设计规范
+# 「知微 · Cortex」空间认知智能中枢：AG-XRUI v0.1 协议与 DSH 控制面规范
 
-本文档定义 openKylin XR 1.0 如何基于 **DSH（`@deepseek-ai/dsh`）** 与 **AG-UI（Agent–User Interaction Protocol）** 演进出面向三维空间操作系统的原生智能体交互标准 **AG-XRUI**，全面覆盖智能空间窗口编排、即席设置微件、原生工具 `.ctl` 协同与**实时空间主题生成**。
+本文档定义 openKylin XR 1.0 的核心智能品牌 **「知微 · Cortex」**——即如何以 **DSH（`@deepseek-ai/dsh`）** 为认知推理内核、以 **AG-XRUI（Agent–XR User Interaction Protocol）** 为空间交互神经脉络，实现“见微知著、无形编排”的智能空间桌面管理、实时天象主题生成、五域异构总线调度与系统自治自愈。
 
 ---
 
