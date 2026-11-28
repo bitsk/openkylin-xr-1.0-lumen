@@ -90,8 +90,9 @@
 
 ## 5. DSH 内核化封装：`xr-agent-dsh`（`xros` Profile）
 
-基于 `@deepseek-ai/dsh` 的 Profile 与 Cordis 插件树，剔除无约束的裸 `dsh-tool-bash`，装配四大强类型原生插件：
+基于 `@deepseek-ai/dsh` 的 Profile 与 Cordis 插件树，剔除无约束的裸 `dsh-tool-bash`，装配五大强类型原生插件：
 1. `@openkylin-xr/dsh-plugin-vultra-scene`：负责空间指代理解、球面窗口编舞与生成式微件生命周期；
-2. `@openkylin-xr/dsh-plugin-aether-theme`：负责「天象 · Aether」四相基准流转（晴空/流霞/星野/灵透）、基于语义/媒体意图的实时天象主题生成、主题持久化与空间场景胶囊绑定；
-3. `@openkylin-xr/dsh-plugin-xros-session`：对接 `xr-settingsd` 与会话控制面，驱动即席设置微件、透视随行切换与自动发现的原生应用 `xr-app-control.v1`（`.ctl`）接口；
-4. `@openkylin-xr/dsh-plugin-xros-doctor`：利用 `dsh-goal` 闭环监控传感器链路、帧耗时毛刺、存储水位与无响应窗口，主动投递一键自愈微件卡。
+2. `@openkylin-xr/dsh-plugin-aether-theme`：负责「天象 · Aether」基准流转（晴空/流霞/星野/灵透/晶透）、基于语义/媒体意图的实时天象主题生成、主题持久化与空间场景胶囊绑定；
+3. `@openkylin-xr/dsh-plugin-synapse`：**统管「灵犀 · Synapse」五域异构融合总线控制面**——按意图唤醒/冻结本地虚拟安卓（Waydroid）或切换云端虚拟安卓、连接局域网/远程 Windows 与 macOS 桌面（含 RDP 单应用模式与 YUV444 协商）、管理实体手机通知摘要/验证码直填/触控板模式切换，并实现跨设备工作区胶囊一键复原与链路 QoS 自适应；
+4. `@openkylin-xr/dsh-plugin-xros-session`：对接 `xr-settingsd` 与会话控制面，驱动即席设置微件、透视随行切换与自动发现的原生应用 `xr-app-control.v1`（`.ctl`）接口；
+5. `@openkylin-xr/dsh-plugin-xros-doctor`：利用 `dsh-goal` 闭环监控传感器链路、帧耗时毛刺、存储水位与无响应窗口，主动投递一键自愈微件卡。

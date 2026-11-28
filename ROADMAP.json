@@ -83,6 +83,11 @@
       "id": "multi-hardware-neutrality",
       "name": "跨硬件形态统一体验与能力自适应",
       "summary": "Zero device-model hardcoding in upper layers; runtime DeviceCapabilityProfile drives FOV-adaptive layouts, 6DoF/3DoF + host keyboard/mouse pointer unification, and Appliance vs Companion deployment"
+    },
+    {
+      "id": "heterogeneous-synapse-bus",
+      "name": "「灵犀 · Synapse」五域异构融合总线（受控于 DSH 插件）",
+      "summary": "Unify Local Containerized Android (Waydroid zero-encode DMA-BUF), Physical Phone (iOS BLE ANCS + Android companion <30ms NV12 DMA-BUF & trackpad mode), Cloud Android, and LAN/Remote Windows & macOS (YUV444 + RDP RAIL per-window + libei mouse fly-in) under dsh-plugin-synapse orchestration"
     }
   ],
   "repository_impact_map": {
@@ -143,7 +148,12 @@
       {
         "id": "xr-agent-dsh",
         "language": "TypeScript (Cordis / DSH Profile)",
-        "responsibility": "Managed xros profile for @deepseek-ai/dsh with 4 typed Cordis plugins (vultra-scene, aether-theme, xros-session, xros-doctor) + automatic discovery of native app .ctl sockets"
+        "responsibility": "Managed xros profile for @deepseek-ai/dsh with 5 typed Cordis plugins (vultra-scene, aether-theme, synapse, xros-session, xros-doctor) + automatic discovery of native app .ctl sockets"
+      },
+      {
+        "id": "xr-synapse",
+        "language": "Rust",
+        "responsibility": "Five-realm heterogeneous spatial fusion daemon: BLE ANCS/AMS/HID + LAN Noise/TLS companion, Waydroid multi-window DMA-BUF lifecycle, Cloud Android & Remote Windows/macOS (Moonlight/FreeRDP RAIL) hardware-decode DMA-BUF ingestion, cross-realm file drop & libei input routing"
       }
     ]
   },
@@ -227,7 +237,7 @@
     },
     {
       "id": "L5",
-      "title": "AG-XRUI 空间编译器与 DSH 智能体原生桌面闭环",
+      "title": "AG-XRUI 空间编译器、DSH 智能桌面与「灵犀 · Synapse」五域融合总线闭环",
       "depends_on": [
         "L1",
         "L4"
@@ -239,7 +249,8 @@
         "L5.2",
         "L5.3",
         "L5.4",
-        "L5.5"
+        "L5.5",
+        "L5.6"
       ]
     },
     {
@@ -268,7 +279,8 @@
     "desktop": "HyperSpace (hyperspace-wm)",
     "compositor": "Vultra (vultra-compositor)",
     "theme_engine": "Aether · 天象 (xr-aether/1.0: Qingkong/Liuxia/Xingye/Lingtou VST/Jingtou OST + <100ms live Agent synthesis)",
-    "cognitive_plane": "AG-XRUI + DSH (xr-agxrui-bridge + xr-agent-dsh)"
+    "cognitive_plane": "AG-XRUI + DSH (xr-agxrui-bridge + xr-agent-dsh)",
+    "fusion_bus": "Synapse · 灵犀 (xr-synapse + dsh-plugin-synapse: Local Waydroid Android, Physical iOS/Android Phone, Cloud Android, LAN/Remote Windows & macOS)"
   },
   "package_sovereignty_policy": {
     "priority": "XR system stability, deterministic timing, and zero-copy capabilities supersede stock openKylin 3.0 archive packages",

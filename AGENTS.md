@@ -30,6 +30,9 @@
    - 系统必须同等支持三大主力硬件形态：**① 独立一体机原生直驱（如 MIX A081、VR700 等）**、**② 独立算力主机 + WiVRn 无线串流 + Quest/PICO 等头显**、**③ 主机/笔记本 + USB-C DP 接口光学 AR 眼镜（Birdbath / 光波导）**。
    - 上层组件（`hyperspace-wm`、`xr-panel-shell`、`xr-settings`、`xr-agxrui-bridge` 及所有空间应用）**严禁硬编码特定头显型号路径或固定 FOV/分辨率假设**；必须全部通过运行时协商的 `DeviceCapabilityProfile`（视场角 `fov_deg`、自由度 `6dof/3dof`、光学混合模式 `OPAQUE / ALPHA_BLEND / ADDITIVE`、物理键鼠/手柄/手势输入能力）动态适配空间构型、输入漫游与天象主题。
    - 系统打包须同时维护 `standalone-appliance`（一体机/专用主机直启裁剪基座）与 `workstation-companion`（带物理屏幕 PC 外接 WiVRn 或 DP 眼镜的无损共生模式）两种部署 Profile。
+6. **跨端与异构融合总线（`xr-synapse`）隐私隔离与零拷贝约束**：
+   - 覆盖五大异构接入域（本地虚拟安卓容器 Waydroid、实体手机、云端虚拟安卓、局域网/远程 Windows 与 macOS 桌面）：本地手机与局域网桌面连接严格走本地蓝牙或点对点双向加密隧道（Noise / TLS 1.3），严禁经外部公网中转通知、验证码或剪贴板；本地虚拟安卓容器须限制在独立 Namespace/cgroup 内且在无活动窗口时冻结回收内存，严禁触碰原始追踪相机或系统启动分区。
+   - 本地虚拟安卓走 `xr-wayland` 原生多窗口 `DMA-BUF` 零编码直通；实体手机、云端安卓及远程 Windows/macOS 桌面流统一走硬件解码 `DMA-BUF`（办公桌面优先支持 YUV 4:4:4 保文字锐度）直入 `vultra-compositor` 单遍采样，禁止高开销 CPU 软解或整帧 RGB 内存拷贝。
 
 ## 3. 分级验收与状态更新纪律
 

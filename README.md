@@ -2,11 +2,12 @@
 
 > **代号与产品矩阵释义**
 > - **研发代号：`Project Lumen · 澄光`** —— 寓意光子从应用 `DMA-BUF` 经单遍畸变视线投射直达双目面板（零中间巨图损耗）、追求极致每瓦流明能效（`lm/W`），以及澄明无形的空间智能交互。
-> - **1.0 四大核心技术品牌**：
+> - **1.0 五大核心技术品牌**：
 >   - **HyperSpace** · 空间桌面与纯逻辑窗口/工作区仲裁器（`hyperspace-wm`）
 >   - **Vultra** · 硬实时单遍畸变光线投射直显合成微内核（`vultra-compositor`）
->   - **Aether · 天象** · 全天候连续光谱空间主题系统（彻底取代传统 2D 明/暗二元开关，内置「晴空」、「流霞」、「星野」、「灵透」四相基准，并支持 Agent `< 100ms` 实时天象演化生成）
->   - **AG-XRUI + DSH** · 智能体原生空间交互协议与认知控制面
+>   - **Aether · 天象** · 全天候连续光谱空间主题系统（彻底取代传统 2D 明/暗二元开关，内置「晴空」、「流霞」、「星野」、「灵透」、「晶透」五相基准，并支持 Agent `< 100ms` 实时天象演化生成）
+>   - **Synapse · 灵犀** · 五域异构空间融合总线（`xr-synapse`，受控于 DSH 插件，统一接入本地虚拟安卓 Waydroid、实体手机、云端虚拟安卓及局域网/远程 Windows 与 macOS 桌面）
+>   - **AG-XRUI + DSH** · 智能体原生空间交互协议与全局认知控制面
 
 ---
 
@@ -22,6 +23,7 @@
 | **空间智能与桌面管理** | 手动射线摆窗，无系统级 AI 协同 | **DSH（`xros` profile）+ `AG-XRUI` 协议**：快慢双平面硬隔离，支持关系型多窗口球面编舞、即席设置微件、指代消解、虚影预演与系统故障自愈 |
 | **openKylin 3.0 系统基座** | 沿用通用 PC UKUI 镜像并默认依赖官方源包，启动 XR 时靠脚本强停 `kylin-wlcom` | **原生空间直启基座 + 自建 `xros-apt` 软件源**：移除 `lightdm`/2D 合成器/屏保锁屏并补齐 2D 兼容桩；**不盲信现有源软件质量**，对存在缺陷或滞后的图形/Wayland/音视频栈直接精选上游独立打包并通过 APT Pinning 强压制 |
 | **多硬件形态与部署覆盖** | 逻辑分散在 MIX 单机脚本与早期实验入口，窄视场眼镜无自适应 | **一套核心通吃三大主力形态**：通过 `DeviceCapabilityProfile` 统一驱动 **① 一体机原生直驱**、**② 独立主机 + WiVRn + Quest/PICO（硬编零拷贝 + 物理键鼠空间漫游）**、**③ USB-C DP 光学 AR 眼镜（`90/120Hz` DRM Lease + 晶透加法光学 + 窄 FOV 轨道编舞）** |
+| **异构生态与跨端融合互联** | 佩戴头显时与手机/外部电脑割裂，无移动应用与跨桌面融合总线 | **「灵犀 · Synapse」五域异构融合总线（由 DSH 插件统管调度）**：统一将 **① 本地虚拟安卓（Waydroid 多窗口零编码 `DMA-BUF`）**、**② 实体手机**、**③ 云端虚拟安卓**、**④/⑤ 局域网与远程 Windows / macOS（YUV444 高清流 + RDP 单应用无缝窗口）** 融入同一三维空间 |
 
 ---
 
@@ -31,7 +33,8 @@
 - [`MILESTONES.md`](MILESTONES.md)：**L0–L6 里程碑与原子任务分解表**——明确每个子任务的仓库落点、输入输出契约、非目标边界与多形态验收标准。
 - [`ROADMAP.json`](ROADMAP.json)：**机器可读状态账本**——记录 0.x 实测基线指标、`L0`–`L6` 任务依赖图、多硬件后端矩阵及当前执行状态。
 - [`docs/architecture-1.0.md`](docs/architecture-1.0.md)：**XROS 1.0 底层系统与图形架构设计**——四频异步解耦、`Monado + vultra-compositor` 深度融合、单遍畸变光线投射 Shader、DMA-BUF 显式同步与 `cgroups v2` 资源隔离。
-- [`docs/multi-hardware-form-factors.md`](docs/multi-hardware-form-factors.md)：**多硬件形态统一架构规范**——一体机直驱、独立主机 + WiVRn 无线头显、USB-C DP 光学 AR 眼镜三大呈现/输入后端与双模部署（Appliance vs. Companion）设计。
+- [`docs/multi-hardware-form-factors.md`](docs/multi-hardware-form-factors.md)：**多硬件形态统一架构规范**——一体机直驱、独立主机 + WiVRn 无线头显、USB-C DP 光学 AR 眼镜及 Steam Frame / 分体算力盒 / 超薄 Micro-OLED 适配设计。
+- [`docs/cross-device-fusion-bus.md`](docs/cross-device-fusion-bus.md)：**「灵犀 · Synapse」跨设备空间融合总线规范**——手机通知智能分级投射、零拷贝手机真机操控窗、手机化身触控板与电脑键鼠/文件/声场跨端协同。
 - [`docs/modular-shell-and-apps.md`](docs/modular-shell-and-apps.md)：**`xr-shell` 深度解耦、桌面壳层组件、双层原生工具 SDK、系统设置与「天象 · Aether」主题管理规范**。
 - [`docs/openkylin-base-tailoring.md`](docs/openkylin-base-tailoring.md)：**openKylin 3.0 空间系统基座裁剪、影响评估与传统 2D 应用兼容保障规范**——显示管理器/屏保/锁屏/UKUI 守护进程裁剪矩阵、D-Bus 兼容桩与六大 2D 应用回归基准。
 - [`docs/ag-xrui-and-dsh.md`](docs/ag-xrui-and-dsh.md)：**AG-XRUI v0.1 协议与 DSH 认知控制面规范**——五大空间跃迁、空间语义与光学主题编译器（`xr-agxrui-bridge`）、三级权限沙箱与 DSH Cordis 插件体系。
