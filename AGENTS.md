@@ -26,6 +26,10 @@
    - **一切以服务 XR 系统的稳定性、帧时序确定性、零拷贝能力与视觉质量为最高优先级**。不要默认信任 openKylin 3.0 官方基础源中现有软件包的代码质量、版本新鲜度或下游补丁合理性。
    - 当发现基础源软件包存在崩溃缺陷、版本滞后（如缺少 `linux-drm-syncobj-v1`、DMA-BUF modifier、Vulkan/OpenXR 扩展、V4L2 零拷贝导出）、携带强绑传统 UKUI 守护进程的侵入式下游魔改补丁或引发帧率毛刺时，**严禁在 XROS 核心代码中堆砌扭曲的兼容绕过逻辑（Workaround）**；允许并鼓励直接选取上游干净源码（Khronos / Freedesktop / Mesa / Wayland / PipeWire / Debian Trixie 等），以清晰补丁栈独立打包并纳入 **XROS 自建软件源（`xros-apt`）**，通过 APT Pinning 优先级强制覆盖基础源缺陷包。
    - 每次独立接管上游包时，须在配方中明确记录：基础源缺陷现象、所选上游精确版本与源码 SHA-256、补丁栈及对宿主 `libc6`/基础 ABI 兼容性的核验结果。
+5. **多硬件形态中立与统一体验铁律（严禁单设备硬编码）**：
+   - 系统必须同等支持三大主力硬件形态：**① 独立一体机原生直驱（如 MIX A081、VR700 等）**、**② 独立算力主机 + WiVRn 无线串流 + Quest/PICO 等头显**、**③ 主机/笔记本 + USB-C DP 接口光学 AR 眼镜（Birdbath / 光波导）**。
+   - 上层组件（`hyperspace-wm`、`xr-panel-shell`、`xr-settings`、`xr-agxrui-bridge` 及所有空间应用）**严禁硬编码特定头显型号路径或固定 FOV/分辨率假设**；必须全部通过运行时协商的 `DeviceCapabilityProfile`（视场角 `fov_deg`、自由度 `6dof/3dof`、光学混合模式 `OPAQUE / ALPHA_BLEND / ADDITIVE`、物理键鼠/手柄/手势输入能力）动态适配空间构型、输入漫游与天象主题。
+   - 系统打包须同时维护 `standalone-appliance`（一体机/专用主机直启裁剪基座）与 `workstation-companion`（带物理屏幕 PC 外接 WiVRn 或 DP 眼镜的无损共生模式）两种部署 Profile。
 
 ## 3. 分级验收与状态更新纪律
 

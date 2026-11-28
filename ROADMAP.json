@@ -78,6 +78,11 @@
       "id": "spatial-first-base-os",
       "name": "openKylin 3.0 空间直启基座与 2D 兼容护栏",
       "summary": "Remove LightDM, 2D UKUI compositor/panel, 2D screensaver/lockscreen and background I/O timers; boot directly via minimal PAM logind spatial session while preserving libkysdk, icons, GSettings schemas, gvfs, XDG Portals, ScreenSaver.Inhibit stub, and Spatial Polkit Agent for 100% 2D app fidelity"
+    },
+    {
+      "id": "multi-hardware-neutrality",
+      "name": "跨硬件形态统一体验与能力自适应",
+      "summary": "Zero device-model hardcoding in upper layers; runtime DeviceCapabilityProfile drives FOV-adaptive layouts, 6DoF/3DoF + host keyboard/mouse pointer unification, and Appliance vs Companion deployment"
     }
   ],
   "repository_impact_map": {
@@ -204,7 +209,7 @@
     },
     {
       "id": "L4",
-      "title": "Vultra-Direct 单遍畸变光线投射直显引擎与真空间多任务",
+      "title": "Vultra 多形态直显/串流/AR眼镜后端与真空间多任务",
       "depends_on": [
         "L1",
         "L2",
@@ -216,7 +221,8 @@
         "L4.1",
         "L4.2",
         "L4.3",
-        "L4.4"
+        "L4.4",
+        "L4.5"
       ]
     },
     {
@@ -261,7 +267,7 @@
   "brand_matrix": {
     "desktop": "HyperSpace (hyperspace-wm)",
     "compositor": "Vultra (vultra-compositor)",
-    "theme_engine": "Aether · 天象 (xr-aether/1.0, replacing legacy binary Light/Dark with Qingkong/Liuxia/Xingye/Lingtou + live Agent synthesis)",
+    "theme_engine": "Aether · 天象 (xr-aether/1.0: Qingkong/Liuxia/Xingye/Lingtou VST/Jingtou OST + <100ms live Agent synthesis)",
     "cognitive_plane": "AG-XRUI + DSH (xr-agxrui-bridge + xr-agent-dsh)"
   },
   "package_sovereignty_policy": {
@@ -277,5 +283,28 @@
       "pin_priority": 995,
       "snapshot_lock": "repo.lock.json (offline reproducible SHA-256 package index)"
     }
-  }
+  },
+  "hardware_form_factors": [
+    {
+      "id": "standalone_hmd",
+      "name": "独立一体机原生直驱 (MIX A081 / VR700 / XR2+ / RK3588)",
+      "backend": "vultra-backend-kms-direct",
+      "deployment_profile": "openkylin-xr-appliance",
+      "key_traits": "Single-pass lens distortion ray-cast to dual DSI, 800Hz board IMU late latching, local QSP1 passthrough (aether.lingtou)"
+    },
+    {
+      "id": "wireless_stream_hmd",
+      "name": "独立算力主机 + WiVRn + 头显 (PC / Workstation / Mini-PC + Quest / PICO)",
+      "backend": "vultra-backend-wivrn",
+      "deployment_profile": "openkylin-xr-appliance or openkylin-xr-companion",
+      "key_traits": "Distortion-free composition + DMA-BUF direct to VAAPI/NVENC/Vulkan Video encoder, client ALPHA_BLEND color passthrough, seamless physical mouse/keyboard spatial pointer, full local DSH LLM"
+    },
+    {
+      "id": "tethered_ar_glasses",
+      "name": "主机/笔记本 + USB-C DP 光学 AR 眼镜 (XREAL / Rokid / VITURE / RayNeo)",
+      "backend": "vultra-backend-ar-dp",
+      "deployment_profile": "openkylin-xr-companion",
+      "key_traits": "DRM Lease 90/120Hz SBS direct scanout, Monado USB HID 3DoF/6DoF IMU, ADDITIVE pure-black transparent crystal theme (aether.jingtou), narrow-FOV (<60 deg) orbit carousel choreography"
+    }
+  ]
 }

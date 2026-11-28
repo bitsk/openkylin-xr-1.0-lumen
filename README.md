@@ -21,15 +21,17 @@
 | **空间主题体系** | 静态单一「晴空」贴图 + 割裂的传统 2D 明/暗二元开关 | **「天象 · Aether」连续光谱主题系统**：废除机械明/暗开关，联动远景天穹、光学玻璃、2D Portal 配色与微声场；支持 **DSH 实时主题生成**（经 OKLCH/APCA 对比度编译器兜底，`< 100ms` 生效） |
 | **空间智能与桌面管理** | 手动射线摆窗，无系统级 AI 协同 | **DSH（`xros` profile）+ `AG-XRUI` 协议**：快慢双平面硬隔离，支持关系型多窗口球面编舞、即席设置微件、指代消解、虚影预演与系统故障自愈 |
 | **openKylin 3.0 系统基座** | 沿用通用 PC UKUI 镜像并默认依赖官方源包，启动 XR 时靠脚本强停 `kylin-wlcom` | **原生空间直启基座 + 自建 `xros-apt` 软件源**：移除 `lightdm`/2D 合成器/屏保锁屏并补齐 2D 兼容桩；**不盲信现有源软件质量**，对存在缺陷或滞后的图形/Wayland/音视频栈直接精选上游独立打包并通过 APT Pinning 强压制 |
+| **多硬件形态与部署覆盖** | 逻辑分散在 MIX 单机脚本与早期实验入口，窄视场眼镜无自适应 | **一套核心通吃三大主力形态**：通过 `DeviceCapabilityProfile` 统一驱动 **① 一体机原生直驱**、**② 独立主机 + WiVRn + Quest/PICO（硬编零拷贝 + 物理键鼠空间漫游）**、**③ USB-C DP 光学 AR 眼镜（`90/120Hz` DRM Lease + 晶透加法光学 + 窄 FOV 轨道编舞）** |
 
 ---
 
 ## 2. 目录结构与文档索引
 
-- [`AGENTS.md`](AGENTS.md)：**Codex 必读宪章**——0.x 基线保护规则、`lumen/*` 分支/Worktree 隔离约定、架构红线与四级验收门禁。
-- [`MILESTONES.md`](MILESTONES.md)：**L0–L6 里程碑与原子任务分解表**——明确每个子任务的仓库落点、输入输出契约、非目标边界与实机 A/B 验收标准。
-- [`ROADMAP.json`](ROADMAP.json)：**机器可读状态账本**——记录 0.x 实测基线指标、`L0`–`L6` 任务依赖图、模块演进映射及当前执行状态。
+- [`AGENTS.md`](AGENTS.md)：**Codex 必读宪章**——0.x 基线保护规则、`lumen/*` 分支/Worktree 隔离约定、架构红线、上游独立打包授权与跨硬件中立原则。
+- [`MILESTONES.md`](MILESTONES.md)：**L0–L6 里程碑与原子任务分解表**——明确每个子任务的仓库落点、输入输出契约、非目标边界与多形态验收标准。
+- [`ROADMAP.json`](ROADMAP.json)：**机器可读状态账本**——记录 0.x 实测基线指标、`L0`–`L6` 任务依赖图、多硬件后端矩阵及当前执行状态。
 - [`docs/architecture-1.0.md`](docs/architecture-1.0.md)：**XROS 1.0 底层系统与图形架构设计**——四频异步解耦、`Monado + vultra-compositor` 深度融合、单遍畸变光线投射 Shader、DMA-BUF 显式同步与 `cgroups v2` 资源隔离。
+- [`docs/multi-hardware-form-factors.md`](docs/multi-hardware-form-factors.md)：**多硬件形态统一架构规范**——一体机直驱、独立主机 + WiVRn 无线头显、USB-C DP 光学 AR 眼镜三大呈现/输入后端与双模部署（Appliance vs. Companion）设计。
 - [`docs/modular-shell-and-apps.md`](docs/modular-shell-and-apps.md)：**`xr-shell` 深度解耦、桌面壳层组件、双层原生工具 SDK、系统设置与「天象 · Aether」主题管理规范**。
 - [`docs/openkylin-base-tailoring.md`](docs/openkylin-base-tailoring.md)：**openKylin 3.0 空间系统基座裁剪、影响评估与传统 2D 应用兼容保障规范**——显示管理器/屏保/锁屏/UKUI 守护进程裁剪矩阵、D-Bus 兼容桩与六大 2D 应用回归基准。
 - [`docs/ag-xrui-and-dsh.md`](docs/ag-xrui-and-dsh.md)：**AG-XRUI v0.1 协议与 DSH 认知控制面规范**——五大空间跃迁、空间语义与光学主题编译器（`xr-agxrui-bridge`）、三级权限沙箱与 DSH Cordis 插件体系。

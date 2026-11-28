@@ -1,0 +1,75 @@
+# 多硬件形态统一架构规范：一体机直驱、独立主机 + WiVRn 无线头显与 DP 光学 AR 眼镜
+
+openKylin XR 1.0（Project Lumen）定位为**跨硬件形态的通用空间操作系统**，绝不绑定死单一头显型号。系统通过统一的设备能力契约（`DeviceCapabilityProfile`）与可插拔呈现/输入后端，使同一套 **HyperSpace 空间桌面、天象（Aether）主题引擎、原生工具生态与 DSH（AG-XRUI）智能体** 在三大主力硬件形态上提供一致且符合各自物理光学特性的最优体验。
+
+---
+
+## 1. 三大一等公民硬件形态全景对比
+
+| 维度 | 形态 A：独立一体机原生直驱<br>（Standalone All-in-One） | 形态 B：独立算力主机 + WiVRn + 头显<br>（Wireless Streaming Host） | 形态 C：主机/笔记本 + USB-C DP AR 眼镜<br>（Tethered Optical AR Glasses） |
+| :--- | :--- | :--- | :--- |
+| **典型硬件组合** | 奇遇 MIX（A081）、VR700、骁龙 XR2+ / RK3588 一体机 | x86_64 / ARM64 台式机、工作站、Mini-PC + Quest 3 / PICO 4 / Vision / Android XR | 轻薄本、掌机、迷你主机 + XREAL / Rokid / VITURE / 雷鸟等 Birdbath 或光波导眼镜 |
+| **呈现与传输后端** | `vultra-backend-kms-direct`<br>（单遍镜头反畸变光线投射直写双 DSI） | `vultra-backend-wivrn`<br>（免畸变合成 + `DMA-BUF` 零拷贝直喂 VAAPI/NVENC/Vulkan Video 硬编器） | `vultra-backend-ar-dp`<br>（通过 DRM Lease 独占眼镜 DP 口，`90/120 Hz` 针孔/微畸变高刷直出） |
+| **光学混合模式** | `OPAQUE` + 本机相机 `ALPHA_BLEND`（`aether.lingtou` 灵透） | `OPAQUE` + **头显本地全彩透视 `ALPHA_BLEND`**（主机提交透明背景，零隐私相机回传） | **`ADDITIVE` 加法光学混光**（纯黑 `#000000` 即物理全透明，自动启用 **`aether.jingtou` 晶透**） |
+| **典型视场角与清晰度** | 宽视场（`95° ~ 110°` FOV），约 `20 ~ 25 PPD` | 宽视场（`95° ~ 115°` FOV），支持注视点编码保锐度 | **窄视场高锐度（`43° ~ 52°` FOV，高达 `45 ~ 55 PPD` Micro-OLED）** |
+| **自由度与主力输入** | 6DoF 头姿 + 6DoF 手柄 / 板载光学手势 | 6DoF 头姿 + 远端头显手柄/手势/眼动 + **主机物理键鼠无缝混用** | USB HID 3DoF（或 6DoF）头姿 + **主机物理键鼠 / 触控板空间光标** / 蓝牙指环 + 语音指代 |
+| **DSH 智能体算力路由** | `xr-cognitive.slice` 能效核隔离 + 端云/伴侣机协同 | **满血本地算力**：可直接调用主机 GPU/NPU 本地大模型或云端 API | 调用宿主笔记本/主机算力，兼顾移动离电续航控制 |
+| **系统基座部署形态** | `standalone-appliance`（裁剪 2D 桌面，开机秒入空间会话） | 支持 `standalone-appliance`（无头空间主机）与 `workstation-companion`（与物理显示器桌面共存） | `workstation-companion`（笔记本内屏正常办公或化身大触控板，DP 眼镜即插即成空间副屏/主屏） |
+
+---
+
+## 2. 零设备硬编码铁律与 `DeviceCapabilityProfile` 抽象契约
+
+**架构红线**：`hyperspace-wm`、`xr-panel-shell`、`xr-settings`、`xr-agxrui-bridge` 及所有上层空间应用**严禁判断具体设备型号名称（如禁止写 `if model == "a081"`）**。底层后端在会话握手时上报标准化的 `DeviceCapabilityProfile`，上层据此动态自适应：
+
+```json
+{
+  "form_factor": "standalone_hmd | wireless_stream_hmd | tethered_ar_glasses",
+  "tracking_dof": "6dof | 3dof",
+  "fov_horizontal_deg": 46.0,
+  "fov_vertical_deg": 28.0,
+  "angular_ppd_estimate": 49.0,
+  "supported_blend_modes": ["ADDITIVE"],
+  "passthrough_owner": "local_camera | remote_client | optical_see_through",
+  "input_capabilities": ["host_keyboard_pointer", "head_ray"],
+  "system_controls_scope": ["audio", "network", "aether_theme"]
+}
+```
+
+### 能力诚实暴露原则
+- **不伪造不可用开关**：如在 `wireless_stream_hmd`（WiVRn + Quest）模式下，头显自身管理守护边界、本地双敲与手柄配对，`xr-settings` 自动隐藏一体机专属的板载传感器/CDSP 校准页，转而展示 **WiVRn 串流码率、编码格式（AV1/HEVC/H.264）、端到端网络/解码延迟遥测与配对管理**（整合原 `openkylin-wivrn-dashboard` 能力进空间原生设置！）。
+- 在 `3dof` 设备上，强制冻结虚拟世界平移偏移，使用经过校准的自然颈部旋转模型（Neck Model）保持面板等距球面稳定，杜绝无位置追踪时的漂移眩晕。
+
+---
+
+## 3. 三大形态的核心工程深度适配
+
+### 3.1 独立主机 + WiVRn + Quest/PICO：无损低延迟无线生产力工作站
+WiVRn 服务端与 XROS 同源于 Monado `xrt` 架构，1.0 对其做一等公民级深度整合：
+1. **零拷贝硬编直通管线**：在独立主机（AMD VAAPI / Intel QSV / NVIDIA NVENC / 国产或 ARM Vulkan Video / V4L2 编码器）上，`vultra-backend-wivrn` 跳过一体机专用的面板桶形反畸变步骤，将合成帧通过 `DMA-BUF` 直接送入硬件编码器，压缩运动到光子（MTP）串流延迟；对焦点阅读区域优先保障 1:1 像素采样精度，消除串流文字色度抽样发虚（优先协商 10-bit / 高码率低延迟配置）。
+2. **头显端全彩透视无缝联动**：当用户在 Quest 上将「天象 · Aether」切至「灵透（`aether.lingtou`）」时，主机立即通过 OpenXR `XR_ENVIRONMENT_BLEND_MODE_ALPHA_BLEND` 输出透明背景与预乘半透窗口，直接唤醒 Quest 原生高帧率双目彩色透视，实现“坐在自家书桌前，用真实机械键盘操作悬浮在空中的三块 openKylin 原生空间屏幕”。
+3. **物理键鼠一等公民化（Spatial Desk Mode）**：新增**物理鼠标跨三维窗口无缝漫游（Seamless Spatial Pointer）**——当用户手离开 Quest 手柄握住桌面鼠标时，自动收起空间射线，将二维鼠标增量映射在球面切向虚拟光标上，跨多个 2D/3D 空间窗口平滑穿行，彻底解决重度编码与办公场景下频繁举手柄的痛点。
+
+### 3.2 USB-C DP 接口 AR 眼镜：加法光学与窄视场自适应编舞
+针对通过 USB-C DisplayPort Alt-Mode 直连的轻量化光学透视眼镜（单目 `1920×1080`、双目 `3840×1080` @ `90/120 Hz`）：
+1. **即插即用 DRM Lease 与 USB HID 驱动**：
+   - 接入 `xr-monado` 中的 USB HID 眼镜姿态驱动（读取眼镜内置 `500~1000 Hz` IMU 并执行前向姿态预测）；
+   - 通过 `udev` 识别眼镜 EDID 并标记 `DRM_MODE_PROP_NON_DESKTOP`，使宿主桌面合成器（若处于伴侣模式）不将其误当作普通扩展显示器拉扯壁纸，而是直接把 DRM Lease 移交给 `vultra-backend-ar-dp` 跑满 `90/120 Hz` 独立空间帧率。
+2. **「天象 · 晶透（`aether.jingtou`）」加法光学专属主题**：
+   - 在 Birdbath / 光波导半透镜片中，黑色像素不发光即完全透明，而大面积浅白底板会产生刺眼的“白雾挡路效应”。
+   - 当 `supported_blend_modes` 为 `ADDITIVE` 时，`aether-compiler` 自动切入 **`aether.jingtou`（晶透）**：天穹背景输出严格 `(0, 0, 0, 0)` 纯黑全透；面板材质转为低底色辉度（防止环境光叠加发白）、高锐度 `1.5px` 亮青白微边框与超高对比度霜白字迹，让窗口宛如悬浮在真实空气中的激光全息晶片，同时大幅降低 Micro-OLED 发热与功耗。
+3. **窄视场角（`~46°` FOV）自适应空间编排**：
+   - 在 `46°` 窄视场下若照搬 VR 的 `±35°` 三屏平铺，两侧窗口会被视场硬边界切碎。
+   - `hyperspace-wm` 与 `xr-agxrui-bridge` 根据 `fov_horizontal_deg < 60°` 自动切换为**“中心聚焦 + 轨道轮转（Orbit Carousel） / 视野角随行（Sideview Pin）”**构型：主窗口精确占满黄金清晰视野的 `75%~85%`，相邻窗口仅在左右边缘露出 `2.5°` 柔和玻璃侧沿提示存在，用户用快捷键、鼠标滚轮侧拨或 DSH 语音即可沿球面轨道丝滑旋入主视野；行走或移动办公时支持一键钉在视野右上角做轻量化随行提词/终端窗。
+
+---
+
+## 4. 双模系统基座部署架构（Appliance vs. Companion）
+
+为同时满足“一体机/专用空间主机”与“日常 PC 外接 Quest / DP 眼镜”两类用户，`xr-image-tools` 与 `openkylin-xr-integration` 提供两套共享同一软件包池（`xros-apt`）的安装配置：
+
+1. **`openkylin-xr-appliance`（原生空间独占基座 —— 面向一体机与无头空间迷你主机）**：
+   - 应用 `openkylin-base-tailoring.md` 全量裁剪：移除 `lightdm`、传统 2D 合成器与 2D 屏保锁屏，开机经 `xr-login@.service` 直接进入空间桌面（或无头启动 `wivrn-server` 等待 Quest 连入即唤醒空间会话）。
+2. **`openkylin-xr-companion`（工作站共生套件 —— 面向带物理显示器的 PC 与笔记本）**：
+   - 不卸载宿主现有的物理屏幕登录与办公环境；
+   - HyperSpace、`xr-wayland`（使用独立私有 `WAYLAND_DISPLAY` socket）、`xr-settingsd` 与 `DSH` 运行在完全隔离的空间会话作用域中——**插入 DP AR 眼镜或连上 Quest WiVRn 时秒级激活三维空间工作台，拔下眼镜或断开串流时自动归还资源，宿主物理屏幕上的原有工作毫发无损**。
