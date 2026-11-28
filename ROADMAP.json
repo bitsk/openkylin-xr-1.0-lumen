@@ -179,13 +179,14 @@
         "L0.2": {
           "passed": [
             "offline_tests",
-            "arm64_release_build"
+            "arm64_release_build",
+            "vr700_live_camera_backed_pose_and_stereo_scene"
           ],
           "pending": [
             "complete_live_alpha_baseline_json",
             "combined_probe_cpu_below_0.5_percent"
           ],
-          "blocker": "VR700 has the packaged vr-timing observer. A board-specific kernel exposed battery and charger telemetry. During the Alpha session, the controller input endpoint did not become ready, the CDSP watchdog fired, and the tracker delivered zero packets in 60 seconds. The previous verified kernel was restored."
+          "blocker": "VR700 completed a 180-second Alpha head-tracking session. During a 30-second live sample, lumen-bench and the packaged vr-timing observer used 0.7282% of one CPU core. The gate requires less than 0.5%; the collector rejected the sample."
         }
       }
     },
