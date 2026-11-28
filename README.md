@@ -20,7 +20,7 @@
 | **原生系统工具生态** | `xr-files` 被迫自建 `1.22 万行` 渲染栈并走 `GPU → CPU wl_shm` 回读 | **双层应用 SDK + 统一 `.ctl` 智能接口**：Tier-A 轻量 `spatial_applet`（0 自建 GPU，百行代码写工具）+ Tier-B `xr-app-sdk`（`DMA-BUF` 直出，共享 SIMD/字形/轮盘），标配 `xr-app-control.v1` 供 DSH 直接操控 |
 | **空间主题体系** | 静态单一「晴空」贴图 + 割裂的传统 2D 明/暗二元开关 | **「天象 · Aether」连续光谱主题系统**：废除机械明/暗开关，联动远景天穹、光学玻璃、2D Portal 配色与微声场；支持 **DSH 实时主题生成**（经 OKLCH/APCA 对比度编译器兜底，`< 100ms` 生效） |
 | **空间智能与桌面管理** | 手动射线摆窗，无系统级 AI 协同 | **DSH（`xros` profile）+ `AG-XRUI` 协议**：快慢双平面硬隔离，支持关系型多窗口球面编舞、即席设置微件、指代消解、虚影预演与系统故障自愈 |
-| **openKylin 3.0 系统基座** | 沿用通用 PC UKUI 镜像，启动 XR 时靠脚本强停 `kylin-wlcom` 与残留状态服务 | **原生空间直启基座**：移除 `lightdm`、传统 2D 合成器、屏保与 2D 锁屏，改用极简 PAM 空间会话直启；保留 `libkysdk`/图标/Schema/`gvfs` 并补齐 `ScreenSaver`/Polkit/Portal 桥接桩，确保存量 2D 应用 100% 无损运行 |
+| **openKylin 3.0 系统基座** | 沿用通用 PC UKUI 镜像并默认依赖官方源包，启动 XR 时靠脚本强停 `kylin-wlcom` | **原生空间直启基座 + 自建 `xros-apt` 软件源**：移除 `lightdm`/2D 合成器/屏保锁屏并补齐 2D 兼容桩；**不盲信现有源软件质量**，对存在缺陷或滞后的图形/Wayland/音视频栈直接精选上游独立打包并通过 APT Pinning 强压制 |
 
 ---
 

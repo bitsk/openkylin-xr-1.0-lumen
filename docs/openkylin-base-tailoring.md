@@ -1,6 +1,6 @@
-# openKylin 3.0 空间系统基座裁剪、影响评估与 2D 应用兼容保障规范
+# openKylin 3.0 空间系统基座裁剪、上游选型治理、自建软件源与 2D 兼容规范
 
-本文档定义 openKylin XR 1.0（Project Lumen）对 **openKylin 3.0（ARM64 / amd64）** 底层发行版基座的系统级裁剪方案，逐项评估移除传统 2D 桌面启动、屏幕保护、锁屏及后台守护进程的连锁影响，并确立确保**存量 Linux 2D 应用（GTK / Qt / X11 / 麒麟原生应用 / WPS 等）在空间桌面中 100% 正常显示与交互**的工程护栏。
+本文档定义 openKylin XR 1.0（Project Lumen）对 **openKylin 3.0（ARM64 / amd64）** 底层发行版基座的系统级改造方案，确立**“一切以服务 XR 系统为最高优先级、不盲信现有基础源质量、支持上游独立选型打包与自建软件源接管”**的治理机制，同时评估移除传统桌面组件的连锁影响，确保传统 2D 应用在空间桌面内 100% 正常显示。
 
 ---
 
@@ -49,3 +49,37 @@
    - **重型 X11 商业办公套件**：WPS 文字 / 表格 / 演示（验证 Xwayland、字体渲染、剪贴板互通与放映模式 `ScreenSaver.Inhibit` 不超时）；
    - **硬件加速现代浏览器**：Chromium / Firefox（验证 `DMA-BUF` 滚动流畅度与 `xdg-desktop-portal` 文件上传下载框）；
    - **权限交互路径**：触发一次真实 Polkit 鉴权请求，验证空间 **Trusted Spatial Gate** 正常弹出并完成授权。
+
+---
+
+## 4. 软件源去盲信原则、上游选型标准与自建软件源（`xros-apt`）架构
+
+openKylin 3.0 通用基础源面向传统桌面办公维护，部分软件包存在上游版本老旧、缺少现代空间图形协议支持、ARM64 构建优化不足或携带耦合传统 UKUI 的下游魔改补丁等问题。**1.0 确立铁律：一切以服务 XR 系统质量为最高准则，绝不为了迁就基础源里的缺陷包而在 XR 合成器或协议层写劣化补丁。**
+
+### 4.1 触发“上游选型与独立打包接管”的五大判定标准
+只要基础源软件包命中以下任一条件，立即启动上游选型评估，从干净上游（Freedesktop / Khronos / Mesa / PipeWire / Debian 上游源码包等）独立构建并接管：
+1. **图形、显示与协议栈缺失或缺陷**：如 `mesa`（Turnip Adreno UBWC 修饰符、显式同步、DMA-BUF 导入缺陷）、`libdrm`、`wayland` / `wayland-protocols`（缺少 `linux-drm-syncobj-v1` 等协议）、`xwayland`（X11 客户端崩溃或无显式同步支持）、`vulkan-loader`、`openxr-loader`；
+2. **低延迟音视频与硬解管线缺陷**：如 `pipewire` / `wireplumber`（三维点音源路由、采样率抖动或蓝牙编解码缺陷）、`gstreamer1.0-*` / `ffmpeg`（V4L2 硬件解码器 `NV12 DMA-BUF` 零拷贝导出异常或内存泄漏）；
+3. **输入法与跨进程门户异常**：如 `fcitx5`（Wayland `text-input-v3` / `input-method-v2` 焦点死锁或候选词闪退）、`xdg-desktop-portal*`；
+4. **携带破坏性下游私货补丁**：基础源中的通用工具或 UI 库被注入了强依赖 UKUI 守护进程在线才不崩溃的下游补丁；
+5. **构建与存储工具链缺陷**：如 `glslang`、`shaderc`、`f2fs-tools` 等影响可复现编译或分区安全维护的工具。
+
+### 4.2 自建分层软件源（`xros-apt`）设计
+
+建立由本项目完全掌控 GPG 密钥、索引生成与快照锁定的自建 APT 软件源，按职责划分为三个独立 Component（组件池）：
+
+```text
+xros-apt (自建签名软件源, Pin-Priority = 995 压制基础发行版源)
+ ├── lumen-core              # XROS 1.0 自研组件包 (vultra-compositor, hyperspace-wm, xr-wayland, xr-monado, xr-settings, xr-agxrui-bridge 等)
+ ├── lumen-upstream-override # 独立接管的上游精选重打包层 (如 mesa-xr, xwayland, wayland-protocols, pipewire, gstreamer-v4l2, openxr-loader 等)
+ └── lumen-vendor            # 经 SHA-256 锁定的板级固件与受控运行时资产包
+```
+
+### 4.3 版本压制、ABI 边界与离线快照纪律
+1. **强制版本与优先级锁定（APT Pinning）**：
+   - 所有独立打包的上游覆盖包采用清晰后缀（如 `<upstream-version>-1+xros1`），并在系统配置 `/etc/apt/preferences.d/99-xros-priority` 中将 `xros-apt` 的 `Pin-Priority` 设为 **`995`**（必要回退锁设为 `1001`），将 openKylin 官方源降为低优先级仅提供基础 POSIX 用户态与普通应用，彻底杜绝 `apt upgrade` 将关键图形/媒体包意外覆盖回基础源缺陷版本。
+2. **稳固底层 ABI 根基，精准替换中上层栈**：
+   - 保持 `libc6`、`libstdc++6`、`libgcc-s1` 等最底层 C/C++ 运行时 ABI 与宿主根文件系统一致（在干净的 openKylin 3.0 构建根内用新上游源码包重编 `.deb`），这样既能获得最新上游无 Bug 实现，又保证仓库里存量的 WPS、Peony 等第三方 2D 应用二进制无缝链接运行，无需重编整个发行版。
+3. **上游接管台账与全离线镜像锁（`repo.lock.json`）**：
+   - 每个进入 `lumen-upstream-override` 的软件包均须维护独立打包仓库或 `upstream-overrides/<pkg>/` 配方（含上游源码 tarball SHA-256、触发接管的基础源缺陷编号及回归测试）；
+   - `xr-image-tools` 组装系统镜像时，固定消费自建源特定快照与基础源白名单包的完整 SHA-256 索引，确保外部网络源不可用或发生变动时，1.0 系统镜像依然 100% 确定性可复现。

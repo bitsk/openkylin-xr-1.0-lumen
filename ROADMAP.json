@@ -116,7 +116,7 @@
       },
       {
         "repo": "openkylin-xr-integration + xr-image-tools",
-        "role_in_1_0": "Build Spatial-First openKylin 3.0 rootfs without 2D LightDM/UKUI shell/screensaver daemons; enforce protected 2D runtime library closure (libkysdk, qt5-ukui-platformtheme, ukui-icon-theme, gvfs, portals, compiled schemas)"
+        "role_in_1_0": "Manage Spatial-First openKylin 3.0 rootfs, self-hosted signed xros-apt repository (lumen-core / lumen-upstream-override / lumen-vendor with Pin-Priority 995), repo.lock.json snapshot locks, and protected 2D compatibility closure"
       }
     ],
     "planned_new_components": [
@@ -263,5 +263,19 @@
     "compositor": "Vultra (vultra-compositor)",
     "theme_engine": "Aether · 天象 (xr-aether/1.0, replacing legacy binary Light/Dark with Qingkong/Liuxia/Xingye/Lingtou + live Agent synthesis)",
     "cognitive_plane": "AG-XRUI + DSH (xr-agxrui-bridge + xr-agent-dsh)"
+  },
+  "package_sovereignty_policy": {
+    "priority": "XR system stability, deterministic timing, and zero-copy capabilities supersede stock openKylin 3.0 archive packages",
+    "upstream_override_rule": "Never add ugly workarounds in XROS for broken/outdated stock distro packages; evaluate clean upstream releases (Mesa, Wayland/Xwayland, libdrm, PipeWire, GStreamer, OpenXR/Vulkan loaders, fcitx5) and package independently while preserving host libc6/core ABI",
+    "self_hosted_apt": {
+      "name": "xros-apt",
+      "components": [
+        "lumen-core",
+        "lumen-upstream-override",
+        "lumen-vendor"
+      ],
+      "pin_priority": 995,
+      "snapshot_lock": "repo.lock.json (offline reproducible SHA-256 package index)"
+    }
   }
 }

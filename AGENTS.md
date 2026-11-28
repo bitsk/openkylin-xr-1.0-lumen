@@ -22,6 +22,10 @@
    - **`xr-shell` 模块化与零 C 图形库铁律**：1.0 合成微内核 `vultra-compositor` 严禁链接 `Cairo / Pango / librsvg`；协议独立为 `xr-protocols`，窗口与频段槽位策略独立为 `hyperspace-wm`。
    - **「天象 · Aether」主题与实时生成铁律**：全面废除传统 2D 明/暗二元开关，统一由 `xr-aether/1.0` 连续光谱主题系统（内置晴空、流霞、星野、灵透四相及 Agent 实时生成）驱动；任何 Agent 实时生成的空间主题必须经过 `aether-compiler` 的 `OKLCH / APCA (Lc >= 75)` 对比度硬钳位与“面板内部零阴影衰减”校验，严禁引入彩色霓虹外发光、双层脏暗晕或弹性过冲（Bouncy Overshoot）动画。
    - **openKylin 3.0 基座裁剪与 2D 兼容红线**：执行系统基座减负（移除 `lightdm`、2D 合成器 `kylin-wlcom`、`ukui-screensaver` 2D 屏保锁屏及冗余后台轮询）时，严禁粗暴卸载 `libkysdk-*`、`qt5-ukui-platformtheme`、`ukui-icon-theme*`、`gvfs`、`xdg-desktop-portal` 或编译后的 GSettings Schemas；必须补齐极简 PAM `logind` 会话登录器、`org.freedesktop.ScreenSaver` 防超时兼容桩与空间 Polkit 鉴权代理，确保 GTK/Qt/X11/WPS/Peony 等传统 2D 应用在空间桌面内零退化运行。
+4. **XR 最高优先级与上游独立打包授权（不盲信基础发行版源）**：
+   - **一切以服务 XR 系统的稳定性、帧时序确定性、零拷贝能力与视觉质量为最高优先级**。不要默认信任 openKylin 3.0 官方基础源中现有软件包的代码质量、版本新鲜度或下游补丁合理性。
+   - 当发现基础源软件包存在崩溃缺陷、版本滞后（如缺少 `linux-drm-syncobj-v1`、DMA-BUF modifier、Vulkan/OpenXR 扩展、V4L2 零拷贝导出）、携带强绑传统 UKUI 守护进程的侵入式下游魔改补丁或引发帧率毛刺时，**严禁在 XROS 核心代码中堆砌扭曲的兼容绕过逻辑（Workaround）**；允许并鼓励直接选取上游干净源码（Khronos / Freedesktop / Mesa / Wayland / PipeWire / Debian Trixie 等），以清晰补丁栈独立打包并纳入 **XROS 自建软件源（`xros-apt`）**，通过 APT Pinning 优先级强制覆盖基础源缺陷包。
+   - 每次独立接管上游包时，须在配方中明确记录：基础源缺陷现象、所选上游精确版本与源码 SHA-256、补丁栈及对宿主 `libc6`/基础 ABI 兼容性的核验结果。
 
 ## 3. 分级验收与状态更新纪律
 

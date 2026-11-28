@@ -44,7 +44,7 @@ L0 (契约与测量探针) ─┤                                               
 
 ## L2：窗口与视频通路全链路 DMA-BUF 零拷贝化
 
-**阶段目标**：打通 Linux GPU 应用与硬件视频解码器到空间合成器的零拷贝导入链路，消灭高频滚动与视频播放时的 CPU `wl_shm` 内存搬运。
+**阶段目标**：打通 Linux GPU 应用与硬件视频解码器到空间合成器的零拷贝导入链路，消灭高频滚动与视频播放时的 CPU `wl_shm` 内存搬运。*(注：若 openKylin 3.0 基础源中的 `mesa`、`libdrm`、`wayland-protocols`、`xwayland` 或 `gstreamer1.0-*` 存在版本滞后或缺陷，直接按 `AGENTS.md` 第 4 条选取干净上游独立打包进 `xros-apt` `lumen-upstream-override` 池，不在合成器内写劣化绕过代码。)*
 
 | 任务 ID | 归属目录 / 仓库 (`lumen/*`) | 具体实施内容 | 约束与非目标 | 验收门禁（`device_ab_verified`） |
 | :--- | :--- | :--- | :--- | :--- |
@@ -102,6 +102,6 @@ L0 (契约与测量探针) ─┤                                               
 
 | 任务 ID | 归属目录 / 仓库 | 具体实施内容 | 约束与非目标 | 验收门禁（`wearer_accepted`） |
 | :--- | :--- | :--- | :--- | :--- |
-| **L6.1** | `xr-image-tools` + `openkylin-xr-integration` | 建立 openKylin 3.0 空间直启精简基座配方、1.0 组件锁与 `openkylin-xr-desktop` 1.0 元包；所有新增与演进仓库在干净构建环境下不带 `-d` 通过完整 `dpkg-buildpackage` 依赖闭包检查、安装升级与卸载检查，确保受保护的 2D 兼容运行库（`libkysdk`、Portal、`gvfs`、图标/Schema）全部显式声明在依赖闭包内。 | 包安装阶段默认不自启相机；镜像内确认无残留 2D 屏保/锁屏或冲突通知守护进程。 | 干净容器与实机镜像离线构建、安装、卸载、重装全绿，SHA-256 清单闭合，六类标准 2D 应用兼容基准集 100% 通过。 |
+| **L6.1** | `xr-image-tools` + `openkylin-xr-integration` | 建设自建分层签名软件源 **`xros-apt`**（含 `lumen-core`、`lumen-upstream-override`、`lumen-vendor` 三组件池、APT Pinning `Pin-Priority: 995` 强压制策略与全离线快照锁 `repo.lock.json`）；建立 openKylin 3.0 空间直启精简基座配方与 `openkylin-xr-desktop` 1.0 元包；所有自研与独立接管的上游重写包在干净环境下不带 `-d` 通过完整 `dpkg-buildpackage` 依赖闭包检查。 | 包安装阶段默认不自启相机；严禁 `apt upgrade` 将已接管的关键图形/媒体包回退至官方基础源缺陷版本。 | 自建源 GPG 签名、优先级压制与离线快照复现验证通过；安装、升级、卸载全绿，六类标准 2D 应用兼容基准集 100% 通过。 |
 | **L6.2** | 全栈桌面组件与系统设置集成 | 落地重组后的微常驻三岛壳层（`xr-panel-shell`）、独立空间键盘（`xr-ime-keyboard` + fcitx5 预编辑跟随）、前后端分离的按需空间系统设置（`xr-settingsd` + `xr-settings` `spatial_applet`，平时常驻 `0 MB`，覆盖网络/音频/电源/XROS 光学追踪标定/DSH 隐私审计账本）、PipeWire 三维点音源、Xwayland 应用兼容，以及 openKylin XR ↔ SteamVR ↔ Android 原槽位安全往返检查。 | 不写入 boot/ABL/DTBO/userdata，仅按既有安全规范更新验证槽位并完整读回校验。 | 全部壳层组件、按需空间设置、原生工具 `.ctl` 控制闭环、中文输入与跨系统往返门禁逐项实测通过。 |
 | **L6.3** | 1.0 GA 实机长稳总验收 | 连续 `>= 30` 分钟真实混合负载（多窗口编码 + 浏览器滚动 + 空间影院 + 实景透视 + DSH 空间编排）烤机与真人佩戴终审。 | 任何子系统非零异常退出或资源泄漏均不予晋升 1.0 GA。 | 热稳态无降频雪崩、P99 稳定达标、正常退出后 FastRPC/CDSP/DMA-BUF 全部归零，晋升 1.0 正式基线。 |
