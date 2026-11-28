@@ -35,7 +35,7 @@ L0 (契约与测量探针) ─┤                                               
 
 | 任务 ID | 归属目录 / 仓库 (`lumen/*`) | 具体实施内容 | 约束与非目标 | 验收门禁（`device_ab_verified`） |
 | :--- | :--- | :--- | :--- | :--- |
-| **L1.1** | `xr-shell` (`lumen/l1-scene-core`) | 将窗口与组件状态抽离为独立 `hyperspace-scene` 模块：每个表面独立持有内容句柄、有效区域、三维位姿、柱面曲率半径、透明度、SDF 边框参数与堆叠序；抓住窗口移动时仅推进位姿代次，应用无重绘时跳过纹理更新。 | 保持 `xr-desktop` 既有组件握手与 `focus_epoch` 语义不退化。 | 静止窗口连续拖拽 60 秒，客户端零 `configure` 风暴、零纹理重传。 |
+| **L1.1** | `xr-shell` (`lumen/l1-scene-core`) | 将 `xr-shell` 拆解为独立公共协议包 `xr-protocols`（开放 `shell_chrome` / `spatial_applet` / `surface_provider` / `cognitive_agent` 角色）、纯逻辑状态机 `hyperspace-wm`（含全局弹出频段槽位分配器）与合成微内核 `vultra-compositor`；剥离合成器内的 Cairo/Pango/librsvg 依赖，实现位姿更新与内容更新彻底解耦。 | 保持既有组件握手与 `focus_epoch` 语义不退化。 | 静止窗口连续拖拽 60 秒，客户端零 `configure` 风暴、零纹理重传；`vultra-compositor` 二进制不再链接 Cairo/Pango。 |
 | **L1.2** | `xr-shell` (`lumen/l1-geometry`) | 统一平面（Quad）与柱面（Cylinder，覆盖 `1.72m` 三岛胶囊及曲面窗口）解析几何：双目射线求交、法线对齐准星（Reticle）与渲染变换使用同一数学函数；内置无过冲临界阻尼球面测地线插值器与一键撤销栈。 | 严禁引入弹性过冲（Overshoot）；保留扳机/抓握迟滞与双击稳定器全部回归测试。 | 解析求交与曲面像素往返误差 `< 0.5 px`，既有手柄交互单元测试全通。 |
 | **L1.3** | `xr-shell` (`lumen/l1-ab-layer`) | 实现受控对比模式：针对单个无前景遮挡的大面积平面窗口，支持直接将复用窗口纹理作为单一运行时图层提交（不附带冗余全幅前景层），与常规双眼投影路径同二进制切换。 | 曲面窗口与互穿半透明组件自动走投影合成，不强行拆碎图层。 | `VK_LAYER_KHRONOS_validation` 0 错误 / 0 警告。 |
 | **L1.4** | 实机对照评估 | 使用 `lumen-bench` 在目标头显执行热稳态 **A（全投影）→ B（单大窗图层直通）→ A（回退全投影）** 采样（静止转头、单窗抓握拖动两类负载）。 | 不跨热态比较，不把单次采样宣称为通用提速比。 | 产出双方进程（Shell 与合成器）各自 GPU ms/s、整机功率 W 与 P99 原始对照证据，归档为 `L3/L4` 推进依据。 |
@@ -51,7 +51,7 @@ L0 (契约与测量探针) ─┤                                               
 | **L2.1** | `xr-wayland` (`lumen/l2-dmabuf`) | 基于 Smithay 接入 `zwp_linux_dmabuf_v1`，查询目标 Vulkan 物理设备支持的 DRM fourcc 与 format modifier（优先打通 Adreno `DRM_FORMAT_MOD_QCOM_COMPRESSED` UBWC 无损块压缩），扩展窗口传输协议支持多 plane DMA-BUF FD 传递。 | 格式或 modifier 未经导入验证前不默认向客户端广播；保留 SHM 作为软件渲染兜底。 | 原生 Wayland GPU 客户端（如硬件加速终端/浏览器）成功协商 DMA-BUF 提交，无回退软件渲染。 |
 | **L2.2** | `xr-wayland` + `xr-shell` (`lumen/l2-syncobj`) | 实装 `wp_linux_drm_syncobj_v1` 显式同步闭环：合成器通过 `VK_EXT_external_memory_dma_buf` 原位导入图像，等待客户端 acquire timeline 点到达后采样；GPU 采样结束后推进 release timeline 点，窗口服务据此安全归还 `wl_buffer`。 | 严禁在 GPU 尚未完成采样前提前释放应用 `wl_buffer`，严禁依赖未验证的隐式同步。 | 连续 10 分钟高频窗口重绘与开关窗压力测试：0 画面撕裂、0 Vulkan 同步警告、0 FD/DMA-BUF 泄漏。 |
 | **L2.3** | `xr-wayland` + `xr-shell` (`lumen/l2-shm-damage`) | 优化遗留 `shm.v1` 与 Xwayland 路径：严格解析 `damage_rects` 执行局部 staging `vkCmdCopyBufferToImage`，且仅对包含脏区的窗口纹理重算受影响层级的 Mipmap。 | 无脏区帧不得触发任何 staging 分配或 GPU 拷贝命令。 | 静止 SHM/X11 应用窗口在转头或移动位姿时，CPU/GPU 像素上传字节数严格为 `0`。 |
-| **L2.4** | `xr-cinema` (`lumen/l2-nv12-direct`) | 打通 V4L2 硬件解码器（如 `/dev/video53`）导出的 NV12 DMA-BUF 直传合成器，使用 Vulkan `VkSamplerYcbcrConversion` 直接采样，消除解码后 CPU/GPU RGB 中间转换缓冲。 | 保持私有音频同步与播放退出清理策略不变。 | 30/60 fps 高清与 VR180 视频播放期间，GPU 占用与整机功耗较 0.x 基线实质下降，正常退出无 V4L2/FD 残留。 |
+| **L2.4** | `xr-cinema` + `xr-files` (`lumen/l2-app-dmabuf`) | 打通原生系统工具零拷贝通路：`xr-cinema` 实现 V4L2 硬解 NV12 `DMA-BUF` + `VkSamplerYcbcrConversion` 直采；`xr-files` 切换为 `wgpu` Vulkan 预乘透明 `DMA-BUF` 直出（淘汰 `wl_shm` CPU 回读），并将 SIMD 字形 Mipmap、批量射线求交与径向轮盘抽离为公共 `xr-app-sdk`，标准化 `xr-app-control.v1` 本地控制 socket。 | 保持私有音频同步、文件撤销栈与退出清理策略不变。 | 视频播放与 `xr-files` 空间交互期间实现 0 字节 CPU 像素回读拷贝，GPU 占用实质下降，退出无句柄残留。 |
 
 ---
 
@@ -102,5 +102,5 @@ L0 (契约与测量探针) ─┤                                               
 | 任务 ID | 归属目录 / 仓库 | 具体实施内容 | 约束与非目标 | 验收门禁（`wearer_accepted`） |
 | :--- | :--- | :--- | :--- | :--- |
 | **L6.1** | `xr-image-tools` + `openkylin-xr-integration` | 建立 1.0 组件锁、构建配方与 `openkylin-xr-desktop` 1.0 元包；所有新增与演进仓库在干净构建环境下不带 `-d` 通过完整 `dpkg-buildpackage` 依赖闭包检查、安装升级与卸载检查。 | 包安装阶段默认不自启相机或抢占宿主既有 2D 桌面会话。 | 干净容器与实机镜像离线构建、安装、卸载、重装全绿，SHA-256 清单闭合。 |
-| **L6.2** | 全栈系统集成 | 完成完整 1.0 会话下的 fcitx5 中文预编辑/候选框空间跟随、PipeWire 私有音频与三维点音源、Xwayland 办公应用（如 WPS / Peony）兼容，以及 openKylin XR ↔ SteamVR ↔ Android 原槽位安全往返检查。 | 不写入 boot/ABL/DTBO/userdata，仅按既有安全规范更新验证槽位并完整读回校验。 | 全部桌面生产力、中文输入、剪贴板与跨系统往返门禁逐项实测通过。 |
+| **L6.2** | 全栈桌面组件与系统设置集成 | 落地重组后的微常驻三岛壳层（`xr-panel-shell`）、独立空间键盘（`xr-ime-keyboard` + fcitx5 预编辑跟随）、前后端分离的按需空间系统设置（`xr-settingsd` + `xr-settings` `spatial_applet`，平时常驻 `0 MB`，覆盖网络/音频/电源/XROS 光学追踪标定/DSH 隐私审计账本）、PipeWire 三维点音源、Xwayland 应用兼容，以及 openKylin XR ↔ SteamVR ↔ Android 原槽位安全往返检查。 | 不写入 boot/ABL/DTBO/userdata，仅按既有安全规范更新验证槽位并完整读回校验。 | 全部壳层组件、按需空间设置、原生工具 `.ctl` 控制闭环、中文输入与跨系统往返门禁逐项实测通过。 |
 | **L6.3** | 1.0 GA 实机长稳总验收 | 连续 `>= 30` 分钟真实混合负载（多窗口编码 + 浏览器滚动 + 空间影院 + 实景透视 + DSH 空间编排）烤机与真人佩戴终审。 | 任何子系统非零异常退出或资源泄漏均不予晋升 1.0 GA。 | 热稳态无降频雪崩、P99 稳定达标、正常退出后 FastRPC/CDSP/DMA-BUF 全部归零，晋升 1.0 正式基线。 |

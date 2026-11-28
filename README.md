@@ -31,6 +31,7 @@
 - [`ROADMAP.json`](ROADMAP.json)：**机器可读状态账本**——记录 0.x 实测基线指标、`L0`–`L6` 任务依赖有向无环图（DAG）、新增/演进组件清单及当前执行状态。
 - [`docs/architecture-1.0.md`](docs/architecture-1.0.md)：**XROS 1.0 底层系统与图形架构设计**——四频异步解耦、`Monado + Vultra-Direct` 深度融合、单遍畸变光线投射 Shader、DMA-BUF 显式同步与 `cgroups v2` 资源隔离。
 - [`docs/ag-xrui-and-dsh.md`](docs/ag-xrui-and-dsh.md)：**AG-XRUI v0.1 协议与 DSH 认知控制面规范**——从 2D AG-UI 到三维空间操作系统的五大跃迁、空间语义编译器（`xr-agxrui-bridge`）、三级权限沙箱与 DSH Cordis 插件体系。
+- [`docs/modular-shell-and-apps.md`](docs/modular-shell-and-apps.md)：**`xr-shell` 深度解耦、桌面壳层组件、原生系统工具双层 SDK 与系统设置架构规范**——将巨石 Shell 拆分为微内核合成器与纯逻辑窗口管理器，定义 `spatial_applet` 轻量应用、`xr-app-sdk` 零拷贝重应用、`xr-app-control.v1` 智能控制接口及前后端分离的 `xr-settings`。
 - [`docs/spatial-aesthetics-lumen.md`](docs/spatial-aesthetics-lumen.md)：**晴空·澄光空间设计美学规范**——去拟人化光影存在感、三级物质密度、球面测地线微错峰编舞、人际距离学护栏与双模环境自适应。
 - [`prototypes/`](prototypes/)：供 `L0` 阶段存放独立协议 Schema、解析几何求解器与单遍畸变 Shader 离线验证基准的沙箱目录。
 

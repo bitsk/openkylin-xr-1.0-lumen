@@ -23,13 +23,22 @@
         "battery_drain_w": 2.5713
       },
       "passthrough_400s": {
-        "submit_hz_range": [63.975, 66.384],
-        "p99_ms_range": [24.41, 25.479]
+        "submit_hz_range": [
+          63.975,
+          66.384
+        ],
+        "p99_ms_range": [
+          24.41,
+          25.479
+        ]
       },
       "experimental_3layer_quad_observation": {
         "default_projection_hz": 68.49,
         "explicit_3layer_quad_hz": 33.32,
-        "compositor_gpu_median_ms_delta": [4.10, 6.06],
+        "compositor_gpu_median_ms_delta": [
+          4.1,
+          6.06
+        ],
         "lesson": "Multi-layer submission into external SteamVR compositor hits bandwidth ceiling; motivates native single-pass Vultra-Direct backend"
       }
     }
@@ -70,7 +79,7 @@
     "existing_evolved_in_lumen_branches": [
       {
         "repo": "xr-shell",
-        "role_in_1_0": "Split into hyperspace-scene authority crate, shared Quad/Cylinder analytical geometry, and Vultra-Direct compositor backend"
+        "role_in_1_0": "Decompose monolith into xr-protocols (zero-dep SDK), vultra-compositor (<3500 LOC real-time KMS/warp microkernel without Cairo/Pango), hyperspace-wm (pure logic scene/slot authority), and optional xr-input-avatars"
       },
       {
         "repo": "xr-wayland",
@@ -82,22 +91,32 @@
       },
       {
         "repo": "xr-session-manager",
-        "role_in_1_0": "Default to lightweight Vultra-Direct native session; manage DRM Lease handoff to SteamVR for legacy OpenVR games; enforce realtime vs cognitive systemd slices"
+        "role_in_1_0": "Default to lightweight Vultra-Direct native session; manage DRM Lease handoff to SteamVR; host unified xr-settingsd backend & enforce realtime vs cognitive slices"
       },
       {
         "repo": "xr-spatial-kit",
-        "role_in_1_0": "Add Lumen 3-tier material tokens (authority window, ephemeral mist card, ghost preview wireframe) and AG-XRUI catalog validation"
+        "role_in_1_0": "Add Lumen 3-tier material tokens, pure-Rust client glyph/icon raster path, and AG-XRUI / spatial_applet widget catalog"
       },
       {
-        "repo": "xr-system-ui",
-        "role_in_1_0": "Render compositor-trusted Tier-2 confirmation gates and spatialized whisper notification cues"
+        "repo": "xr-dock + xr-system-ui",
+        "role_in_1_0": "Reorganize by lifecycle into lightweight resident xr-panel-shell (unified 3-island arc + quick toggles + trusted gate), independent xr-ime-keyboard, and on-demand xr-launcher"
       },
       {
-        "repo": "xr-cinema",
-        "role_in_1_0": "Export V4L2 hardware-decoded NV12 DMA-BUF frames directly to compositor surface pool"
+        "repo": "xr-files + xr-cinema",
+        "role_in_1_0": "Upgrade to zero-copy DMA-BUF output (drop CPU wl_shm readback), extract reusable SIMD/glyph/radial-menu primitives into xr-app-sdk, and standardize xr-app-control.v1 (.ctl socket)"
       }
     ],
     "planned_new_components": [
+      {
+        "id": "xr-protocols & xr-app-sdk",
+        "language": "Rust",
+        "responsibility": "Decoupled protocol SDK (shell_chrome, spatial_applet, surface_provider, cognitive_agent roles) + shared native tool SDK + xr-app-control.v1 structured agent socket"
+      },
+      {
+        "id": "xr-settings",
+        "language": "Rust (Declarative spatial_applet)",
+        "responsibility": "On-demand 0-MB-idle spatial settings app decoupled from xr-settingsd backend, covering OS network/audio/power, XROS optics/passthrough/tracking calibration, and DSH privacy ledger"
+      },
       {
         "id": "xr-agxrui-bridge",
         "language": "Rust",
@@ -106,7 +125,7 @@
       {
         "id": "xr-agent-dsh",
         "language": "TypeScript (Cordis / DSH Profile)",
-        "responsibility": "Managed xros profile for @deepseek-ai/dsh replacing raw bash tools with typed Cordis plugins: dsh-plugin-vultra-scene, dsh-plugin-xros-session, dsh-plugin-xros-doctor"
+        "responsibility": "Managed xros profile for @deepseek-ai/dsh replacing raw bash tools with typed Cordis plugins + automatic discovery of native app .ctl sockets"
       }
     ]
   },
@@ -117,56 +136,112 @@
       "depends_on": [],
       "status": "ready_for_codex",
       "acceptance_level": "spec_and_unit_verified",
-      "tasks": ["L0.1", "L0.2", "L0.3", "L0.4"]
+      "tasks": [
+        "L0.1",
+        "L0.2",
+        "L0.3",
+        "L0.4"
+      ]
     },
     {
       "id": "L1",
       "title": "HyperSpace 场景内核解耦与单层复用上限实测",
-      "depends_on": ["L0"],
+      "depends_on": [
+        "L0"
+      ],
       "status": "planned",
       "acceptance_level": "device_ab_verified",
-      "tasks": ["L1.1", "L1.2", "L1.3", "L1.4"]
+      "tasks": [
+        "L1.1",
+        "L1.2",
+        "L1.3",
+        "L1.4"
+      ]
     },
     {
       "id": "L2",
       "title": "窗口与视频通路全链路 DMA-BUF 零拷贝化",
-      "depends_on": ["L0"],
+      "depends_on": [
+        "L0"
+      ],
       "status": "planned",
       "acceptance_level": "device_ab_verified",
-      "tasks": ["L2.1", "L2.2", "L2.3", "L2.4"]
+      "tasks": [
+        "L2.1",
+        "L2.2",
+        "L2.3",
+        "L2.4"
+      ]
     },
     {
       "id": "L3",
       "title": "扶正原生 xr-monado 骨架与桌面去 SteamVR 化",
-      "depends_on": ["L1"],
+      "depends_on": [
+        "L1"
+      ],
       "status": "planned",
       "acceptance_level": "device_ab_verified",
-      "tasks": ["L3.1", "L3.2", "L3.3", "L3.4"]
+      "tasks": [
+        "L3.1",
+        "L3.2",
+        "L3.3",
+        "L3.4"
+      ]
     },
     {
       "id": "L4",
       "title": "Vultra-Direct 单遍畸变光线投射直显引擎与真空间多任务",
-      "depends_on": ["L1", "L2", "L3"],
+      "depends_on": [
+        "L1",
+        "L2",
+        "L3"
+      ],
       "status": "planned",
       "acceptance_level": "wearer_accepted",
-      "tasks": ["L4.1", "L4.2", "L4.3", "L4.4"]
+      "tasks": [
+        "L4.1",
+        "L4.2",
+        "L4.3",
+        "L4.4"
+      ]
     },
     {
       "id": "L5",
       "title": "AG-XRUI 空间编译器与 DSH 智能体原生桌面闭环",
-      "depends_on": ["L1", "L4"],
+      "depends_on": [
+        "L1",
+        "L4"
+      ],
       "status": "planned",
       "acceptance_level": "wearer_accepted",
-      "tasks": ["L5.1", "L5.2", "L5.3", "L5.4", "L5.5"]
+      "tasks": [
+        "L5.1",
+        "L5.2",
+        "L5.3",
+        "L5.4",
+        "L5.5"
+      ]
     },
     {
       "id": "L6",
       "title": "openKylin XR 1.0「澄光」发行版闭包与长稳总验收",
-      "depends_on": ["L4", "L5"],
+      "depends_on": [
+        "L4",
+        "L5"
+      ],
       "status": "planned",
       "acceptance_level": "wearer_accepted",
-      "tasks": ["L6.1", "L6.2", "L6.3"]
+      "tasks": [
+        "L6.1",
+        "L6.2",
+        "L6.3"
+      ]
     }
   ],
-  "next_task_ids": ["L0.1", "L0.2", "L0.3", "L0.4"]
+  "next_task_ids": [
+    "L0.1",
+    "L0.2",
+    "L0.3",
+    "L0.4"
+  ]
 }
