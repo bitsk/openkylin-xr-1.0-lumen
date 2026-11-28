@@ -1,0 +1,35 @@
+# openKylin XR 1.0（代号：澄光 · Project Lumen）— Codex 开发与验收宪章
+
+本目录是 **openKylin XR 1.0（Project Lumen · 澄光）** 下一代架构重构的独立预研与工程分解入口。当前相邻仓库维护的是 **0.x Alpha 预览版** 基线；Codex 在推进 1.0 各里程碑开发时，必须严格遵守以下工程边界与验收铁律。
+
+## 1. 与 0.x Alpha 生产基线的隔离规则
+
+1. **零污染原则**：在对应里程碑（`L0`–`L6`）未完成实机或目标环境门禁前，**严禁**直接覆盖相邻 0.x 仓库的 `main` 分支、`xr-image-tools/components.lock.json` 默认锁或设备上的已验证恢复基线。
+2. **分支与 Worktree 规范**：涉及相邻组件仓库（`xr-shell`、`xr-wayland`、`xr-monado`、`xr-session-manager`、`xr-spatial-kit`、`xr-system-ui` 等）的 1.0 代码开发，统一从当前锁定的干净提交切出 `lumen/<milestone>-<topic>` 分支（如 `lumen/l2-dmabuf-syncobj`），并在源码树之外的独立目录执行 `git worktree` 与产物构建。
+3. **单套清洁实现**：在 `lumen/*` 分支内部践行“单一权威实现”，重构模块直接演进目标接口并同步更新分支内生产者与消费者，不在 1.0 新架构中堆叠临时环境变量开关或双重历史兼容死代码；回退依靠 Git 分支与 0.x 已验证包完成。
+
+## 2. 核心架构红线（不可违背）
+
+1. **四频严格解耦**：
+   - **认知与意图频段（`0~5 Hz`）**：DSH（`xros` profile）与 `xr-agxrui-bridge` 运行在独立的 `xr-cognitive.slice`，严禁进入渲染循环、姿态预测或缓冲提交路径。
+   - **内容生产频段（按需脏区驱动）**：静止窗口必须达到 `0` 字节像素重传与 `0` 应用重绘；GPU 客户端走 `DMA-BUF + explicit syncobj`，SHM 客户端严格按 `damage_rects` 局部更新。
+   - **空间几何与交互频段（事件/动画期激活）**：平面（Quad）与柱面（Cylinder）的射线求交和最终合成采样必须共享同一份解析几何定义；窗口搬运与 AI 编舞只更新变换矩阵。
+   - **光学直显呈现频段（锁相 `72/90 Hz`）**：`Vultra-Direct` 后端基于 `xr-monado` 的 `xrt_device` 硬件/光学底座，在最终畸变 Pass 中单遍投射视线射线直接采样窗口缓冲并计算晴空 SDF 材质，消灭未畸变双眼投影中间缓冲。
+2. **唯一硬件所有权**：继续由 `xr-device-io` 独占相机与 800 Hz IMU 采集，由 `xr-session-manager` 统一仲裁 SDSP/CDSP 生命周期与 DRM Master / Lease 交接（日常桌面跑原生 `Vultra-Direct`，SteamVR 游戏按需移交租约）。Agent 与 UI 组件只允许订阅无阻塞只读 Tap。
+3. **空间安全与美学门卫**：
+   - 严禁让大模型直接输出裸三维笛卡尔坐标或四元数上屏；Agent 仅输出 `AG-XRUI` 关系型语义意图，由 `xr-agxrui-bridge` 与 `hyperspace-scene` 强制约束在 `[-25°, +10°]` 俯仰舒适区、`>= 0.6m` 安全距离、`>= 3.0°` 视角防遮挡间隙及 `>= 2.2°` 有效命中角尺寸内。
+   - Tier 2 敏感操作必须走合成器级 **Trusted Spatial Gate（可信物理输入确认）**，协议层拒绝 Agent 自发事件伪造确认。
+   - 严禁引入彩色霓虹外发光、双层脏暗晕或弹性过冲（Bouncy Overshoot）动画。
+
+## 3. 分级验收与状态更新纪律
+
+每次完成子任务后，同步更新本目录的 `ROADMAP.json` 与 `MILESTONES.md`，严格区分四个证据等级（**绝不混用或跨级宣称完成**）：
+
+1. **`spec_and_unit_verified`**：协议 Schema、解析几何、约束求解器与状态机离线单测通过，零编译警告。
+2. **`native_isolated_verified`**：ARM64 锁定依赖离线构建通过，在隔离环境开启 `VK_LAYER_KHRONOS_validation` 达到 `0` 错误 / `0` 警告，FD/DMA-BUF/FastRPC 退出引用清零。
+3. **`device_ab_verified`**：在目标头显同热稳态下完成 **A（0.x 基线）→ B（1.0 候选）→ A（回退复核）** 对比，用 `lumen-bench` 记录真实 DRM GPU 执行时间（ms/s）、整机输入与电池净功率（W）、帧间隔 P50/P95/P99 与丢帧计数。
+4. **`wearer_accepted`**：真人佩戴确认文字锐度、转头停转稳定性、双手操控跟手度与晴空·澄光视觉观感通过。
+
+## 4. 公开仓库脱敏规范
+
+本目录所有文档、配置、JSON 清单与测试脚本均按公开仓库标准维护：保留真实 Git 作者与提交时间，但**严禁写入本机绝对路径、局域网 IP、个人联系方式、具体活动日期、设备序列号或每台设备私有的传感器标定数据**。所有跨仓引用一律使用相对路径（如 `../xr-shell`）与公开包名/提交摘要。

@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "project": "openKylin XR 1.0",
+  "codename": {
+    "en": "Lumen",
+    "zh": "澄光",
+    "branch_prefix": "lumen/"
+  },
+  "status": "pre_research_initialized",
+  "baseline_0_x_reference": {
+    "description": "MIX (SM8250 / Adreno 650) 0.x Alpha measured production path via SteamVR vrcompositor",
+    "opaque_desktop_75s_gpu_active_ms_per_s": {
+      "vrcompositor": 302.66,
+      "xr_shell": 235.46,
+      "gamescope_wl": 0.0,
+      "combined_total": 538.12
+    },
+    "warm_mixed_telemetry": {
+      "desktop_35s": {
+        "submit_hz": 71.979,
+        "p99_ms": 18.173,
+        "min_usb_input_w": 11.8918,
+        "battery_drain_w": 2.5713
+      },
+      "passthrough_400s": {
+        "submit_hz_range": [63.975, 66.384],
+        "p99_ms_range": [24.41, 25.479]
+      },
+      "experimental_3layer_quad_observation": {
+        "default_projection_hz": 68.49,
+        "explicit_3layer_quad_hz": 33.32,
+        "compositor_gpu_median_ms_delta": [4.10, 6.06],
+        "lesson": "Multi-layer submission into external SteamVR compositor hits bandwidth ceiling; motivates native single-pass Vultra-Direct backend"
+      }
+    }
+  },
+  "architecture_pillars": [
+    {
+      "id": "four-rate-decoupling",
+      "name": "四频异步解耦管线",
+      "rates": {
+        "cognitive_intent_hz": "0..5 (event-driven)",
+        "window_content_hz": "0..72 (damage/decoder-driven)",
+        "scene_pose_hz": "input/spring-active only (0 when idle)",
+        "optical_scanout_hz": "72/90 VBlank-locked with 2.5-3.0ms late latching"
+      }
+    },
+    {
+      "id": "monado-skeleton-vultra-soul",
+      "name": "Monado 为骨 · Vultra 为魂",
+      "summary": "Retain xr-monado xrt_device, optics, oxr state tracker, IPC and optional SteamVR game handoff; replace desktop projection loop with Vultra-Direct single-pass ray-cast distortion compositor"
+    },
+    {
+      "id": "zero-copy-surfaces",
+      "name": "全链路零拷贝表面池",
+      "summary": "Wayland zwp_linux_dmabuf_v1 (with QCOM UBWC modifiers) + wp_linux_drm_syncobj_v1 + V4L2 NV12 DMA-BUF direct import; damage-only SHM fallback"
+    },
+    {
+      "id": "ag-xrui-dsh",
+      "name": "DSH 认知平面与 AG-XRUI 空间交互协议",
+      "summary": "Extend AG-UI with relational spatial anchors, deictic ray/gaze context, constrained xr-spatial-kit generative cards, Ghost Dry-Run preview, and compositor-enforced Trusted Spatial Gate"
+    },
+    {
+      "id": "qingkong-lumen-aesthetics",
+      "name": "晴空·澄光空间美学",
+      "summary": "Ambient light cues over avatars, 3-tier material density, spherical geodesic critically-damped choreography (40ms stagger, no bounce), proxemic safety zones"
+    }
+  ],
+  "repository_impact_map": {
+    "existing_evolved_in_lumen_branches": [
+      {
+        "repo": "xr-shell",
+        "role_in_1_0": "Split into hyperspace-scene authority crate, shared Quad/Cylinder analytical geometry, and Vultra-Direct compositor backend"
+      },
+      {
+        "repo": "xr-wayland",
+        "role_in_1_0": "Add zwp_linux_dmabuf_v1, DRM modifier negotiation (UBWC), wp_linux_drm_syncobj_v1, and strict damage-rect SHM updates"
+      },
+      {
+        "repo": "xr-monado",
+        "role_in_1_0": "Enable native xrt service/oxr/service-lib targets, complete a081_device get_pose(at) prediction & tracker-to-eye calibration, retain steamvr_drv for game mode"
+      },
+      {
+        "repo": "xr-session-manager",
+        "role_in_1_0": "Default to lightweight Vultra-Direct native session; manage DRM Lease handoff to SteamVR for legacy OpenVR games; enforce realtime vs cognitive systemd slices"
+      },
+      {
+        "repo": "xr-spatial-kit",
+        "role_in_1_0": "Add Lumen 3-tier material tokens (authority window, ephemeral mist card, ghost preview wireframe) and AG-XRUI catalog validation"
+      },
+      {
+        "repo": "xr-system-ui",
+        "role_in_1_0": "Render compositor-trusted Tier-2 confirmation gates and spatialized whisper notification cues"
+      },
+      {
+        "repo": "xr-cinema",
+        "role_in_1_0": "Export V4L2 hardware-decoded NV12 DMA-BUF frames directly to compositor surface pool"
+      }
+    ],
+    "planned_new_components": [
+      {
+        "id": "xr-agxrui-bridge",
+        "language": "Rust",
+        "responsibility": "AG-XRUI v0.1 protocol daemon: read-only telemetry debouncer, relational spatial constraint compiler, aesthetic guardrail validator, and gated sealed-memfd single-frame snapshot broker"
+      },
+      {
+        "id": "xr-agent-dsh",
+        "language": "TypeScript (Cordis / DSH Profile)",
+        "responsibility": "Managed xros profile for @deepseek-ai/dsh replacing raw bash tools with typed Cordis plugins: dsh-plugin-vultra-scene, dsh-plugin-xros-session, dsh-plugin-xros-doctor"
+      }
+    ]
+  },
+  "milestones": [
+    {
+      "id": "L0",
+      "title": "契约冻结、性能探针与预研沙箱",
+      "depends_on": [],
+      "status": "ready_for_codex",
+      "acceptance_level": "spec_and_unit_verified",
+      "tasks": ["L0.1", "L0.2", "L0.3", "L0.4"]
+    },
+    {
+      "id": "L1",
+      "title": "HyperSpace 场景内核解耦与单层复用上限实测",
+      "depends_on": ["L0"],
+      "status": "planned",
+      "acceptance_level": "device_ab_verified",
+      "tasks": ["L1.1", "L1.2", "L1.3", "L1.4"]
+    },
+    {
+      "id": "L2",
+      "title": "窗口与视频通路全链路 DMA-BUF 零拷贝化",
+      "depends_on": ["L0"],
+      "status": "planned",
+      "acceptance_level": "device_ab_verified",
+      "tasks": ["L2.1", "L2.2", "L2.3", "L2.4"]
+    },
+    {
+      "id": "L3",
+      "title": "扶正原生 xr-monado 骨架与桌面去 SteamVR 化",
+      "depends_on": ["L1"],
+      "status": "planned",
+      "acceptance_level": "device_ab_verified",
+      "tasks": ["L3.1", "L3.2", "L3.3", "L3.4"]
+    },
+    {
+      "id": "L4",
+      "title": "Vultra-Direct 单遍畸变光线投射直显引擎与真空间多任务",
+      "depends_on": ["L1", "L2", "L3"],
+      "status": "planned",
+      "acceptance_level": "wearer_accepted",
+      "tasks": ["L4.1", "L4.2", "L4.3", "L4.4"]
+    },
+    {
+      "id": "L5",
+      "title": "AG-XRUI 空间编译器与 DSH 智能体原生桌面闭环",
+      "depends_on": ["L1", "L4"],
+      "status": "planned",
+      "acceptance_level": "wearer_accepted",
+      "tasks": ["L5.1", "L5.2", "L5.3", "L5.4", "L5.5"]
+    },
+    {
+      "id": "L6",
+      "title": "openKylin XR 1.0「澄光」发行版闭包与长稳总验收",
+      "depends_on": ["L4", "L5"],
+      "status": "planned",
+      "acceptance_level": "wearer_accepted",
+      "tasks": ["L6.1", "L6.2", "L6.3"]
+    }
+  ],
+  "next_task_ids": ["L0.1", "L0.2", "L0.3", "L0.4"]
+}

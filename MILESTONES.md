@@ -1,0 +1,106 @@
+# openKylin XR 1.0「澄光 · Lumen」里程碑与任务分解（L0–L6）
+
+本文档定义交由 Codex 推进的 **openKylin XR 1.0（Project Lumen）** 研发路径。所有任务按依赖有向无环图（DAG）编排，每个任务均明确**唯一归属模块、具体交付物、禁止越界项与量化验收门禁**。
+
+---
+
+## 里程碑依赖拓扑
+
+```text
+                    ┌──► L1 (HyperSpace 场景解耦 + 单层复用上限实测) ──► L3 (扶正原生 Monado · 去桌面 SteamVR) ──┐
+L0 (契约与测量探针) ─┤                                                                                          ├──► L4 (Vultra-Direct 单遍畸变直显) ──► L5 (DSH + AG-XRUI 智能空间桌面) ──► L6 (1.0 发行版总验收)
+                    └──► L2 (Wayland DMA-BUF + UBWC + 视频零拷贝) ─────────────────────────────────────────────┘
+```
+
+> **并行调度提示**：完成 `L0` 后，`L1`（`xr-shell` 内部解耦）与 `L2`（`xr-wayland` / `xr-cinema` 零拷贝数据面）互不阻塞，Codex 可在两个独立 `lumen/*` worktree 中并行推进。
+
+---
+
+## L0：契约冻结、性能探针与预研沙箱
+
+**阶段目标**：在不触碰任何 0.x 运行组件的前提下，建立统一的端到端实机能效/帧耗时自动化采集探针，并冻结 1.0 核心 Rust Trait 与 `AG-XRUI v0.1` 机器可读 Schema。
+
+| 任务 ID | 归属目录 / 仓库 | 具体实施内容 | 约束与非目标 | 验收门禁（`spec_and_unit_verified`） |
+| :--- | :--- | :--- | :--- | :--- |
+| **L0.1** | `openkylin-xr-1.0-lumen` | 编写 Worktree 与外部构建脚手架说明，登记相邻 0.x 仓库当前锁定基准提交摘要（只读引用 `../xr-image-tools/components.lock.json`）。 | 严禁修改相邻 0.x 仓库分支或工作树。 | 基准快照记录与锁文件一致，相邻仓库 `git status` 保持原状。 |
+| **L0.2** | `prototypes/lumen-bench` | 实现统一性能与能效采集工具 `lumen-bench`：按固定采样窗口读取 DRM per-client GPU 累计耗时（ns → ms/s）、电源接口输入功率与电池净放电功率（W）、帧间隔 P50/P95/P99、VBlank 错过计数及进程 FD/DMA 计数，输出标准化 JSON。 | 采集探针自身 CPU 占用须 `< 0.5%`，不打开相机或图形上下文。 | 离线自测通过；可在现有 0.x 环境无侵入运行并产出完整基线 JSON。 |
+| **L0.3** | `prototypes/scene-contract` | 定义 `CompositorBackend` Rust Trait、平面/柱面统一几何结构 `SpatialSurfaceDesc`、材质分级 Token 与 `SpatialUndoStack` 接口原型及单元测试。 | 不在此阶段接入 Vulkan 或 OpenXR 实例。 | `cargo test --offline` 100% 通过，零编译器警告。 |
+| **L0.4** | `prototypes/ag-xrui-schema` | 编写 `AG-XRUI v0.1` JSON Schema 及 Rust 类型校验器（覆盖 `DEIXIS_FRAME`、`LAYOUT_INTENT`、`SURFACE_UPSERT`、`PREVIEW_GHOST`、`TRUSTED_GATE`、`UNDO` 六类核心载荷与人体工学越界拦截）。 | 协议中禁止出现裸四元数、任意脚本或未登记样式路径。 | 正反例契约测试（合法意图放行、越界仰角/过近距离自动钳位或拒绝）全部通过。 |
+
+---
+
+## L1：HyperSpace 场景内核解耦与单层复用上限实测
+
+**阶段目标**：实现“内容更新频率”与“空间位姿频率”在 `xr-shell` 内的彻底解耦，并在现有运行时上用同热态 A/B/A 实测回答“仅减少一遍窗口重绘能省多少 GPU 时间”。
+
+| 任务 ID | 归属目录 / 仓库 (`lumen/*`) | 具体实施内容 | 约束与非目标 | 验收门禁（`device_ab_verified`） |
+| :--- | :--- | :--- | :--- | :--- |
+| **L1.1** | `xr-shell` (`lumen/l1-scene-core`) | 将窗口与组件状态抽离为独立 `hyperspace-scene` 模块：每个表面独立持有内容句柄、有效区域、三维位姿、柱面曲率半径、透明度、SDF 边框参数与堆叠序；抓住窗口移动时仅推进位姿代次，应用无重绘时跳过纹理更新。 | 保持 `xr-desktop` 既有组件握手与 `focus_epoch` 语义不退化。 | 静止窗口连续拖拽 60 秒，客户端零 `configure` 风暴、零纹理重传。 |
+| **L1.2** | `xr-shell` (`lumen/l1-geometry`) | 统一平面（Quad）与柱面（Cylinder，覆盖 `1.72m` 三岛胶囊及曲面窗口）解析几何：双目射线求交、法线对齐准星（Reticle）与渲染变换使用同一数学函数；内置无过冲临界阻尼球面测地线插值器与一键撤销栈。 | 严禁引入弹性过冲（Overshoot）；保留扳机/抓握迟滞与双击稳定器全部回归测试。 | 解析求交与曲面像素往返误差 `< 0.5 px`，既有手柄交互单元测试全通。 |
+| **L1.3** | `xr-shell` (`lumen/l1-ab-layer`) | 实现受控对比模式：针对单个无前景遮挡的大面积平面窗口，支持直接将复用窗口纹理作为单一运行时图层提交（不附带冗余全幅前景层），与常规双眼投影路径同二进制切换。 | 曲面窗口与互穿半透明组件自动走投影合成，不强行拆碎图层。 | `VK_LAYER_KHRONOS_validation` 0 错误 / 0 警告。 |
+| **L1.4** | 实机对照评估 | 使用 `lumen-bench` 在目标头显执行热稳态 **A（全投影）→ B（单大窗图层直通）→ A（回退全投影）** 采样（静止转头、单窗抓握拖动两类负载）。 | 不跨热态比较，不把单次采样宣称为通用提速比。 | 产出双方进程（Shell 与合成器）各自 GPU ms/s、整机功率 W 与 P99 原始对照证据，归档为 `L3/L4` 推进依据。 |
+
+---
+
+## L2：窗口与视频通路全链路 DMA-BUF 零拷贝化
+
+**阶段目标**：打通 Linux GPU 应用与硬件视频解码器到空间合成器的零拷贝导入链路，消灭高频滚动与视频播放时的 CPU `wl_shm` 内存搬运。
+
+| 任务 ID | 归属目录 / 仓库 (`lumen/*`) | 具体实施内容 | 约束与非目标 | 验收门禁（`device_ab_verified`） |
+| :--- | :--- | :--- | :--- | :--- |
+| **L2.1** | `xr-wayland` (`lumen/l2-dmabuf`) | 基于 Smithay 接入 `zwp_linux_dmabuf_v1`，查询目标 Vulkan 物理设备支持的 DRM fourcc 与 format modifier（优先打通 Adreno `DRM_FORMAT_MOD_QCOM_COMPRESSED` UBWC 无损块压缩），扩展窗口传输协议支持多 plane DMA-BUF FD 传递。 | 格式或 modifier 未经导入验证前不默认向客户端广播；保留 SHM 作为软件渲染兜底。 | 原生 Wayland GPU 客户端（如硬件加速终端/浏览器）成功协商 DMA-BUF 提交，无回退软件渲染。 |
+| **L2.2** | `xr-wayland` + `xr-shell` (`lumen/l2-syncobj`) | 实装 `wp_linux_drm_syncobj_v1` 显式同步闭环：合成器通过 `VK_EXT_external_memory_dma_buf` 原位导入图像，等待客户端 acquire timeline 点到达后采样；GPU 采样结束后推进 release timeline 点，窗口服务据此安全归还 `wl_buffer`。 | 严禁在 GPU 尚未完成采样前提前释放应用 `wl_buffer`，严禁依赖未验证的隐式同步。 | 连续 10 分钟高频窗口重绘与开关窗压力测试：0 画面撕裂、0 Vulkan 同步警告、0 FD/DMA-BUF 泄漏。 |
+| **L2.3** | `xr-wayland` + `xr-shell` (`lumen/l2-shm-damage`) | 优化遗留 `shm.v1` 与 Xwayland 路径：严格解析 `damage_rects` 执行局部 staging `vkCmdCopyBufferToImage`，且仅对包含脏区的窗口纹理重算受影响层级的 Mipmap。 | 无脏区帧不得触发任何 staging 分配或 GPU 拷贝命令。 | 静止 SHM/X11 应用窗口在转头或移动位姿时，CPU/GPU 像素上传字节数严格为 `0`。 |
+| **L2.4** | `xr-cinema` (`lumen/l2-nv12-direct`) | 打通 V4L2 硬件解码器（如 `/dev/video53`）导出的 NV12 DMA-BUF 直传合成器，使用 Vulkan `VkSamplerYcbcrConversion` 直接采样，消除解码后 CPU/GPU RGB 中间转换缓冲。 | 保持私有音频同步与播放退出清理策略不变。 | 30/60 fps 高清与 VR180 视频播放期间，GPU 占用与整机功耗较 0.x 基线实质下降，正常退出无 V4L2/FD 残留。 |
+
+---
+
+## L3：扶正原生 `xr-monado` 骨架与桌面去 SteamVR 化
+
+**阶段目标**：解封 `xr-monado` 的原生 OpenXR 服务端与硬件预测骨架，将日常空间桌面从闭源重型 `SteamVR vrcompositor` 迁移至自主可控的轻量原生运行时，同时通过 DRM Lease 保留 SteamVR 游戏兼容模式。
+
+| 任务 ID | 归属目录 / 仓库 (`lumen/*`) | 具体实施内容 | 约束与非目标 | 验收门禁（`device_ab_verified`） |
+| :--- | :--- | :--- | :--- | :--- |
+| **L3.1** | `xr-monado` (`lumen/l3-native-xrt`) | 新增原生运行时构建与独立二进制包（启用 `XRT_FEATURE_OPENXR=ON`、`XRT_FEATURE_SERVICE=ON`、`XRT_MODULE_IPC=ON`、`XRT_MODULE_COMPOSITOR=ON` 及 `service-lib` 目标），与既有 `xr-monado-steamvr-driver` 分包并存。 | 安装包不自动篡改全局默认 OpenXR runtime JSON，由会话 profile 显式选择。 | ARM64 离线锁定编译打包通过；原生 OpenXR Loader 可枚举并连接该运行时。 |
+| **L3.2** | `xr-monado` + `xr-head-tracking` (`lumen/l3-pose-predict`) | 闭环 A081 运动状态与单一预测链路：校准并接入实测 `tracker-to-eye` 刚体平移外参；核实陀螺仪角速度参考系与单位后，在 `a081_device.c::get_pose(at)` 对有效新鲜样本启用有界一阶前向预测（`m_predict_relation`）。 | 失效或陈旧样本严禁外推；严禁在追踪服务、设备驱动与上层应用之间重复积分预测。 | 真实快速转动与急停采样无过冲反跳、无时间倒退；样本年龄与预测残差日志完整可查。 |
+| **L3.3** | `xr-session-manager` (`lumen/l3-session-handoff`) | 升级会话管理器支持双模式无损切换：默认桌面会话直接拉起原生 XRT + HyperSpace（不启动 `vrserver`、`vrcompositor`、`gamescope`）；用户启动传统 OpenVR/SteamVR 游戏时，安全排空并释放原生 DRM Master，交由 SteamVR 接管，游戏退出后自动恢复原生空间桌面。 | 严禁两个合成器同时争抢 DRM Master 或 SDSP/相机句柄；退出后 FastRPC/CDSP 引用须归零。 | 原生桌面 ↔ SteamVR 应用 ↔ 原生桌面连续往返 5 次，100% 干净恢复，无句柄或内存泄漏。 |
+| **L3.4** | 实机去 SteamVR 基准核验 | 在目标头显同场景下用 `lumen-bench` 对比“0.x SteamVR 路径”与“L3 原生 Monado 路径”的 GPU 总执行时间与整机热稳态功耗。 | 独立原生 OpenXR 测试客户端（如 `hello_xr`）同步验证接入可用。 | 桌面态彻底消除 `vrcompositor` 的 `~303 ms/s` 进程开销，系统总 GPU ms/s 与整机瓦数显著下降。 |
+
+---
+
+## L4：`Vultra-Direct` 单遍畸变光线投射直显引擎与真空间多任务
+
+**阶段目标**：将桌面场景图与最终光学畸变合成合二为一，彻底消灭“未畸变双眼投影中间缓冲”的全屏离片读写与双重重采样模糊，实现 2D Wayland 窗口与 3D OpenXR 应用同场 72/90 Hz 单遍直出。
+
+| 任务 ID | 归属目录 / 仓库 (`lumen/*`) | 具体实施内容 | 约束与非目标 | 验收门禁（`wearer_accepted`） |
+| :--- | :--- | :--- | :--- | :--- |
+| **L4.1** | `xr-shell` + `xr-monado` (`lumen/l4-direct-kms`) | 基于 Monado `xrt_device` / `service-lib` 实现 `Vultra-Direct` KMS 直显引擎：直管头显双 DSI 面板原子提交（Atomic KMS），建立硬件 VBlank 锁相环与 `SCHED_FIFO` 合成线程；在距发光前 `2.5~3.0 ms` 直接从 800 Hz 姿态环执行 **Late Latching**，并按实测面板滚动扫描参数插值起止姿态。 | 未取得面板发光脉宽光电实测证据前，不盲写低余晖 DCS 寄存器。 | 连续运行 30 分钟无撕裂、无 KMS flip 超时；应用渲染帧率波动时，晚期锁存依然保持头动平滑补偿。 |
+| **L4.2** | `xr-shell` (`lumen/l4-raycast-warp`) | 实现**单遍畸变光线投射 Shader（Single-Pass Distortion Ray-Cast）**：预计算双目高精度反畸变与 R/G/B 色差分离查找表（LUT）；在最终直写屏幕 Framebuffer 的唯一 Pass 中，逐像素发射 R/G/B 视线射线与活跃平面（Quad）/ 柱面（Cylinder）表面解析求交，**单次各向异性采样原始窗口 `DMA-BUF`**，原位计算晴空雾银玻璃 SDF 圆角、单层细边与逐眼 Fresnel 立体高光；背景采样晴空全景。 | 严禁在玻璃 Shader 内跨后方窗口假采样天空盒；活跃表面数超出单遍阈值时按遮挡裁剪或将远景静止层归并降级。 | 彻底省去未畸变双眼投影中间缓冲的写出与读回；同字号终端文字边缘清晰度（MTF）显著优于双遍重采样基线。 |
+| **L4.3** | `xr-shell` + `xr-monado` (`lumen/l4-passthrough-multitask`) | 在 `Vultra-Direct` 单遍管线中集成两类混合源：① 实景透视（直接消费 `QSP1` 双目新鲜帧做标定投影与出队时间旋转补偿，超时 `>150 ms` 熔断）；② 第三方原生 OpenXR 客户端（经 Monado `oxr/ipc` 提交的 3D 图层/空间体）与 Wayland 2D 窗口同空间混排。 | 关闭透视后立即停止相机快照读取；不开放普通应用直读原始相机流。 | 实景透视桌面态稳定跑满目标刷新率（72 Hz 下 P99 `< 13.89 ms`）；Godot / 原生 OpenXR 3D 程序可与 Linux 终端窗口同场共存交互并独立退出。 |
+| **L4.4** | 实机佩戴与防抖里程碑验收 | 执行真机多窗口办公、快速转头停转、双手抓握搬运缩放与透视切换综合测试。 | 必须包含真人佩戴主观眩晕度、边缘色差与文字锐度核验记录。 | 佩戴无果冻摆动（Swim）与边缘拉扯，GPU 占用、整机功耗与帧间隔 P99 全面达到 1.0 目标门限。 |
+
+---
+
+## L5：`AG-XRUI` 空间编译器与 DSH 智能体原生桌面闭环
+
+**阶段目标**：在零拷贝保留场景底座之上，接入基于 `@deepseek-ai/dsh` 的认知控制面与 `AG-XRUI` 协议，实现高审美、零帧率抖动、具备硬件级安全边界的智能空间操作系统。
+
+| 任务 ID | 归属目录 / 仓库 (`lumen/*`) | 具体实施内容 | 约束与非目标 | 验收门禁（`wearer_accepted`） |
+| :--- | :--- | :--- | :--- | :--- |
+| **L5.1** | `xr-session-manager` (`lumen/l5-slices`) | 建立快慢双平面内核硬隔离：配置 `xr-realtime.slice`（绑定高性能核，保障追踪与 `Vultra-Direct`）与 `xr-cognitive.slice`（运行 DSH 守护进程，限制能效核、`CPUQuota` 与 `memory.high`）；启用 `ProtectSystem=strict` 与 `InaccessiblePaths` 隔离启动分区与私有标定。 | 认知平面任何崩溃、OOM 或死循环不得影响实时平面帧提交。 | 对 `xr-cognitive.slice` 注入 CPU 100% 满载与 `SIGKILL` 故障时，`Vultra-Direct` 呈现 0 掉帧，微件树自动回收。 |
+| **L5.2** | 新组件 `xr-agxrui-bridge` | 用 Rust 实现 `AG-XRUI` 空间协议桥接与编译器：① 只读订阅场景 `Snapshot` 与会话状态，将高频遥测滤波降采样为低频语义事件（静止 0 Token 唤醒）；② 将 Agent 关系型布局意图求解为符合人际距离（`>=0.6m`）、舒适俯仰（`[-25°,+10°]`）与 `>=3.0°` 防遮挡间隙的目标位姿，下发 `40ms` 微错峰临界阻尼过渡事务；③ 实现单次授权 `F_SEAL_WRITE` memfd 视觉快照门卫。 | 默认态严禁抓取任何窗口像素或透视画面；拒绝一切非法几何与未登记样式。 | 离线模糊测试（1000 组随机/对抗性 LLM 输出）100% 被安全钳位或类型化拒绝，零穿模、零贴脸生成。 |
+| **L5.3** | `xr-shell` + `xr-spatial-kit` + `xr-system-ui` (`lumen/l5-lumen-ui`) | 实装「晴空·澄光」AI 视觉与安全门控：① 三级物质密度 Token（常规窗口、`1.5mm` 雾银瞬态微件卡、无阴影 `0.10` Alpha 水痕预览虚影）；② 射线指代目标边框 Fresnel 微高光流动（倾听态反馈）；③ `xr-system-ui` 独立渲染 **Trusted Spatial Gate** 特权确认卡，仅接受带物理输入签名的确认事件。 | 严禁加彩色霓虹光晕或卡通形象；Agent 通道发出的模拟点击必须被门控 100% 拒绝。 | 视觉截图通过无灰底膜检查；渗透测试验证 Agent 无法自批准 Tier 2 敏感操作；`SpatialUndoStack` 支持 1 帧内一键回滚布局。 |
+| **L5.4** | 新组件 `xr-agent-dsh` | 构建受管 `@deepseek-ai/dsh` 的 `xros` profile：移除通用裸 `dsh-tool-bash`，开发三个强类型 Cordis 插件：`dsh-plugin-vultra-scene`（空间拓扑编舞与微件卡片合成）、`dsh-plugin-xros-session`（透视/输入模式与行走随行 HUD 自适应）、`dsh-plugin-xros-doctor`（基于 `dsh-goal` 的追踪降级/日志配额/无响应窗口诊断自愈）；实现工作区“空间场景胶囊” `dsh-hmr` 动态挂载。 | 支持离线规则反射与局域网/云端模型混合路由；头显高温时自动调低巡检频率。 | DSH `--dump-config` 校验通过，HMR 切换空间胶囊无内存泄漏、无需重启会话。 |
+| **L5.5** | 端到端智能空间交互验收 | 实机验证四大标志性场景：① 一句话将多窗口排布为环绕驾驶舱并一键撤销；② 射线指向报错窗口完成指代诊断并在旁侧展开修复微件卡；③ 开启透视起身走动自动收敛为侧边 HUD；④ 模拟磁盘日志逼近阈值或客户端卡死，自动弹出单键自愈微件。 | AI 编排全过程客户端重绘次数须为 `0`。 | 四大场景实机流畅闭环，空间方位轻提示音（Spatial Whisper）与触觉脉冲自然克制，佩戴体验通过。 |
+
+---
+
+## L6：openKylin XR 1.0「澄光」发行版闭包与长稳总验收
+
+**阶段目标**：消除开发态临时构建豁免，形成干净可复现的 openKylin XR 1.0 软件包体系与系统镜像，通过长时佩戴烤机总验收。
+
+| 任务 ID | 归属目录 / 仓库 | 具体实施内容 | 约束与非目标 | 验收门禁（`wearer_accepted`） |
+| :--- | :--- | :--- | :--- | :--- |
+| **L6.1** | `xr-image-tools` + `openkylin-xr-integration` | 建立 1.0 组件锁、构建配方与 `openkylin-xr-desktop` 1.0 元包；所有新增与演进仓库在干净构建环境下不带 `-d` 通过完整 `dpkg-buildpackage` 依赖闭包检查、安装升级与卸载检查。 | 包安装阶段默认不自启相机或抢占宿主既有 2D 桌面会话。 | 干净容器与实机镜像离线构建、安装、卸载、重装全绿，SHA-256 清单闭合。 |
+| **L6.2** | 全栈系统集成 | 完成完整 1.0 会话下的 fcitx5 中文预编辑/候选框空间跟随、PipeWire 私有音频与三维点音源、Xwayland 办公应用（如 WPS / Peony）兼容，以及 openKylin XR ↔ SteamVR ↔ Android 原槽位安全往返检查。 | 不写入 boot/ABL/DTBO/userdata，仅按既有安全规范更新验证槽位并完整读回校验。 | 全部桌面生产力、中文输入、剪贴板与跨系统往返门禁逐项实测通过。 |
+| **L6.3** | 1.0 GA 实机长稳总验收 | 连续 `>= 30` 分钟真实混合负载（多窗口编码 + 浏览器滚动 + 空间影院 + 实景透视 + DSH 空间编排）烤机与真人佩戴终审。 | 任何子系统非零异常退出或资源泄漏均不予晋升 1.0 GA。 | 热稳态无降频雪崩、P99 稳定达标、正常退出后 FastRPC/CDSP/DMA-BUF 全部归零，晋升 1.0 正式基线。 |
