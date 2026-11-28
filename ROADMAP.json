@@ -185,7 +185,7 @@
             "complete_live_alpha_baseline_json",
             "combined_probe_cpu_below_0.5_percent"
           ],
-          "blocker": "VR700 openKylin exposes no power_supply entries. The Alpha compositor is inactive and the packaged vr-timing observer is absent at its expected path."
+          "blocker": "VR700 has the packaged vr-timing observer. A board-specific kernel exposed battery and charger telemetry. During the Alpha session, the controller input endpoint did not become ready, the CDSP watchdog fired, and the tracker delivered zero packets in 60 seconds. The previous verified kernel was restored."
         }
       }
     },
