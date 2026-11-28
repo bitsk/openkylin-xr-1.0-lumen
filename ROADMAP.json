@@ -73,6 +73,11 @@
       "id": "aether-lumen-aesthetics",
       "name": "澄光美学与「天象 · Aether」连续光谱主题系统",
       "summary": "Replace binary Light/Dark toggle with Aether Continuum (Qingkong/Liuxia/Xingye/Lingtou + XDG Portal sync) and <100ms DSH live theme synthesis guarded by OKLCH/APCA (Lc>=75) aether-compiler"
+    },
+    {
+      "id": "spatial-first-base-os",
+      "name": "openKylin 3.0 空间直启基座与 2D 兼容护栏",
+      "summary": "Remove LightDM, 2D UKUI compositor/panel, 2D screensaver/lockscreen and background I/O timers; boot directly via minimal PAM logind spatial session while preserving libkysdk, icons, GSettings schemas, gvfs, XDG Portals, ScreenSaver.Inhibit stub, and Spatial Polkit Agent for 100% 2D app fidelity"
     }
   ],
   "repository_impact_map": {
@@ -108,6 +113,10 @@
       {
         "repo": "xr-environments",
         "role_in_1_0": "Evolve into xr-aether/1.0 theme packages (retaining qingkong as daylight preset, adding liuxia/xingye/lingtou and procedural atmospheric sky parameters)"
+      },
+      {
+        "repo": "openkylin-xr-integration + xr-image-tools",
+        "role_in_1_0": "Build Spatial-First openKylin 3.0 rootfs without 2D LightDM/UKUI shell/screensaver daemons; enforce protected 2D runtime library closure (libkysdk, qt5-ukui-platformtheme, ukui-icon-theme, gvfs, portals, compiled schemas)"
       }
     ],
     "planned_new_components": [
@@ -179,7 +188,7 @@
     },
     {
       "id": "L3",
-      "title": "扶正原生 xr-monado 骨架与桌面去 SteamVR 化",
+      "title": "扶正原生 xr-monado 骨架、桌面去 SteamVR 化与 openKylin 3.0 空间直启基座裁剪",
       "depends_on": [
         "L1"
       ],
@@ -189,7 +198,8 @@
         "L3.1",
         "L3.2",
         "L3.3",
-        "L3.4"
+        "L3.4",
+        "L3.5"
       ]
     },
     {

@@ -20,6 +20,7 @@
 | **原生系统工具生态** | `xr-files` 被迫自建 `1.22 万行` 渲染栈并走 `GPU → CPU wl_shm` 回读 | **双层应用 SDK + 统一 `.ctl` 智能接口**：Tier-A 轻量 `spatial_applet`（0 自建 GPU，百行代码写工具）+ Tier-B `xr-app-sdk`（`DMA-BUF` 直出，共享 SIMD/字形/轮盘），标配 `xr-app-control.v1` 供 DSH 直接操控 |
 | **空间主题体系** | 静态单一「晴空」贴图 + 割裂的传统 2D 明/暗二元开关 | **「天象 · Aether」连续光谱主题系统**：废除机械明/暗开关，联动远景天穹、光学玻璃、2D Portal 配色与微声场；支持 **DSH 实时主题生成**（经 OKLCH/APCA 对比度编译器兜底，`< 100ms` 生效） |
 | **空间智能与桌面管理** | 手动射线摆窗，无系统级 AI 协同 | **DSH（`xros` profile）+ `AG-XRUI` 协议**：快慢双平面硬隔离，支持关系型多窗口球面编舞、即席设置微件、指代消解、虚影预演与系统故障自愈 |
+| **openKylin 3.0 系统基座** | 沿用通用 PC UKUI 镜像，启动 XR 时靠脚本强停 `kylin-wlcom` 与残留状态服务 | **原生空间直启基座**：移除 `lightdm`、传统 2D 合成器、屏保与 2D 锁屏，改用极简 PAM 空间会话直启；保留 `libkysdk`/图标/Schema/`gvfs` 并补齐 `ScreenSaver`/Polkit/Portal 桥接桩，确保存量 2D 应用 100% 无损运行 |
 
 ---
 
@@ -30,6 +31,7 @@
 - [`ROADMAP.json`](ROADMAP.json)：**机器可读状态账本**——记录 0.x 实测基线指标、`L0`–`L6` 任务依赖图、模块演进映射及当前执行状态。
 - [`docs/architecture-1.0.md`](docs/architecture-1.0.md)：**XROS 1.0 底层系统与图形架构设计**——四频异步解耦、`Monado + vultra-compositor` 深度融合、单遍畸变光线投射 Shader、DMA-BUF 显式同步与 `cgroups v2` 资源隔离。
 - [`docs/modular-shell-and-apps.md`](docs/modular-shell-and-apps.md)：**`xr-shell` 深度解耦、桌面壳层组件、双层原生工具 SDK、系统设置与「天象 · Aether」主题管理规范**。
+- [`docs/openkylin-base-tailoring.md`](docs/openkylin-base-tailoring.md)：**openKylin 3.0 空间系统基座裁剪、影响评估与传统 2D 应用兼容保障规范**——显示管理器/屏保/锁屏/UKUI 守护进程裁剪矩阵、D-Bus 兼容桩与六大 2D 应用回归基准。
 - [`docs/ag-xrui-and-dsh.md`](docs/ag-xrui-and-dsh.md)：**AG-XRUI v0.1 协议与 DSH 认知控制面规范**——五大空间跃迁、空间语义与光学主题编译器（`xr-agxrui-bridge`）、三级权限沙箱与 DSH Cordis 插件体系。
 - [`docs/spatial-aesthetics-lumen.md`](docs/spatial-aesthetics-lumen.md)：**澄光美学与「天象 · Aether」空间主题及实时生成规范**——无形光影存在感、三级物质密度、球面测地线微错峰编舞、天象四相基准与 Agent 实时主题合成。
 - [`prototypes/`](prototypes/)：供 `L0` 阶段存放独立协议 Schema、解析几何求解器、Aether 色彩对比度编译器与性能采集探针的沙箱目录。

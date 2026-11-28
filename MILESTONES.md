@@ -65,6 +65,7 @@ L0 (契约与测量探针) ─┤                                               
 | **L3.2** | `xr-monado` + `xr-head-tracking` (`lumen/l3-pose-predict`) | 闭环 A081 运动状态与单一预测链路：校准并接入实测 `tracker-to-eye` 刚体平移外参；核实陀螺仪角速度参考系与单位后，在 `a081_device.c::get_pose(at)` 对有效新鲜样本启用有界一阶前向预测（`m_predict_relation`）。 | 失效或陈旧样本严禁外推；严禁在追踪服务、设备驱动与上层应用之间重复积分预测。 | 真实快速转动与急停采样无过冲反跳、无时间倒退；样本年龄与预测残差日志完整可查。 |
 | **L3.3** | `xr-session-manager` (`lumen/l3-session-handoff`) | 升级会话管理器支持双模式无损切换：默认桌面会话直接拉起原生 XRT + HyperSpace（不启动 `vrserver`、`vrcompositor`、`gamescope`）；用户启动传统 OpenVR/SteamVR 游戏时，安全排空并释放原生 DRM Master，交由 SteamVR 接管，游戏退出后自动恢复原生空间桌面。 | 严禁两个合成器同时争抢 DRM Master 或 SDSP/相机句柄；退出后 FastRPC/CDSP 引用须归零。 | 原生桌面 ↔ SteamVR 应用 ↔ 原生桌面连续往返 5 次，100% 干净恢复，无句柄或内存泄漏。 |
 | **L3.4** | 实机去 SteamVR 基准核验 | 在目标头显同场景下用 `lumen-bench` 对比“0.x SteamVR 路径”与“L3 原生 Monado 路径”的 GPU 总执行时间与整机热稳态功耗。 | 独立原生 OpenXR 测试客户端（如 `hello_xr`）同步验证接入可用。 | 桌面态彻底消除 `vrcompositor` 的 `~303 ms/s` 进程开销，系统总 GPU ms/s 与整机瓦数显著下降。 |
+| **L3.5** | `openkylin-xr-integration` + `xr-session-manager` (`lumen/l3-base-tailor`) | 改造 openKylin 3.0 空间系统基座：移除/屏蔽 `lightdm`、`ukui-greeter`、`kylin-wlcom`、`ukui-screensaver*`（2D 屏保与锁屏）、`ukui-panel`、全局 `/etc/xdg/autostart` 隐式自启及 `apt-daily`/`packagekit` 后台突发轮询；实现极简 PAM `logind` 空间直启会话登录器，保留 `libkysdk-*`、`qt5-ukui-platformtheme`、`ukui-icon-theme*`、`gvfs`、`xdg-desktop-portal` 与 `gschemas.compiled`，并在 `xr-settingsd` / `xr-panel-shell` 补齐 `org.freedesktop.ScreenSaver` 防超时兼容桩与空间 Polkit 鉴权代理。 | 严禁卸载麒麟/UKUI 共享运行库、图标字体或 GSettings Schema；锁屏改由头显近距检测与空间锁承载。 | 开机无需经过 2D 桌面直接进入空间会话（`logind` active seat、`user@$UID.service`、PipeWire 均正常）；GTK、Qt、`libkysdk` 原生应用（Peony）、WPS（X11 含放映防休眠）与浏览器在 `xr-wayland` 内图标完整、无双边框、0 阻塞超时、Polkit 空间弹窗授权通过。 |
 
 ---
 
@@ -101,6 +102,6 @@ L0 (契约与测量探针) ─┤                                               
 
 | 任务 ID | 归属目录 / 仓库 | 具体实施内容 | 约束与非目标 | 验收门禁（`wearer_accepted`） |
 | :--- | :--- | :--- | :--- | :--- |
-| **L6.1** | `xr-image-tools` + `openkylin-xr-integration` | 建立 1.0 组件锁、构建配方与 `openkylin-xr-desktop` 1.0 元包；所有新增与演进仓库在干净构建环境下不带 `-d` 通过完整 `dpkg-buildpackage` 依赖闭包检查、安装升级与卸载检查。 | 包安装阶段默认不自启相机或抢占宿主既有 2D 桌面会话。 | 干净容器与实机镜像离线构建、安装、卸载、重装全绿，SHA-256 清单闭合。 |
+| **L6.1** | `xr-image-tools` + `openkylin-xr-integration` | 建立 openKylin 3.0 空间直启精简基座配方、1.0 组件锁与 `openkylin-xr-desktop` 1.0 元包；所有新增与演进仓库在干净构建环境下不带 `-d` 通过完整 `dpkg-buildpackage` 依赖闭包检查、安装升级与卸载检查，确保受保护的 2D 兼容运行库（`libkysdk`、Portal、`gvfs`、图标/Schema）全部显式声明在依赖闭包内。 | 包安装阶段默认不自启相机；镜像内确认无残留 2D 屏保/锁屏或冲突通知守护进程。 | 干净容器与实机镜像离线构建、安装、卸载、重装全绿，SHA-256 清单闭合，六类标准 2D 应用兼容基准集 100% 通过。 |
 | **L6.2** | 全栈桌面组件与系统设置集成 | 落地重组后的微常驻三岛壳层（`xr-panel-shell`）、独立空间键盘（`xr-ime-keyboard` + fcitx5 预编辑跟随）、前后端分离的按需空间系统设置（`xr-settingsd` + `xr-settings` `spatial_applet`，平时常驻 `0 MB`，覆盖网络/音频/电源/XROS 光学追踪标定/DSH 隐私审计账本）、PipeWire 三维点音源、Xwayland 应用兼容，以及 openKylin XR ↔ SteamVR ↔ Android 原槽位安全往返检查。 | 不写入 boot/ABL/DTBO/userdata，仅按既有安全规范更新验证槽位并完整读回校验。 | 全部壳层组件、按需空间设置、原生工具 `.ctl` 控制闭环、中文输入与跨系统往返门禁逐项实测通过。 |
 | **L6.3** | 1.0 GA 实机长稳总验收 | 连续 `>= 30` 分钟真实混合负载（多窗口编码 + 浏览器滚动 + 空间影院 + 实景透视 + DSH 空间编排）烤机与真人佩戴终审。 | 任何子系统非零异常退出或资源泄漏均不予晋升 1.0 GA。 | 热稳态无降频雪崩、P99 稳定达标、正常退出后 FastRPC/CDSP/DMA-BUF 全部归零，晋升 1.0 正式基线。 |
