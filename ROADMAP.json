@@ -200,18 +200,34 @@
       "source_checkpoints": {
         "xr-shell": {
           "locked_base": "34b9acf89e4962462c0d5adc6fd3ece5a294b0a8",
-          "lumen/l1-scene-core": "a0fe5b550e8c4a556ed29f09592e4998cde8179d",
-          "lumen/l1-geometry": "d10b157d0517297392489403e802e27119e0411d"
+          "lumen/l1-scene-core": "2a6ed255f76253642080843229acffc5f9f52fd4",
+          "lumen/l1-geometry": "1751049461acc0cc64e3dbb412fc9be9b64942f3",
+          "lumen/l1-ab-layer": "d94e2b35546b8ce4bb05fec3b7cb0daae3ff2da0"
         },
         "xr-spatial-kit": {
           "locked_dependency": "2e0b821434de74b140ccbf009355f8ba77488681"
+        },
+        "xr-dock": {
+          "lumen/l1-scene-core": "993cb351f31c012939608cc6ef24646a940a8863"
+        },
+        "xr-system-ui": {
+          "lumen/l1-scene-core": "91c9667b7b3143ec968d27ffef942055a540c1ea"
+        },
+        "xr-wayland": {
+          "lumen/l1-scene-core": "b132b36f0dc365686b07c1ae56ebb49b96219ef9"
+        },
+        "xr-files": {
+          "lumen/l1-scene-core": "bdd2550b3ffb75488c817ce51573f471a8826c5a"
+        },
+        "xr-image-tools": {
+          "lumen/l1-scene-core": "37ac3a60723c6dca1c0f769c44715c957c9f7f9a"
         }
       },
       "progress": {
         "L1.1": {
           "status": "in_progress",
-          "verified": "Host offline workspace: 18 tests, warnings denied. Capability negotiation, popup band reservation and Vulkan library split in shell.",
-          "pending": "Port external producers, mark launcher panel, finish WM and raster separation and verify the target executable dependencies."
+          "verified": "Four clients migrated to desktop protocol 2; dock declares the launcher slot. Session readiness checks both shell_chrome endpoint scenes. Offline tests passed in shell, dock, system UI and files; Wayland compiled for host and ARM64.",
+          "pending": "Verify actual joint scene readiness and popup placement. ARM64 xr-shell still links Cairo, Pango and librsvg. Finish WM and raster isolation."
         },
         "L1.2": {
           "status": "in_progress",
@@ -219,15 +235,23 @@
           "pending": "Integrate damped motion, atomic undo, spatial keyboard/mouse input and narrow-FOV orbit into the shell."
         },
         "L1.3": {
-          "status": "pending",
-          "verified": "VR700 Vulkan loader enumerated VK_LAYER_KHRONOS_validation 1.3.285.",
-          "pending": "Implement single-plane submission in the candidate and collect target validation output."
+          "status": "in_progress",
+          "verified": "Same ARM64 binary offers isolated single-window projection and one reusable quad. Host shell workspace passed 20 tests with warnings denied. VR700 created both eye swapchains in the first attempt.",
+          "pending": "Collect on-device frames proving the requested arm was submitted, validation counts through exit, and resources released.",
+          "vr700_attempts": {
+            "xr_shell_source": "d39522f6b22c21e486e8cd53376cd9d5642463eb",
+            "xr_shell_sha256": "0c5eb3fe6e2e60136db1cba39944a321f0a7c7b925ceb5e097bac3d6d1a9a0de",
+            "window_server_sha256": "8aff83e089d0c3fa4176d7126e175b98cd2464f4fdb6fe74555b5a1b0e497534",
+            "first": "Candidate exited before any frames because socket parent mode was 0755; requires 0700.",
+            "second": "Retried with mode 0700. USB connection lost before results. After restart only the current boot journal was available and pstore was empty. Cause undetermined."
+          }
         },
         "L1.4": {
           "status": "blocked",
           "target": "VR700",
           "blockers": [
-            "Single-layer candidate unavailable.",
+            "Headset at 4% after restart; XR load suspended.",
+            "Candidate on-device quad frame and clean validation exit not yet verified.",
             "VR700 grip/aim anchors absent from the active controller profile directory."
           ],
           "completed_ab_runs": 0
