@@ -60,7 +60,7 @@ L0 (契约与测量探针) ─┤                                               
 
 ## L2：窗口与视频通路全链路 DMA-BUF 零拷贝化
 
-**阶段目标**：打通 Linux GPU 应用与硬件视频解码器到空间合成器的零拷贝导入链路，消灭高频滚动与视频播放时的 CPU `wl_shm` 内存搬运。*(注：若 openKylin 3.0 基础源中的 `mesa`、`libdrm`、`wayland-protocols`、`xwayland` 或 `gstreamer1.0-*` 存在版本滞后或缺陷，直接按 `AGENTS.md` 第 4 条选取干净上游独立打包进 `xros-apt` `lumen-upstream-override` 池，不在合成器内写劣化绕过代码。)*
+**阶段目标**：打通 Linux GPU 应用与硬件视频解码器到空间合成器的零拷贝导入链路，消灭高频滚动与视频播放时的 CPU `wl_shm` 内存搬运。*(注：若 openKylin 3.0 基础源中的 `mesa`、`libdrm`、`wayland-protocols`、`xwayland` 或 `gstreamer1.0-*` 存在版本滞后或缺陷，直接按 `AGENTS.md` 第 2.4 条选取干净上游独立打包进 `xros-apt` `lumen-upstream-override` 池，不在合成器内写劣化绕过代码。)*
 
 | 任务 ID | 归属目录 / 仓库 (`lumen/*`) | 具体实施内容 | 约束与非目标 | 验收门禁（`device_ab_verified`） |
 | :--- | :--- | :--- | :--- | :--- |
@@ -68,6 +68,20 @@ L0 (契约与测量探针) ─┤                                               
 | **L2.2** | `xr-wayland` + `xr-shell` (`lumen/l2-syncobj`) | 实装 `wp_linux_drm_syncobj_v1` 显式同步闭环：合成器通过 `VK_EXT_external_memory_dma_buf` 原位导入图像，等待客户端 acquire timeline 点到达后采样；GPU 采样结束后推进 release timeline 点，窗口服务据此安全归还 `wl_buffer`。 | 严禁在 GPU 尚未完成采样前提前释放应用 `wl_buffer`，严禁依赖未验证的隐式同步。 | 连续 10 分钟高频窗口重绘与开关窗压力测试：0 画面撕裂、0 Vulkan 同步警告、0 FD/DMA-BUF 泄漏。 |
 | **L2.3** | `xr-wayland` + `xr-shell` (`lumen/l2-shm-damage`) | 优化遗留 `shm.v1` 与 Xwayland 路径：严格解析 `damage_rects` 执行局部 staging `vkCmdCopyBufferToImage`，且仅对包含脏区的窗口纹理重算受影响层级的 Mipmap。 | 无脏区帧不得触发任何 staging 分配或 GPU 拷贝命令。 | 静止 SHM/X11 应用窗口在转头或移动位姿时，CPU/GPU 像素上传字节数严格为 `0`。 |
 | **L2.4** | `xr-cinema` + `xr-files` (`lumen/l2-app-dmabuf`) | 打通原生系统工具零拷贝通路：`xr-cinema` 实现 V4L2 硬解 NV12 `DMA-BUF` + `VkSamplerYcbcrConversion` 直采；`xr-files` 切换为 `wgpu` Vulkan 预乘透明 `DMA-BUF` 直出（淘汰 `wl_shm` CPU 回读），并将 SIMD 字形 Mipmap、批量射线求交与径向轮盘抽离为公共 `xr-app-sdk`，标准化 `xr-app-control.v1` 本地控制 socket。 | 保持私有音频同步、文件撤销栈与退出清理策略不变。 | 视频播放与 `xr-files` 空间交互期间实现 0 字节 CPU 像素回读拷贝，GPU 占用实质下降，退出无句柄残留。 |
+
+
+**L2 进度（生产者隔离候选）**
+
+基础源能力与输入摘要见 [ARM64 体检](prototypes/lumen-base-audit/capabilities.json)。MIX 的系统 Turnip `26.0.3-ok4` 与 XR Turnip `26.3.0+xr6` 均声明 LINEAR / QCOM_COMPRESSED 的 RGBA、BGRA、NV12 sampled-image DMA-BUF 导入导出能力；该查询不代表已完成 Vulkan 图像导入。源包 `wayland-protocols 1.49-ok1` 的 syncobj XML 已提取并核对 SHA-256，目标尚未安装这个开发数据包。Xwayland `24.1.12` 二进制含 syncobj / DRI3Syncobj 接口，但未通过真实同步往返。GStreamer `1.28.2` 经标准 ALLOCATION 接受 `GstVideoMeta` 后，已逐帧检查 16 帧 Venus NV12 输出的实际 DMA-BUF FD；只声明 caps 而不接受 plane 布局时会复制成非 DMA-BUF，探针对此硬失败。目前未确认需要按第 2.4 条接管的基础源缺陷，不盲目替换软件包。
+
+| 任务 | 已交付与验证 | 未通过的门禁 / 阻塞 |
+| --- | --- | --- |
+| L2.1 / L2.2 | 完成目标 driver / 源包能力体检；未广播未经导入验证的 DMA-BUF global。 | 锁定 `xr-shell@34b9acf` 只支持 `shm.v1` 单 FD，缺格式/modifier 反馈、多 plane、acquire/release timeline 和 GPU 完成释放接口。本轮不修改 xr-shell，按宪章停止依赖该缺口的实现。 |
+| L2.3 | `xr-wayland` 候选保留并裁剪真实 damage、合并队列脏区；无 damage 不创建快照，首次映射与 shape 变化完整初始化，纯子表面位置更新仍发布元数据。主机 2 项核心几何测试和 ARM64 锁定依赖构建均无警告通过；QEMU 目标 loader 启动检查通过，尚未运行目标 Wayland 会话。 | `shm.v1` 的完整 sealed memfd 契约仍使有 damage 帧整帧复制；消费者丢弃 damage 后整幅上传。局部 staging / Mipmap 和转头 0 上传的实机门禁未通过。 |
+| L2.4 · SDK / files | `xr-files@7b036c7` 的 `crates/xr-app-sdk` 是字形、SIMD Mipmap、批量求交、轮盘及 `xr-app-control.v1` 的唯一实现。主机 24 项库测试、all-target 编译、真实 socket 命令往返通过；MIX 原生 ARM64 8 项 SDK 测试通过。 | xr-files 尚未完成 Vulkan 外部内存导出与显式同步提交，现有 SHM 路径尚未淘汰。缺消费者契约时不伪造后端。 |
+| L2.4 · cinema | 目标 V4L2 已证实 NV12 DMA-BUF 导出。影院已移除视频 CPU map/回读，接入 NV12 YCbCr 原位采样与 SDR 色域变换，`xr-cinema@4279e17` 与构建锁 `xr-image-tools@e62326b` 的 ARM64 包通过精确提交构建；色域数学测试在 QEMU 下通过，属于模拟证据。先前候选的暂停稳定性与暂停 seek 已在 MIX 实测通过。 | 最终候选上传前 SSH 拒绝连接，完整控制/退出回归及 GPU 图像采样、validation 0/0 尚待可用目标环境，不宣称全链路零拷贝验收。 |
+
+组件候选从本轮起点默认锁的精确提交建立，分支及摘要见 `ROADMAP.json`。本轮未写任何 0.x main、默认锁或已验证设备包。xr-shell、xr-wayland、xr-files、xr-cinema 主工作树与起点一致；共享 xr-image-tools 另有独立充电热源提交 `6fe598c` 更新默认锁，已保留，L2 构建继续使用冻结输入。当前没有 L2 A/B/A 或佩戴验收，不合并到 0.x main。
 
 ---
 

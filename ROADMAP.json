@@ -264,14 +264,88 @@
       "depends_on": [
         "L0"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "acceptance_level": "device_ab_verified",
       "tasks": [
         "L2.1",
         "L2.2",
         "L2.3",
         "L2.4"
-      ]
+      ],
+      "base_source_audit": {
+        "target": "MIX ARM64 openKylin 3.0",
+        "file": "prototypes/lumen-base-audit/capabilities.json",
+        "scope": "Both installed Turnip ICDs expose sampled-image DMA-BUF import/export for LINEAR and QCOM_COMPRESSED RGBA/BGRA/NV12; archive syncobj XML and Xwayland interface inventory checked; sixteen V4L2 NV12 DMA-BUF frames inspected with actual valid FDs.",
+        "confirmed_archive_defects": [],
+        "upstream_takeover_required": false,
+        "full_sync_roundtrip_verified": false
+      },
+      "source_checkpoints": {
+        "xr-wayland": {
+          "locked_base": "f1133ffadecbea68186c5856ddec32d35e47e426",
+          "lumen/l2-dmabuf-syncobj": "7faeecd5462908f3b51d27a7f4ec0ca9e1e92cea"
+        },
+        "xr-files": {
+          "locked_base": "4d1638cc2444d655d4505712eaaf20d0498ab7bb",
+          "lumen/l2-app-dmabuf": "7b036c76c06699744adc19aa4f38bd7d62e8cf68",
+          "xr-app-sdk": "crates/xr-app-sdk"
+        },
+        "xr-cinema": {
+          "locked_base": "1ba0756410c6648802e1c37398008ade94c807ab",
+          "lumen/l2-video-dmabuf": "4279e172929ed6650d1d97681b09374efcd1dee9"
+        },
+        "xr-shell": {
+          "readonly_protocol_input": "34b9acf89e4962462c0d5adc6fd3ece5a294b0a8",
+          "modified": false
+        },
+        "default_component_lock_sha256": "61379e2da5d396aaeec21f260f20dd2e1de45dcebcd3ac6c05e2b95374fe4279",
+        "xr-image-tools": {
+          "locked_base": "202b93b34d7e19db7b6dd8bd076de7825da6f1e3",
+          "lumen/l2-cinema-build": "e62326b7ab39e06b21588bfa7f12050629a00c02"
+        }
+      },
+      "progress": {
+        "L2.1": {
+          "status": "blocked",
+          "verified": "Turnip modifier capability queries cover QCOM_COMPRESSED and LINEAR RGBA/BGRA/NV12 in both installed ICDs. No unvalidated Wayland DMA-BUF global advertised.",
+          "pending": "Locked Shell protocol has only shm.v1, one snapshot FD and no compositor-approved format/modifier feedback or multi-plane DMA-BUF consumer. xr-shell is outside this task."
+        },
+        "L2.2": {
+          "status": "blocked",
+          "verified": "Archive wayland-protocols 1.49 contains linux-drm-syncobj-v1; Xwayland contains manager, timeline, surface and DRI3Syncobj interfaces.",
+          "pending": "No locked consumer contract for acquire/release timeline objects or GPU-complete buffer release. No Vulkan wait/sample/release roundtrip or ten-minute leak gate performed."
+        },
+        "L2.3": {
+          "status": "in_progress",
+          "verified": "Producer preserves/clips actual damage, bounds fragment regions to the transport capacity and merges queued damage. Unchanged commits emit no snapshots; new content shapes initialize fully and surface placement metadata still updates. Host tests and ARM64 locked builds pass with warnings denied; QEMU target-loader help succeeds.",
+          "pending": "Current shm.v1 requires a complete sealed memfd; changed frames still copy the full snapshot. Locked Shell discards validated damage and uploads full images. Partial staging/mipmap updates and head-motion zero-upload acceptance remain blocked on consumer work.",
+          "arm64_binary_sha256": "aa67dbea479d27acd90056f6ec990e34cf8133551c920d651bcaa696395609bc"
+        },
+        "L2.4": {
+          "status": "in_progress",
+          "verified": "Shared xr-app-sdk owns glyphs, SIMD mipmaps, batch ray picking, radial geometry and strict xr-app-control.v1. Host 24 library tests, all-target compilation and actual control-socket operations pass. Eight SDK CPU tests pass natively on MIX ARM64. Target decoder exported sixteen verified NV12 DMA-BUF frames. Earlier cinema candidates decoded real NV12 and exposed pause and SDR color regressions; pause/seek passed after fixing state completion. Final candidate removes video CPU mapping/readback, imports NV12 for YCbCr sampling and implements SDR primary conversion; exact ARM64 builds pass. Final source and builder checkpoints are pinned above; native-linked ARM64 SDR color mathematics also passed under QEMU, which is simulation evidence.",
+          "pending": "xr-files Vulkan external-memory export and Wayland acquire/release submission await the consumer contract. Final cinema native color/lifecycle regression is blocked by unavailable target SSH before upload; no final-candidate full control pass claimed. Vulkan sampling, validation-layer 0/0, real audio synchronization, FD cleanup, A/B/A and wearer gates remain unverified.",
+          "cinema_binary_sha256": "d3676bd9fcccfe64978aa7042db743407dec24cdc0ae9bc5134a334220f44926",
+          "cinema_package_sha256": "18469796b79f44ef2558473135e2042f4872a6d89f2aa4275df6ae322f845f75",
+          "qemu_color_math_tests": 1
+        }
+      },
+      "completed_ab_runs": 0,
+      "wearer_accepted": false,
+      "pending_consumer_contract": [
+        "Compositor-owned, import-validated DRM fourcc/modifier feedback including memory-plane count and render device identity.",
+        "One owned FD per advertised memory-plane entry, with unambiguous plane index, stride and offset; shared-FD multi-plane images represented explicitly.",
+        "Acquire and release DRM syncobj timeline objects and point values; retain each wl_buffer until actual GPU sampling completion advances its release point.",
+        "Versioned partial SHM payload layout with initialization semantics, damage in buffer-pixel coordinates and consumer copy/mipmap regions; empty damage emits no upload."
+      ],
+      "shared_workspace_observation": {
+        "repository": "xr-image-tools",
+        "unrelated_local_commit": "6fe598c",
+        "topic": "factory charger thermal source",
+        "observed_default_lock_sha256": "ce7d417c99ff1fe93d8ee8bf760f9c75ec74e915b6abc976b8553b9bfb6ea94c",
+        "l2_uses_frozen_starting_inputs": true,
+        "unrelated_change_preserved": true
+      }
     },
     {
       "id": "L3",
@@ -346,7 +420,10 @@
     "L1.2",
     "L1.3",
     "L1.4",
-    "L2.1"
+    "L2.1",
+    "L2.2",
+    "L2.3",
+    "L2.4"
   ],
   "brand_matrix": {
     "desktop": "寰宇 · HyperSpace (hyperspace-wm)",
