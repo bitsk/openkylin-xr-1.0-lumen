@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "target": {
+    "architecture": "arm64",
+    "distribution": "openKylin 3.0",
+    "gpu": "Adreno 650",
+    "libc6": "2.43-ok2"
+  },
+  "mesa": {
+    "system": "26.0.3-ok4",
+    "xr_package": "26.3.0+xr6",
+    "xr_driver": "26.3.0-devel (git-477fa75f62)",
+    "extensions": [
+      "VK_EXT_external_memory_dma_buf",
+      "VK_EXT_image_drm_format_modifier",
+      "VK_KHR_sampler_ycbcr_conversion",
+      "VK_EXT_queue_family_foreign"
+    ],
+    "formats": [
+      "RGBA8",
+      "BGRA8",
+      "NV12"
+    ],
+    "modifiers": [
+      "0x0000000000000000",
+      "0x0500000000000001"
+    ],
+    "sampled_image_dma_buf": {
+      "importable": true,
+      "exportable": true,
+      "dedicated_only": true
+    },
+    "actual_vulkan_image_import_verified": false
+  },
+  "wayland_protocols": {
+    "installed": false,
+    "archive_candidate": "1.49-ok1",
+    "package_sha256": "0c5ec5648a0f1f72a3950828e419fbf89cd8a57216bac959941cb7632ab1929e",
+    "syncobj_xml_sha256": "5ede41a56eced6aa635caa7ab2996066bff9fd211620dbf9f73aafab740bec71",
+    "interfaces": [
+      "wp_linux_drm_syncobj_manager_v1",
+      "wp_linux_drm_syncobj_timeline_v1",
+      "wp_linux_drm_syncobj_surface_v1"
+    ],
+    "dmabuf_protocol_version": 6,
+    "archive_package_extracted_and_verified": true
+  },
+  "xwayland": {
+    "version": "2:24.1.12-1ok1",
+    "binary_interfaces": [
+      "zwp_linux_dmabuf_v1",
+      "wp_linux_drm_syncobj_manager_v1",
+      "DRI3Syncobj"
+    ],
+    "live_explicit_sync_roundtrip_verified": false
+  },
+  "gstreamer": {
+    "v4l2_package": "1.28.2-ok2",
+    "core": "1.28.2-ok2",
+    "plugins_base": "1.28.2-ok1",
+    "decoder": "v4l2h264dec",
+    "output": "NV12 DMA_DRM memory:DMABuf",
+    "decoded_frames_checked": 16,
+    "all_output_memories_are_dmabuf": true,
+    "output_fd_size_bytes": 1413120,
+    "output_dimensions": [
+      1280,
+      720
+    ],
+    "application_pixel_mapping": false,
+    "allocation_contract": "propose-allocation accepts GstVideoMeta; consume actual plane offsets/strides",
+    "plain_appsink_caps_only_probe": "rejected: output was copied to non-DMA-BUF memory without video-meta allocation negotiation"
+  },
+  "base_archive_defects_confirmed": [],
+  "upstream_takeover_required": false,
+  "acceptance_boundary": "Target capability queries and bounded decoder export only; no native-isolated validation-layer, device A/B/A or wearer gate passed.",
+  "evidence_sha256": {
+    "dmabuf-modifiers.log": "bbdc9059ce2bc5abb96a6c81b52cd61c0c6a347b00fc4bff63d917a517ea7307",
+    "nv12-fds-negotiated.log": "7220cf5914d70758dbaaf9b94ae25f303d378cf7aa4abb60b5e50bf6b016e56f",
+    "packages.log": "4c4af6b3d1d87318b3ddb7bf798073cf14f497af839c63fd57f60b2e0b570c07",
+    "media.log": "c500c59ebfe66dcde5233e02e91c604798bd95076e7fc195fd9df65727c462c6",
+    "xwayland-features.log": "d5040359cce42358f75e9be700776408b7605601efa7b9fb973ce32a860e3a66",
+    "audit-cleanup.log": "2feb8e28a1e2c53f8b71a8779d00853aa2078d5ffbf70899a7912f278de3ff42"
+  }
+}
