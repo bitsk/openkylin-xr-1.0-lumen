@@ -202,7 +202,8 @@
           "locked_base": "34b9acf89e4962462c0d5adc6fd3ece5a294b0a8",
           "lumen/l1-scene-core": "2a6ed255f76253642080843229acffc5f9f52fd4",
           "lumen/l1-geometry": "1751049461acc0cc64e3dbb412fc9be9b64942f3",
-          "lumen/l1-ab-layer": "d94e2b35546b8ce4bb05fec3b7cb0daae3ff2da0"
+          "lumen/l1-ab-layer": "d94e2b35546b8ce4bb05fec3b7cb0daae3ff2da0",
+          "lumen/l1-convergence": "dd0180f3fefa76dbcbae964006a69be9594bc431"
         },
         "xr-spatial-kit": {
           "locked_dependency": "2e0b821434de74b140ccbf009355f8ba77488681"
@@ -226,17 +227,55 @@
       "progress": {
         "L1.1": {
           "status": "in_progress",
-          "verified": "Four clients migrated to desktop protocol 2; dock declares the launcher slot. Session readiness checks both shell_chrome endpoint scenes. Offline tests passed in shell, dock, system UI and files; Wayland compiled for host and ARM64.",
-          "pending": "Verify actual joint scene readiness and popup placement. ARM64 xr-shell still links Cairo, Pango and librsvg. Finish WM and raster isolation."
+          "verified": "Four clients migrated to desktop protocol 2; dock declares the launcher slot. Session readiness checks both shell_chrome endpoint scenes. Offline tests passed in shell, dock, system UI and files; Wayland compiled for host and ARM64. Desktop and spatial UI now run in hyperspace-wm without a production Vulkan or rasterizer dependency. The shell uses Rust text shaping and SVG/PNG rasterization. Controller and hand artwork is an optional crate. ARM64 release builds with and without avatars passed, with warnings denied. The default shell ELF needs libgcc_s.so.1, libm.so.6 and libc.so.6.",
+          "pending": "Verify joint scene readiness, glyph/icon appearance, popup placement and 60 seconds of dragging on the target."
         },
         "L1.2": {
           "status": "in_progress",
-          "verified": "Host offline workspace: 19 tests, warnings denied. Frame ray and pixel round-trip on rotated plane and cylinder; original controller regression thresholds preserved.",
-          "pending": "Integrate damped motion, atomic undo, spatial keyboard/mouse input and narrow-FOV orbit into the shell."
+          "verified": "Host offline workspace: 19 tests, warnings denied. Frame ray and pixel round-trip on rotated plane and cylinder; original controller regression thresholds preserved. WindowIntent move now follows a critically damped great circle without replacing client pixels. WindowIntent layout and undo atomically place multiple windows and resume interrupted moves. The runtime binocular field selects a world-locked carousel below 60 degrees; below 44 degrees only the active window is shown, with rotation retained. Host and full-system QEMU AArch64 each passed 26 tests with the original controller thresholds.",
+          "pending": "Theme state is still absent from the placement undo transaction. Physical host pointer and keyboard capture are missing in the window-owning display backend. Host pointer capture must follow the actual XR desktop window focus and return control on focus loss. The L0 prototype has no physical keyboard/mouse producer.",
+          "qemu_console": "prototypes/qemu/shell-arm64.log"
         },
         "L1.3": {
           "status": "in_progress",
           "verified": "Same ARM64 binary offers isolated single-window projection and one reusable quad. Host shell workspace passed 20 tests with warnings denied. VR700 created both eye swapchains in the first attempt.",
+          "qemu_aba": {
+            "guest": "AArch64 TCG, Weston headless, simulated Monado and Mesa llvmpipe",
+            "projection_frames": [
+              15,
+              128
+            ],
+            "quad_frames": 307,
+            "quad_texture_updates": 1,
+            "shm_commits_before_and_after_move": [
+              1,
+              1
+            ],
+            "validation_errors": [
+              0,
+              0,
+              0
+            ],
+            "validation_warnings": [
+              0,
+              0,
+              0
+            ],
+            "guest_client_and_provider_exits_clean": true,
+            "console": "prototypes/qemu/single-window-arm64.log",
+            "shm_snapshot_fds_before_and_after_window_close": {
+              "shell": [
+                0,
+                0
+              ],
+              "provider": [
+                0,
+                0
+              ]
+            },
+            "shell_commit": "ae8020959ec18ad76ff06772c3dbaf6be8ae6791",
+            "close_observation": "Window teardown rejected in-flight surface input with stale focus. The reports distinguish these protocol errors from Vulkan validation."
+          },
           "pending": "Collect on-device frames proving the requested arm was submitted, validation counts through exit, and resources released.",
           "vr700_attempts": {
             "xr_shell_source": "d39522f6b22c21e486e8cd53376cd9d5642463eb",
@@ -250,7 +289,7 @@
           "status": "blocked",
           "target": "VR700",
           "blockers": [
-            "Headset at 4% after restart; XR load suspended.",
+            "The most recent hardware handoff records a low battery and the VR700 window is not ready for XR load.",
             "Candidate on-device quad frame and clean validation exit not yet verified.",
             "VR700 grip/aim anchors absent from the active controller profile directory."
           ],
@@ -283,11 +322,11 @@
       "source_checkpoints": {
         "xr-wayland": {
           "locked_base": "f1133ffadecbea68186c5856ddec32d35e47e426",
-          "lumen/l2-dmabuf-syncobj": "7faeecd5462908f3b51d27a7f4ec0ca9e1e92cea"
+          "lumen/l2-dmabuf-syncobj": "bd0cfb490f637c9f245e89f25646b125d4d8a0ef"
         },
         "xr-files": {
           "locked_base": "4d1638cc2444d655d4505712eaaf20d0498ab7bb",
-          "lumen/l2-app-dmabuf": "7b036c76c06699744adc19aa4f38bd7d62e8cf68",
+          "lumen/l2-app-dmabuf": "45ea126821822658fa9a60927badb651adc32e4e",
           "xr-app-sdk": "crates/xr-app-sdk"
         },
         "xr-cinema": {
@@ -296,7 +335,7 @@
         },
         "xr-shell": {
           "readonly_protocol_input": "34b9acf89e4962462c0d5adc6fd3ece5a294b0a8",
-          "modified": false
+          "convergence_protocol_input": "dd0180f3fefa76dbcbae964006a69be9594bc431"
         },
         "default_component_lock_sha256": "61379e2da5d396aaeec21f260f20dd2e1de45dcebcd3ac6c05e2b95374fe4279",
         "xr-image-tools": {
@@ -307,19 +346,20 @@
       "progress": {
         "L2.1": {
           "status": "blocked",
-          "verified": "Turnip modifier capability queries cover QCOM_COMPRESSED and LINEAR RGBA/BGRA/NV12 in both installed ICDs. No unvalidated Wayland DMA-BUF global advertised.",
-          "pending": "Locked Shell protocol has only shm.v1, one snapshot FD and no compositor-approved format/modifier feedback or multi-plane DMA-BUF consumer. xr-shell is outside this task."
+          "verified": "Turnip modifier capability queries cover QCOM_COMPRESSED and LINEAR RGBA/BGRA/NV12 in both installed ICDs. QEMU AArch64 imported an actual DMA heap AB24/LINEAR FD with padded stride and matched all 128 shader samples with zero validation errors and warnings. No unvalidated Wayland DMA-BUF global advertised.",
+          "pending": "Locked Shell protocol has only shm.v1, one snapshot FD and no compositor-approved format/modifier feedback or multi-plane DMA-BUF consumer. The convergence branch owns the pending consumer import and feedback."
         },
         "L2.2": {
           "status": "blocked",
-          "verified": "Archive wayland-protocols 1.49 contains linux-drm-syncobj-v1; Xwayland contains manager, timeline, surface and DRI3Syncobj interfaces.",
-          "pending": "No locked consumer contract for acquire/release timeline objects or GPU-complete buffer release. No Vulkan wait/sample/release roundtrip or ten-minute leak gate performed."
+          "verified": "Archive wayland-protocols 1.49 contains linux-drm-syncobj-v1; Xwayland contains manager, timeline, surface and DRI3Syncobj interfaces. A full-system QEMU run waited in Vulkan on acquire point 7, sampled a real LINEAR DMA-BUF, then imported the GPU completion sync_file into DRM release point 11. The client wait succeeded and all 128 texels matched with validation 0/0.",
+          "pending": "The isolated roundtrip uses distinct DRM file descriptions and no Wayland wl_buffer. Compositor-owned acquire/release IPC, wl_buffer lifecycle and the ten-minute leak gate are pending."
         },
         "L2.3": {
           "status": "in_progress",
-          "verified": "Producer preserves/clips actual damage, bounds fragment regions to the transport capacity and merges queued damage. Unchanged commits emit no snapshots; new content shapes initialize fully and surface placement metadata still updates. Host tests and ARM64 locked builds pass with warnings denied; QEMU target-loader help succeeds.",
-          "pending": "Current shm.v1 requires a complete sealed memfd; changed frames still copy the full snapshot. Locked Shell discards validated damage and uploads full images. Partial staging/mipmap updates and head-motion zero-upload acceptance remain blocked on consumer work.",
-          "arm64_binary_sha256": "aa67dbea479d27acd90056f6ec990e34cf8133551c920d651bcaa696395609bc"
+          "verified": "Wayland clips and coalesces damage. Native SHM window panels retain the region through the WM. The Vulkan atlas stages the disjoint union, refreshes touched gutters and affected mip texels, and retains content identity on empty damage. In the ARM64 QEMU Wayland session a 320x240 ARGB window initialized 307200 bytes, then staged two interior rectangles totaling 64 bytes. Reattaching with empty damage received wl_buffer.release without publishing a third snapshot. Stationary and moved snapshots both report two content commits. Both processes closed with zero snapshot FDs and Vulkan validation was 0/0.",
+          "pending": "shm.v1 still transports a full sealed snapshot for nonempty edits. Packed region transport, Xwayland and sustained target-head-motion measurements remain open. Two stale-focus input requests were rejected during client teardown after the move.",
+          "arm64_binary_sha256": "aa67dbea479d27acd90056f6ec990e34cf8133551c920d651bcaa696395609bc",
+          "qemu_console": "prototypes/qemu/shm-damage-arm64.log"
         },
         "L2.4": {
           "status": "in_progress",
@@ -345,6 +385,29 @@
         "observed_default_lock_sha256": "ce7d417c99ff1fe93d8ee8bf760f9c75ec74e915b6abc976b8553b9bfb6ea94c",
         "l2_uses_frozen_starting_inputs": true,
         "unrelated_change_preserved": true
+      },
+      "offline_build_inputs": {
+        "guide": "prototypes/README.md",
+        "worktrees": "Four persisted external L2 worktrees retain the recorded commits.",
+        "cargo": "One disk target, registry/Git cache and a versioned vendor snapshot. Offline locked metadata resolved for Lumen, shell, Wayland, Files and Cinema from an empty Cargo home using the vendor configuration.",
+        "baseline_rebuild": "Wayland, Files and Cinema cross-built for ARM64 with warnings denied using the recorded pre-convergence protocol and SDK sources. Wayland passed 2 host tests and Files and its SDK passed 28. The merged Wayland and Files branches now use the same xr-protocols and xr-component-ipc source as shell. Both pass their host tests and locked ARM64 release builds. Sparse SHM staging is exercised in the live guest. Packed SHM transport and all three production DMA-BUF contracts remain open.",
+        "qemu_system": {
+          "backend": "AArch64 TCG, Mesa llvmpipe Vulkan CPU device",
+          "console": "prototypes/qemu/l2-arm64.log",
+          "passed": {
+            "xr-wayland": 2,
+            "xr-files": 20,
+            "xr-app-sdk": 8,
+            "xr-cinema": 16
+          },
+          "scope": "Includes file-manager stereo parallax pixel readback and real control socket operations. Cinema default run ignored three explicitly gated tests.",
+          "cinema_gpu_readback": {
+            "passed": 2,
+            "console": "prototypes/qemu/cinema-arm64-pixels.log",
+            "pending": "V4L2 H.264 NV12 DMA-BUF export requires a decoder device."
+          },
+          "linear_dmabuf_sample": "prototypes/qemu/dmabuf-arm64.log"
+        }
       }
     },
     {

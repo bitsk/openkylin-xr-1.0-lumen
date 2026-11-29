@@ -1,0 +1,10 @@
+#version 450
+layout(local_size_x = 1, local_size_y = 1) in;
+layout(binding = 0) uniform sampler2D source_image;
+layout(binding = 1, std430) writeonly buffer Pixels { uint rgba[]; } output_pixels;
+
+void main() {
+    ivec2 xy = ivec2(gl_GlobalInvocationID.xy);
+    uint index = gl_GlobalInvocationID.y * gl_NumWorkGroups.x + gl_GlobalInvocationID.x;
+    output_pixels.rgba[index] = packUnorm4x8(texelFetch(source_image, xy, 0));
+}

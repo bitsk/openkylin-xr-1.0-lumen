@@ -30,6 +30,20 @@ fn wide_and_narrow_layouts_preserve_visible_extents_and_gaps() {
                 >= 3.0
         );
     }
+    let Layout::FocusOnly { focus } = cockpit(FieldOfView::degrees(43.99).unwrap()).unwrap() else {
+        panic!("expected a single focus slot")
+    };
+    assert_eq!(focus.yaw_deg, 0.0);
+    assert!((0.75..=0.85).contains(&(focus.width_deg / 43.99)));
+    let Layout::Orbit { focus, edge_hints } = cockpit(FieldOfView::degrees(44.0).unwrap()).unwrap()
+    else {
+        panic!("both hints fit at the boundary")
+    };
+    assert_eq!(focus.width_deg, 33.0);
+    assert_eq!(
+        edge_hints[1].yaw_deg - (edge_hints[1].width_deg + focus.width_deg) / 2.0,
+        3.0
+    );
     let Layout::Orbit { focus, edge_hints } = cockpit(FieldOfView::degrees(46.0).unwrap()).unwrap()
     else {
         panic!("expected orbit")

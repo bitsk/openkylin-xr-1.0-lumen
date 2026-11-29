@@ -1,0 +1,127 @@
+LUMEN_RUN=A1 ARM=projection
+XR_VALIDATION_LAYER=VK_LAYER_KHRONOS_validation
+LUMEN_SNAPSHOT_FDS stage=before role=shell count=0
+LUMEN_SNAPSHOT_FDS stage=before role=provider count=0
+LUMEN_SAMPLE=stationary
+    "focus_applied": true,
+      "buffer_releases": 1,
+      "protocol_errors": 0,
+      "shm_commits": 1
+        "position_m": [
+          -0.0013653188943862915,
+          1.5858944654464722,
+          -1.7939369678497314
+        ],
+LUMEN_MOVE_REQUEST
+LUMEN_SAMPLE=moved
+    "focus_applied": true,
+      "buffer_releases": 1,
+      "protocol_errors": 0,
+      "shm_commits": 1
+        "position_m": [
+          0.4000000059604645,
+          1.2999999523162842,
+          -1.7000000476837158
+        ],
+LUMEN_CLIENT_EXIT=0
+LUMEN_SNAPSHOT_FDS stage=closed role=shell count=0
+LUMEN_SNAPSHOT_FDS stage=closed role=provider count=0
+XR_WAYLAND_SUMMARY snapshots=1 releases=1
+XR_WAYLAND_CLEANUP=1
+      "buffer_releases": 1,
+      "protocol_errors": 2,
+      "shm_commits": 1
+    "quad_texture_updates": 0
+  "frames": 289,
+  "native_quad_frames": 0,
+  "outcome": "success",
+  "single_window_projection_frames": 15,
+  "validation_errors": 0,
+  "validation_warnings": 0,
+LUMEN_ARM_EXIT=projection:0
+LUMEN_PROVIDER_EXIT=0
+LUMEN_RUN=B ARM=quad
+XR_VALIDATION_LAYER=VK_LAYER_KHRONOS_validation
+LUMEN_SNAPSHOT_FDS stage=before role=shell count=0
+LUMEN_SNAPSHOT_FDS stage=before role=provider count=0
+LUMEN_SAMPLE=stationary
+    "focus_applied": true,
+      "buffer_releases": 1,
+      "protocol_errors": 0,
+      "shm_commits": 1
+        "position_m": [
+          0.2066292315721512,
+          1.5655102729797363,
+          -1.7865687608718872
+        ],
+LUMEN_MOVE_REQUEST
+LUMEN_SAMPLE=moved
+    "focus_applied": true,
+      "buffer_releases": 1,
+      "protocol_errors": 0,
+      "shm_commits": 1
+        "position_m": [
+          0.4000000059604645,
+          1.2999999523162842,
+          -1.7000000476837158
+        ],
+LUMEN_CLIENT_EXIT=0
+LUMEN_SNAPSHOT_FDS stage=closed role=shell count=0
+LUMEN_SNAPSHOT_FDS stage=closed role=provider count=0
+XR_WAYLAND_SUMMARY snapshots=1 releases=1
+XR_WAYLAND_CLEANUP=1
+      "buffer_releases": 1,
+      "protocol_errors": 2,
+      "shm_commits": 1
+    "quad_texture_updates": 1
+  "frames": 707,
+  "native_quad_frames": 307,
+  "outcome": "success",
+  "single_window_projection_frames": 0,
+  "validation_errors": 0,
+  "validation_warnings": 0,
+LUMEN_ARM_EXIT=quad:0
+LUMEN_PROVIDER_EXIT=0
+LUMEN_RUN=A2 ARM=projection
+XR_VALIDATION_LAYER=VK_LAYER_KHRONOS_validation
+LUMEN_SNAPSHOT_FDS stage=before role=shell count=0
+LUMEN_SNAPSHOT_FDS stage=before role=provider count=0
+LUMEN_SAMPLE=stationary
+    "focus_applied": true,
+      "buffer_releases": 1,
+      "protocol_errors": 0,
+      "shm_commits": 1
+        "position_m": [
+          0.2080715447664261,
+          1.5655101537704468,
+          -1.786391019821167
+        ],
+LUMEN_MOVE_REQUEST
+LUMEN_SAMPLE=moved
+    "focus_applied": true,
+      "buffer_releases": 1,
+      "protocol_errors": 0,
+      "shm_commits": 1
+        "position_m": [
+          0.4000000059604645,
+          1.2999999523162842,
+          -1.7000000476837158
+        ],
+LUMEN_CLIENT_EXIT=0
+LUMEN_SNAPSHOT_FDS stage=closed role=shell count=0
+LUMEN_SNAPSHOT_FDS stage=closed role=provider count=0
+XR_WAYLAND_SUMMARY snapshots=1 releases=1
+XR_WAYLAND_CLEANUP=1
+      "buffer_releases": 1,
+      "protocol_errors": 2,
+      "shm_commits": 1
+    "quad_texture_updates": 0
+  "frames": 525,
+  "native_quad_frames": 0,
+  "outcome": "success",
+  "single_window_projection_frames": 128,
+  "validation_errors": 0,
+  "validation_warnings": 0,
+LUMEN_ARM_EXIT=projection:0
+LUMEN_PROVIDER_EXIT=0
+LUMEN_GRAPHICS_EXIT=0

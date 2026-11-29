@@ -102,3 +102,22 @@ fn low_contrast_text_is_corrected_on_real_mixed_glass() {
     theme["glass_optics"]["inner_shadow"] = 1.into();
     assert!(decode("THEME_SYNTHESIZE", theme, Channel::Agent).is_err());
 }
+
+#[test]
+fn very_narrow_cockpit_retains_rotation_order_and_displays_one_target() {
+    let request = json!({"type":"AG_XRUI_LAYOUT_INTENT","payload":{"template":"cockpit_arc","targets":["editor","files","console"],"pitch_deg":0,"distance_m":1.5}});
+    let Command::Layout(slots) = compile(
+        &serde_json::to_vec(&request).unwrap(),
+        Channel::Agent,
+        FieldOfView::degrees(38.).unwrap(),
+    )
+    .unwrap() else {
+        panic!("expected layout");
+    };
+    assert_eq!(slots.len(), 3);
+    assert_eq!(
+        slots.iter().map(|s| s.visible).collect::<Vec<_>>(),
+        [true, false, false]
+    );
+    assert!(slots.iter().all(|s| s.pose.spherical() == [0., 0., 1.5]));
+}

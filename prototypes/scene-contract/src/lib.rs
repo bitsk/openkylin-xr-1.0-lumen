@@ -53,12 +53,13 @@ pub trait CompositorBackend {
     fn present(&mut self, scene: &Scene) -> Result<(), Self::Error>;
 }
 
-#[derive(Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Slot {
     pub yaw_deg: f64,
     pub width_deg: f64,
 }
 pub enum Layout {
+    FocusOnly { focus: Slot },
     Arc([Slot; 3]),
     Orbit { focus: Slot, edge_hints: [Slot; 2] },
 }
@@ -68,11 +69,13 @@ pub fn cockpit(fov: FieldOfView) -> Result<Layout, &'static str> {
     const EDGE: f64 = 2.5;
     let span = fov.0;
     let slot = |yaw_deg, width_deg| Slot { yaw_deg, width_deg };
+    if span < 44.0 {
+        return Ok(Layout::FocusOnly {
+            focus: slot(0.0, 0.8 * span),
+        });
+    }
     if span < 60.0 {
         let width = (0.8 * span).min(span - 2.0 * (EDGE + GAP));
-        if width < 0.75 * span {
-            return Err("FOV cannot fit focus and both orbit hints with the required gap");
-        }
         let edge = (span - EDGE) / 2.0;
         Ok(Layout::Orbit {
             focus: slot(0.0, width),

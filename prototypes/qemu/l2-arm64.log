@@ -1,0 +1,92 @@
+Linux 7.0.0-3-generic aarch64
+	deviceType         = PHYSICAL_DEVICE_TYPE_CPU
+	deviceName         = llvmpipe (LLVM 22.1.1, 128 bits)
+	driverName         = llvmpipe
+LUMEN_TEST stereo_and_ops-4469e91168077334
+
+running 4 tests
+test constrained_layout_renders_shelf_edit_pocket_wheel_and_rotated_model ... ok
+test control_socket_executes_search_mkdir_view_and_undo ... ok
+test wgpu_stereo_workbench_and_treemap3d_render_distinct_parallax_pixels ... ok
+test windowless_ornaments_leave_outer_corners_transparent_in_wayland_argb8888 ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 147.93s
+
+LUMEN_TEST xr_app_sdk-e8970c84321dafdf
+
+running 8 tests
+test radial::tests::visible_sector_centers_pick_the_same_sector_and_center_cancels ... ok
+test simd::tests::direct_geometry_beats_nearer_slop_and_bounds_exclude_padding ... ok
+test simd::tests::premultiply_preserves_buffer_bounds_and_scalar_values ... ok
+test simd::tests::simd_byte_inspection_counts_lines_and_entropy ... ok
+test simd::tests::simd_case_insensitive_and_fuzzy_search_parity ... ok
+test simd::tests::simd_ray_pick_matches_scalar_and_honors_audit01_direct_priority ... ok
+test simd::tests::simd_rgba_downsample_and_premultiply_match_scalar ... ok
+test text::bounds_tests::ellipsis_and_glyph_ink_stay_inside_long_cjk_latin_and_tab_labels ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+LUMEN_TEST xr_cinema-3197c98f83f4b79c
+
+running 19 tests
+test app::tests::dragging_previews_then_commits_once_and_cancel_preserves_volume ... Fontconfig error: Cannot load default config file: No such file: (null)
+ok
+test hands::tests::optical_window_rotates_with_the_grip_and_translates_with_the_hand ... ok
+test hands::tests::ray_endpoint_and_panel_control_use_the_same_point ... ok
+test media::tests::video_playback ... ignored, requires ffmpeg, V4L2 H264 decoder and NV12 DMA-BUF export
+test panel::pixels::artwork_and_seek_tooltip_respect_transparent_panel_regions ... ok
+test renderer::readback::controller_pixels ... ignored, requires a Vulkan ICD
+test renderer::readback::stereo_pixels ... ignored, requires a Vulkan ICD, e.g. Mesa lavapipe
+test renderer::tests::bar_aligns_below_widescreen_across_the_seat ... ok
+test renderer::tests::panel_ray_uses_the_rendered_top_left_coordinates ... ok
+test renderer::video::tests::shader_smpte170m_to_bt709_preserves_xyz_and_neutral_axis ... ok
+test xr::controls::tests::capture_moves_one_hand_and_release_outside_cancels_activation ... ok
+test xr::controls::tests::capture_pins_one_hand_and_an_untracked_idle_hand_cannot_win ... ok
+test xr::controls::tests::disconnect_discards_held_button_and_rearms_on_release ... ok
+test xr::controls::tests::invalid_tracking_cancels_without_synthesizing_release ... ok
+test xr::controls::tests::leaving_a_target_retracts_without_a_jump_and_lost_tracking_clears_history ... ok
+test xr::controls::tests::optical_port_and_native_hit_can_have_different_origins_and_rotations ... ok
+test xr::controls::tests::seek_repeat_uses_time_and_dead_zone ... ok
+test xr::controls::tests::stale_pose_drops_model_or_ray_independently ... ok
+test xr::controls::tests::transparent_pixels_only_receive_motion_from_an_existing_capture ... ok
+
+test result: ok. 16 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 1.85s
+
+LUMEN_TEST xr_files-3fdc8e8d86b970c4
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+LUMEN_TEST xr_files-5786739003285e91
+
+running 16 tests
+test app::xrui_tests::folder_hover_requests_directory_peek_fanout ... ok
+test app::xrui_tests::magnetic_press_lock_recovers_from_trigger_pull_wrist_dip ... ok
+test app::xrui_tests::quick_look_file_start_and_wrist_orbit_keep_model_orientation ... ok
+test app::xrui_tests::radial_marking_menu_flick_and_release_executes_target_sector ... ok
+test app::xrui_tests::shelf_metrics_pagination_and_hot_targets_meet_optical_contract ... ok
+test app::xrui_tests::spatial_drop_pocket_moves_stashed_files_across_directories_with_undo ... ok
+test app::xrui_tests::stationary_primary_pinch_uses_the_same_radial_menu_and_cancel_is_safe ... ok
+test desktop_feedback::tests::feedback_reuses_canonical_connection_and_never_blocks_or_replays_stale_input ... ok
+test fs_ops::tests::file_lifecycle_copy_move_rename_trash_and_undo_roundtrip ... ok
+test layout::tests::editing_and_undo_never_displace_controls_outside_their_reservations ... ok
+test layout::tests::modal_and_pocket_controls_leave_content_and_canvas_margins ... ok
+test preview::tests::obj_parser_normalizes_unit_hologram_mesh ... ok
+test renderer::aspect_tests::wide_texture_upload_keeps_both_edges_instead_of_centre_cropping ... ok
+test spatial::tests::xr_projection_maps_forward_to_wgpu_zero_one_depth ... ok
+test treemap3d::tests::squarified_3d_treemap_stays_within_podium_bounds ... ok
+test xr_input::tests::schmitt_trigger_prevents_chatter_and_requires_initial_release ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.69s
+
+LUMEN_TEST xr_window_server-6ed0a3b032c41f49
+
+running 2 tests
+test server::shm_damage::tests::damage_coordinates_scale_clip_and_preserve_empty_commits ... ok
+test server::shm_damage::tests::fragmented_damage_stays_bounded_local_and_covers_every_damaged_pixel ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+LUMEN_L2_GUEST_EXIT=0
+[  158.453063] reboot: Power down

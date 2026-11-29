@@ -90,12 +90,15 @@ pub struct Placement {
     pub pose: Pose,
     pub width_deg: f64,
     pub start_ms: u32,
+    pub visible: bool,
 }
 impl Intent {
     fn solve(self, fov: FieldOfView) -> Result<Vec<Placement>, &'static str> {
         let cockpit = cockpit(fov)?;
         let wide = matches!(cockpit, Layout::Arc(_));
+        let focus_only = matches!(cockpit, Layout::FocusOnly { .. });
         let (left, center, right) = match cockpit {
+            Layout::FocusOnly { focus } => (focus, focus, focus),
             Layout::Arc([l, c, r]) => (l, c, r),
             Layout::Orbit {
                 focus,
@@ -135,6 +138,7 @@ impl Intent {
                     pose: Pose::new(s.yaw_deg, self.pitch_deg, self.distance_m)?,
                     width_deg: s.width_deg,
                     start_ms: i as u32 * 40,
+                    visible: !focus_only || i == 0,
                 })
             })
             .collect()
