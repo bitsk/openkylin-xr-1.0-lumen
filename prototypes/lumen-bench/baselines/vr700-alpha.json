@@ -1,0 +1,229 @@
+{
+  "device": "VR700",
+  "workload": "Alpha stereo desktop with camera-backed tracking",
+  "runtime": "SteamVR, Gamescope 3.16.30 with OpenVR teardown fix b10133a",
+  "openvr_sdk_commit": "ff87f683f41fe26cc9353dd9d9d7028357fd8e1a",
+  "runtime_openvr_library_sha256": "4e085e020028f0e54e5ed5f9191fb35593b7c6879005603cd38e1cbab97b4c52",
+  "collector_sha256": "fc8fe2bc007551a0532f97b5e83151e2c5a6c360a6f023204f02ece00c800947",
+  "observer_sha256": "6fd3114cf1dce9a894f6edbb906c1940ad9b5da156a763c8b539a89e9e930866",
+  "windows": [
+    {
+      "requested_s": 30,
+      "window_s": 30.002853165000033,
+      "frames": {
+        "count": 2701,
+        "p50_ms": 9.237813,
+        "p95_ms": 10.8987503,
+        "p99_ms": 11.8664579,
+        "runtime_missed_vblanks": 1
+      },
+      "power": {
+        "mean_battery_net_discharge_w": 5.843056955520872,
+        "mean_input_w": 2.2042411880786528,
+        "samples": 31,
+        "window_s": 30.002851551
+      },
+      "cpu": {
+        "bench_s": 0.046433539,
+        "combined_percent_one_core": 0.25777876382177706,
+        "observer_s": 0.030907445000000002
+      },
+      "gpu_window_s": 30.021147072,
+      "gpu_clients": [
+        {
+          "owners": [
+            "gamescope"
+          ],
+          "delta_ns": 0,
+          "gpu_ms_per_s": 0.0
+        },
+        {
+          "owners": [
+            "gamescope"
+          ],
+          "delta_ns": 0,
+          "gpu_ms_per_s": 0.0
+        },
+        {
+          "owners": [
+            "gamescope"
+          ],
+          "delta_ns": 0,
+          "gpu_ms_per_s": 0.0
+        },
+        {
+          "owners": [
+            "gamescope"
+          ],
+          "delta_ns": 0,
+          "gpu_ms_per_s": 0.0
+        },
+        {
+          "owners": [
+            "vrcompositor"
+          ],
+          "delta_ns": 0,
+          "gpu_ms_per_s": 0.0
+        },
+        {
+          "owners": [
+            "vrcompositor"
+          ],
+          "delta_ns": 0,
+          "gpu_ms_per_s": 0.0
+        },
+        {
+          "owners": [
+            "vrcompositor"
+          ],
+          "delta_ns": 10651624315,
+          "gpu_ms_per_s": 354.80404161287066
+        },
+        {
+          "owners": [
+            "xr-shell"
+          ],
+          "delta_ns": 0,
+          "gpu_ms_per_s": 0.0
+        },
+        {
+          "owners": [
+            "xr-shell"
+          ],
+          "delta_ns": 10353191154,
+          "gpu_ms_per_s": 344.86327684847765
+        }
+      ],
+      "process_fds": {
+        "gamescope": {
+          "dmabuf_fd_end": 5,
+          "dmabuf_fd_start": 5,
+          "fd_end": 146,
+          "fd_start": 146
+        },
+        "vrcompositor": {
+          "dmabuf_fd_end": 27,
+          "dmabuf_fd_start": 27,
+          "fd_end": 204,
+          "fd_start": 204
+        },
+        "xr-shell": {
+          "dmabuf_fd_end": 0,
+          "dmabuf_fd_start": 0,
+          "fd_end": 75,
+          "fd_start": 75
+        }
+      },
+      "raw_json_sha256": "094ea25aafe9854a5532141d76fc206df9f7ecdcc189789c98ff0fca3958b5f0"
+    },
+    {
+      "requested_s": 60,
+      "window_s": 60.00351461299988,
+      "frames": {
+        "count": 5398,
+        "p50_ms": 9.21583271,
+        "p95_ms": 10.8885946,
+        "p99_ms": 11.8546352,
+        "runtime_missed_vblanks": 0
+      },
+      "power": {
+        "mean_battery_net_discharge_w": 5.79649737985249,
+        "mean_input_w": 2.2070260081941964,
+        "samples": 61,
+        "window_s": 60.00351404
+      },
+      "cpu": {
+        "bench_s": 0.05264943,
+        "combined_percent_one_core": 0.18854623721572672,
+        "observer_s": 0.060484939
+      },
+      "gpu_window_s": 60.006644977,
+      "gpu_clients": [
+        {
+          "owners": [
+            "gamescope"
+          ],
+          "delta_ns": 0,
+          "gpu_ms_per_s": 0.0
+        },
+        {
+          "owners": [
+            "gamescope"
+          ],
+          "delta_ns": 0,
+          "gpu_ms_per_s": 0.0
+        },
+        {
+          "owners": [
+            "gamescope"
+          ],
+          "delta_ns": 0,
+          "gpu_ms_per_s": 0.0
+        },
+        {
+          "owners": [
+            "gamescope"
+          ],
+          "delta_ns": 0,
+          "gpu_ms_per_s": 0.0
+        },
+        {
+          "owners": [
+            "vrcompositor"
+          ],
+          "delta_ns": 0,
+          "gpu_ms_per_s": 0.0
+        },
+        {
+          "owners": [
+            "vrcompositor"
+          ],
+          "delta_ns": 0,
+          "gpu_ms_per_s": 0.0
+        },
+        {
+          "owners": [
+            "vrcompositor"
+          ],
+          "delta_ns": 21304285830,
+          "gpu_ms_per_s": 355.03211082982125
+        },
+        {
+          "owners": [
+            "xr-shell"
+          ],
+          "delta_ns": 0,
+          "gpu_ms_per_s": 0.0
+        },
+        {
+          "owners": [
+            "xr-shell"
+          ],
+          "delta_ns": 20704630471,
+          "gpu_ms_per_s": 345.03896158393616
+        }
+      ],
+      "process_fds": {
+        "gamescope": {
+          "dmabuf_fd_end": 5,
+          "dmabuf_fd_start": 5,
+          "fd_end": 146,
+          "fd_start": 146
+        },
+        "vrcompositor": {
+          "dmabuf_fd_end": 27,
+          "dmabuf_fd_start": 27,
+          "fd_end": 204,
+          "fd_start": 204
+        },
+        "xr-shell": {
+          "dmabuf_fd_end": 0,
+          "dmabuf_fd_start": 0,
+          "fd_end": 75,
+          "fd_start": 75
+        }
+      },
+      "raw_json_sha256": "e90254357af4f6025ea4bf01fbe3388c0e4edcceda0e961907b2551998dc1404"
+    }
+  ]
+}

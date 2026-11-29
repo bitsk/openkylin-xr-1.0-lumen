@@ -1,46 +1,50 @@
 # lumen-bench
 
-在已运行的 0.x SteamVR 会话中，以明确选定的 GPU 进程、充电器和电池为采样对象。
-采集器读取 Linux procfs、sysfs 与已有的 OpenVR 观察器日志，无需创建图形上下文。
-从仓根构建 release 二进制，目标目录设在源码树之外。
+在已运行的 Alpha 桌面中，`lumen-bench` 读取指定进程的 DRM 计数器、充电器与电池。`lumen-timing` 以 OpenVR 后台应用身份从同一会话读取已提交的帧历史。两者均无需打开相机或创建图形上下文。
+
+## 离线构建
+
+在仓根执行。指定目标发行版的 OpenVR SDK 头文件目录以及含目标架构 `libopenvr_api.so` 的目录。构建产物放在源码树外。
 
 ```sh
 export CARGO_TARGET_DIR="$(mktemp -d)"
 CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=aarch64-linux-gnu-gcc \
   cargo build --release --offline --locked -p lumen-bench --target aarch64-unknown-linux-gnu
+aarch64-linux-gnu-g++ -std=c++17 -O2 -Wall -Wextra -Werror \
+  -isystem "$OPENVR_INCLUDE" prototypes/lumen-bench/lumen-timing.cpp \
+  -L"$OPENVR_LIB" -lopenvr_api -o "$CARGO_TARGET_DIR/lumen-timing"
 ```
 
-## 目标环境
+## 采集一个固定窗口
 
-在现有 0.x 会话用户环境中运行已安装的 `vr-timing`。该程序需要有效的
-`VR_PATHREG_OVERRIDE`、`VR_OVERRIDE`、`VR_CONFIG_PATH` 及其 OpenVR 动态库。
-下面的命令使用会话现有的 `compositor_pid`、`shell_pid` 和 `session_file`。
-给观察器留出启动、至少两个历史轮询和采集后的排空时间。日志包含姿态，仅放在用户私有目录内。
+将两个二进制放到目标机可执行路径。以当前 XR 会话用户在原有的 `VR_PATHREG_OVERRIDE`、`VR_OVERRIDE`、`VR_CONFIG_PATH` 环境中启动观察器。观察器每 100 ms 读取一次历史，按轮询批量写出帧号、运行时刻、客户端帧间隔与掉帧数。先确认日志中已有非空帧批次。
 
 ```sh
 umask 077
 sample_dir=$(mktemp -d)
-history="$sample_dir/history.log"
-/usr/lib/aarch64-linux-gnu/xr/debug/tools/vr-timing 60 "$compositor_pid" "$session_file" --history > "$history" &
+history="$sample_dir/frames.ndjson"
+LD_LIBRARY_PATH="$VR_OVERRIDE/bin/linuxarm64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
+  lumen-timing > "$history" &
 observer=$!
+trap 'kill "$observer"; wait "$observer"' EXIT
 ```
 
-确认观察器在持续产出 `MIX_FRAME_TIMING` 后，用实际测量充电器与系统电池的
-sysfs 目录生成输入。A081 上可使用以下配置。其他硬件应按实际电源拓扑选择，
-多电池设备列出每块独立系统电池一次。GPU 进程与观察器的 procfs 必须可读。
+选取当前会话的 GPU 进程和真实电源节点。以能读取这些进程 fdinfo 和观察器 stdout 的权限运行采集器。多电池设备列出每块独立系统电池一次。只有采集器成功退出才发布结果。
 
 ```sh
 jq -n --argjson observer "$observer" --arg log "$history" \
   --argjson compositor "$compositor_pid" --argjson shell "$shell_pid" \
-  '{window_seconds:30, gpu_pids:[$compositor,$shell], observer_pid:$observer,
+  --argjson gamescope "$gamescope_pid" \
+  '{window_seconds:30, gpu_pids:[$compositor,$shell,$gamescope], observer_pid:$observer,
     history_log:$log, measured_charger:"/sys/class/power_supply/pm8150b-charger",
     batteries:["/sys/class/power_supply/pm8150b-battery"]}' > "$sample_dir/config.json"
-lumen-bench "$sample_dir/config.json" > "$sample_dir/baseline.json"
+lumen-bench "$sample_dir/config.json" > "$sample_dir/output.tmp" &&
+  mv "$sample_dir/output.tmp" "$sample_dir/baseline.json"
 ```
 
 ## 结果语义
 
-- DRM 按设备和 client ID 去重，保存累计 ns 两个端点及实际时间窗换算的 ms/s。每个进程的 FD 与 DMA-BUF FD 单独给出起止计数。计数器回绕、客户集合变化和采集中断均报错。
-- 输入功率用充电器实测电压和电流。电池净放电为正，充电为负。按约 1 秒间隔采样并用实际经过时间对功率做梯形积分。
-- 帧间隔取 OpenVR 的 `client_interval_ms`，分位数采用 nearest rank。错过 VBlank 取运行时逐帧报告的 `dropped` 之和。窗口按观察器单调时钟的轮询时刻选取，历史帧至少延后 250 ms 发布。该字段描述运行时重复扫描，物理面板发光仍需独立测量。
-- CPU 以一个逻辑核为 100%，包含观察器在采集窗口内的 CPU 时间，以及采集器读取、解析与聚合的 CPU 时间。达到 0.5% 即以非零状态退出。仅接受退出码为零的完整 JSON。
+- DRM 按设备与 client ID 去重。保存累计纳秒的两端读数与按实际时长计算的 GPU ms/s，并为每个进程保存 FD 和 DMA-BUF FD 起止计数。计数器回绕、客户集合变化或进程更换会使采集失败。
+- 输入功率用充电器实测电压和电流。电池净放电为正，充电为负。按约 1 秒间隔取样，用实际经过时间做梯形积分。
+- 帧按观察器单调时钟的轮询时刻归入窗口。运行时历史至少成熟 250 ms 才读取。帧号须连续、运行时时刻须递增，窗口边界及轮询间隙均检查覆盖。分位数取 OpenVR 客户端帧间隔的 nearest rank。错过 VBlank 取运行时逐帧报告的 dropped 之和；面板光学时序需独立测量。
+- CPU 以一个逻辑核为 100%，计入窗口内观察器的进程 CPU 时间，以及采集器自身运行至聚合完成时的 CPU 时间。合计达到 0.5% 即拒绝该窗口。

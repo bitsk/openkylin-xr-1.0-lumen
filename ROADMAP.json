@@ -6,7 +6,7 @@
     "zh": "澄光",
     "branch_prefix": "lumen/"
   },
-  "status": "l0_in_progress",
+  "status": "l0_complete",
   "baseline_0_x_reference": {
     "description": "MIX (SM8250 / Adreno 650) 0.x Alpha measured production path via SteamVR vrcompositor",
     "opaque_desktop_75s_gpu_active_ms_per_s": {
@@ -162,7 +162,7 @@
       "id": "L0",
       "title": "契约冻结、性能探针与预研沙箱",
       "depends_on": [],
-      "status": "in_progress",
+      "status": "complete",
       "acceptance_level": "spec_and_unit_verified",
       "tasks": [
         "L0.1",
@@ -172,22 +172,15 @@
       ],
       "verified_tasks": {
         "L0.1": "spec_and_unit_verified",
+        "L0.2": "spec_and_unit_verified",
         "L0.3": "spec_and_unit_verified",
         "L0.4": "spec_and_unit_verified"
       },
-      "pending_verification": {
-        "L0.2": {
-          "passed": [
-            "offline_tests",
-            "arm64_release_build",
-            "vr700_live_camera_backed_pose_and_stereo_scene"
-          ],
-          "pending": [
-            "complete_live_alpha_baseline_json",
-            "combined_probe_cpu_below_0.5_percent"
-          ],
-          "blocker": "VR700 completed a 180-second Alpha head-tracking session. During a 30-second live sample, lumen-bench and the packaged vr-timing observer used 0.7282% of one CPU core. The gate requires less than 0.5%; the collector rejected the sample."
-        }
+      "baseline_evidence": {
+        "task": "L0.2",
+        "target": "VR700",
+        "file": "prototypes/lumen-bench/baselines/vr700-alpha.json",
+        "follow_up": "Collect an independent MIX baseline when its hardware window is free."
       }
     },
     {
@@ -289,7 +282,8 @@
     }
   ],
   "next_task_ids": [
-    "L0.2"
+    "L1.1",
+    "L2.1"
   ],
   "brand_matrix": {
     "desktop": "寰宇 · HyperSpace (hyperspace-wm)",

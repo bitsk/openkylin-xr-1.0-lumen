@@ -13,10 +13,11 @@
 从 Lumen 仓根执行。基准清单来自 `xr-image-tools` 提交
 `02603364c630e0d8cf154a3c833ecd8468719625` 的组件锁，
 文件 SHA-256 为 `8f3e6f43056cadd217f5c58b13f5f84a89c382fdb0905498488d44a1cd10923c`。
-比对当前工作区锁时应逐项匹配全部组件。
+以下命令从该提交重建 20 项冻结清单。后续 Alpha 更新单独比对。
 
 ```sh
-jq -S '.components | map_values(.commit)' ../xr-image-tools/components.lock.json |
+git -C ../xr-image-tools show 02603364c630e0d8cf154a3c833ecd8468719625:components.lock.json |
+  jq -S '.components | map_values(.commit)' |
   diff - prototypes/baseline-commits.json
 export CARGO_TARGET_DIR="$(mktemp -d)"
 RUSTFLAGS="-D warnings" cargo test --workspace --offline --locked

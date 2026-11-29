@@ -7,7 +7,7 @@ use std::{
     error::Error,
     fs::{self, File},
     io::{BufReader, Read, Seek, SeekFrom},
-    os::unix::fs::MetadataExt,
+    os::unix::fs::{FileExt, MetadataExt},
     path::{Path, PathBuf},
     thread,
     time::{Duration, Instant},
@@ -101,22 +101,40 @@ impl Config {
     }
 }
 
+fn last_batch_offset(history: &File) -> Result<u64> {
+    let mut end = history.metadata()?.len();
+    let mut newlines = 0;
+    let mut block = [0; 4096];
+    while end > 0 {
+        let start = end.saturating_sub(block.len() as u64);
+        let bytes = &mut block[..(end - start) as usize];
+        history.read_exact_at(bytes, start)?;
+        for (i, &byte) in bytes.iter().enumerate().rev() {
+            if byte == b'\n' {
+                newlines += 1;
+                if newlines == 2 {
+                    return Ok(start + i as u64 + 1);
+                }
+            }
+        }
+        end = start;
+    }
+    Ok(0)
+}
+
 fn capture(cfg: Config) -> Result<serde_json::Value> {
     cfg.check()?;
     let observer = PathBuf::from(format!("/proc/{}", cfg.observer_pid));
     let mut history = File::open(&cfg.history_log).map_err(|e| format!("history log: {e}"))?;
     let log = history.metadata()?;
     let stdout = fs::metadata(observer.join("fd/1"))?;
-    let cmdline = fs::read(observer.join("cmdline"))?;
     if !log.is_file()
         || log.dev() != stdout.dev()
         || log.ino() != stdout.ino()
-        || read(observer.join("comm"))?.trim() != "vr-timing"
-        || !cmdline.split(|v| *v == 0).any(|a| a == b"--history")
+        || read(observer.join("comm"))?.trim() != "lumen-timing"
     {
         return Err(
-            "history_log must be the live vr-timing --history observer's regular stdout file"
-                .into(),
+            "history_log must be the live lumen-timing observer's regular stdout file".into(),
         );
     }
     let mut observer_clock = 0;
@@ -125,21 +143,9 @@ fn capture(cfg: Config) -> Result<serde_json::Value> {
         return Err(std::io::Error::from_raw_os_error(err).into());
     }
 
-    // The observer can be halfway through a line when we attach. Align to the
-    // last complete line so even the first poll is parsed in its entirety.
-    let offset = history.seek(SeekFrom::End(0))?;
-    let mut pos = offset;
-    let mut byte = [0];
-    while pos > 0 {
-        history.seek(SeekFrom::Start(pos - 1))?;
-        history.read_exact(&mut byte)?;
-        if byte[0] == b'\n' {
-            break;
-        }
-        pos -= 1;
-    }
+    // Include the preceding complete batch to check continuity at the entrance.
+    let pos = last_batch_offset(&history)?;
     history.seek(SeekFrom::Start(pos))?;
-    let cpu_begin = clock(libc::CLOCK_PROCESS_CPUTIME_ID)?;
     let observer_begin = clock(observer_clock)?;
     let gpu_a = process::snapshot(&cfg.gpu_pids)?;
     let start = clock(libc::CLOCK_MONOTONIC)?;
@@ -162,8 +168,7 @@ fn capture(cfg: Config) -> Result<serde_json::Value> {
     let end = clock(libc::CLOCK_MONOTONIC)?;
     let gpu_b = process::snapshot(&cfg.gpu_pids)?;
     let observer_cpu = clock(observer_clock)? - observer_begin;
-    // Allow the in-flight observer poll to flush; the filter above uses poll
-    // time and never includes a later batch in the measurement.
+    // Allow an in-flight poll to flush. summarize selects by monotonic poll time.
     thread::sleep(Duration::from_millis(250));
     let length = history
         .metadata()?
@@ -173,10 +178,12 @@ fn capture(cfg: Config) -> Result<serde_json::Value> {
     let frame_stats = frames::summarize(BufReader::new(history.take(length)), start, end)?;
     let gpu = process::compare(&gpu_a, &gpu_b)?;
     let wall = end - start;
-    let active = clock(libc::CLOCK_PROCESS_CPUTIME_ID)? - cpu_begin;
+    let active = clock(libc::CLOCK_PROCESS_CPUTIME_ID)?;
     let cpu_pct = 100.0 * (active + observer_cpu) / wall;
     if cpu_pct >= 0.5 {
-        return Err(format!("probe CPU {cpu_pct:.4}% including vr-timing; required <0.5%").into());
+        return Err(
+            format!("probe CPU {cpu_pct:.4}% including lumen-timing; required <0.5%").into(),
+        );
     }
     let power_s = (sampled - begin).as_secs_f64();
     Ok(
