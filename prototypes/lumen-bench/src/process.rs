@@ -29,17 +29,21 @@ fn engine_ns(value: &str) -> Result<u64> {
         .parse()?)
 }
 
+fn process_start(dir: &Path) -> Result<u64> {
+    let stat = read(dir.join("stat"))?;
+    Ok(stat
+        .rsplit_once(')')
+        .and_then(|(_, fields)| fields.split_whitespace().nth(19))
+        .ok_or("missing process starttime")?
+        .parse()?)
+}
+
 pub fn snapshot(pids: &[u32]) -> Result<Snapshot> {
     let mut clients = BTreeMap::new();
     let mut processes = BTreeMap::new();
     for &pid in pids {
         let dir = PathBuf::from(format!("/proc/{pid}"));
-        let stat = read(dir.join("stat"))?;
-        let start_ticks = stat
-            .rsplit_once(')')
-            .and_then(|(_, s)| s.split_whitespace().nth(19))
-            .ok_or("missing process starttime")?
-            .parse()?;
+        let start_ticks = process_start(&dir)?;
         let mut p = Process {
             start_ticks,
             fd_count: 0,
@@ -50,7 +54,13 @@ pub fn snapshot(pids: &[u32]) -> Result<Snapshot> {
             fs::read_dir(dir.join("fdinfo")).map_err(|e| format!("PID {pid} fdinfo: {e}"))?
         {
             let entry = entry?;
-            let fields = read(entry.path())?;
+            let path = entry.path();
+            // A descriptor may close between readdir and open on this live process.
+            let fields = match fs::read_to_string(&path) {
+                Ok(fields) => fields,
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound => continue,
+                Err(e) => return Err(format!("{}: {e}", path.display()).into()),
+            };
             p.fd_count += 1;
             let mut id = None;
             let mut gpu = None;
@@ -72,9 +82,11 @@ pub fn snapshot(pids: &[u32]) -> Result<Snapshot> {
                 let ns =
                     gpu.ok_or_else(|| format!("PID {pid} DRM client {id} lacks drm-engine-gpu"))?;
                 let node = dir.join("fd").join(entry.file_name());
-                let dev = fs::metadata(&node)
-                    .map_err(|e| format!("{}: {e}", node.display()))?
-                    .rdev();
+                let dev = match fs::metadata(&node) {
+                    Ok(meta) => meta.rdev(),
+                    Err(e) if e.kind() == std::io::ErrorKind::NotFound => continue,
+                    Err(e) => return Err(format!("{}: {e}", node.display()).into()),
+                };
                 let device = Path::new("/sys/dev/char")
                     .join(format!("{}:{}", libc::major(dev), libc::minor(dev)))
                     .join("device")
@@ -83,6 +95,9 @@ pub fn snapshot(pids: &[u32]) -> Result<Snapshot> {
                 p.clients.insert((key.0.to_owned(), id));
                 clients.entry(key).or_insert(ns);
             }
+        }
+        if process_start(&dir)? != start_ticks {
+            return Err(format!("PID {pid} changed during descriptor enumeration").into());
         }
         if p.clients.is_empty() {
             return Err(format!("PID {pid} has no DRM GPU client").into());
