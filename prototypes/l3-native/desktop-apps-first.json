@@ -1,0 +1,62 @@
+{
+  "gtk": {
+    "case": "gtk",
+    "first_observed_frame": "3",
+    "matched_app_id": "pluma",
+    "removed": true,
+    "role": "toplevel",
+    "session_counter_deltas": {
+      "buffer_releases": 3,
+      "dmabuf_commits": 0,
+      "protocol_errors": 0,
+      "shm_commits": 3
+    },
+    "size": [
+      800,
+      600
+    ]
+  },
+  "qt": {
+    "accepted": false,
+    "result": "No matching mapped window with a committed frame before the observation deadline."
+  },
+  "peony": {
+    "accepted": false,
+    "result": "No matching mapped window with a committed frame before the observation deadline."
+  },
+  "browser": {
+    "case": "browser",
+    "first_observed_frame": "1",
+    "matched_app_id": "firefox",
+    "removed": true,
+    "role": "toplevel",
+    "session_counter_deltas": {
+      "buffer_releases": 1,
+      "dmabuf_commits": 0,
+      "protocol_errors": 0,
+      "shm_commits": 1
+    },
+    "size": [
+      800,
+      600
+    ]
+  },
+  "x11": {
+    "case": "x11",
+    "first_observed_frame": "3",
+    "matched_app_id": "kylin-calculator",
+    "removed": true,
+    "role": "xwayland",
+    "session_counter_deltas": {
+      "buffer_releases": 0,
+      "dmabuf_commits": 3,
+      "protocol_errors": 0,
+      "shm_commits": 0
+    },
+    "size": [
+      432,
+      628
+    ]
+  },
+  "scope": "Separate private D-Bus and generated profile for each installed application. Initial protocol errors belong to the provider until matched to individual client traces."
+}

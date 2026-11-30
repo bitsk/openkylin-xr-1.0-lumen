@@ -1,0 +1,31 @@
+{
+  "component_sha": "68d1d85d29069e0c520b73789922e8fd9fa2af21",
+  "start_mono_ns": 2598146209435,
+  "end_mono_ns": 2658151336552,
+  "frames": 2673,
+  "stages": {
+    "distortion_timewarp": {
+      "dispatches": 2673,
+      "duration_ms": {
+        "p50": 6.958228,
+        "p95": 6.990937,
+        "p99": 7.000312
+      }
+    }
+  },
+  "workgroup_grid_counts": {
+    "(240, 229, 2)": 2673
+  },
+  "whole_frame_gpu_ms": {
+    "p50": 6.960312,
+    "p95": 6.992968,
+    "p99": 7.002343
+  },
+  "dispatch_interval_fraction": {
+    "p50": 0.9997,
+    "p95": 0.999709,
+    "p99": 0.999716
+  },
+  "dispatches_sha256": "dfd3788527b47ae1befa2bdf82ffc5123ae1a371d1d3f242019ea41b05e5e31b",
+  "coverage": "Measurements bracket actual compute dispatches. The distortion shader fuses lens correction and rotational timewarp. The measured command path contains no separate transfer copy or clear unless a clear dispatch appears."
+}

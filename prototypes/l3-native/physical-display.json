@@ -1,0 +1,52 @@
+{
+  "board": "VR700",
+  "baseline": "stock R3.2 SteamVR",
+  "raw_sha256": {
+    "startup": "6857deefc5dfaf4ebaff589498876846a6f0d5bb22072790aa3262dd8f1f96fd",
+    "unowned": "61442859895bbdac870508f06d10d090ce856046e6f9815a12252dfdb6f40d89",
+    "full-ftrace": "224cb6bea9e431c3340fb1d99abd32bfa6b1f92f61092a82f9d00261011c49c3"
+  },
+  "initial_4s_crtc": {
+    "mode": {
+      "kind": "mode",
+      "connector_id": 36,
+      "crtc_id": 91,
+      "width": 1920,
+      "height": 3664,
+      "clock_khz": 948437,
+      "htotal": 2144,
+      "vtotal": 4916,
+      "timestamp_monotonic": 1
+    },
+    "events": 361,
+    "sequence_span": 360,
+    "gap_count": 0,
+    "period_ms": {
+      "p50": 11.112413,
+      "p95": 11.114033,
+      "p99": 11.114372
+    }
+  },
+  "surface_query": [
+    "instance display=1 display_surface_counter=1",
+    "device=Turnip Adreno (TM) 650 vendor=0x5143 device_id=0x6050002 driver_version=109051907",
+    "VK_EXT_display_control=1",
+    "VK_GOOGLE_display_timing=0",
+    "VK_KHR_present_id=1",
+    "VK_KHR_present_wait=1",
+    "VK_EXT_swapchain_maintenance1=1",
+    "presentId=1 presentWait=1 swapchainMaintenance1=1",
+    "mode[0]=1920x3664@72000_mHz",
+    "mode[1]=1920x3664@89985_mHz",
+    "surface_mode=0 plane=0 supportedSurfaceCounters=0x1 vblank_counter=1"
+  ],
+  "full_profile_5s_trace_event_counts": {
+    "drm_vblank_event_delivered": 898,
+    "drm_vblank_event": 450
+  },
+  "per_frame_flip_id_from_kernel_trace": null,
+  "notes": [
+    "DRM CRTC sequence and monotonic event timestamps measure vertical blank. A DRM file and sequence in the trace do not identify the application or a particular submitted frame.",
+    "The queried surface was made from display mode 0. The independent baseline CRTC sample measures the physically active mode."
+  ]
+}

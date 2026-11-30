@@ -593,12 +593,13 @@
         },
         "L3.2": {
           "status": "in_progress",
-          "verified": "Locked driver changes passed 35 assertions on the host and in AArch64 QEMU; ARM64 production driver objects compiled with warnings denied. Freshness and prediction share the existing display-frame interval bound.",
-          "pending": "Recorded 90-second device motion remains below 2 degrees/second. Fast turns, abrupt stops, physical eye-centre calibration and wearer acceptance remain open. Native controller xdev integration is absent.",
+          "verified": "Actual display mode sets the native HMD prediction horizon to two intervals. VR700 mode 89.985 Hz gives 22,225,926 ns. Production HMD checks passed 46 assertions and native controller source checks passed 17 assertions on host and AArch64 QEMU. R3.2 supplies calibrated grip/aim anchors and separate model orientation. The native pair consumes the existing controller relay and rejects stale samples.",
+          "pending": "Fast turns and abrupt stops with a wearer, physical eye-centre translation, and live controller action/pose acceptance for the new native pair.",
           "source": "prototypes/l3-native/pose-source.json",
           "tests": "prototypes/l3-native/pose-tests.log",
           "sample": "prototypes/l3-native/pose-sample.json",
-          "motion_sample": "prototypes/l3-native/motion-pose.json"
+          "motion_sample": "prototypes/l3-native/motion-pose.json",
+          "capture": "prototypes/l3-native/capture-head-motion.py"
         },
         "L3.3": {
           "status": "complete",
@@ -612,14 +613,19 @@
         },
         "L3.4": {
           "status": "in_progress",
-          "verified": "Measured native projection workloads include 15-second stationary, 60-second SHM WindowIntent movement and 62-second Files DMA-BUF windows. Default per-eye extent is 2564x2688. Separately matched 1552x1628 movement measured 406.163 GPU ms/s and 3.733 W net discharge versus the historical SteamVR projection 494.881 GPU ms/s and 4.837 W. All defaults and repetitions are retained.",
-          "pending": "Same-thermal-state A/B/A and equal application/presentation cadence are not established. A confirmed upstream scheduling mismatch reserves 3 ms although measured compositor GPU duration is about 6.9 ms; observed scheduled targets span 2 or 3 display periods while the app is told a single nominal period. A measured-completion scheduling fix remains pending. Physical present feedback is unavailable. Wall-time GPU/power reductions do not close the equal-throughput gate.",
+          "verified": "VR700 direct-display target runs one fused compute distortion/timewarp dispatch. Default eye resolution measured 6.958 ms median; matched SteamVR extent measured 7.547 ms. No separate clear, copy or intermediate dispatch in these windows. A two-slot renderer and feedback pacer use completed GPU work, direct-display vblank, FIFO present IDs and per-image fences. VR700 independent CRTC median is 11.112 ms. The first two-slot default motion workload reached 78.30 compositor submissions/s and 64.38 application frames/s. Default active Files reached 49.69 compositor submissions/s and 41.21 application frames/s.",
+          "pending": "Sustained 90 Hz across matched-resolution motion and DMA-BUF workloads, equal application and presentation throughput in the complete A/B/A, and same-thermal-state performance acceptance remain open.",
           "resources": "prototypes/l3-native/native-performance.json",
           "service_metrics": "prototypes/l3-native/native-compositor-metrics.json",
           "frame_fence_followup": "prototypes/l3-native/frame-fence-performance.json",
           "render_sync_result": "Replacing the frame-loop WaitIdle did not reduce measured compositor GPU usage: stationary/motion/DMA remained approximately 296/301/300 ms/s. This follow-up uses the first fence revision; the final WSI lifetime patch is qualified separately.",
           "per_frame": "prototypes/l3-native/per-frame/index.json",
           "cadence_diagnosis": "prototypes/l3-native/cadence-diagnosis.json",
+          "wearer_accepted": false,
+          "dispatch_profile": "prototypes/l3-native/profile-comparison.json",
+          "display_capabilities": "prototypes/l3-native/physical-display.json",
+          "feedback_motion": "prototypes/l3-native/per-frame/final-default-motion-timing.json",
+          "feedback_files": "prototypes/l3-native/per-frame/final-default-ubwc-timing.json",
           "final_source_resources": "prototypes/l3-native/final-motion.json",
           "final_source_metrics": "prototypes/l3-native/present-fence-motion-window.json",
           "final_source_measurement": {
@@ -648,26 +654,29 @@
             "earlier_rejected_layout_requests": 1,
             "actual_present": null
           },
-          "wearer_accepted": false
+          "final_source_sample_revision": "374e01997678385e62f97f15045381e80034128c"
         },
         "L3.5": {
           "status": "in_progress",
           "evidence": "prototypes/l3-native/appliance-draft.json",
-          "verified": "Reproducible isolated appliance profile package. Frozen ARM64 image apt plan removes two greeter packages and protects 117 packages. PAM/logind service template passes systemd validation. Host and full-system AArch64 guest use actual login1 inhibit FDs and enforce caller-owned ScreenSaver cookies, including disconnect cleanup.",
-          "pending": "Physical PAM/native/tracking integration, a physical trusted Polkit approval interface, spatial lock and full desktop application regression."
+          "verified": "Isolated appliance and ScreenSaver checks retained. A real unprivileged seat0 in AArch64 full-system QEMU received bound Polkit challenges from polkitd and rejected agent-channel self-approval, unrelated cancellation and stale requests. On R3.2 the default GTK editor and Firefox mapped and closed using SHM. An X11 Qt calculator mapped and closed via the patched Xwayland with three DMA-BUF commits and zero SHM.",
+          "pending": "Active-session trusted card input, successful PAM authorization, full native Qt/Peony and browser GPU acceptance, and spatial lock remain open.",
+          "polkit": "prototypes/l3-native/polkit-challenge.public.json",
+          "app_smoke": "prototypes/l3-native/desktop-apps-first.json"
         }
       },
       "source_checkpoints": {
         "xr-monado": {
           "locked_base": "eff3a08df21a9fc15ab86370f979851f886ce3ed",
-          "lumen/l3-pose-predict": "0c3d728bc0f485155b745f22675aa226ab1e7a14",
-          "lumen/l3-native-xrt": "374e01997678385e62f97f15045381e80034128c",
-          "pose_cherry_pick": "638be5c941c85a900ce72f7038162d8ebcf0dac7",
-          "lumen/l3-render-fence": "efd77efb9288dde2fc2069d04321b2dc70186289"
+          "lumen/l3-pose-predict": "d24fda87926158b2e739fc96f570be4f88903cd9",
+          "lumen/l3-native-xrt": "228f4e44772a11204aacf9103d6b16b7a292a2c1",
+          "pose_cherry_pick": "1bdedc8bc2a55322b71a25454c234fa70728c32e",
+          "lumen/l3-render-fence": "efd77efb9288dde2fc2069d04321b2dc70186289",
+          "controller_cherry_pick": "f3334cebf165cf0082c5c837ee00d75eaeb8fa19"
         },
         "xr-session-manager": {
           "locked_base": "73f778a99ee7030f2ecb230bf6690832d42282f2",
-          "lumen/l3-session-handoff": "19c6377325178a53250208167acb4ca6d4214f06"
+          "lumen/l3-session-handoff": "b1552917e36edf90322786366d09ca1dc4cf1f41"
         },
         "xr-shell": {
           "lumen/l3-shell-validation": "2332bf49bdb9b78ff2efe7d5822ce0aa42ba625c",
@@ -680,7 +689,7 @@
         },
         "openkylin-xr-integration": {
           "locked_base": "02f4dc88cf9d85d99d7b48e43c246a623667ba64",
-          "lumen/l3-base-tailor": "bc1f869a5d2474edc56da29bd69a40970368efea"
+          "lumen/l3-base-tailor": "75223fd5c68a47e7b78d4126e1ae7d11eb3066e0"
         }
       },
       "device_ab_verified": false,

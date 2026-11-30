@@ -1,0 +1,42 @@
+{
+  "board": "VR700",
+  "profile_release": "R3.2",
+  "anchor_source": {
+    "repo": "xr-image-tools",
+    "commit": "9dbe0789d8aaa9a0fa9d98ba6096c60d795fc8c1",
+    "path": "systems/openkylin/vr700-alpha/controller-anchors.json",
+    "sha256": "8a971de74de195cf283989f54f20ddf4fb2ca83b43c6dce577a35cd4962e74bd"
+  },
+  "native_pose_commit": "d24fda87926158b2e739fc96f570be4f88903cd9",
+  "native_driver_cherry_pick": "f3334cebf165cf0082c5c837ee00d75eaeb8fa19",
+  "native_session_manager": "b1552917e36edf90322786366d09ca1dc4cf1f41",
+  "controller_input": {
+    "physical_transport": "SDK radio relay over board UART, 921600 baud, hardware flow control",
+    "anchor_profile": "openvr-head-raw-v1",
+    "aim_relative_to_grip_m": [
+      0,
+      -0.033,
+      0.022
+    ],
+    "model_only_pitch_degrees": -35,
+    "upstream_release_acceptance": "Both models, pointing and trigger clicks accepted on the installed SteamVR release. Native source uses the same sensor stream and profile; physical acceptance is tracked separately."
+  },
+  "hmd_display": {
+    "nominal_source": "qiyu_hmd_profile",
+    "active_mode_millihz": 89985,
+    "actual_period_ns": 11112963,
+    "maximum_forward_prediction_ns": 22225926
+  },
+  "automated_tests": {
+    "host_and_aarch64_qemu": {
+      "hmd_assertions": 46,
+      "controller_assertions": 17
+    }
+  },
+  "motion_capture": {
+    "operator_needed": "real fast yaw and stop",
+    "script": "capture-head-motion.py",
+    "seconds": 30,
+    "wearer_accepted": false
+  }
+}

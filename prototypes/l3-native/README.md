@@ -108,4 +108,32 @@ MESA_LOADER_DRIVER_OVERRIDE=zink GALLIUM_DRIVER=zink \
 
 实机原始包在私有构建盘的 `$LUMEN_BUILD_ROOT/l3-native/raw/`。各样本记录原始包名与哈希。包内包含真实部署环境和完整运行日志，公开摘要采用字段白名单。
 
-最终退出与系统恢复见 `final-handoff.json`。自动验收后已退出全部试验 XR 图形/追踪进程、恢复原 UKUI/传感器服务，并停止本轮私有 HTTP 服务。未修改系统默认 runtime、开机会话或启动分区。
+上一版设备的退出与 UKUI 恢复记录见 `final-handoff.json`。R3.2 的开机基线为 VR700 XR 服务。
+
+## VR700 R3.2 合成与显示测量
+
+单次融合畸变和 timewarp 的 Vulkan 时间戳、派发数及两种眼缓冲对照见 [逐帧派发摘要](profile-comparison.json)。[显示能力](physical-display.json) 记录 Turnip 的 FIFO、present ID/wait 与独立 DRM CRTC 时间戳。比较应用产帧、合成器锁存和面板刷新时分别使用 Monado session、used 和 CRTC 序列。present ID 完成时刻取两次轮询之间的区间。
+
+按相同每眼 1552×1628、320×240 静止客户窗口执行的三段资源测量见 [SteamVR / 原生 / SteamVR](same-size-aba.json)。`per-frame/*-timing.json` 给出原生应用去重帧数、锁存间隔及 WSI 观测。每段 `*-resources.json` 保留各 DRM 客户的计数端点、GPU 温度曲线、净放电和外部输入；同段 `*-display.ndjson.gz` 保留 CRTC 时刻与可用的 OpenVR 帧记录。Files 活动段的 GPU 总数覆盖 shell 与运行时，窗口生产者自身 GPU 时间未纳入。两套运行时提供的帧时钟不同。三段吞吐与热态差异见对应测量记录。
+
+原始文件保存在私有 `$LUMEN_BUILD_ROOT/l3-cadence-board/raw`。在本目录用以下命令从同一采样窗重新导出数值，目标目录需已存在。
+
+```sh
+python3 resource-window.py "$LUMEN_BUILD_ROOT/l3-cadence-board/raw/baseline-before.tgz" motion ./per-frame --steam
+python3 resource-window.py "$LUMEN_BUILD_ROOT/l3-cadence-board/raw/final-matched.tgz" motion ./per-frame
+python3 resource-window.py "$LUMEN_BUILD_ROOT/l3-cadence-board/raw/baseline-after.tgz" motion ./per-frame --steam
+```
+
+R3.2 的输入来源、驱动版本和预测时间上界见 [VR700 输入记录](vr700-input.json)。默认应用映射见 [实机冒烟](desktop-apps-first.json)，Polkit 的 seat0 挑战与拒绝证据见 [ARM64 来宾记录](polkit-challenge.public.json)。
+
+## 30 秒头姿采集
+
+在锁定的 xr-monado 构建目录执行 `cmake --build "$MONADO_BUILD" --target qiyu-pose-observe`。将 `src/xrt/targets/common/qiyu-pose-observe` 和本目录的 `capture-head-motion.py` 放入头显的隔离测试目录。在原生会话所属用户的环境中运行，沿用该会话的 `XR_DEVICE`、`A081_BRINGUP`、`A081_QVR_POSE_PROFILE` 和 `A081_QVR_TRACKING_SOCKET`。从当前已选显示模式读取周期；VR700 的 89.985 Hz 模式对应 11,112,963 ns。
+
+有操作者准备好快速左右转头并急停时执行一次。输出目录必须为新目录。
+
+```sh
+python3 capture-head-motion.py ./qiyu-pose-observe 11112963 ./turn-stop-sample
+```
+
+`queries.csv` 保存同一传感器时刻的原始与预测朝向，`observer.log` 记录配对时样本改变与追踪失效次数。`residuals.csv` 将每次预测与目标时刻两侧的真实 OEM 测量按最短弧插值对齐，逐行给出角速度、样龄、预测误差和保持上一测量值的误差。`summary.json` 汇总分位数。原始姿态留在私有构建盘，佩戴确认单独记录。

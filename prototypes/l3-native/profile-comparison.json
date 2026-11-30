@@ -1,0 +1,89 @@
+{
+  "runtime": "68d1d85d29069e0c520b73789922e8fd9fa2af21",
+  "target_pixels": [
+    1920,
+    3664
+  ],
+  "workload": "The same static 320x240 SHM client receives zero new pixel commits. WindowIntent move sets x = 0.25*sin(sequence*0.45), y = 1.4, z = -1.7, with 0.6 s sleep following each command. GPU dispatches are selected by the resource sampler CLOCK_MONOTONIC interval.",
+  "limits": "No frequency or temperature was recorded in either profile window. Workload and display resolution are controlled; these measurements cannot isolate a source-resolution effect from DVFS and thermal state. Prior GPU clock data from other runs was excluded.",
+  "versions": {
+    "profile-full-final": {
+      "per_eye": [
+        2564,
+        2688
+      ],
+      "operation_count": 93,
+      "window_input_probe_exit": 0,
+      "crtc_probe_exit": 0,
+      "stats_delta": {
+        "shm_commits": 0,
+        "dmabuf_commits": 0,
+        "buffer_releases": 0,
+        "protocol_errors": 0
+      },
+      "connections_delta": 94,
+      "client_commit_serial": [
+        "1",
+        "1"
+      ],
+      "measured_start_ns": 2598146209435,
+      "measured_end_ns": 2658151336552,
+      "stages": {
+        "distortion_timewarp": {
+          "dispatches": 2673,
+          "duration_ms": {
+            "p50": 6.958228,
+            "p95": 6.990937,
+            "p99": 7.000312
+          }
+        }
+      },
+      "frame_count": 2673,
+      "gpu_frequency_hz": null,
+      "gpu_temperature_c": null,
+      "gpu_ms_per_second": 537.3915785574522,
+      "input_w": 4.011559710157529,
+      "battery_net_discharge_w": 2.054261555031886,
+      "archive_sha256": "f616659fee734b03d0f69f8673942551340c3b72044cb28fc9d57544ed678950"
+    },
+    "profile-match-final": {
+      "per_eye": [
+        1552,
+        1628
+      ],
+      "operation_count": 94,
+      "window_input_probe_exit": 0,
+      "crtc_probe_exit": 0,
+      "stats_delta": {
+        "shm_commits": 0,
+        "dmabuf_commits": 0,
+        "buffer_releases": 0,
+        "protocol_errors": 0
+      },
+      "connections_delta": 95,
+      "client_commit_serial": [
+        "1",
+        "1"
+      ],
+      "measured_start_ns": 2503871565479,
+      "measured_end_ns": 2563877159369,
+      "stages": {
+        "distortion_timewarp": {
+          "dispatches": 2621,
+          "duration_ms": {
+            "p50": 7.547135,
+            "p95": 8.970728,
+            "p99": 9.902916
+          }
+        }
+      },
+      "frame_count": 2621,
+      "gpu_frequency_hz": null,
+      "gpu_temperature_c": null,
+      "gpu_ms_per_second": 444.87760817833265,
+      "input_w": 4.039869225830147,
+      "battery_net_discharge_w": 1.738903941196092,
+      "archive_sha256": "c005eb7d1c42c44250f830d97e4e7253c9a0ed9a3a08e25bd4659788957507a0"
+    }
+  }
+}

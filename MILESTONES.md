@@ -115,10 +115,10 @@ VR700 采用同一份 `xr-shell@dd0180f` ARM64 二进制切换投影与单 Quad�
 | 任务 | 已取得证据 | 剩余门禁 |
 | --- | --- | --- |
 | L3.1 | Linux 原生 OpenXR 与 service-lib 已分包，使用系统 Turnip 的真实 VK_KHR_display。最小客户端进入 FOCUSED 并提交 32 帧双眼投影。最终版本实机五轮完整原生生命周期 validation 均为 0/0；UBWC Files 正常恢复。父会话退出后所属 DMA-BUF/SHM、FastRPC/CDSP 引用归零。 | 原生隔离运行门禁通过；光学目视与等吞吐性能分别归 L3.2/L3.4。 |
-| L3.2 | 在 get_pose(at) 对有效新鲜样本进行一次有界一阶预测。主机与 ARM64 QEMU 35 断言通过，真实样龄 P99 约 3.735 ms。厂商外参在原始 DSP wire 之后应用。 | 已采两段运动均低于 2°/s，快速转头与急停仍待实测；逐台眼位标定和原生 controller xdev 接入待完成。 |
+| L3.2 | 按实际显示模式将单次预测限制在两个周期，VR700 为 22.226 ms。主机与 ARM64 QEMU 分别通过头显 46 项和原生手柄 17 项断言。原生双手柄读取 R3.2 的 SDK 数据与 grip/aim 标定，模型角度独立。 | 原生双手柄实机动作、逐台眼位外参与快速转头急停待验。30 秒采集入口已就绪。 |
 | L3.3 | 父仲裁器复用现有 tracker、sensor pause/restore 与 SteamVR registry。每轮独立目录保留日志。最终源码已连续实机往返五轮，每轮真实 OpenVR Scene 提交左右眼各 48 帧、读取 48 个有效头姿并正常退出；Files 每次以 DMA-BUF 恢复，SHM 为 0，tracker PID 始终不变。 | 完整停止后五个所属进程和六个 IPC socket 均消失，Steam 无残留。每轮有进程退出证据；直接活体 FD 数仅测最后窗口关闭与父会话停止，未补写早期逐轮读数。 |
-| L3.4 | 最终源码每眼 2564×2688 的 60 秒 SHM 移窗为 569.86 GPU ms/s、净放电 4.356 W，95 次移动期间客户像素提交增量为 0。早期独立匹配到 1552×1628 的采样为 406.16 GPU ms/s、3.733 W；历史 SteamVR A1 为 494.88 GPU ms/s、4.837 W。 | 已确认上游非反馈 pacer 固定预留 3 ms，实际合成 GPU 约 6.9 ms，目标跨 2～3 个刷新周期，应用却仍收到单周期预测。需实现基于实测完成的调度、核对相同吞吐和热态；实际 present 仍无反馈，此门禁未通过。 |
-| L3.5 | 可复现的隔离 appliance profile 包、ARM64 冻结镜像裁剪计划、PAM 模板检查与真实 logind 抑制锁生命周期均已离线验证。 | 实机 PAM、特权追踪与图形关联、物理 Polkit 网关以及应用套件验收待完成。 |
+| L3.4 | 实机单次融合畸变及 timewarp 的 GPU 中位数为 6.958 ms（默认分辨率）与 7.547 ms（匹配分辨率）。反馈 pacer 与双槽在默认分辨率 60 秒移窗达 78.30 次合成提交/s、64.38 个应用帧/s；活跃 Files 为 49.69、41.21。面板 CRTC 中位周期 11.112 ms。 | 应用、合成及实际展示吞吐与等热态功耗尚未同时验收。L4 保持计划状态。 |
+| L3.5 | ARM64 全系统 QEMU 的真实 seat0、PAM 与 polkitd 通过请求绑定及取消负例。VR700 上 Pluma 与 Firefox 通过 SHM 映射和关闭，X11 计算器经 Xwayland 提交 3 次 DMA-BUF、0 次 SHM。 | 空间可信输入与成功授权、原生 Qt/Peony 和浏览器 GPU 路径仍待验。 |
 
 [原生复现入口](prototypes/l3-native/README.md) · [最终源与产物](prototypes/l3-native/artifacts.json) · [五轮交接及退出盘点](prototypes/l3-native/five-handoffs.json) · [逐帧记录](prototypes/l3-native/per-frame/index.json) · [最终 60 秒](prototypes/l3-native/final-motion.json) · [调度根因](prototypes/l3-native/cadence-diagnosis.json) · [完整性能样本](prototypes/l3-native/native-performance.json) · [姿态来源](prototypes/l3-native/pose-source.json) · [原生实际样本](prototypes/l3-native/pose-sample.json) · [Xwayland 完整闭环](prototypes/l3-native/xwayland-glx.json) · [直启草案](prototypes/l3-native/appliance-draft.json)
 

@@ -1,0 +1,20 @@
+{
+  "branch": "lumen/l3-base-tailor",
+  "source_commit": "e82e6bb8e786fe43c54afbe38ea2f46e55c4a07a",
+  "host": {
+    "local_active_seat_required": true,
+    "remote_session_registered": false
+  },
+  "qemu_arm64": {
+    "backend": "stock system polkitd and logind, unprivileged user on seat0 through PAM",
+    "records": [
+      "POLKIT_REGISTERED local_active_seat=true",
+      "POLKIT_FOREIGN_CANCEL access_denied=true",
+      "POLKIT_CHALLENGE mode=operator subject_action_bound=true fresh_nonce=true self_approval=rejected authorization=false",
+      "POLKIT_CHALLENGE mode=authority subject_action_bound=true fresh_nonce=true self_approval=rejected authorization=false",
+      "POLKIT_CHALLENGE mode=subject-exit subject_action_bound=true fresh_nonce=true self_approval=rejected authorization=false"
+    ],
+    "exit_code": 0
+  },
+  "scope": "Cancellable authentication challenge lifecycle. Physical compositor card, credential input and successful authorization await implementation and hardware acceptance."
+}
