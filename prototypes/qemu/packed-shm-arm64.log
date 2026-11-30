@@ -1,0 +1,35 @@
+LUMEN_RUN=A1 ARM=projection
+XR_UI_UPLOAD staged=true full=true regions=0 bytes=0 atlas=512x32 elapsed_us=2829
+XR_UI_UPLOAD staged=true full=true regions=0 bytes=0 atlas=512x32 elapsed_us=73
+LUMEN_SNAPSHOT_FDS stage=before role=shell count=0
+LUMEN_SNAPSHOT_FDS stage=before role=provider count=0
+XR_UI_UPLOAD staged=true full=true regions=14 bytes=446488 atlas=512x1024 elapsed_us=8089
+XR_UI_UPLOAD staged=true full=true regions=1 bytes=307200 atlas=512x512 elapsed_us=4183
+XR_UI_UPLOAD staged=true full=false regions=2 bytes=64 atlas=512x512 elapsed_us=2433
+LUMEN_SAMPLE=stationary
+"buffer_releases": 2,
+"protocol_errors": 0,
+"shm_commits": 2
+LUMEN_MOVE_REQUEST
+LUMEN_SAMPLE=moved
+"buffer_releases": 2,
+"protocol_errors": 0,
+"shm_commits": 2
+LUMEN_CLIENT_EXIT=0
+LUMEN_SNAPSHOT_FDS stage=closed role=shell count=0
+LUMEN_SNAPSHOT_FDS stage=closed role=provider count=0
+LUMEN_CLIENT_RELEASE=1
+LUMEN_CLIENT_DAMAGE=2 bytes=64
+LUMEN_CLIENT_RELEASE=2
+LUMEN_CLIENT_DAMAGE=0 bytes=0
+LUMEN_CLIENT_RELEASE=3
+"buffer_releases": 2,
+"protocol_errors": 0,
+"shm_commits": 2,
+"single_window_projection_frames": 44,
+"validation_errors": 0,
+"validation_warnings": 0,
+LUMEN_ARM_EXIT=projection:0
+LUMEN_PROVIDER_EXIT=0
+XR_SHELL_CLEANUP=1 FRAMES=603 EYES=[603, 603] VALIDATION_ERRORS=0
+LUMEN_GRAPHICS_EXIT=0

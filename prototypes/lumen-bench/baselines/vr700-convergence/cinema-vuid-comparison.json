@@ -1,0 +1,120 @@
+{
+  "runtime": "SteamVR/OpenXR 2.18.4",
+  "device": "VR700",
+  "method": "One canonical application log per run. Counts use the validation layer specification citation once per occurrence. Descriptor mismatches are counted from queue submit messages.",
+  "records": {
+    "cinema-sdr": {
+      "spec_reference_count_by_vuid": {
+        "VUID-VkShaderModuleCreateInfo-pCode-08740": 10,
+        "VUID-VkShaderModuleCreateInfo-pCode-08742": 10,
+        "VUID-VkImageCreateInfo-usage-parameter": 1,
+        "VUID-vkCmdPipelineBarrier-dstStageMask-parameter": 2,
+        "VUID-VkImageMemoryBarrier-newLayout-parameter": 2,
+        "VUID-vkCmdPipelineBarrier-dstStageMask-04093": 2,
+        "VUID-vkCmdPipelineBarrier-srcStageMask-parameter": 1,
+        "VUID-VkImageMemoryBarrier-oldLayout-parameter": 1,
+        "VUID-vkCmdPipelineBarrier-srcStageMask-04093": 1,
+        "VUID-vkCmdDraw-None-09600": 5,
+        "VUID-vkDestroyDevice-device-05137": 4
+      },
+      "draw_descriptor_layout_mismatches": [
+        {
+          "array_layer": 1,
+          "expected": "VK_IMAGE_LAYOUT_FRAGMENT_DENSITY_MAP_OPTIMAL_EXT",
+          "current": "VK_IMAGE_LAYOUT_UNDEFINED",
+          "image_name": null,
+          "count": 1
+        },
+        {
+          "array_layer": 0,
+          "expected": "VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL",
+          "current": "VK_IMAGE_LAYOUT_UNDEFINED",
+          "image_name": null,
+          "count": 2
+        },
+        {
+          "array_layer": 0,
+          "expected": "VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL",
+          "current": "VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL",
+          "image_name": null,
+          "count": 2
+        }
+      ]
+    },
+    "a-first": {
+      "spec_reference_count_by_vuid": {
+        "VUID-VkShaderModuleCreateInfo-pCode-08740": 10,
+        "VUID-VkShaderModuleCreateInfo-pCode-08742": 10,
+        "VUID-vkDestroyDevice-device-05137": 1
+      },
+      "draw_descriptor_layout_mismatches": []
+    },
+    "b-middle": {
+      "spec_reference_count_by_vuid": {
+        "VUID-VkShaderModuleCreateInfo-pCode-08740": 10,
+        "VUID-VkShaderModuleCreateInfo-pCode-08742": 10,
+        "VUID-VkImageCreateInfo-usage-parameter": 1,
+        "VUID-vkCmdPipelineBarrier-dstStageMask-parameter": 2,
+        "VUID-VkImageMemoryBarrier-newLayout-parameter": 2,
+        "VUID-vkCmdPipelineBarrier-dstStageMask-04093": 2,
+        "VUID-vkCmdPipelineBarrier-srcStageMask-parameter": 1,
+        "VUID-VkImageMemoryBarrier-oldLayout-parameter": 1,
+        "VUID-vkCmdPipelineBarrier-srcStageMask-04093": 1,
+        "VUID-vkCmdDraw-None-09600": 10,
+        "VUID-vkDestroyDevice-device-05137": 4
+      },
+      "draw_descriptor_layout_mismatches": [
+        {
+          "array_layer": 1,
+          "expected": "VK_IMAGE_LAYOUT_FRAGMENT_DENSITY_MAP_OPTIMAL_EXT",
+          "current": "VK_IMAGE_LAYOUT_UNDEFINED",
+          "image_name": "FragmentDensityMap",
+          "count": 1
+        },
+        {
+          "array_layer": 0,
+          "expected": "VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL",
+          "current": "VK_IMAGE_LAYOUT_UNDEFINED",
+          "image_name": "BlankEyeBuffer",
+          "count": 2
+        },
+        {
+          "array_layer": 0,
+          "expected": "VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL",
+          "current": "VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL",
+          "image_name": "BlankEyeBuffer",
+          "count": 7
+        }
+      ]
+    },
+    "a-last": {
+      "spec_reference_count_by_vuid": {
+        "VUID-VkShaderModuleCreateInfo-pCode-08740": 10,
+        "VUID-VkShaderModuleCreateInfo-pCode-08742": 10,
+        "VUID-vkDestroyDevice-device-05137": 1
+      },
+      "draw_descriptor_layout_mismatches": []
+    }
+  },
+  "interpretation": "The no-video single Quad reproduces every expected/current layout pair seen in Cinema and names the objects FragmentDensityMap and BlankEyeBuffer. Cinema image handles are unnamed. Projection without video reproduces the SPIR-V and destroy-device VUIDs.",
+  "device_validation_zero": false,
+  "isolated_session": {
+    "xr_call": "xrCreateSession",
+    "application_shaders": 0,
+    "application_images": 0,
+    "swapchains": 0,
+    "validation_errors": 20,
+    "validation_warnings": 0,
+    "counts": {
+      "VUID-VkShaderModuleCreateInfo-pCode-08740": 10,
+      "VUID-VkShaderModuleCreateInfo-pCode-08742": 10
+    },
+    "callers_at_first_error": [
+      "xrCreateSession (libopenxr_loader.so.1)",
+      "vrclient.so",
+      "Vulkan validation layer"
+    ],
+    "session_exit": 2,
+    "destroy_device_vuid_reproduced": false
+  }
+}

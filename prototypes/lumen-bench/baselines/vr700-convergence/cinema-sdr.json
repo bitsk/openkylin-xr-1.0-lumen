@@ -1,0 +1,30 @@
+{
+  "fourcc": "NV12",
+  "modifier": "LINEAR",
+  "decoded": 36,
+  "submitted": 85,
+  "factory": "v4l2h264dec",
+  "primaries": "SMPTE170M",
+  "gst_primaries": 4,
+  "gst_transfer": 16,
+  "gst_matrix": 4,
+  "capture_planes": 2,
+  "shared_fd": 67,
+  "stride": [
+    1280,
+    1280
+  ],
+  "offset": [
+    0,
+    942080
+  ],
+  "cpu_pixel_bytes": 0,
+  "seek_s": 0.5,
+  "paused_at_seek": true,
+  "resumed_after_seek": true,
+  "pid_and_socket_removed": true,
+  "shader_matrix_native_test": "passed",
+  "validation_errors": 39,
+  "validation_warnings": 0,
+  "fd_note": "Application process and control socket gone after exit. No runtime-wide FD-leak measurement or pixels compared to a color chart."
+}

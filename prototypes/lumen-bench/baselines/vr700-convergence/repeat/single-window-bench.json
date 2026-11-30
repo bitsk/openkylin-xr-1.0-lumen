@@ -1,0 +1,970 @@
+{
+  "headset": "VR700",
+  "shell_commit": "dd0180f3fefa76dbcbae964006a69be9594bc431",
+  "wayland_commit": "bd0cfb490f637c9f245e89f25646b125d4d8a0ef",
+  "bench_before_fd_race_fix": [],
+  "bench_fix": "dc565f4dc3a46d041609df6d2e8aae4b65f67509",
+  "renderer": "Turnip Adreno 650",
+  "runtime": "SteamVR/OpenXR 2.18.4",
+  "validation_layer": "1.4.309",
+  "workload": "15 s stationary window and 60 s WindowIntent moves. No physical grab, scripted head rotation, or matched thermal steady-state evidence.",
+  "runs": [
+    {
+      "arm": "repeat-a1",
+      "actual_projection_frames": 7125,
+      "actual_native_quad_frames": 0,
+      "native_quad_texture_updates": 0,
+      "validation_errors": 21,
+      "validation_warnings": 0,
+      "fd_before": {
+        "xr-shell": {
+          "total": 72,
+          "snapshot": 0
+        },
+        "xr-window-server": {
+          "total": 10,
+          "snapshot": 0
+        }
+      },
+      "fd_after_close": {
+        "xr-shell": {
+          "total": 72,
+          "snapshot": 0
+        },
+        "xr-window-server": {
+          "total": 10,
+          "snapshot": 0
+        }
+      },
+      "close_protocol_errors": 0,
+      "samples": {
+        "stationary": {
+          "probe_exit": 0,
+          "elapsed_s": 15.638269003997266,
+          "move_intents": 0,
+          "client_shm_commits": 1,
+          "frames": {
+            "count": 1356,
+            "first_poll_mono_s": 42447.142702295,
+            "last_poll_mono_s": 42462.113095206,
+            "p50_ms": 7.73645782,
+            "p95_ms": 9.34921837,
+            "p99_ms": 10.3219271,
+            "runtime_missed_vblanks": 0,
+            "source": "OpenVR client frame intervals / compositor dropped frames"
+          },
+          "power": {
+            "mean_battery_net_discharge_w": 4.983640573762109,
+            "mean_input_w": 2.1997598699119414,
+            "samples": 16,
+            "window_s": 15.003612234
+          },
+          "cpu": {
+            "bench_s": 0.03443854,
+            "combined_percent_one_core": 0.3298864861009731,
+            "observer_s": 0.015056353999999997
+          },
+          "gpu_clients_ms_per_s": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            322.3505316968976,
+            0.0,
+            209.17928854236177
+          ],
+          "gpu_temperature": {
+            "gpu-bottom-thermal": {
+              "min_c": 61.1,
+              "median_c": 61.5,
+              "max_c": 62.3,
+              "first_c": 62.3,
+              "last_c": 61.1
+            },
+            "gpu-top-thermal": {
+              "min_c": 61.2,
+              "median_c": 62.2,
+              "max_c": 63.6,
+              "first_c": 63.2,
+              "last_c": 62.8
+            }
+          },
+          "bench_window_mono_s": [
+            42447.122247399,
+            42462.125861092
+          ],
+          "gpu_window_s": 15.006314004,
+          "drm_clients": [
+            {
+              "roles": [
+                "gamescope-wl"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "gamescope-wl"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "gamescope-wl"
+              ],
+              "start_ns": 1904523,
+              "end_ns": 1904523
+            },
+            {
+              "roles": [
+                "gamescope-wl"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "vrcompositor"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "vrcompositor"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "vrcompositor"
+              ],
+              "start_ns": 316649251982,
+              "end_ns": 321486545280
+            },
+            {
+              "roles": [
+                "xr-shell"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "xr-shell"
+              ],
+              "start_ns": 617754926,
+              "end_ns": 3756765013
+            }
+          ],
+          "process_fds": {
+            "gamescope-wl": {
+              "fd_start": 147,
+              "fd_end": 147,
+              "dmabuf_fd_start": 5,
+              "dmabuf_fd_end": 5
+            },
+            "vrcompositor": {
+              "fd_start": 205,
+              "fd_end": 205,
+              "dmabuf_fd_start": 27,
+              "dmabuf_fd_end": 27
+            },
+            "xr-shell": {
+              "fd_start": 72,
+              "fd_end": 72,
+              "dmabuf_fd_start": 0,
+              "dmabuf_fd_end": 0
+            }
+          }
+        },
+        "motion": {
+          "probe_exit": 0,
+          "elapsed_s": 60.423503311001696,
+          "move_intents": 97,
+          "client_shm_commits": 1,
+          "frames": {
+            "count": 5399,
+            "first_poll_mono_s": 42462.982729268,
+            "last_poll_mono_s": 42522.886450235,
+            "p50_ms": 7.4840107,
+            "p95_ms": 8.9847393,
+            "p99_ms": 9.75598907,
+            "runtime_missed_vblanks": 1,
+            "source": "OpenVR client frame intervals / compositor dropped frames"
+          },
+          "power": {
+            "mean_battery_net_discharge_w": 4.837148260743075,
+            "mean_input_w": 2.2055877462440936,
+            "samples": 61,
+            "window_s": 60.002314716
+          },
+          "cpu": {
+            "bench_s": 0.069884845,
+            "combined_percent_one_core": 0.21430310931306576,
+            "observer_s": 0.058701984
+          },
+          "gpu_clients_ms_per_s": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            317.63889918664563,
+            0.0,
+            177.24206360093092
+          ],
+          "gpu_temperature": {
+            "gpu-bottom-thermal": {
+              "min_c": 59.9,
+              "median_c": 60.3,
+              "max_c": 61.5,
+              "first_c": 61.5,
+              "last_c": 60.3
+            },
+            "gpu-top-thermal": {
+              "min_c": 60.1,
+              "median_c": 60.8,
+              "max_c": 62.0,
+              "first_c": 62.0,
+              "last_c": 61.2
+            }
+          },
+          "bench_window_mono_s": [
+            42462.948159945,
+            42522.950476016
+          ],
+          "gpu_window_s": 60.016752321,
+          "drm_clients": [
+            {
+              "roles": [
+                "gamescope-wl"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "gamescope-wl"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "gamescope-wl"
+              ],
+              "start_ns": 1904523,
+              "end_ns": 1904523
+            },
+            {
+              "roles": [
+                "gamescope-wl"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "vrcompositor"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "vrcompositor"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "vrcompositor"
+              ],
+              "start_ns": 321747291366,
+              "end_ns": 340810946506
+            },
+            {
+              "roles": [
+                "xr-shell"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "xr-shell"
+              ],
+              "start_ns": 3928606331,
+              "end_ns": 14566099363
+            }
+          ],
+          "process_fds": {
+            "gamescope-wl": {
+              "fd_start": 147,
+              "fd_end": 147,
+              "dmabuf_fd_start": 5,
+              "dmabuf_fd_end": 5
+            },
+            "vrcompositor": {
+              "fd_start": 205,
+              "fd_end": 205,
+              "dmabuf_fd_start": 27,
+              "dmabuf_fd_end": 27
+            },
+            "xr-shell": {
+              "fd_start": 72,
+              "fd_end": 72,
+              "dmabuf_fd_start": 0,
+              "dmabuf_fd_end": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "arm": "repeat-b",
+      "actual_projection_frames": 0,
+      "actual_native_quad_frames": 7104,
+      "native_quad_texture_updates": 1,
+      "validation_errors": 45,
+      "validation_warnings": 0,
+      "fd_before": {
+        "xr-shell": {
+          "total": 72,
+          "snapshot": 0
+        },
+        "xr-window-server": {
+          "total": 10,
+          "snapshot": 0
+        }
+      },
+      "fd_after_close": {
+        "xr-shell": {
+          "total": 93,
+          "snapshot": 0
+        },
+        "xr-window-server": {
+          "total": 10,
+          "snapshot": 0
+        }
+      },
+      "close_protocol_errors": 0,
+      "samples": {
+        "stationary": {
+          "probe_exit": 0,
+          "elapsed_s": 15.634099785995204,
+          "move_intents": 0,
+          "client_shm_commits": 1,
+          "frames": {
+            "count": 1353,
+            "first_poll_mono_s": 42543.587695279,
+            "last_poll_mono_s": 42558.559004232,
+            "p50_ms": 4.2539072,
+            "p95_ms": 6.25359297,
+            "p99_ms": 7.58348989,
+            "runtime_missed_vblanks": 4,
+            "source": "OpenVR client frame intervals / compositor dropped frames"
+          },
+          "power": {
+            "mean_battery_net_discharge_w": 4.692720482414944,
+            "mean_input_w": 2.202246333681456,
+            "samples": 16,
+            "window_s": 15.003627338
+          },
+          "cpu": {
+            "bench_s": 0.048220728,
+            "combined_percent_one_core": 0.41955270337628403,
+            "observer_s": 0.014727402
+          },
+          "gpu_clients_ms_per_s": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            417.11579625360264,
+            0.0,
+            3.0036813015379678
+          ],
+          "gpu_temperature": {
+            "gpu-bottom-thermal": {
+              "min_c": 59.6,
+              "median_c": 59.9,
+              "max_c": 60.3,
+              "first_c": 60.3,
+              "last_c": 59.6
+            },
+            "gpu-top-thermal": {
+              "min_c": 58.5,
+              "median_c": 59.5,
+              "max_c": 60.5,
+              "first_c": 60.1,
+              "last_c": 59.3
+            }
+          },
+          "bench_window_mono_s": [
+            42543.579683769,
+            42558.583312513
+          ],
+          "gpu_window_s": 15.020227338,
+          "drm_clients": [
+            {
+              "roles": [
+                "gamescope-wl"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "gamescope-wl"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "gamescope-wl"
+              ],
+              "start_ns": 1904523,
+              "end_ns": 1904523
+            },
+            {
+              "roles": [
+                "gamescope-wl"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "vrcompositor"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "vrcompositor"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "vrcompositor"
+              ],
+              "start_ns": 348700116055,
+              "end_ns": 354965290141
+            },
+            {
+              "roles": [
+                "xr-shell"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "xr-shell"
+              ],
+              "start_ns": 31505109,
+              "end_ns": 76621085
+            }
+          ],
+          "process_fds": {
+            "gamescope-wl": {
+              "fd_start": 147,
+              "fd_end": 147,
+              "dmabuf_fd_start": 5,
+              "dmabuf_fd_end": 5
+            },
+            "vrcompositor": {
+              "fd_start": 254,
+              "fd_end": 254,
+              "dmabuf_fd_start": 36,
+              "dmabuf_fd_end": 36
+            },
+            "xr-shell": {
+              "fd_start": 93,
+              "fd_end": 93,
+              "dmabuf_fd_start": 0,
+              "dmabuf_fd_end": 0
+            }
+          }
+        },
+        "motion": {
+          "probe_exit": 0,
+          "elapsed_s": 60.40689133100386,
+          "move_intents": 97,
+          "client_shm_commits": 1,
+          "frames": {
+            "count": 5393,
+            "first_poll_mono_s": 42559.436724075,
+            "last_poll_mono_s": 42619.335038323,
+            "p50_ms": 4.37249994,
+            "p95_ms": 6.1949482,
+            "p99_ms": 7.58187532,
+            "runtime_missed_vblanks": 6,
+            "source": "OpenVR client frame intervals / compositor dropped frames"
+          },
+          "power": {
+            "mean_battery_net_discharge_w": 4.664640088425383,
+            "mean_input_w": 2.206286244518079,
+            "samples": 61,
+            "window_s": 60.003561436
+          },
+          "cpu": {
+            "bench_s": 0.070455407,
+            "combined_percent_one_core": 0.21502299363714272,
+            "observer_s": 0.058566049999999995
+          },
+          "gpu_clients_ms_per_s": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            413.01443108986746,
+            0.0,
+            3.007991092082822
+          ],
+          "gpu_temperature": {
+            "gpu-bottom-thermal": {
+              "min_c": 58.8,
+              "median_c": 59.2,
+              "max_c": 59.9,
+              "first_c": 59.9,
+              "last_c": 59.6
+            },
+            "gpu-top-thermal": {
+              "min_c": 58.1,
+              "median_c": 59.3,
+              "max_c": 60.1,
+              "first_c": 59.3,
+              "last_c": 59.3
+            }
+          },
+          "bench_window_mono_s": [
+            42559.408328242,
+            42619.411891032
+          ],
+          "gpu_window_s": 60.020602945,
+          "drm_clients": [
+            {
+              "roles": [
+                "gamescope-wl"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "gamescope-wl"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "gamescope-wl"
+              ],
+              "start_ns": 1904523,
+              "end_ns": 1904523
+            },
+            {
+              "roles": [
+                "gamescope-wl"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "vrcompositor"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "vrcompositor"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "vrcompositor"
+              ],
+              "start_ns": 355304485346,
+              "end_ns": 380093860525
+            },
+            {
+              "roles": [
+                "xr-shell"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "xr-shell"
+              ],
+              "start_ns": 79086181,
+              "end_ns": 259627620
+            }
+          ],
+          "process_fds": {
+            "gamescope-wl": {
+              "fd_start": 147,
+              "fd_end": 147,
+              "dmabuf_fd_start": 5,
+              "dmabuf_fd_end": 5
+            },
+            "vrcompositor": {
+              "fd_start": 254,
+              "fd_end": 254,
+              "dmabuf_fd_start": 36,
+              "dmabuf_fd_end": 36
+            },
+            "xr-shell": {
+              "fd_start": 93,
+              "fd_end": 93,
+              "dmabuf_fd_start": 0,
+              "dmabuf_fd_end": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "arm": "repeat-a2",
+      "actual_projection_frames": 7122,
+      "actual_native_quad_frames": 0,
+      "native_quad_texture_updates": 0,
+      "validation_errors": 21,
+      "validation_warnings": 0,
+      "fd_before": {
+        "xr-shell": {
+          "total": 72,
+          "snapshot": 0
+        },
+        "xr-window-server": {
+          "total": 10,
+          "snapshot": 0
+        }
+      },
+      "fd_after_close": {
+        "xr-shell": {
+          "total": 72,
+          "snapshot": 0
+        },
+        "xr-window-server": {
+          "total": 10,
+          "snapshot": 0
+        }
+      },
+      "close_protocol_errors": 0,
+      "samples": {
+        "stationary": {
+          "probe_exit": 0,
+          "elapsed_s": 15.63722499400319,
+          "move_intents": 0,
+          "client_shm_commits": 1,
+          "frames": {
+            "count": 1348,
+            "first_poll_mono_s": 42640.184230086,
+            "last_poll_mono_s": 42655.060549351,
+            "p50_ms": 7.7442708,
+            "p95_ms": 9.48005199,
+            "p99_ms": 10.3304682,
+            "runtime_missed_vblanks": 0,
+            "source": "OpenVR client frame intervals / compositor dropped frames"
+          },
+          "power": {
+            "mean_battery_net_discharge_w": 4.989752651487578,
+            "mean_input_w": 2.2010711521647783,
+            "samples": 16,
+            "window_s": 15.002755411
+          },
+          "cpu": {
+            "bench_s": 0.02115542,
+            "combined_percent_one_core": 0.2414827459211455,
+            "observer_s": 0.015073648999999998
+          },
+          "gpu_clients_ms_per_s": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            321.481945374107,
+            0.0,
+            208.76536683317576
+          ],
+          "gpu_temperature": {
+            "gpu-bottom-thermal": {
+              "min_c": 60.7,
+              "median_c": 60.7,
+              "max_c": 61.5,
+              "first_c": 61.1,
+              "last_c": 61.1
+            },
+            "gpu-top-thermal": {
+              "min_c": 61.2,
+              "median_c": 61.6,
+              "max_c": 62.8,
+              "first_c": 62.8,
+              "last_c": 62.0
+            }
+          },
+          "bench_window_mono_s": [
+            42640.140109253,
+            42655.142866018
+          ],
+          "gpu_window_s": 15.006336609,
+          "drm_clients": [
+            {
+              "roles": [
+                "gamescope-wl"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "gamescope-wl"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "gamescope-wl"
+              ],
+              "start_ns": 1904523,
+              "end_ns": 1904523
+            },
+            {
+              "roles": [
+                "gamescope-wl"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "vrcompositor"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "vrcompositor"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "vrcompositor"
+              ],
+              "start_ns": 387841911932,
+              "end_ns": 392666178218
+            },
+            {
+              "roles": [
+                "xr-shell"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "xr-shell"
+              ],
+              "start_ns": 607952121,
+              "end_ns": 3740755488
+            }
+          ],
+          "process_fds": {
+            "gamescope-wl": {
+              "fd_start": 147,
+              "fd_end": 147,
+              "dmabuf_fd_start": 5,
+              "dmabuf_fd_end": 5
+            },
+            "vrcompositor": {
+              "fd_start": 205,
+              "fd_end": 205,
+              "dmabuf_fd_start": 27,
+              "dmabuf_fd_end": 27
+            },
+            "xr-shell": {
+              "fd_start": 72,
+              "fd_end": 72,
+              "dmabuf_fd_start": 0,
+              "dmabuf_fd_end": 0
+            }
+          }
+        },
+        "motion": {
+          "probe_exit": 0,
+          "elapsed_s": 60.433448936004424,
+          "move_intents": 97,
+          "client_shm_commits": 1,
+          "frames": {
+            "count": 5398,
+            "first_poll_mono_s": 42656.029540497,
+            "last_poll_mono_s": 42715.932332557,
+            "p50_ms": 7.474792,
+            "p95_ms": 9.07864571,
+            "p99_ms": 10.0085421,
+            "runtime_missed_vblanks": 1,
+            "source": "OpenVR client frame intervals / compositor dropped frames"
+          },
+          "power": {
+            "mean_battery_net_discharge_w": 4.861739330538676,
+            "mean_input_w": 2.2068159542799113,
+            "samples": 61,
+            "window_s": 60.003781852
+          },
+          "cpu": {
+            "bench_s": 0.066272392,
+            "combined_percent_one_core": 0.2110151223531231,
+            "observer_s": 0.060344664
+          },
+          "gpu_clients_ms_per_s": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            317.69518509495,
+            0.0,
+            177.19331426162847
+          ],
+          "gpu_temperature": {
+            "gpu-bottom-thermal": {
+              "min_c": 59.6,
+              "median_c": 59.9,
+              "max_c": 61.1,
+              "first_c": 61.1,
+              "last_c": 59.9
+            },
+            "gpu-top-thermal": {
+              "min_c": 59.7,
+              "median_c": 60.5,
+              "max_c": 61.6,
+              "first_c": 61.6,
+              "last_c": 60.5
+            }
+          },
+          "bench_window_mono_s": [
+            42656.001290809,
+            42716.005073755
+          ],
+          "gpu_window_s": 60.00720305,
+          "drm_clients": [
+            {
+              "roles": [
+                "gamescope-wl"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "gamescope-wl"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "gamescope-wl"
+              ],
+              "start_ns": 1904523,
+              "end_ns": 1904523
+            },
+            {
+              "roles": [
+                "gamescope-wl"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "vrcompositor"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "vrcompositor"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "vrcompositor"
+              ],
+              "start_ns": 392941361018,
+              "end_ns": 412005360498
+            },
+            {
+              "roles": [
+                "xr-shell"
+              ],
+              "start_ns": 0,
+              "end_ns": 0
+            },
+            {
+              "roles": [
+                "xr-shell"
+              ],
+              "start_ns": 3916962611,
+              "end_ns": 14549837799
+            }
+          ],
+          "process_fds": {
+            "gamescope-wl": {
+              "fd_start": 147,
+              "fd_end": 147,
+              "dmabuf_fd_start": 5,
+              "dmabuf_fd_end": 5
+            },
+            "vrcompositor": {
+              "fd_start": 205,
+              "fd_end": 205,
+              "dmabuf_fd_start": 27,
+              "dmabuf_fd_end": 27
+            },
+            "xr-shell": {
+              "fd_start": 72,
+              "fd_end": 72,
+              "dmabuf_fd_start": 0,
+              "dmabuf_fd_end": 0
+            }
+          }
+        }
+      }
+    }
+  ]
+}

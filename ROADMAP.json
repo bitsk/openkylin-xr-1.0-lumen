@@ -6,7 +6,7 @@
     "zh": "澄光",
     "branch_prefix": "lumen/"
   },
-  "status": "l1_in_progress",
+  "status": "l1_l2_in_progress",
   "baseline_0_x_reference": {
     "description": "MIX (SM8250 / Adreno 650) 0.x Alpha measured production path via SteamVR vrcompositor",
     "opaque_desktop_75s_gpu_active_ms_per_s": {
@@ -203,7 +203,8 @@
           "lumen/l1-scene-core": "2a6ed255f76253642080843229acffc5f9f52fd4",
           "lumen/l1-geometry": "1751049461acc0cc64e3dbb412fc9be9b64942f3",
           "lumen/l1-ab-layer": "d94e2b35546b8ce4bb05fec3b7cb0daae3ff2da0",
-          "lumen/l1-convergence": "dd0180f3fefa76dbcbae964006a69be9594bc431"
+          "lumen/l1-convergence": "f436a8e7d610e4bd07092c420f7c38c31003e321",
+          "single_window_ab_input": "dd0180f3fefa76dbcbae964006a69be9594bc431"
         },
         "xr-spatial-kit": {
           "locked_dependency": "2e0b821434de74b140ccbf009355f8ba77488681"
@@ -227,8 +228,9 @@
       "progress": {
         "L1.1": {
           "status": "in_progress",
-          "verified": "Four clients migrated to desktop protocol 2; dock declares the launcher slot. Session readiness checks both shell_chrome endpoint scenes. Offline tests passed in shell, dock, system UI and files; Wayland compiled for host and ARM64. Desktop and spatial UI now run in hyperspace-wm without a production Vulkan or rasterizer dependency. The shell uses Rust text shaping and SVG/PNG rasterization. Controller and hand artwork is an optional crate. ARM64 release builds with and without avatars passed, with warnings denied. The default shell ELF needs libgcc_s.so.1, libm.so.6 and libc.so.6.",
-          "pending": "Verify joint scene readiness, glyph/icon appearance, popup placement and 60 seconds of dragging on the target."
+          "verified": "Four clients migrated to desktop protocol 2; dock declares the launcher slot. Session readiness checks both shell_chrome endpoint scenes. Offline tests passed in shell, dock, system UI and files; Wayland compiled for host and ARM64. Desktop and spatial UI now run in hyperspace-wm without a production Vulkan or rasterizer dependency. The shell uses Rust text shaping and SVG/PNG rasterization. Controller and hand artwork is an optional crate. ARM64 release builds with and without avatars passed, with warnings denied. The default shell ELF needs libgcc_s.so.1, libm.so.6 and libc.so.6. VR700 joint scene had 16 dock and 31 system UI nodes at readiness, 46 and 81 with launcher and keyboard visible together. Captures exist for both eye swapchains in both states. Sixty seconds of real compositor pose changes left one initial client SHM commit.",
+          "pending": "Wearer inspection of glyph sharpness, icon appearance and the two simultaneous popup panels.",
+          "device_scene": "prototypes/lumen-bench/baselines/vr700-convergence/scene-readiness.json"
         },
         "L1.2": {
           "status": "in_progress",
@@ -238,7 +240,7 @@
         },
         "L1.3": {
           "status": "in_progress",
-          "verified": "Same ARM64 binary offers isolated single-window projection and one reusable quad. Host shell workspace passed 20 tests with warnings denied. VR700 created both eye swapchains in the first attempt.",
+          "verified": "One VR700 ARM64 binary submitted projection, a single reusable Quad, and projection. The repeat submitted 7125, 7104 and 7122 selected-layer frames. The Quad image was updated once.",
           "qemu_aba": {
             "guest": "AArch64 TCG, Weston headless, simulated Monado and Mesa llvmpipe",
             "projection_frames": [
@@ -276,26 +278,35 @@
             "shell_commit": "ae8020959ec18ad76ff06772c3dbaf6be8ae6791",
             "close_observation": "Window teardown rejected in-flight surface input with stale focus. The reports distinguish these protocol errors from Vulkan validation."
           },
-          "pending": "Collect on-device frames proving the requested arm was submitted, validation counts through exit, and resources released.",
+          "pending": "Repeated VR700 validation through shutdown recorded 21/45/21 errors and zero warnings. Twenty shader module errors also occur within xrCreateSession in a session without application shaders, images or swapchains. Quad shutdown FD counts and other VUIDs require separate attribution.",
           "vr700_attempts": {
             "xr_shell_source": "d39522f6b22c21e486e8cd53376cd9d5642463eb",
             "xr_shell_sha256": "0c5eb3fe6e2e60136db1cba39944a321f0a7c7b925ceb5e097bac3d6d1a9a0de",
             "window_server_sha256": "8aff83e089d0c3fa4176d7126e175b98cd2464f4fdb6fe74555b5a1b0e497534",
             "first": "Candidate exited before any frames because socket parent mode was 0755; requires 0700.",
             "second": "Retried with mode 0700. USB connection lost before results. After restart only the current boot journal was available and pstore was empty. Cause undetermined."
-          }
+          },
+          "vr700_repeat": "prototypes/lumen-bench/baselines/vr700-convergence/repeat/single-window-bench.json",
+          "qemu_quad_close": "prototypes/qemu/quad-close-arm64.log"
         },
         "L1.4": {
-          "status": "blocked",
+          "status": "in_progress",
           "target": "VR700",
           "blockers": [
-            "The most recent hardware handoff records a low battery and the VR700 window is not ready for XR load.",
-            "Candidate on-device quad frame and clean validation exit not yet verified.",
-            "VR700 grip/aim anchors absent from the active controller profile directory."
+            "No recorded physical head motion or controller squeeze during automated WindowIntent moves. Active VR700 profile lacks calibrated controller grip/aim anchors.",
+            "Temperatures were measured during the six windows. Identical thermal steady state was not demonstrated. Both A arms are the candidate forced to projection; no Alpha release comparison.",
+            "Device Vulkan validation exceeds the zero-error gate."
           ],
-          "completed_ab_runs": 0
+          "completed_ab_runs": 1,
+          "device_ab_verified": false,
+          "wearer_accepted": false,
+          "first_attempt": "prototypes/lumen-bench/baselines/vr700-convergence/first/single-window-bench.json",
+          "completed_capture": "prototypes/lumen-bench/baselines/vr700-convergence/repeat/single-window-bench.json",
+          "count_definition": "Complete A/B/A acquisitions with a successful bench report for all six windows. The first sequence lost the A1 stationary bench report on transient procfs fdinfo disappearance."
         }
-      }
+      },
+      "device_ab_verified": false,
+      "wearer_accepted": false
     },
     {
       "id": "L2",
@@ -322,12 +333,14 @@
       "source_checkpoints": {
         "xr-wayland": {
           "locked_base": "f1133ffadecbea68186c5856ddec32d35e47e426",
-          "lumen/l2-dmabuf-syncobj": "bd0cfb490f637c9f245e89f25646b125d4d8a0ef"
+          "lumen/l2-dmabuf-syncobj": "3ac7cebd8033851b7ea2135557cf9a7f8240a0ed",
+          "device_code": "9bd3fee9243761a8f66573133974d90d02cb1104"
         },
         "xr-files": {
           "locked_base": "4d1638cc2444d655d4505712eaaf20d0498ab7bb",
-          "lumen/l2-app-dmabuf": "45ea126821822658fa9a60927badb651adc32e4e",
-          "xr-app-sdk": "crates/xr-app-sdk"
+          "lumen/l2-app-dmabuf": "c7dc3ed4b5c70ab363c6c44dda188b26485f6ad4",
+          "xr-app-sdk": "crates/xr-app-sdk",
+          "device_code": "027741881be2e91e1a1e047bbc821f7e0703d6c3"
         },
         "xr-cinema": {
           "locked_base": "1ba0756410c6648802e1c37398008ade94c807ab",
@@ -335,7 +348,8 @@
         },
         "xr-shell": {
           "readonly_protocol_input": "34b9acf89e4962462c0d5adc6fd3ece5a294b0a8",
-          "convergence_protocol_input": "dd0180f3fefa76dbcbae964006a69be9594bc431"
+          "convergence_protocol_input": "f436a8e7d610e4bd07092c420f7c38c31003e321",
+          "ten_minute_input": "8cf254172f3b520b751a121d4912e1ac20d284f3"
         },
         "default_component_lock_sha256": "61379e2da5d396aaeec21f260f20dd2e1de45dcebcd3ac6c05e2b95374fe4279",
         "xr-image-tools": {
@@ -345,39 +359,37 @@
       },
       "progress": {
         "L2.1": {
-          "status": "blocked",
-          "verified": "Turnip modifier capability queries cover QCOM_COMPRESSED and LINEAR RGBA/BGRA/NV12 in both installed ICDs. QEMU AArch64 imported an actual DMA heap AB24/LINEAR FD with padded stride and matched all 128 shader samples with zero validation errors and warnings. No unvalidated Wayland DMA-BUF global advertised.",
-          "pending": "Locked Shell protocol has only shm.v1, one snapshot FD and no compositor-approved format/modifier feedback or multi-plane DMA-BUF consumer. The convergence branch owns the pending consumer import and feedback."
+          "status": "in_progress",
+          "verified": "Native xr-files presented premultiplied AR24 through Mesa Vulkan WSI, Smithay and Vultra. Intel imported LINEAR; VR700 Turnip imported QCOM_COMPRESSED. Target opens, resizes and closes succeeded with no SHM.",
+          "pending": "Real core-window samples used a single memory plane. Separate-FD multi-plane device submissions and the production X11 GPU client path need independent evidence.",
+          "intel": "prototypes/lumen-base-audit/intel-dmabuf.json",
+          "vr700": "prototypes/lumen-bench/baselines/vr700-convergence/chain-session.json"
         },
         "L2.2": {
-          "status": "blocked",
-          "verified": "Archive wayland-protocols 1.49 contains linux-drm-syncobj-v1; Xwayland contains manager, timeline, surface and DRI3Syncobj interfaces. A full-system QEMU run waited in Vulkan on acquire point 7, sampled a real LINEAR DMA-BUF, then imported the GPU completion sync_file into DRM release point 11. The client wait succeeded and all 128 texels matched with validation 0/0.",
-          "pending": "The isolated roundtrip uses distinct DRM file descriptions and no Wayland wl_buffer. Compositor-owned acquire/release IPC, wl_buffer lifecycle and the ten-minute leak gate are pending."
+          "status": "in_progress",
+          "verified": "Host Intel completed 52 acquire/import/release cycles and restored both endpoint FD inventories with validation 0/0. Real VR700 Files received three timeline-backed buffer releases. Shell FD count returned to 73 and provider to 12; both DMA-BUF counts returned to zero.",
+          "pending": "The zero-validation and wearer tearing gates are open. Stock host Xwayland glamor omitted the explicit acquire point and was rejected. Separate the ten-minute sustained redraw result from short-cycle coverage."
         },
         "L2.3": {
           "status": "in_progress",
-          "verified": "Wayland clips and coalesces damage. Native SHM window panels retain the region through the WM. The Vulkan atlas stages the disjoint union, refreshes touched gutters and affected mip texels, and retains content identity on empty damage. In the ARM64 QEMU Wayland session a 320x240 ARGB window initialized 307200 bytes, then staged two interior rectangles totaling 64 bytes. Reattaching with empty damage received wl_buffer.release without publishing a third snapshot. Stationary and moved snapshots both report two content commits. Both processes closed with zero snapshot FDs and Vulkan validation was 0/0.",
-          "pending": "shm.v1 still transports a full sealed snapshot for nonempty edits. Packed region transport, Xwayland and sustained target-head-motion measurements remain open. Two stale-focus input requests were rejected during client teardown after the move.",
-          "arm64_binary_sha256": "aa67dbea479d27acd90056f6ec990e34cf8133551c920d651bcaa696395609bc",
-          "qemu_console": "prototypes/qemu/shm-damage-arm64.log"
+          "verified": "Production packed SHM initialized 307200 bytes, staged 64 bytes for two dirty rectangles, and emitted no third upload for an empty-damage commit in the ARM64 guest. Window moves retained the backing. Both endpoint snapshot FD counts returned to zero; 2 retired inputs were cancelled, protocol errors and Vulkan diagnostics were zero.",
+          "pending": "Physical head-motion workload and X11 software-client damage traces are outstanding.",
+          "qemu_console": "prototypes/qemu/packed-shm-arm64.log",
+          "earlier_full_snapshot_binary_sha256": "aa67dbea479d27acd90056f6ec990e34cf8133551c920d651bcaa696395609bc"
         },
         "L2.4": {
           "status": "in_progress",
-          "verified": "Shared xr-app-sdk owns glyphs, SIMD mipmaps, batch ray picking, radial geometry and strict xr-app-control.v1. Host 24 library tests, all-target compilation and actual control-socket operations pass. Eight SDK CPU tests pass natively on MIX ARM64. Target decoder exported sixteen verified NV12 DMA-BUF frames. Earlier cinema candidates decoded real NV12 and exposed pause and SDR color regressions; pause/seek passed after fixing state completion. Final candidate removes video CPU mapping/readback, imports NV12 for YCbCr sampling and implements SDR primary conversion; exact ARM64 builds pass. Final source and builder checkpoints are pinned above; native-linked ARM64 SDR color mathematics also passed under QEMU, which is simulation evidence.",
-          "pending": "xr-files Vulkan external-memory export and Wayland acquire/release submission await the consumer contract. Final cinema native color/lifecycle regression is blocked by unavailable target SSH before upload; no final-candidate full control pass claimed. Vulkan sampling, validation-layer 0/0, real audio synchronization, FD cleanup, A/B/A and wearer gates remain unverified.",
+          "verified": "VR700 v4l2h264dec produced two NV12 planes sharing one DMA-BUF. Cinema submitted 85 frames, decoded 36 in the tagged SMPTE170M pass, sampled with Vulkan YCbCr and copied zero CPU pixel bytes. GStreamer metadata and native shader colour math were checked. Pause, seek, resume, status and quit completed; the control socket and process disappeared. Files presents via wgpu Wayland Vulkan WSI with explicit DRM timeline points and no desktop CPU pixel readback.",
+          "pending": "Cinema reported 39 validation errors and zero warnings. Reference-colour image comparison, runtime-wide FD census, real audio synchronization, GPU savings against baseline and wearer acceptance remain open.",
           "cinema_binary_sha256": "d3676bd9fcccfe64978aa7042db743407dec24cdc0ae9bc5134a334220f44926",
           "cinema_package_sha256": "18469796b79f44ef2558473135e2042f4872a6d89f2aa4275df6ae322f845f75",
-          "qemu_color_math_tests": 1
+          "qemu_color_math_tests": 1,
+          "vr700_cinema": "prototypes/lumen-bench/baselines/vr700-convergence/cinema-sdr.json"
         }
       },
       "completed_ab_runs": 0,
       "wearer_accepted": false,
-      "pending_consumer_contract": [
-        "Compositor-owned, import-validated DRM fourcc/modifier feedback including memory-plane count and render device identity.",
-        "One owned FD per advertised memory-plane entry, with unambiguous plane index, stride and offset; shared-FD multi-plane images represented explicitly.",
-        "Acquire and release DRM syncobj timeline objects and point values; retain each wl_buffer until actual GPU sampling completion advances its release point.",
-        "Versioned partial SHM payload layout with initialization semantics, damage in buffer-pixel coordinates and consumer copy/mipmap regions; empty damage emits no upload."
-      ],
+      "pending_consumer_contract": [],
       "shared_workspace_observation": {
         "repository": "xr-image-tools",
         "unrelated_local_commit": "6fe598c",
@@ -390,7 +402,7 @@
         "guide": "prototypes/README.md",
         "worktrees": "Four persisted external L2 worktrees retain the recorded commits.",
         "cargo": "One disk target, registry/Git cache and a versioned vendor snapshot. Offline locked metadata resolved for Lumen, shell, Wayland, Files and Cinema from an empty Cargo home using the vendor configuration.",
-        "baseline_rebuild": "Wayland, Files and Cinema cross-built for ARM64 with warnings denied using the recorded pre-convergence protocol and SDK sources. Wayland passed 2 host tests and Files and its SDK passed 28. The merged Wayland and Files branches now use the same xr-protocols and xr-component-ipc source as shell. Both pass their host tests and locked ARM64 release builds. Sparse SHM staging is exercised in the live guest. Packed SHM transport and all three production DMA-BUF contracts remain open.",
+        "baseline_rebuild": "Host offline suites and locked AArch64 release builds passed using the pinned shell, Wayland, Files and Cinema sources. The Wayland build applies the two checked-in Smithay patches to the verified upstream crate.",
         "qemu_system": {
           "backend": "AArch64 TCG, Mesa llvmpipe Vulkan CPU device",
           "console": "prototypes/qemu/l2-arm64.log",
@@ -407,6 +419,27 @@
             "pending": "V4L2 H.264 NV12 DMA-BUF export requires a decoder device."
           },
           "linear_dmabuf_sample": "prototypes/qemu/dmabuf-arm64.log"
+        }
+      },
+      "implemented_consumer_contracts": [
+        "Compositor feedback contains its DRM render node and only fourcc/modifier/memory-plane tuples that passed allocation, export and Vulkan import validation.",
+        "SCM_RIGHTS descriptor table supports shared and distinct memory FDs. Each ordered memory-plane entry carries explicit index, FD index, offset and pitch.",
+        "Each window commit transfers acquire and release syncobj FDs and points. Vulkan waits on acquire and samples the imported foreign image directly. GPU completion is attached to the DRM release point; the provider uses the kernel event before returning the buffer.",
+        "shm.damage.v1 transports sealed packed rows for explicitly negotiated software buffers. The first frame initializes all texels. Subsequent damage updates only dirty staging and mip regions; empty damage sends no pixels."
+      ],
+      "device_ab_verified": false,
+      "upstream_findings": {
+        "smithay": {
+          "version": "0.7.0",
+          "crate_sha256": "740cea6927892bc182d5bf70c8f79806c8bc9f68f2fb96e55a30be171b63af98",
+          "source": "xr-wayland upstream/smithay-dmabuf.patch and upstream/smithay-xwayland-reap.patch",
+          "verified": "Explicit DRM plane indices and timeline FD access; duplicated Xwayland disconnect callbacks reaped the same child twice. The native service survives the negative GLX case with the fixed source."
+        },
+        "xwayland": {
+          "host_version": "2:24.1.10-1",
+          "upstream_source_sha256": "459762be8ea046c94386687d77a87add6073868bee14f02913eafebb945b7aa0",
+          "reproducer": "xr-wayland upstream/xwayland-explicit-sync.md",
+          "scope": "Host Intel GLX glamor submitted a DMA-BUF without acquire or release points. The service rejected it and continued serving native windows. Distribution override qualification must include the target ABI and compositor."
         }
       }
     },

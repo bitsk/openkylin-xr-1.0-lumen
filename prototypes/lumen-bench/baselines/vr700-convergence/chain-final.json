@@ -1,0 +1,112 @@
+{
+  "headset": "VR700",
+  "gpu": "Turnip Adreno 650",
+  "component_binary_sha256": {
+    "xr-shell-dmabuf-final": "f2515437bb3da8339c9722a1b5ef9bd6fe4544d20d28a05e097c915f8b16aeb2",
+    "xr-files-dmabuf-final": "1d707b1763e6cf17895984bfbefe4a30cc8cd26e302867e426caa54829f5442e",
+    "xr-window-server-dmabuf-final": "52c126e46521b172873ec223a8a292418a82997df2b26c074ac600d71e649c0a"
+  },
+  "imports": [
+    {
+      "fd": 74,
+      "fourcc": "0x34325241",
+      "modifier": "0x500000000000001",
+      "memory_planes": 1,
+      "acquire_point": 1,
+      "release_point": 1
+    },
+    {
+      "fd": 77,
+      "fourcc": "0x34325241",
+      "modifier": "0x500000000000001",
+      "memory_planes": 1,
+      "acquire_point": 1,
+      "release_point": 1
+    },
+    {
+      "fd": 69,
+      "fourcc": "0x34325241",
+      "modifier": "0x500000000000001",
+      "memory_planes": 1,
+      "acquire_point": 1,
+      "release_point": 1
+    }
+  ],
+  "wayland": {
+    "set_acquire_point": 3,
+    "set_release_point": 3,
+    "shm_pool_creation": 0,
+    "server_snapshots": 0,
+    "server_releases": 3,
+    "configure_extents": [
+      [
+        800,
+        600
+      ],
+      [
+        1600,
+        900
+      ],
+      [
+        840,
+        560
+      ]
+    ]
+  },
+  "snapshots": {
+    "mapped": {
+      "windows": 1,
+      "dmabuf_commits": 1,
+      "shm_commits": 0,
+      "protocol_errors": 0
+    },
+    "resized": {
+      "windows": 1,
+      "dmabuf_commits": 3,
+      "shm_commits": 0,
+      "protocol_errors": 0
+    },
+    "closed": {
+      "windows": 0,
+      "dmabuf_commits": 3,
+      "shm_commits": 0,
+      "protocol_errors": 0
+    }
+  },
+  "fd_baseline": {
+    "xr-shell-dmabuf-final": {
+      "total": 72,
+      "dmabuf": 0,
+      "snapshot": 0
+    },
+    "xr-window-server-dmabuf-final": {
+      "total": 12,
+      "dmabuf": 0,
+      "snapshot": 0
+    }
+  },
+  "fd_after_close": {
+    "xr-shell-dmabuf-final": {
+      "total": 72,
+      "dmabuf": 0,
+      "snapshot": 0
+    },
+    "xr-window-server-dmabuf-final": {
+      "total": 12,
+      "dmabuf": 0,
+      "snapshot": 0
+    }
+  },
+  "eye_submissions": [
+    2932,
+    2932
+  ],
+  "validation_errors": 21,
+  "validation_warnings": 0,
+  "validation_vuids": {
+    "VUID-VkShaderModuleCreateInfo-pCode-08740": 10,
+    "VUID-VkShaderModuleCreateInfo-pCode-08742": 10,
+    "VUID-vkDestroyDevice-device-05137": 1
+  },
+  "wearer_confirmed": false
+}

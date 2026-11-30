@@ -7,9 +7,10 @@
 在仓根执行。指定目标发行版的 OpenVR SDK 头文件目录以及含目标架构 `libopenvr_api.so` 的目录。构建产物放在源码树外。
 
 ```sh
-export CARGO_TARGET_DIR="$(mktemp -d)"
+export CARGO_TARGET_DIR="${LUMEN_BUILD_ROOT:?}/target"
+export RUSTFLAGS="-D warnings"
 CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=aarch64-linux-gnu-gcc \
-  cargo build --release --offline --locked -p lumen-bench --target aarch64-unknown-linux-gnu
+  cargo --config "$LUMEN_BUILD_ROOT/vendor.toml" build --release --offline --locked -p lumen-bench --target aarch64-unknown-linux-gnu
 aarch64-linux-gnu-g++ -std=c++17 -O2 -Wall -Wextra -Werror \
   -isystem "$OPENVR_INCLUDE" prototypes/lumen-bench/lumen-timing.cpp \
   -L"$OPENVR_LIB" -lopenvr_api -o "$CARGO_TARGET_DIR/lumen-timing"

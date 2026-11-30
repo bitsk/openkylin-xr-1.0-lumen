@@ -1,0 +1,32 @@
+5714f6293f5f7962d56cade14f3a1b8ba44c1ee79c319a4c7ae455fdbc840358  /bin/xr-shell
+58a0ed0685ec65aabc6d67f5f9ca1a135234331069952e83daa677cd54217ddc  /bin/xr-window-server
+7b9469219d44ca64c158c0e28762ec56ddee9df027b041554c75bdcf7653f0d7  /bin/qemu-static-window
+Linux 7.0.0-3-generic aarch64
+XR_VULKAN_DEVICE=llvmpipe (LLVM 22.1.1, 128 bits)
+LUMEN_FD stage=before role=shell total=19 snapshot=0
+LUMEN_FD stage=before role=provider total=11 snapshot=0
+LUMEN_FD stage=open-1 role=shell total=22 snapshot=0
+LUMEN_FD stage=open-1 role=provider total=13 snapshot=0
+LUMEN_CLOSED=1
+LUMEN_FD stage=closed-1 role=shell total=19 snapshot=0
+LUMEN_FD stage=closed-1 role=provider total=11 snapshot=0
+LUMEN_FD stage=open-2 role=shell total=22 snapshot=0
+LUMEN_FD stage=open-2 role=provider total=13 snapshot=0
+LUMEN_CLOSED=2
+LUMEN_FD stage=closed-2 role=shell total=19 snapshot=0
+LUMEN_FD stage=closed-2 role=provider total=11 snapshot=0
+LUMEN_FD stage=open-3 role=shell total=22 snapshot=0
+LUMEN_FD stage=open-3 role=provider total=13 snapshot=0
+LUMEN_CLOSED=3
+LUMEN_FD stage=closed-3 role=shell total=19 snapshot=0
+LUMEN_FD stage=closed-3 role=provider total=11 snapshot=0
+XR_WAYLAND_SUMMARY snapshots=3 releases=3
+XR_WAYLAND_CLEANUP=1
+XR_SHELL_CLEANUP=1 FRAMES=686 EYES=[302, 302] VALIDATION_ERRORS=0
+XR_DESKTOP_CLEANUP=1 {"capture_active":false,"capture_count":0,"component_count":1,"focus_applied":true,"focus_epoch":"6","state_revision":"27","stats":{"buffer_releases":3,"cancellations":0,"connections":11,"disconnects":10,"focus_changes":6,"input_events":0,"protocol_errors":0,"scene_transactions":0,"shm_commits":3,"surface_inputs_cancelled":6},"window_count":0,"workspace":0}
+    "quad_texture_updates": 3
+  "native_quad_frames": 384,
+  "single_window_projection_frames": 0,
+  "validation_errors": 0,
+  "validation_warnings": 0,
+LUMEN_GRAPHICS_EXIT=0

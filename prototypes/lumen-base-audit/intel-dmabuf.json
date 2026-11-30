@@ -1,0 +1,116 @@
+{
+  "environment": {
+    "runtime": "Monado simulated HMD, headless null display compositor",
+    "system": "Linux x86_64",
+    "gpu": "Intel(R) UHD Graphics 770 (ADL-S GT1)",
+    "client": "xr-files with wgpu Vulkan Wayland WSI",
+    "provider": "xr-window-server (Smithay)",
+    "compositor": "vultra-compositor"
+  },
+  "format": {
+    "drm_fourcc": "AR24",
+    "modifier": "LINEAR",
+    "memory_planes": 1
+  },
+  "resize_px": [
+    1000,
+    660
+  ],
+  "submissions": {
+    "acquire_points_set": 52,
+    "release_points_set": 52,
+    "dmabuf_commits": 52,
+    "imported_frames": 52,
+    "wl_buffer_releases_after_timeline": 52,
+    "provider_shm_snapshots": 0,
+    "shm_commits": 0,
+    "submitted_projection_frames_with_only_the_window": 49,
+    "eye_submissions": [
+      122,
+      122
+    ],
+    "all_frames": 122
+  },
+  "termination": {
+    "client_exit": 0,
+    "provider_exit": 0,
+    "shell_exit": 0,
+    "protocol_errors": 0,
+    "stale_inputs_cancelled": 2
+  },
+  "validation": {
+    "enabled": true,
+    "errors": 0,
+    "warnings": 0
+  },
+  "framebuffer_readback": {
+    "left": {
+      "dimensions": [
+        128,
+        96
+      ],
+      "unique_rgba": 102,
+      "nontransparent_pixels": 267,
+      "png_sha256": "c3b10067d356cd377547c9c05b2596ba1412a8d0ef177896ae5986d020d34f68"
+    },
+    "right": {
+      "dimensions": [
+        128,
+        96
+      ],
+      "unique_rgba": 95,
+      "nontransparent_pixels": 268,
+      "png_sha256": "4512e083f01970676594da14d077696906126223bbd6799bc576debebe61a59a"
+    }
+  },
+  "fd_census": {
+    "shell": {
+      "initial": {
+        "total": 17,
+        "dma_buf": 0,
+        "syncobj": 0,
+        "sync_file": 0,
+        "shm_snapshot": 0
+      },
+      "open": {
+        "total": 21,
+        "dma_buf": 1,
+        "syncobj": 2,
+        "sync_file": 0,
+        "shm_snapshot": 0
+      },
+      "closed": {
+        "total": 17,
+        "dma_buf": 0,
+        "syncobj": 0,
+        "sync_file": 0,
+        "shm_snapshot": 0
+      },
+      "exact_fd_target_multiset_restored": true
+    },
+    "provider": {
+      "initial": {
+        "total": 12,
+        "dma_buf": 0,
+        "syncobj": 0,
+        "sync_file": 0,
+        "shm_snapshot": 0
+      },
+      "open": {
+        "total": 27,
+        "dma_buf": 4,
+        "syncobj": 8,
+        "sync_file": 0,
+        "shm_snapshot": 0
+      },
+      "closed": {
+        "total": 12,
+        "dma_buf": 0,
+        "syncobj": 0,
+        "sync_file": 0,
+        "shm_snapshot": 0
+      },
+      "exact_fd_target_multiset_restored": true
+    }
+  }
+}

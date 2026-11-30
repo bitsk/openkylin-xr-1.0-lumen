@@ -39,6 +39,13 @@ cargo build --workspace --offline --locked --target aarch64-unknown-linux-gnu
 
 组件工作树位于 `$HOME/.codex/worktrees` 下。L1 shell 旁的 `../xr-spatial-kit` 使用 ROADMAP 中的 `locked_dependency`。合流后的 Wayland 和 Files 均使用相邻的 `../xr-shell/{protocols,component-ipc}`，提交与 L1 合流 shell 一致。重建 L2 合流前的基线时，Wayland 和 Files 的 `../xr-shell/protocols` 取自 L2 的 `readonly_protocol_input`。二者同名的 0.2.0 包在不同提交有不同源码。Cinema 的 SDK 由其 Cargo.lock 中的 Git revision 锁定。
 
+构建生产 Wayland 前，在其工作树旁从原始 Smithay crate 展开固定的补丁输入。将压缩包与 vendor 快照一同转移，可从空 Cargo 缓存离线重建。脚本核验原始归档 SHA-256，并按顺序应用工作树中的两份补丁。目标目录应为首次展开的位置。
+
+```sh
+: "${SMITHAY_CRATE:?set path to the locked smithay-0.7.0.crate}"
+(cd "$LUMEN_WAYLAND" && tools/prepare-smithay "$SMITHAY_CRATE" ../smithay-0.7.0)
+```
+
 在已备齐依赖的主机上，从 Lumen 仓根生成可转移的 vendor 快照。以下四个变量指向对应分支的外部组件工作树。`cargo-home` 缓存 crates.io 索引、校验过的 crate 压缩包与锁定的 SDK Git 对象。`vendor.toml` 同时配置 registry 与 Git 源替换，其中的目录值随快照的安装位置调整。
 
 ```sh
@@ -50,7 +57,7 @@ cargo vendor --offline --locked --versioned-dirs \
 cargo --config "$LUMEN_BUILD_ROOT/vendor.toml" test --workspace --locked --offline
 ```
 
-在组件目录执行相同的 Cargo 命令。Wayland、Files、Cinema 的交叉链接还需要各自已锁定的目标开发库。调用 Debian 构建配方时一并传入 `XR_CARGO_TARGET_DIR="$CARGO_TARGET_DIR"`。编译产物与 vendor 都留在磁盘构建目录。
+在组件目录执行相同的 Cargo 命令。Wayland、Files、Cinema 的交叉链接还需要各自已锁定的目标开发库。调用 shell 和 Wayland 的 Debian 构建配方时，传入 `XR_CARGO_TARGET_DIR="$CARGO_TARGET_DIR"`、`XR_CARGO_CONFIG="$LUMEN_BUILD_ROOT/vendor.toml"` 与 `XR_CARGO_TARGET=aarch64-unknown-linux-gnu`。预先按目标 sysroot 配好交叉链接器、pkg-config 和 C++ 编译器。Debian 的 target/release 仅暂存待安装产物。编译产物与 vendor 都留在磁盘构建目录。
 
 从冻结基线新建组件分支时，使用仓外持久路径；已有分支直接复用对应工作树。
 
@@ -66,4 +73,6 @@ git -C ../xr-shell worktree add -b lumen/l1-scene-core "$work/xr-shell" "$base"
 
 从 `GetSnapshot` 取得已映射窗口的 generation 与 surface ID，经 `WindowIntent move` 移窗，核对前后位姿和 SHM 提交数，再发送 `close` 等待客户端退出。比对两个进程关闭前后的 `xr-shm-snapshot` FD 计数，并检查 shell 退出报告的实际投影、Quad 帧数与 validation 计数。[来宾串口字段](qemu/single-window-arm64.log)。
 
-局部 SHM 验证使用相同 Wayland 客户端与投影配置，并启用已有的 `XR_UI_PROFILE=1`。首帧 320 × 240 的图集完成初始化后，客户端在已释放的 ARGB 缓冲中分别改写矩形 `[4,6,3,2]` 和 `[50,70,5,2]`，按相同坐标调用两次 `wl_surface.damage` 后提交。下一次 release 后重新附着同一缓冲，空 damage 提交。核对三次客户端 release、两份服务端快照、局部 staging 64 字节，以及移窗前后的提交计数。关闭窗口的两次焦点拒绝保留在记录中。[局部上传记录](qemu/shm-damage-arm64.log)。
+局部 SHM 验证使用相同 Wayland 客户端与投影配置，并启用已有的 `XR_UI_PROFILE=1`。首帧 320 × 240 的图集完成初始化后，客户端在已释放的 ARGB 缓冲中分别改写矩形 `[4,6,3,2]` 和 `[50,70,5,2]`，按相同坐标调用两次 `wl_surface.damage` 后提交。下一次 release 后重新附着同一缓冲，空 damage 提交。核对三次客户端 release、两份服务端快照、局部 staging 64 字节，以及移窗前后的提交计数。初版的两条焦点拒绝与修复后的两条在途输入取消分别归档。修复后协议错误为零。[早期记录](qemu/shm-damage-arm64.log) · [生产紧凑协议](qemu/packed-shm-arm64.log)。
+
+VR700 的两轮投影与单 Quad、原生 Files 零拷贝与影院硬解另附实机记录。[VR700 实机复现与采样](lumen-bench/baselines/vr700-convergence/README.md)。

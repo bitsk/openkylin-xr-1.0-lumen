@@ -49,22 +49,26 @@ L0 (契约与测量探针) ─┤                                               
 
 **L1 进度（VR700）**
 
-当前合流检查点为 `xr-shell@dd0180f`。QEMU 证据来自 AArch64 TCG、目标发行版内核及 ARM64 测试程序，覆盖真实来宾 Unix socket、窗口几何、输入回归和光栅通道。[来宾串口原始记录](prototypes/qemu/shell-arm64.log)。图形会话与实机门禁单列。
+VR700 采用同一份 `xr-shell@dd0180f` ARM64 二进制切换投影与单 Quad，窗口服务为 `xr-wayland@bd0cfb4`。首次 A1 静止采样遇到短生命周期 FD 在读取 fdinfo 前关闭，缺少该窗口的探针报告。修正探针后完整重跑，以下六个采样窗口均正常结束。[实机命令与原始逐帧数据](prototypes/lumen-bench/baselines/vr700-convergence/README.md)
 
-| 任务 | 已验证 | 剩余门禁 |
-| --- | --- | --- |
-| L1.1 | Dock、System UI、Wayland 窗口服务和 Files 已迁移到协议 2。启动器与键盘都声明了受 WM 分配的弹出槽位。正式会话按两个 shell_chrome 端点已发布的节点判定就绪。窗口策略及空间 UI 已迁入无 Vulkan 生产依赖的 WM，字形与图标由独立 Rust crate 光栅化。手柄及手部模型可在编译时省略。两种配置均已完成 ARM64 release 构建，默认 shell 的 ELF 只依赖 libgcc_s、libm、libc。 | 两个弹出面板同时打开、实际字体与图标观感、60 秒拖动待目标设备核验。 |
-| L1.2 | `lumen/l1-geometry@d10b157` 已将平面和柱面解析求交接入实际窗口 Frame。旋转平面和柱面在世界坐标与 3840 × 2160 像素间往返误差小于 0.5 px。主机离线测试 19 项通过，包含原有扳机、抓握、双击与双手缩放回归，断言阈值保持原值。合流候选支持测地线移窗、多窗位姿原子撤销及恢复中断的动画。按双眼公共水平视场切换轨道，小于 44° 时只显示主窗并保留轮转，44° 至小于 60° 提供两侧提示。主机与 QEMU ARM64 系统来宾各通过 26 项回归。 | 主题尚未进入撤销事务。物理鼠标按宿主 XR 窗口获焦捕获、失焦归还；L0 原型没有物理事件生产端。 |
-| L1.3 | 同一 ARM64 候选支持单窗双眼投影和单个 Quad。符合条件的 B 帧在内容不变时复用上次释放的交换链图像，仅更新位姿与尺寸。主机 20 项回归通过，新增覆盖抓握时的像素快照复用及弹窗出现后的投影条件。VR700 首次启动建成双眼交换链，随后因试验 socket 目录权限为 0755 在首帧前退出。 | 将隔离目录改为 0700 后重跑，读取结果前 USB 失联。重启后上一启动无持久日志，pstore 为空。VR700 候选实际 Quad 帧数、退出时 validation 零错误/零警告及资源回收均待取证。 |
-| L1.4 | 最近一次 VR700 交接记录为已释放、尚未就绪。当前配置仍缺 VR700 控制器握持与瞄准标定。 | 先恢复可承载 XR 负载的供电，再验证候选呈现并采集两种负载。L1 热稳态 A/B/A 采样窗口为 0；实时投影数据、客户端重绘数、GPU 耗时及功率差值均未取得。 |
+| 区段 | 实际图层帧 | 60 秒移窗 P50 / P95 / P99（ms） | 漏 VBlank | validation 错误 / 警告 |
+| --- | ---: | ---: | ---: | ---: |
+| A1 · 投影 | 7,125 | 7.484 / 8.985 / 9.756 | 1 | 21 / 0 |
+| B · 单 Quad | 7,104 | 4.372 / 6.195 / 7.582 | 6 | 45 / 0 |
+| A2 · 投影 | 7,122 | 7.475 / 9.079 / 10.009 | 1 | 21 / 0 |
 
-QEMU 使用 `xr-shell@ae80209` 与 `xr-wayland@bd0cfb4`、上游 Wayland 静态单窗客户端，依次运行投影、原生 Quad、投影。在窗口仍映射时，各段分别实际提交 15、307、128 个对应图层帧。B 只更新一次纹理；三段在已确认的位姿移动前后均为一次 SHM 提交，两端在窗口关闭后的快照 FD 均为零，客户端及窗口服务均正常退出。三段 Vulkan validation 均为 0 错误、0 警告。窗口销毁期间另有已在途的输入被窗口服务以 `stale input focus` 拒绝。负载是协议移窗；手柄抓握、实物转头、功率及热稳态由 VR700 单独验收。[QEMU 串口字段](prototypes/qemu/single-window-arm64.log)。
+在上述 60 秒移窗中，按实际 PID 与 DRM 客户归属核对，A1/B/A2 的 shell GPU 分别为 177.24 / 3.01 / 177.19 ms/s，vrcompositor 分别为 317.64 / 413.01 / 317.70 ms/s。输入功率分别为 2.206 / 2.206 / 2.207 W，电池净放电功率为 4.837 / 4.665 / 4.862 W。单 Quad 减轻了 shell 的绘制负担，运行时 GPU 耗时在这一组上升。
+
+- **L1.1** 真机双端就绪时 Dock 与 System UI 分别发布 16、31 个节点，同时打开应用库与键盘后增至 46、81。两个状态均取得左右眼交换链图像，能看到中文字、图标和分开的弹出面板。文字锐度及佩戴观感待真人确认。Rust 光栅与无 Vulkan 的 WM、可选手部模型均已完成 ARM64 构建，shell 的 ELF NEEDED 为 libgcc_s、libm、libc。[场景与双眼读回摘要](prototypes/lumen-bench/baselines/vr700-convergence/scene-readiness.json)
+- **L1.2** 平面与柱面世界坐标往返误差小于 0.5 px。测地线过渡、多窗原子撤销、双击与双手缩放，以及 44° 以下仅主窗仍可轮转的构型，通过既有主机及 QEMU 回归。主题撤销和宿主 XR 窗口获焦捕获、失焦释放物理键鼠仍待接入。[ARM64 来宾记录](prototypes/qemu/shell-arm64.log)
+- **L1.3** 全程使用 Vulkan validation。B 只更新一次 Quad 纹理。每段关闭后两端 SHM 快照 FD 均为零，B 段 shell 总 FD 从 72 到 93。B 段的总 FD 与残余 validation 需分开追踪。最小 OpenXR 会话在应用尚未创建 shader、image 或 swapchain 时，在 `xrCreateSession` 内复现两种 shader module 错误各 10 条，调用栈经过 `vrclient.so`。其余错误保留原始对象及 VUID。[六窗摘要](prototypes/lumen-bench/baselines/vr700-convergence/repeat/single-window-bench.json)
+- **L1.4** 每段有 15 秒静止窗口与 60 秒协议移窗，三段各执行 97 次真实移窗，内容提交始终为 1。采样覆盖每进程 DRM GPU 耗时、输入功率、电池净功率和运行中 GPU 温度。各运动窗 GPU 顶部温度中位数为 60.8、59.3、60.5 °C。实机候选投影→Quad→投影的完整六窗采集为 1 组。真实转头、控制器抓握以及等热稳态比较仍待完成；活动 VR700 profile 缺少 grip/aim 标定。L1 的正式 `device_ab_verified` 与 `wearer_accepted` 仍为 false。
 
 ---
 
 ## L2：窗口与视频通路全链路 DMA-BUF 零拷贝化
 
-四棵 L2 工作树已持久化，统一离线入口见 [原型构建说明](prototypes/README.md)。按合流前各自冻结的协议和 SDK，从同一 vendor 快照离线交叉生成 Wayland、Files 和 Cinema 的 ARM64 产物。Wayland 的 2 项、Files 的 20 项及 SDK 的 8 项宿主回归通过。QEMU ARM64 系统来宾中这 30 项和 Cinema 的 16 项默认测试均通过，包括 llvmpipe 双眼像素读回；Cinema 默认套件有 3 项显式忽略。单独启用其中的手柄和双眼 Vulkan 像素读回，两项均通过；V4L2 硬解导出待目标设备。[Cinema GPU 记录](prototypes/qemu/cinema-arm64-pixels.log)。[L2 来宾串口记录](prototypes/qemu/l2-arm64.log)。L2 Wayland 与 Files 已合入 L1 客户端握手，分别固定在 `bd0cfb4`、`45ea126`，同一协议输入下完成离线测试及 ARM64 release 构建。独立 QEMU 来宾还从 Linux DMA heap 分配了真实 LINEAR AB24 缓冲，经 Vulkan 导入并采样；GPU 等待 acquire 点 7 后采样，完成信号经 sync_file 转到 release 点 11，客户端等待成功，128 个像素全部匹配，validation 0/0。来宾 virtio DRM 节点提供 syncobj；llvmpipe 没有可作为合成器反馈的自身 render node。[导入与采样记录](prototypes/qemu/dmabuf-arm64.log)。生产端 DMA-BUF 三项契约与 SHM 局部传输格式仍待合流。
+四棵 L2 工作树与磁盘构建缓存已持久化。宿主、QEMU ARM64 系统来宾与 VR700 实机证据分别记录。[统一离线构建入口](prototypes/README.md)
 
 **阶段目标**：打通 Linux GPU 应用与硬件视频解码器到空间合成器的零拷贝导入链路，消灭高频滚动与视频播放时的 CPU `wl_shm` 内存搬运。*(注：若 openKylin 3.0 基础源中的 `mesa`、`libdrm`、`wayland-protocols`、`xwayland` 或 `gstreamer1.0-*` 存在版本滞后或缺陷，直接按 `AGENTS.md` 第 2.4 条选取干净上游独立打包进 `xros-apt` `lumen-upstream-override` 池，不在合成器内写劣化绕过代码。)*
 
@@ -76,18 +80,20 @@ QEMU 使用 `xr-shell@ae80209` 与 `xr-wayland@bd0cfb4`、上游 Wayland 静态�
 | **L2.4** | `xr-cinema` + `xr-files` (`lumen/l2-app-dmabuf`) | 打通原生系统工具零拷贝通路：`xr-cinema` 实现 V4L2 硬解 NV12 `DMA-BUF` + `VkSamplerYcbcrConversion` 直采；`xr-files` 切换为 `wgpu` Vulkan 预乘透明 `DMA-BUF` 直出（淘汰 `wl_shm` CPU 回读），并将 SIMD 字形 Mipmap、批量射线求交与径向轮盘抽离为公共 `xr-app-sdk`，标准化 `xr-app-control.v1` 本地控制 socket。 | 保持私有音频同步、文件撤销栈与退出清理策略不变。 | 视频播放与 `xr-files` 空间交互期间实现 0 字节 CPU 像素回读拷贝，GPU 占用实质下降，退出无句柄残留。 |
 
 
-**L2 进度（生产者隔离候选）**
+**L2 生产通路与实机门禁**
 
-基础源能力与输入摘要见 [ARM64 体检](prototypes/lumen-base-audit/capabilities.json)。MIX 的系统 Turnip `26.0.3-ok4` 与 XR Turnip `26.3.0+xr6` 均声明 LINEAR / QCOM_COMPRESSED 的 RGBA、BGRA、NV12 sampled-image DMA-BUF 导入导出能力；该查询不代表已完成 Vulkan 图像导入。源包 `wayland-protocols 1.49-ok1` 的 syncobj XML 已提取并核对 SHA-256，目标尚未安装这个开发数据包。Xwayland `24.1.12` 二进制含 syncobj / DRI3Syncobj 接口，但未通过真实同步往返。GStreamer `1.28.2` 经标准 ALLOCATION 接受 `GstVideoMeta` 后，已逐帧检查 16 帧 Venus NV12 输出的实际 DMA-BUF FD；只声明 caps 而不接受 plane 布局时会复制成非 DMA-BUF，探针对此硬失败。目前未确认需要按第 2.4 条接管的基础源缺陷，不盲目替换软件包。
-
-| 任务 | 已交付与验证 | 未通过的门禁 / 阻塞 |
+| 任务 | 实现与实测 | 仍待验收 |
 | --- | --- | --- |
-| L2.1 / L2.2 | 完成目标 driver / 源包能力体检；未广播未经导入验证的 DMA-BUF global。 | 锁定 `xr-shell@34b9acf` 只支持 `shm.v1` 单 FD，缺格式/modifier 反馈、多 plane、acquire/release timeline 和 GPU 完成释放接口。本轮不修改 xr-shell，按宪章停止依赖该缺口的实现。 |
-| L2.3 | 合流后的 ARM64 QEMU Wayland 会话中，320 × 240 ARGB 窗口首次上传 307,200 字节，两个分离的内部脏区随后只上传 64 字节。合成器按损坏范围刷新边缘与 Mipmap。三次客户端 buffer release 对应首次提交、局部更新、空 damage；窗口服务仅发送两份快照。移窗前后均为两次内容提交，双方关闭后的快照 FD 为零，validation 0/0。[串口字段](prototypes/qemu/shm-damage-arm64.log)。 | 有更新时生产端仍复制完整 sealed memfd。按区域封包、Xwayland 与目标头显持续转头实测待完成；关闭窗口期间有两次在途输入被拒绝。 |
-| L2.4 · SDK / files | `xr-files@7b036c7` 的 `crates/xr-app-sdk` 是字形、SIMD Mipmap、批量求交、轮盘及 `xr-app-control.v1` 的唯一实现。主机 24 项库测试、all-target 编译、真实 socket 命令往返通过；MIX 原生 ARM64 8 项 SDK 测试通过。 | xr-files 尚未完成 Vulkan 外部内存导出与显式同步提交，现有 SHM 路径尚未淘汰。缺消费者契约时不伪造后端。 |
-| L2.4 · cinema | 目标 V4L2 已证实 NV12 DMA-BUF 导出。影院已移除视频 CPU map/回读，接入 NV12 YCbCr 原位采样与 SDR 色域变换，`xr-cinema@4279e17` 与构建锁 `xr-image-tools@e62326b` 的 ARM64 包通过精确提交构建；色域数学测试在 QEMU 下通过，属于模拟证据。先前候选的暂停稳定性与暂停 seek 已在 MIX 实测通过。 | 最终候选上传前 SSH 拒绝连接，完整控制/退出回归及 GPU 图像采样、validation 0/0 尚待可用目标环境，不宣称全链路零拷贝验收。 |
+| L2.1 · DMA-BUF | 合成器仅发布用实际 Vulkan 设备成功导入的 fourcc、modifier、memory-plane 数和 render node。IPC 以显式 plane 索引、pitch、offset 及 FD 索引表达共享或独立内存。Files 经 Mesa Vulkan WSI 在 Intel 导出 LINEAR，在 VR700 导出 QCOM_COMPRESSED AR24。 | 实际桌面窗口使用单 memory plane；多独立内存 FD 窗口仍需设备样本。 |
+| L2.2 · 显式同步 | Vulkan 等待 acquire，采样后将完成 fence 关联到 DRM release 点；Smithay 等内核通知后归还 wl_buffer。Intel 实际 52 次提交、导入与释放，validation 0/0、两端 FD 恢复。VR700 私有 XDG 会话中 3 次导入和释放，0 SHM，关闭后 shell 73→73、窗口服务 12→12、DMA-BUF FD 均归零。 | VR700 开窗、缩放、关窗的短测仍有 21 条验证错误，0 警告。高频长稳及肉眼无撕裂各自设门禁。 |
+| L2.3 · SHM | 生产协议按矩形行紧凑传输。ARM64 来宾实测首帧 307,200 字节、两块脏区共 64 字节，空 damage 无新快照或上传。已移除窗口的两条在途输入按原焦点归属取消，协议错误 0，验证 0/0。宿主另复现了确认晚于焦点切换的关窗顺序，窗口服务可继续工作。 | 真实转头与 X11 软件窗的局部上传仍待量测。 |
+| L2.4 · Files 与 Cinema | Files 直接绘入预乘色 Vulkan Wayland 交换链图像。Cinema 以 v4l2h264dec 解码真实 SMPTE170M H.264，36 帧 NV12 硬解、85 帧提交，两 plane 共享 FD，零 CPU 像素字节。已验证 GStreamer 元数据、SDR 着色器矩阵、暂停、seek、恢复、状态查询及退出清理控制 socket。 | Cinema 验证 39 错误、0 警告；独立色彩图卡读回、跨运行时 FD 清点、音画同步和佩戴观感仍待取证。 |
 
-组件候选从本轮起点默认锁的精确提交建立，分支及摘要见 `ROADMAP.json`。本轮未写任何 0.x main、默认锁或已验证设备包。xr-shell、xr-wayland、xr-files、xr-cinema 主工作树与起点一致；共享 xr-image-tools 另有独立充电热源提交 `6fe598c` 更新默认锁，已保留，L2 构建继续使用冻结输入。当前没有 L2 A/B/A 或佩戴验收，不合并到 0.x main。
+[宿主 Intel 零拷贝](prototypes/lumen-base-audit/intel-dmabuf.json) · [VR700 原生 Files](prototypes/lumen-bench/baselines/vr700-convergence/chain-session.json) · [ARM64 紧凑 SHM](prototypes/qemu/packed-shm-arm64.log) · [关窗回归](prototypes/lumen-base-audit/focus-ack.log) · [影院硬解](prototypes/lumen-bench/baselines/vr700-convergence/cinema-sdr.json)
+
+**基础软件归属。** XR 窗口服务将两份公开补丁应用于验证过摘要的 Smithay 0.7.0 原始 crate，修复 plane 顺序、timeline 接口与 Xwayland 重复回收子进程。宿主 Xwayland 24.1.10 的 GLX/glamor 实际提交缺少 acquire/release 点，服务明确拒绝该提交，随后仍能接受原生窗口。上游源码版本、SHA-256、重现条件与独立打包及 ABI 核验方案保存在 `xr-wayland/upstream/xwayland-explicit-sync.md`。Cinema 中的图像布局诊断也在同机无视频的单 Quad 场景复现，获名对象为 FragmentDensityMap 和 BlankEyeBuffer，Cinema 自身日志的同类图像无对象名。[X11 回归](prototypes/lumen-base-audit/xwayland-glamor.log) · [VUID 对照](prototypes/lumen-bench/baselines/vr700-convergence/cinema-vuid-comparison.json)
+
+**L3 就绪判断。** L1 等热稳态、实际运动负载及设备 validation 门禁仍开放，按依赖图保持 L3 为 planned。L1/L2 的候选源码与试验均使用隔离工作树和会话，默认组件锁继续沿用原值。
 
 ---
 
