@@ -49,3 +49,18 @@ lumen-bench "$sample_dir/config.json" > "$sample_dir/output.tmp" &&
 - 输入功率用充电器实测电压和电流。电池净放电为正，充电为负。按约 1 秒间隔取样，用实际经过时间做梯形积分。
 - 帧按观察器单调时钟的轮询时刻归入窗口。运行时历史至少成熟 250 ms 才读取。帧号须连续、运行时时刻须递增，窗口边界及轮询间隙均检查覆盖。分位数取 OpenVR 客户端帧间隔的 nearest rank。错过 VBlank 取运行时逐帧报告的 dropped 之和；面板光学时序需独立测量。
 - CPU 以一个逻辑核为 100%，计入窗口内观察器的进程 CPU 时间，以及采集器自身运行至聚合完成时的 CPU 时间。合计达到 0.5% 即拒绝该窗口。
+
+## 原生运行时资源采集
+
+原生 Monado 会话使用显式资源采集入口。将配置中的 `observer_pid` 设为
+`0`、`history_log` 设为空字符串，`gpu_pids` 指定同一会话中的
+Shell、Monado compositor 与实际窗口生产者。
+
+```sh
+lumen-bench --resources-only native-resources.json
+```
+
+GPU 的 DRM client 积分、功率积分和探针 CPU 门槛沿用原算法。此模式输出
+`collection_scope=resources`、`frames=null`。同时归档原生 Monado
+`XRT_METRICS_FILE` 或 Shell 的逐帧 timeline，记录该帧源与采集起止时刻。
+显示端漏 VBlank 没有实测时保留未知。

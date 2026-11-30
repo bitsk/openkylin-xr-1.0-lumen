@@ -6,7 +6,7 @@
     "zh": "澄光",
     "branch_prefix": "lumen/"
   },
-  "status": "l1_l2_in_progress",
+  "status": "l3_in_progress",
   "baseline_0_x_reference": {
     "description": "MIX (SM8250 / Adreno 650) 0.x Alpha measured production path via SteamVR vrcompositor",
     "opaque_desktop_75s_gpu_active_ms_per_s": {
@@ -328,7 +328,35 @@
         }
       },
       "device_ab_verified": false,
-      "wearer_accepted": false
+      "wearer_accepted": false,
+      "validation_accounting": {
+        "runtime": "SteamVR/OpenXR 2.18.4",
+        "projection_runtime_baseline": {
+          "errors": 21,
+          "warnings": 0
+        },
+        "quad_runtime_baseline": {
+          "errors": 44,
+          "warnings": 0
+        },
+        "application_increment": {
+          "projection": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "native_dmabuf": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "repeat_quad": {
+            "errors": 1,
+            "warnings": 0,
+            "pending": "Scene create Vulkan, 1 layout attribution"
+          }
+        },
+        "raw_diagnostics_retained": true,
+        "l3_entry_approved": true
+      }
     },
     {
       "id": "L2",
@@ -479,6 +507,34 @@
         "evidence": "prototypes/lumen-bench/baselines/vr700-convergence/projection-ending.json",
         "quad_evidence": "prototypes/lumen-bench/baselines/vr700-convergence/quad-ending.json",
         "scope": "Orderly exit reproduced the baseline 21 projection errors and 44 Quad errors without any application semaphore, shader or image allocations. Host Intel native DMA-BUF validation was clean. No target-wide validation waiver."
+      },
+      "validation_accounting": {
+        "runtime": "SteamVR/OpenXR 2.18.4",
+        "projection_runtime_baseline": {
+          "errors": 21,
+          "warnings": 0
+        },
+        "quad_runtime_baseline": {
+          "errors": 44,
+          "warnings": 0
+        },
+        "application_increment": {
+          "projection": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "native_dmabuf": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "repeat_quad": {
+            "errors": 1,
+            "warnings": 0,
+            "pending": "Scene create Vulkan, 1 layout attribution"
+          }
+        },
+        "raw_diagnostics_retained": true,
+        "l3_entry_approved": true
       }
     },
     {
@@ -487,7 +543,7 @@
       "depends_on": [
         "L1"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "acceptance_level": "device_ab_verified",
       "tasks": [
         "L3.1",
@@ -495,7 +551,40 @@
         "L3.3",
         "L3.4",
         "L3.5"
-      ]
+      ],
+      "authorization": {
+        "decision": "Start native Monado development and acceptance. SteamVR baseline validation errors do not block L3.",
+        "scope": "Isolated profiles and external worktrees. Existing hardware safety and public evidence rules apply."
+      },
+      "progress": {
+        "L3.1": {
+          "status": "in_progress"
+        },
+        "L3.2": {
+          "status": "in_progress"
+        },
+        "L3.3": {
+          "status": "in_progress",
+          "verified": "Host real process/socket tests completed five handoffs through the actual command endpoint. Invalid relative application executable and failed component startup are rejected. Parent owns shared tracking units while native and SteamVR graphic owners alternate.",
+          "pending": "Physical DRM, tracking and five SteamVR application round trips are pending."
+        },
+        "L3.4": {
+          "status": "in_progress"
+        },
+        "L3.5": {
+          "status": "planned",
+          "pending": "Optional isolated base tailoring after native runtime and session gates."
+        }
+      },
+      "source_checkpoints": {
+        "xr-monado": {
+          "locked_base": "eff3a08df21a9fc15ab86370f979851f886ce3ed"
+        },
+        "xr-session-manager": {
+          "locked_base": "73f778a99ee7030f2ecb230bf6690832d42282f2",
+          "lumen/l3-session-handoff": "3eb08b16a03643fddfcee5fc7113088631765003"
+        }
+      }
     },
     {
       "id": "L4",
@@ -550,14 +639,12 @@
     }
   ],
   "next_task_ids": [
-    "L1.1",
-    "L1.2",
-    "L1.3",
-    "L1.4",
+    "L3.1",
+    "L3.2",
+    "L3.3",
+    "L3.4",
     "L2.1",
-    "L2.2",
-    "L2.3",
-    "L2.4"
+    "L2.2"
   ],
   "brand_matrix": {
     "desktop": "寰宇 · HyperSpace (hyperspace-wm)",

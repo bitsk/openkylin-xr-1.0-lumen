@@ -93,7 +93,7 @@ VR700 采用同一份 `xr-shell@dd0180f` ARM64 二进制切换投影与单 Quad�
 
 **基础软件归属。** XR 窗口服务将两份公开补丁应用于验证过摘要的 Smithay 0.7.0 原始 crate，修复 plane 顺序、timeline 接口与 Xwayland 重复回收子进程。宿主 Xwayland 24.1.10 的 GLX/glamor 实际提交缺少 acquire/release 点，服务明确拒绝该提交，随后仍能接受原生窗口。VR700 发行版 Xwayland 24.1.12 的真实 GLX/Turnip 窗口先成功显示并归还 60 帧，第一次调整到 640 × 420 后提交缺少 acquire 点，窗口服务拒绝提交，Zink 报 surface lost，GLX 客户端收到 SIGSEGV。上游源码版本、SHA-256、重现条件与独立打包及 ABI 核验方案保存在 `xr-wayland/upstream/xwayland-explicit-sync.md`。Cinema 中的图像布局诊断也在同机无视频的单 Quad 场景复现，获名对象为 FragmentDensityMap 和 BlankEyeBuffer，Cinema 自身日志的同类图像无对象名。[X11 回归](prototypes/lumen-base-audit/xwayland-glamor.log) · [VUID 对照](prototypes/lumen-bench/baselines/vr700-convergence/cinema-vuid-comparison.json)
 
-**L3 就绪判断。** L1 等热稳态、实际运动负载及设备 validation 门禁仍开放，按依赖图保持 L3 为 planned。L1/L2 的候选源码与试验均使用隔离工作树和会话，默认组件锁继续沿用原值。
+**L3 架构放行。** 已获授权启动原生 Monado，状态为 in_progress。投影与单 Quad 的 SteamVR 运行时基线分别为 21/0、44/0，生产 DMA-BUF 链的应用增量为 0/0；完整复跑 B 的 1 条额外布局错误继续追踪。原始诊断保留，L3 执行原生运行时完整 0/0 门禁。L1 等热稳态、实际运动负载及佩戴验收继续登记。L1/L2 的候选源码与试验均使用隔离工作树和会话，默认组件锁继续沿用原值。
 
 ---
 

@@ -48,14 +48,19 @@ struct Config {
 }
 
 impl Config {
-    fn check(&self) -> Result<()> {
+    fn check(&self, resources_only: bool) -> Result<()> {
         if self.window_seconds == 0
             || self.gpu_pids.is_empty()
             || self.gpu_pids.contains(&0)
             || self.batteries.is_empty()
-            || self.observer_pid <= 0
+            || (!resources_only && self.observer_pid <= 0)
         {
             return Err("require nonzero window, positive PIDs and at least one battery".into());
+        }
+        if resources_only && (self.observer_pid != 0 || !self.history_log.as_os_str().is_empty()) {
+            return Err(
+                "resource-only mode requires observer_pid=0 and an empty history_log".into(),
+            );
         }
         if read(self.measured_charger.join("type"))?.trim() == "Battery"
             || read(self.measured_charger.join("status"))?
@@ -122,31 +127,36 @@ fn last_batch_offset(history: &File) -> Result<u64> {
     Ok(0)
 }
 
-fn capture(cfg: Config) -> Result<serde_json::Value> {
-    cfg.check()?;
-    let observer = PathBuf::from(format!("/proc/{}", cfg.observer_pid));
-    let mut history = File::open(&cfg.history_log).map_err(|e| format!("history log: {e}"))?;
-    let log = history.metadata()?;
-    let stdout = fs::metadata(observer.join("fd/1"))?;
-    if !log.is_file()
-        || log.dev() != stdout.dev()
-        || log.ino() != stdout.ino()
-        || read(observer.join("comm"))?.trim() != "lumen-timing"
-    {
-        return Err(
-            "history_log must be the live lumen-timing observer's regular stdout file".into(),
-        );
-    }
-    let mut observer_clock = 0;
-    let err = unsafe { libc::clock_getcpuclockid(cfg.observer_pid, &mut observer_clock) };
-    if err != 0 {
-        return Err(std::io::Error::from_raw_os_error(err).into());
-    }
+fn capture(cfg: Config, resources_only: bool) -> Result<serde_json::Value> {
+    cfg.check(resources_only)?;
+    let observation = if resources_only {
+        None
+    } else {
+        let observer = PathBuf::from(format!("/proc/{}", cfg.observer_pid));
+        let mut history = File::open(&cfg.history_log).map_err(|e| format!("history log: {e}"))?;
+        let log = history.metadata()?;
+        let stdout = fs::metadata(observer.join("fd/1"))?;
+        if !log.is_file()
+            || log.dev() != stdout.dev()
+            || log.ino() != stdout.ino()
+            || read(observer.join("comm"))?.trim() != "lumen-timing"
+        {
+            return Err(
+                "history_log must be the live lumen-timing observer's regular stdout file".into(),
+            );
+        }
+        let mut observer_clock = 0;
+        let err = unsafe { libc::clock_getcpuclockid(cfg.observer_pid, &mut observer_clock) };
+        if err != 0 {
+            return Err(std::io::Error::from_raw_os_error(err).into());
+        }
 
-    // Include the preceding complete batch to check continuity at the entrance.
-    let pos = last_batch_offset(&history)?;
-    history.seek(SeekFrom::Start(pos))?;
-    let observer_begin = clock(observer_clock)?;
+        // Include the preceding complete batch to check continuity at the entrance.
+        let pos = last_batch_offset(&history)?;
+        history.seek(SeekFrom::Start(pos))?;
+        let observer_begin = clock(observer_clock)?;
+        Some((history, pos, observer_clock, observer_begin))
+    };
     let gpu_a = process::snapshot(&cfg.gpu_pids)?;
     let start = clock(libc::CLOCK_MONOTONIC)?;
     let begin = Instant::now();
@@ -167,15 +177,23 @@ fn capture(cfg: Config) -> Result<serde_json::Value> {
     }
     let end = clock(libc::CLOCK_MONOTONIC)?;
     let gpu_b = process::snapshot(&cfg.gpu_pids)?;
-    let observer_cpu = clock(observer_clock)? - observer_begin;
-    // Allow an in-flight poll to flush. summarize selects by monotonic poll time.
-    thread::sleep(Duration::from_millis(250));
-    let length = history
-        .metadata()?
-        .len()
-        .checked_sub(pos)
-        .ok_or("history log truncated")?;
-    let frame_stats = frames::summarize(BufReader::new(history.take(length)), start, end)?;
+    let (frame_stats, observer_cpu) =
+        if let Some((history, pos, observer_clock, observer_begin)) = observation {
+            let observer_cpu = clock(observer_clock)? - observer_begin;
+            // Allow an in-flight poll to flush; summarize uses monotonic poll time.
+            thread::sleep(Duration::from_millis(250));
+            let length = history
+                .metadata()?
+                .len()
+                .checked_sub(pos)
+                .ok_or("history log truncated")?;
+            (
+                frames::summarize(BufReader::new(history.take(length)), start, end)?,
+                observer_cpu,
+            )
+        } else {
+            (serde_json::Value::Null, 0.0)
+        };
     let gpu = process::compare(&gpu_a, &gpu_b)?;
     let wall = end - start;
     let active = clock(libc::CLOCK_PROCESS_CPUTIME_ID)?;
@@ -189,17 +207,29 @@ fn capture(cfg: Config) -> Result<serde_json::Value> {
     Ok(
         json!({"schema":"lumen-bench/1","requested_s":cfg.window_seconds,"start_mono_s":start,"end_mono_s":end,
         "gpu":gpu,"power":{"samples":u64::from(cfg.window_seconds)+1,"window_s":power_s,"mean_input_w":energy[0]/power_s,"mean_battery_net_discharge_w":energy[1]/power_s},
-        "frames":frame_stats,"cpu":{"bench_s":active,"observer_s":observer_cpu,"combined_percent_one_core":cpu_pct}}),
+        "frames":frame_stats,"collection_scope":if resources_only {"resources"} else {"resources_and_openvr_frames"},"cpu":{"bench_s":active,"observer_s":observer_cpu,"combined_percent_one_core":cpu_pct}}),
     )
 }
 
 fn main() -> Result<()> {
     let mut args = std::env::args_os().skip(1);
-    let cfg = args.next().ok_or("usage: lumen-bench CONFIG.json")?;
+    let first = args
+        .next()
+        .ok_or("usage: lumen-bench [--resources-only] CONFIG.json")?;
+    let resources_only = first == "--resources-only";
+    let cfg = if resources_only {
+        args.next()
+            .ok_or("resource-only mode requires CONFIG.json")?
+    } else {
+        first
+    };
     if args.next().is_some() {
         return Err("usage: lumen-bench CONFIG.json".into());
     }
     let config = serde_json::from_str(&read(cfg)?)?;
-    println!("{}", serde_json::to_string_pretty(&capture(config)?)?);
+    println!(
+        "{}",
+        serde_json::to_string_pretty(&capture(config, resources_only)?)?
+    );
     Ok(())
 }
