@@ -1,0 +1,4717 @@
+{
+  "recipe": "90 seconds 150 equally spaced sinusoidal moves, 30 seconds statically mapped, then 60 seconds 100 equally spaced sinusoidal moves. Sampling at 1 Hz throughout. All original samples included; no active thermal/frequency adjustment.",
+  "legs": [
+    {
+      "leg": "therm-a1",
+      "raw_sha256": "85a3a8cfe2ca1d1f502b4af8bbfd7803cb43f91782eb30fe0fbc4f4b2e24df63",
+      "backend": "SteamVR",
+      "eye_buffer_pixels": [
+        "1552x1628",
+        "1552x1628"
+      ],
+      "thermal": {
+        "preheat": {
+          "temps": {
+            "gpu-bottom-thermal": {
+              "count": 90,
+              "first5_median_mC": 56100,
+              "last5_median_mC": 56500,
+              "minimum_mC": 55300,
+              "maximum_mC": 56900,
+              "slope_mC_per_s": 4.366004038218454
+            },
+            "gpu-top-thermal": {
+              "count": 90,
+              "first5_median_mC": 57000,
+              "last5_median_mC": 57700,
+              "minimum_mC": 55800,
+              "maximum_mC": 57700,
+              "slope_mC_per_s": 0.8602168602310734
+            }
+          },
+          "clock_hz": [
+            587000000
+          ],
+          "curve": [
+            {
+              "t_s": 0.0,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 0.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 1.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 2.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 3.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56200
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 4.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 5.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 6.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55300,
+                "gpu-top-thermal": 56200
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 7.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 8.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 9.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 10.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 11.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 12.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 13.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 14.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55300,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 15.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 16.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55300,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 17.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 18.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 19.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 20.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 21.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 22.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 23.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 24.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 25.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 56200
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 26.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 27.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 28.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 29.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 30.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 56200
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 31.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 32.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 33.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56200
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 34.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 35.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 36.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56200
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 37.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 38.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 39.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56200
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 40.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 56200
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 41.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 42.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 43.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 56200
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 44.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56200
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 45.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 55800
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 46.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 55800
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 47.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 55800
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 48.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 55800
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 49.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 55800
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 50.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 55800
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 51.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 56200
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 52.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56200
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 53.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 56200
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 54.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 55800
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 55.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56200
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 56.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 56200
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 57.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56200
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 58.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56200
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 59.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 56200
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 60.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 61.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56200
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 62.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56200
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 63.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 56200
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 64.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56200
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 65.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 56200
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 66.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 67.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 68.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 69.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56200
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 70.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 71.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 72.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 73.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 74.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 75.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 76.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 77.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 78.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 79.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 80.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 81.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 82.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 83.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 84.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 85.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 86.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 87.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 88.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            }
+          ]
+        },
+        "settle": {
+          "temps": {
+            "gpu-bottom-thermal": {
+              "count": 30,
+              "first5_median_mC": 56100,
+              "last5_median_mC": 56500,
+              "minimum_mC": 55700,
+              "maximum_mC": 56900,
+              "slope_mC_per_s": 8.809803105325877
+            },
+            "gpu-top-thermal": {
+              "count": 30,
+              "first5_median_mC": 57400,
+              "last5_median_mC": 57000,
+              "minimum_mC": 56600,
+              "maximum_mC": 57700,
+              "slope_mC_per_s": -16.240341616002652
+            }
+          },
+          "clock_hz": [
+            587000000
+          ],
+          "curve": [
+            {
+              "t_s": 0.0,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 0.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 1.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 2.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 3.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 4.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 5.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 6.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 7.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 8.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 9.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 10.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 11.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 12.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 13.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 14.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 15.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 16.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 17.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 18.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 19.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 20.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 21.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 22.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 23.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 24.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 25.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 26.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 27.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 28.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            }
+          ]
+        },
+        "measure": {
+          "temps": {
+            "gpu-bottom-thermal": {
+              "count": 60,
+              "first5_median_mC": 56500,
+              "last5_median_mC": 56500,
+              "minimum_mC": 56100,
+              "maximum_mC": 56900,
+              "slope_mC_per_s": 2.934236887922682
+            },
+            "gpu-top-thermal": {
+              "count": 60,
+              "first5_median_mC": 57000,
+              "last5_median_mC": 56600,
+              "minimum_mC": 56200,
+              "maximum_mC": 58100,
+              "slope_mC_per_s": -9.699972879142717
+            }
+          },
+          "clock_hz": [
+            587000000
+          ],
+          "curve": [
+            {
+              "t_s": 0.0,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 0.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 1.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 2.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 3.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 4.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 5.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 6.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 7.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 8.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 9.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 10.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 11.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 12.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 13.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 14.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 15.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 16.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 17.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 18.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 19.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 20.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 21.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 22.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 23.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 24.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 25.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 26.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 27.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 28.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 29.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 30.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 31.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 32.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 33.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 34.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 35.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 36.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 37.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 38.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 39.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 40.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 41.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 42.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 43.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 44.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 45.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 46.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 47.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 48.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 49.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 50.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 51.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 52.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 53.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 54.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 55.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 56.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 56200
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 57.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 56600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 58.992,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            }
+          ]
+        }
+      },
+      "ws_ns": [
+        5805472905714,
+        5865474813191
+      ],
+      "gpu_clients": [
+        {
+          "owners": [
+            "vrcompositor"
+          ],
+          "gpu_ms_per_s": 313.9673872672012
+        },
+        {
+          "owners": [
+            "shell"
+          ],
+          "gpu_ms_per_s": 174.1000416886181
+        }
+      ],
+      "gpu_ms_per_s": 488.0674289558193,
+      "power": {
+        "mean_battery_net_discharge_w": 2.9201071693153744,
+        "mean_input_w": 3.9583146225532895,
+        "samples": 61,
+        "window_s": 60.001905862
+      },
+      "operations": 100,
+      "openvr_frames": {
+        "count": 5404,
+        "first_poll_mono_s": 5805.47638244,
+        "last_poll_mono_s": 5865.473857944,
+        "p50_ms": 6.23666668,
+        "p95_ms": 7.62578106,
+        "p99_ms": 10.1415625,
+        "runtime_missed_vblanks": 5,
+        "source": "OpenVR client frame intervals / compositor dropped frames"
+      },
+      "deltas": {
+        "shm_commits": 0,
+        "dmabuf_commits": 0,
+        "buffer_releases": 0,
+        "protocol_errors": 0
+      },
+      "shell_cleanup": [
+        "XR_SHELL_CLEANUP=1 FRAMES=18330 EYES=[18330, 18330] VALIDATION_ERRORS=21"
+      ],
+      "runner_exit": 1,
+      "resources": "per-frame/therm-a1-motion-resources.json"
+    },
+    {
+      "leg": "therm-b",
+      "raw_sha256": "c9375bad90d084b93c36f7f68b5a5d35e6a188adfa1a94d72356490b16f12bee",
+      "backend": "native",
+      "eye_buffer_pixels": [
+        "1552x1628",
+        "1552x1628"
+      ],
+      "thermal": {
+        "preheat": {
+          "temps": {
+            "gpu-bottom-thermal": {
+              "count": 90,
+              "first5_median_mC": 56100,
+              "last5_median_mC": 56900,
+              "minimum_mC": 53000,
+              "maximum_mC": 59200,
+              "slope_mC_per_s": 7.290601260838534
+            },
+            "gpu-top-thermal": {
+              "count": 90,
+              "first5_median_mC": 58500,
+              "last5_median_mC": 59300,
+              "minimum_mC": 54600,
+              "maximum_mC": 61600,
+              "slope_mC_per_s": 5.002209422833072
+            }
+          },
+          "clock_hz": [
+            587000000
+          ],
+          "curve": [
+            {
+              "t_s": 0.0,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 53000,
+                "gpu-top-thermal": 54600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 0.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 55700,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 1.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 58500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 2.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 58900
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 3.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56100,
+                "gpu-top-thermal": 58900
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 4.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 58900
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 5.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 6.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 7.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 8.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 9.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 10.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 11.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 12.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 13.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 14.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 15.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 58900
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 16.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 17.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 18.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 19.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 20.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 21.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56500,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 22.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 58800,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 24.0,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 58800,
+                "gpu-top-thermal": 60800
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 24.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 59200,
+                "gpu-top-thermal": 61600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 25.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 58000,
+                "gpu-top-thermal": 60800
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 26.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 60500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 27.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60800
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 28.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 60500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 29.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 30.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 31.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 32.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 33.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 34.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 35.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 36.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 60500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 37.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 38.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 39.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 40.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 41.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 42.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 43.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 44.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 45.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 60500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 46.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 47.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 48.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 49.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 50.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 51.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 52.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 53.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 54.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 55.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 56.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 57.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 58.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 59.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 60.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 61.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 62.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 63.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 64.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 65.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 66.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 67.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 68.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 69.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 70.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 71.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 72.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 73.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 74.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 75.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 76.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 77.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 78.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 79.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 80.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 81.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 82.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 83.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 84.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 85.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 86.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 87.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 88.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 58900
+              },
+              "clock_Hz": 587000000
+            }
+          ]
+        },
+        "settle": {
+          "temps": {
+            "gpu-bottom-thermal": {
+              "count": 30,
+              "first5_median_mC": 56900,
+              "last5_median_mC": 57300,
+              "minimum_mC": 56900,
+              "maximum_mC": 57300,
+              "slope_mC_per_s": 4.182313355083365
+            },
+            "gpu-top-thermal": {
+              "count": 30,
+              "first5_median_mC": 59700,
+              "last5_median_mC": 60100,
+              "minimum_mC": 58900,
+              "maximum_mC": 60100,
+              "slope_mC_per_s": 30.43710437272734
+            }
+          },
+          "clock_hz": [
+            587000000
+          ],
+          "curve": [
+            {
+              "t_s": 0.0,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 0.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 1.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 2.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 58900
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 3.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 4.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 58900
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 5.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 58900
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 6.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58900
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 7.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 58900
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 8.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 9.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 10.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 11.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 12.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 58900
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 13.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 14.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 15.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 16.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 17.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 18.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 19.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 20.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 21.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 22.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 23.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 24.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 25.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 26.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 27.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 28.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            }
+          ]
+        },
+        "measure": {
+          "temps": {
+            "gpu-bottom-thermal": {
+              "count": 60,
+              "first5_median_mC": 57300,
+              "last5_median_mC": 57600,
+              "minimum_mC": 56900,
+              "maximum_mC": 60300,
+              "slope_mC_per_s": 8.430159289117157
+            },
+            "gpu-top-thermal": {
+              "count": 60,
+              "first5_median_mC": 59700,
+              "last5_median_mC": 60500,
+              "minimum_mC": 59300,
+              "maximum_mC": 61600,
+              "slope_mC_per_s": 20.59490218047741
+            }
+          },
+          "clock_hz": [
+            587000000
+          ],
+          "curve": [
+            {
+              "t_s": 0.0,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 0.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 1.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 2.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 3.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 4.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 5.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 6.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 7.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 8.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 9.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 10.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 11.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 59600,
+                "gpu-top-thermal": 60800
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 12.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 60300,
+                "gpu-top-thermal": 60800
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 13.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 58400,
+                "gpu-top-thermal": 60500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 14.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 58000,
+                "gpu-top-thermal": 60500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 15.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 58000,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 16.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 17.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 18.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 19.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 20.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 60500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 21.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 60800
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 22.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 23.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 24.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 25.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 59700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 26.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 27.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 28.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 60500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 29.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 30.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 60500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 31.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 32.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 33.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 34.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 35.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 36.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 60500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 37.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 38.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 39.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 40.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 60500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 41.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 59200,
+                "gpu-top-thermal": 61200
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 42.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 59900,
+                "gpu-top-thermal": 61600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 43.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 59200,
+                "gpu-top-thermal": 61600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 44.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 58400,
+                "gpu-top-thermal": 61600
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 45.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 58000,
+                "gpu-top-thermal": 61200
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 46.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 58000,
+                "gpu-top-thermal": 61200
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 47.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 58000,
+                "gpu-top-thermal": 60800
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 48.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 58000,
+                "gpu-top-thermal": 60800
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 49.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 60500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 50.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 60800
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 51.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 60800
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 52.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 60500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 53.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 58000,
+                "gpu-top-thermal": 60500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 54.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 60800
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 55.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 60500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 56.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 60500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 57.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 58.995,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 60100
+              },
+              "clock_Hz": 587000000
+            }
+          ]
+        }
+      },
+      "ws_ns": [
+        6029779472309,
+        6089781414150
+      ],
+      "gpu_clients": [
+        {
+          "owners": [
+            "runtime"
+          ],
+          "gpu_ms_per_s": 608.224264272008
+        },
+        {
+          "owners": [
+            "shell"
+          ],
+          "gpu_ms_per_s": 177.62820058023473
+        }
+      ],
+      "gpu_ms_per_s": 785.8524648522427,
+      "power": {
+        "mean_battery_net_discharge_w": 3.227718237278434,
+        "mean_input_w": 3.88675914652251,
+        "samples": 61,
+        "window_s": 60.001940436
+      },
+      "operations": 100,
+      "deltas": {
+        "shm_commits": 0,
+        "dmabuf_commits": 0,
+        "buffer_releases": 0,
+        "protocol_errors": 0
+      },
+      "shell_cleanup": [
+        "XR_SHELL_CLEANUP=1 FRAMES=16196 EYES=[16196, 16196] VALIDATION_ERRORS=0"
+      ],
+      "runner_exit": 0,
+      "resources": "per-frame/therm-b-motion-resources.json"
+    },
+    {
+      "leg": "therm-a2",
+      "raw_sha256": "f3255592c2fb7e6536f48bc25959f71e01162ef50e8103ccfca709ff73312b6a",
+      "backend": "SteamVR",
+      "eye_buffer_pixels": [
+        "1552x1628",
+        "1552x1628"
+      ],
+      "thermal": {
+        "preheat": {
+          "temps": {
+            "gpu-bottom-thermal": {
+              "count": 90,
+              "first5_median_mC": 58000,
+              "last5_median_mC": 57300,
+              "minimum_mC": 56900,
+              "maximum_mC": 59200,
+              "slope_mC_per_s": -3.5674837529179477
+            },
+            "gpu-top-thermal": {
+              "count": 90,
+              "first5_median_mC": 58100,
+              "last5_median_mC": 58100,
+              "minimum_mC": 57000,
+              "maximum_mC": 59300,
+              "slope_mC_per_s": -7.628911035343717
+            }
+          },
+          "clock_hz": [
+            587000000
+          ],
+          "curve": [
+            {
+              "t_s": 0.0,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 59200,
+                "gpu-top-thermal": 59300
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 0.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 58800,
+                "gpu-top-thermal": 58900
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 1.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 58000,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 2.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 3.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 4.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 5.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 6.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 7.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 8.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 9.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 10.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 11.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 12.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 13.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 14.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 15.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 16.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 17.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 18.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 58500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 19.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 20.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 21.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 22.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 23.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 24.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 25.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 26.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 27.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 28.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 29.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 30.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 31.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 32.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 33.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 34.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 35.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 36.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 37.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 38.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 39.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 40.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 41.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 42.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 43.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 58000,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 44.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 45.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 46.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 47.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 48.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 49.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 50.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 51.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 52.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 53.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 54.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 55.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 56.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 57.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 58.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 59.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 60.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 61.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 62.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 63.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 64.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 65.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 66.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 67.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 68.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 69.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 70.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 71.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 72.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 73.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 74.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 75.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 76.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 77.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 78.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 79.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 80.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 81.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 82.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 83.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 84.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 85.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 86.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 87.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 88.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            }
+          ]
+        },
+        "settle": {
+          "temps": {
+            "gpu-bottom-thermal": {
+              "count": 30,
+              "first5_median_mC": 57300,
+              "last5_median_mC": 57300,
+              "minimum_mC": 56900,
+              "maximum_mC": 57600,
+              "slope_mC_per_s": 0.42253552269789374
+            },
+            "gpu-top-thermal": {
+              "count": 30,
+              "first5_median_mC": 57700,
+              "last5_median_mC": 57700,
+              "minimum_mC": 57000,
+              "maximum_mC": 58500,
+              "slope_mC_per_s": 10.099687889478957
+            }
+          },
+          "clock_hz": [
+            587000000
+          ],
+          "curve": [
+            {
+              "t_s": 0.0,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 0.997,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 1.997,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 2.997,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 3.997,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 4.997,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 5.997,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 6.997,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 7.998,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 8.998,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 9.998,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 10.998,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 11.998,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 12.997,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 13.998,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 14.997,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 15.997,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 58500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 16.997,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 17.997,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 18.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 19.997,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 20.998,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 21.998,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 22.998,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 23.997,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 24.998,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 25.998,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 56900,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 26.997,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 58500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 27.998,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 28.997,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58500
+              },
+              "clock_Hz": 587000000
+            }
+          ]
+        },
+        "measure": {
+          "temps": {
+            "gpu-bottom-thermal": {
+              "count": 60,
+              "first5_median_mC": 57600,
+              "last5_median_mC": 57600,
+              "minimum_mC": 57300,
+              "maximum_mC": 58000,
+              "slope_mC_per_s": 4.290090484087982
+            },
+            "gpu-top-thermal": {
+              "count": 60,
+              "first5_median_mC": 58100,
+              "last5_median_mC": 58100,
+              "minimum_mC": 57000,
+              "maximum_mC": 58500,
+              "slope_mC_per_s": 9.580479649471737
+            }
+          },
+          "clock_hz": [
+            587000000
+          ],
+          "curve": [
+            {
+              "t_s": 0.0,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 0.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 1.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 58500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 2.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 3.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 4.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 5.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 6.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 7.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 8.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 9.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 10.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 11.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 12.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 13.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 14.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 15.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 16.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 17.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 18.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 19.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 20.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 21.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 22.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 23.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 24.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 25.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 58000,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 26.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 27.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 28.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 29.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 30.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 31.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 57000
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 32.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 33.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 34.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 35.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 36.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 37.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 38.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 39.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 40.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 57400
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 41.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 42.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 43.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 44.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 45.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 58500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 46.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 58000,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 47.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 48.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 49.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 57700
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 50.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 51.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57300,
+                "gpu-top-thermal": 58500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 52.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 53.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 58000,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 54.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 58500
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 55.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 56.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 57.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 58100
+              },
+              "clock_Hz": 587000000
+            },
+            {
+              "t_s": 58.999,
+              "temperature_mC": {
+                "gpu-bottom-thermal": 57600,
+                "gpu-top-thermal": 58500
+              },
+              "clock_Hz": 587000000
+            }
+          ]
+        }
+      },
+      "ws_ns": [
+        6240103288557,
+        6300105238012
+      ],
+      "gpu_clients": [
+        {
+          "owners": [
+            "vrcompositor"
+          ],
+          "gpu_ms_per_s": 314.51266448307797
+        },
+        {
+          "owners": [
+            "shell"
+          ],
+          "gpu_ms_per_s": 173.83715029458554
+        }
+      ],
+      "gpu_ms_per_s": 488.3498147776635,
+      "power": {
+        "mean_battery_net_discharge_w": 3.8260034437050536,
+        "mean_input_w": 3.995977630482199,
+        "samples": 61,
+        "window_s": 60.001947996
+      },
+      "operations": 100,
+      "openvr_frames": {
+        "count": 5396,
+        "first_poll_mono_s": 6240.196334845,
+        "last_poll_mono_s": 6300.085063902,
+        "p50_ms": 6.23067713,
+        "p95_ms": 7.64072943,
+        "p99_ms": 10.2180214,
+        "runtime_missed_vblanks": 2,
+        "source": "OpenVR client frame intervals / compositor dropped frames"
+      },
+      "deltas": {
+        "shm_commits": 0,
+        "dmabuf_commits": 0,
+        "buffer_releases": 0,
+        "protocol_errors": 0
+      },
+      "shell_cleanup": [
+        "XR_SHELL_CLEANUP=1 FRAMES=18333 EYES=[18333, 18333] VALIDATION_ERRORS=21"
+      ],
+      "runner_exit": 1,
+      "resources": "per-frame/therm-a2-motion-resources.json"
+    }
+  ],
+  "native_commit": "26b9b9e4a2a906781f502b65c7503c618a6a0491",
+  "scope": "All three windows ran at 587 MHz with the same resolution and 100 moves. GPU temperature ranges differ. SteamVR reports OpenVR client frames; native WSI and distinct application latches are measured independently. Net discharge of the two baseline legs differs by 0.906 W. The native GPU cost exceeds both baseline legs.",
+  "native_timing": "per-frame/therm-b-motion-timing.json"
+}

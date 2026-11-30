@@ -1,0 +1,588 @@
+{
+  "board": "VR700 R3.2",
+  "method": "Independent snapshots of the same live shell/provider process before mapping and after toplevel close. Stable descriptor counts sampled three times at 200 ms intervals, up to 5 s. Each case is evaluated against its own baseline. All raw records remain in the named archives.",
+  "runs": {
+    "app-fd.tgz": {
+      "sha256": "cc5650db930d42adb042b4209749220474ce9f136f42319b38a67dd0860a35e2",
+      "cases": [
+        {
+          "client": "gtk",
+          "stable_before": true,
+          "stable_after": true,
+          "same_processes": true,
+          "counts_returned": false,
+          "fd_gate_pass": false,
+          "before": {
+            "shell": {
+              "total": 11,
+              "drm_node": 3,
+              "dmabuf": 0,
+              "shm": 1,
+              "snapshot": 0,
+              "memfd": 0,
+              "sync_file": 1,
+              "drm_syncobj": 0
+            },
+            "provider": {
+              "total": 19,
+              "drm_node": 1,
+              "dmabuf": 0,
+              "shm": 0,
+              "snapshot": 0,
+              "memfd": 2,
+              "sync_file": 0,
+              "drm_syncobj": 0
+            }
+          },
+          "after": {
+            "shell": {
+              "total": 11,
+              "drm_node": 3,
+              "dmabuf": 0,
+              "shm": 1,
+              "snapshot": 0,
+              "memfd": 0,
+              "sync_file": 1,
+              "drm_syncobj": 0
+            },
+            "provider": {
+              "total": 22,
+              "drm_node": 1,
+              "dmabuf": 0,
+              "shm": 0,
+              "snapshot": 0,
+              "memfd": 4,
+              "sync_file": 0,
+              "drm_syncobj": 0
+            }
+          },
+          "observation_error": "Expecting value: line 1 column 1 (char 0)"
+        },
+        {
+          "client": "qt",
+          "stable_before": true,
+          "stable_after": true,
+          "same_processes": true,
+          "counts_returned": true,
+          "fd_gate_pass": true,
+          "before": {
+            "shell": {
+              "total": 11,
+              "drm_node": 3,
+              "dmabuf": 0,
+              "shm": 1,
+              "snapshot": 0,
+              "memfd": 0,
+              "sync_file": 1,
+              "drm_syncobj": 0
+            },
+            "provider": {
+              "total": 19,
+              "drm_node": 1,
+              "dmabuf": 0,
+              "shm": 0,
+              "snapshot": 0,
+              "memfd": 2,
+              "sync_file": 0,
+              "drm_syncobj": 0
+            }
+          },
+          "open": {
+            "shell": {
+              "total": 12,
+              "drm_node": 3,
+              "dmabuf": 0,
+              "shm": 1,
+              "snapshot": 0,
+              "memfd": 0,
+              "sync_file": 1,
+              "drm_syncobj": 0
+            },
+            "provider": {
+              "total": 22,
+              "drm_node": 1,
+              "dmabuf": 0,
+              "shm": 2,
+              "snapshot": 0,
+              "memfd": 4,
+              "sync_file": 0,
+              "drm_syncobj": 0
+            }
+          },
+          "after": {
+            "shell": {
+              "total": 11,
+              "drm_node": 3,
+              "dmabuf": 0,
+              "shm": 1,
+              "snapshot": 0,
+              "memfd": 0,
+              "sync_file": 1,
+              "drm_syncobj": 0
+            },
+            "provider": {
+              "total": 19,
+              "drm_node": 1,
+              "dmabuf": 0,
+              "shm": 0,
+              "snapshot": 0,
+              "memfd": 2,
+              "sync_file": 0,
+              "drm_syncobj": 0
+            }
+          },
+          "mapped_first_frame": 3,
+          "closed": true,
+          "exit": {
+            "mode": "natural",
+            "returncode": 0
+          },
+          "transport_counters": {
+            "buffer_releases": 3,
+            "dmabuf_commits": 0,
+            "protocol_errors": 0,
+            "shm_commits": 3
+          }
+        },
+        {
+          "client": "peony",
+          "stable_before": true,
+          "stable_after": true,
+          "same_processes": true,
+          "counts_returned": true,
+          "fd_gate_pass": true,
+          "before": {
+            "shell": {
+              "total": 11,
+              "drm_node": 3,
+              "dmabuf": 0,
+              "shm": 1,
+              "snapshot": 0,
+              "memfd": 0,
+              "sync_file": 1,
+              "drm_syncobj": 0
+            },
+            "provider": {
+              "total": 19,
+              "drm_node": 1,
+              "dmabuf": 0,
+              "shm": 0,
+              "snapshot": 0,
+              "memfd": 2,
+              "sync_file": 0,
+              "drm_syncobj": 0
+            }
+          },
+          "open": {
+            "shell": {
+              "total": 12,
+              "drm_node": 3,
+              "dmabuf": 0,
+              "shm": 1,
+              "snapshot": 0,
+              "memfd": 0,
+              "sync_file": 1,
+              "drm_syncobj": 0
+            },
+            "provider": {
+              "total": 25,
+              "drm_node": 1,
+              "dmabuf": 0,
+              "shm": 5,
+              "snapshot": 0,
+              "memfd": 7,
+              "sync_file": 0,
+              "drm_syncobj": 0
+            }
+          },
+          "after": {
+            "shell": {
+              "total": 11,
+              "drm_node": 3,
+              "dmabuf": 0,
+              "shm": 1,
+              "snapshot": 0,
+              "memfd": 0,
+              "sync_file": 1,
+              "drm_syncobj": 0
+            },
+            "provider": {
+              "total": 19,
+              "drm_node": 1,
+              "dmabuf": 0,
+              "shm": 0,
+              "snapshot": 0,
+              "memfd": 2,
+              "sync_file": 0,
+              "drm_syncobj": 0
+            }
+          },
+          "mapped_first_frame": 15,
+          "closed": true,
+          "exit": {
+            "mode": "natural",
+            "returncode": 0
+          },
+          "transport_counters": {
+            "buffer_releases": 18,
+            "dmabuf_commits": 0,
+            "protocol_errors": 0,
+            "shm_commits": 18
+          }
+        },
+        {
+          "client": "browser",
+          "stable_before": true,
+          "stable_after": true,
+          "same_processes": true,
+          "counts_returned": false,
+          "fd_gate_pass": false,
+          "before": {
+            "shell": {
+              "total": 11,
+              "drm_node": 3,
+              "dmabuf": 0,
+              "shm": 1,
+              "snapshot": 0,
+              "memfd": 0,
+              "sync_file": 1,
+              "drm_syncobj": 0
+            },
+            "provider": {
+              "total": 19,
+              "drm_node": 1,
+              "dmabuf": 0,
+              "shm": 0,
+              "snapshot": 0,
+              "memfd": 2,
+              "sync_file": 0,
+              "drm_syncobj": 0
+            }
+          },
+          "open": {
+            "shell": {
+              "total": 12,
+              "drm_node": 3,
+              "dmabuf": 0,
+              "shm": 1,
+              "snapshot": 0,
+              "memfd": 0,
+              "sync_file": 1,
+              "drm_syncobj": 0
+            },
+            "provider": {
+              "total": 22,
+              "drm_node": 1,
+              "dmabuf": 0,
+              "shm": 0,
+              "snapshot": 0,
+              "memfd": 4,
+              "sync_file": 0,
+              "drm_syncobj": 0
+            }
+          },
+          "after": {
+            "shell": {
+              "total": 11,
+              "drm_node": 3,
+              "dmabuf": 0,
+              "shm": 1,
+              "snapshot": 0,
+              "memfd": 0,
+              "sync_file": 1,
+              "drm_syncobj": 0
+            },
+            "provider": {
+              "total": 22,
+              "drm_node": 1,
+              "dmabuf": 0,
+              "shm": 0,
+              "snapshot": 0,
+              "memfd": 4,
+              "sync_file": 0,
+              "drm_syncobj": 0
+            }
+          },
+          "mapped_first_frame": 1,
+          "closed": true,
+          "exit": {
+            "mode": "natural",
+            "returncode": 11
+          },
+          "transport_counters": {
+            "buffer_releases": 1,
+            "dmabuf_commits": 0,
+            "protocol_errors": 0,
+            "shm_commits": 1
+          }
+        },
+        {
+          "client": "x11",
+          "stable_before": true,
+          "stable_after": true,
+          "same_processes": true,
+          "counts_returned": true,
+          "fd_gate_pass": true,
+          "before": {
+            "shell": {
+              "total": 11,
+              "drm_node": 3,
+              "dmabuf": 0,
+              "shm": 1,
+              "snapshot": 0,
+              "memfd": 0,
+              "sync_file": 1,
+              "drm_syncobj": 0
+            },
+            "provider": {
+              "total": 22,
+              "drm_node": 1,
+              "dmabuf": 0,
+              "shm": 0,
+              "snapshot": 0,
+              "memfd": 4,
+              "sync_file": 0,
+              "drm_syncobj": 0
+            }
+          },
+          "open": {
+            "shell": {
+              "total": 14,
+              "drm_node": 3,
+              "dmabuf": 1,
+              "shm": 1,
+              "snapshot": 0,
+              "memfd": 0,
+              "sync_file": 0,
+              "drm_syncobj": 0
+            },
+            "provider": {
+              "total": 29,
+              "drm_node": 1,
+              "dmabuf": 3,
+              "shm": 0,
+              "snapshot": 0,
+              "memfd": 4,
+              "sync_file": 0,
+              "drm_syncobj": 0
+            }
+          },
+          "after": {
+            "shell": {
+              "total": 11,
+              "drm_node": 3,
+              "dmabuf": 0,
+              "shm": 1,
+              "snapshot": 0,
+              "memfd": 0,
+              "sync_file": 1,
+              "drm_syncobj": 0
+            },
+            "provider": {
+              "total": 22,
+              "drm_node": 1,
+              "dmabuf": 0,
+              "shm": 0,
+              "snapshot": 0,
+              "memfd": 4,
+              "sync_file": 0,
+              "drm_syncobj": 0
+            }
+          },
+          "mapped_first_frame": 3,
+          "closed": true,
+          "exit": {
+            "mode": "natural",
+            "returncode": 0
+          },
+          "transport_counters": {
+            "buffer_releases": 11,
+            "dmabuf_commits": 3,
+            "protocol_errors": 0,
+            "shm_commits": 11
+          }
+        }
+      ]
+    },
+    "app-fd2.tgz": {
+      "sha256": "25934ecbe02e3616e8c81c23b8c09ef25ecc2e9b5873b3a530d80bd54954e594",
+      "cases": [
+        {
+          "client": "gtk",
+          "stable_before": true,
+          "stable_after": true,
+          "same_processes": true,
+          "counts_returned": true,
+          "fd_gate_pass": true,
+          "before": {
+            "shell": {
+              "total": 11,
+              "drm_node": 3,
+              "dmabuf": 0,
+              "shm": 1,
+              "snapshot": 0,
+              "memfd": 0,
+              "sync_file": 1,
+              "drm_syncobj": 0
+            },
+            "provider": {
+              "total": 19,
+              "drm_node": 1,
+              "dmabuf": 0,
+              "shm": 0,
+              "snapshot": 0,
+              "memfd": 2,
+              "sync_file": 0,
+              "drm_syncobj": 0
+            }
+          },
+          "open": {
+            "shell": {
+              "total": 12,
+              "drm_node": 3,
+              "dmabuf": 0,
+              "shm": 1,
+              "snapshot": 0,
+              "memfd": 0,
+              "sync_file": 1,
+              "drm_syncobj": 0
+            },
+            "provider": {
+              "total": 22,
+              "drm_node": 1,
+              "dmabuf": 0,
+              "shm": 0,
+              "snapshot": 0,
+              "memfd": 4,
+              "sync_file": 0,
+              "drm_syncobj": 0
+            }
+          },
+          "after": {
+            "shell": {
+              "total": 11,
+              "drm_node": 3,
+              "dmabuf": 0,
+              "shm": 1,
+              "snapshot": 0,
+              "memfd": 0,
+              "sync_file": 1,
+              "drm_syncobj": 0
+            },
+            "provider": {
+              "total": 19,
+              "drm_node": 1,
+              "dmabuf": 0,
+              "shm": 0,
+              "snapshot": 0,
+              "memfd": 2,
+              "sync_file": 0,
+              "drm_syncobj": 0
+            }
+          },
+          "mapped_first_frame": 12,
+          "closed": true,
+          "exit": {
+            "mode": "natural",
+            "returncode": 0
+          },
+          "transport_counters": {
+            "buffer_releases": 14,
+            "dmabuf_commits": 0,
+            "protocol_errors": 0,
+            "shm_commits": 14
+          },
+          "additional_connected_provider_sockets": 0
+        },
+        {
+          "client": "browser",
+          "stable_before": true,
+          "stable_after": true,
+          "same_processes": true,
+          "counts_returned": true,
+          "fd_gate_pass": true,
+          "before": {
+            "shell": {
+              "total": 11,
+              "drm_node": 3,
+              "dmabuf": 0,
+              "shm": 1,
+              "snapshot": 0,
+              "memfd": 0,
+              "sync_file": 1,
+              "drm_syncobj": 0
+            },
+            "provider": {
+              "total": 19,
+              "drm_node": 1,
+              "dmabuf": 0,
+              "shm": 0,
+              "snapshot": 0,
+              "memfd": 2,
+              "sync_file": 0,
+              "drm_syncobj": 0
+            }
+          },
+          "open": {
+            "shell": {
+              "total": 12,
+              "drm_node": 3,
+              "dmabuf": 0,
+              "shm": 1,
+              "snapshot": 0,
+              "memfd": 0,
+              "sync_file": 1,
+              "drm_syncobj": 0
+            },
+            "provider": {
+              "total": 22,
+              "drm_node": 1,
+              "dmabuf": 0,
+              "shm": 0,
+              "snapshot": 0,
+              "memfd": 4,
+              "sync_file": 0,
+              "drm_syncobj": 0
+            }
+          },
+          "after": {
+            "shell": {
+              "total": 11,
+              "drm_node": 3,
+              "dmabuf": 0,
+              "shm": 1,
+              "snapshot": 0,
+              "memfd": 0,
+              "sync_file": 1,
+              "drm_syncobj": 0
+            },
+            "provider": {
+              "total": 19,
+              "drm_node": 1,
+              "dmabuf": 0,
+              "shm": 0,
+              "snapshot": 0,
+              "memfd": 2,
+              "sync_file": 0,
+              "drm_syncobj": 0
+            }
+          },
+          "mapped_first_frame": 1,
+          "closed": true,
+          "exit": {
+            "mode": "natural",
+            "returncode": 11
+          },
+          "transport_counters": {
+            "buffer_releases": 1,
+            "dmabuf_commits": 0,
+            "protocol_errors": 0,
+            "shm_commits": 1
+          },
+          "additional_connected_provider_sockets": 0
+        }
+      ]
+    }
+  },
+  "interpretation": "Qt, Peony and X11 returned to their live baselines in the first run. In that run GTK observation failed and Firefox left three provider descriptors at the deadline. The independent rerun recovered the baseline for both GTK and Firefox and saw no additional connected provider sockets. Firefox returned positive exit status 11 twice. Browser hardware acceleration and clean process exit remain unverified."
+}

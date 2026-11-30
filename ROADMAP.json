@@ -593,7 +593,7 @@
         },
         "L3.2": {
           "status": "in_progress",
-          "verified": "Actual display mode sets the native HMD prediction horizon to two intervals. VR700 mode 89.985 Hz gives 22,225,926 ns. Production HMD checks passed 46 assertions and native controller source checks passed 17 assertions on host and AArch64 QEMU. R3.2 supplies calibrated grip/aim anchors and separate model orientation. The native pair consumes the existing controller relay and rejects stale samples.",
+          "verified": "Actual display mode sets the native HMD prediction horizon to two intervals. VR700 mode 89.985 Hz gives 22,225,926 ns. Production HMD checks passed 46 assertions and native controller source checks passed 30 assertions on host and AArch64 QEMU. R3.2 supplies calibrated grip/aim anchors and separate model orientation. The native pair consumes the existing controller relay and rejects stale samples.",
           "pending": "Fast turns and abrupt stops with a wearer, physical eye-centre translation, and live controller action/pose acceptance for the new native pair.",
           "source": "prototypes/l3-native/pose-source.json",
           "tests": "prototypes/l3-native/pose-tests.log",
@@ -697,17 +697,65 @@
               "files": 13.65
             },
             "default_files_application_hz": 38.724564
+          },
+          "thermal_aba": {
+            "native_source": "26b9b9e4a2a906781f502b65c7503c618a6a0491",
+            "archive": "prototypes/l3-native/phase-thermal-aba.json",
+            "timing": "prototypes/l3-native/per-frame/therm-b-motion-timing.json",
+            "validation_native_service_shell": {
+              "errors": [
+                0,
+                0
+              ],
+              "warnings": [
+                0,
+                0
+              ]
+            },
+            "compositor_submit_hz": 89.980421,
+            "application_hz": 88.897123,
+            "distinct_application_frames_latched": 5329,
+            "present_ids_completed": 5399,
+            "latch_interval_ms_p50_p95_p99": [
+              11.154176,
+              11.293024,
+              11.369221
+            ],
+            "moves_per_leg": 100,
+            "client_redraws_per_leg": [
+              0,
+              0,
+              0
+            ],
+            "gpu_clock_mhz": [
+              587,
+              587,
+              587
+            ],
+            "gpu_ms_per_s": [
+              488.067429,
+              785.852465,
+              488.349815
+            ],
+            "net_discharge_w": [
+              2.920107,
+              3.227718,
+              3.826003
+            ],
+            "thermal_equivalence": false,
+            "performance_gate": false
           }
         },
         "L3.5": {
           "status": "in_progress",
           "evidence": "prototypes/l3-native/appliance-draft.json",
-          "verified": "Isolated appliance and ScreenSaver checks retained. A real unprivileged seat0 in AArch64 full-system QEMU received bound Polkit challenges from polkitd and rejected agent-channel self-approval, unrelated cancellation and stale requests. On R3.2 the default GTK editor and Firefox mapped and closed using SHM. An X11 Qt calculator mapped and closed via the patched Xwayland with three DMA-BUF commits and zero SHM. Default Qt and Peony in the released package negotiated no xdg role, attached no buffer and timed out. The isolated upstream Qt plugin requires the advertised UKUI shell before selecting that integration. On VR700 the default calculator and Peony mapped and closed normally with 3/3 and 26/26 SHM commits/releases and zero protocol errors.",
-          "pending": "Physical trusted card input and positive PAM authorization, browser GPU path, WPS and the complete appliance boot/lock acceptance.",
+          "verified": "Isolated appliance and ScreenSaver checks retained. A real unprivileged seat0 in AArch64 full-system QEMU received bound Polkit challenges from polkitd and rejected agent-channel self-approval, unrelated cancellation and stale requests. On R3.2 the default GTK editor and Firefox mapped and closed using SHM. An X11 Qt calculator mapped and closed via the patched Xwayland with three DMA-BUF commits and zero SHM. Default Qt and Peony in the released package negotiated no xdg role, attached no buffer and timed out. The isolated upstream Qt plugin requires the advertised UKUI shell before selecting that integration. On VR700 the default calculator and Peony mapped and closed normally with 3/3 and 26/26 SHM commits/releases and zero protocol errors. On an independent close test Qt, Peony, X11 calculator, Pluma and Firefox returned shell/provider descriptor counts to their own baselines. Firefox returned exit status 11 on both untraced closes.",
+          "pending": "Physical trusted card input and positive PAM authorization, browser GPU path and clean exit, WPS and the complete appliance boot/lock acceptance.",
           "polkit": "prototypes/l3-native/polkit-challenge.public.json",
           "app_smoke": "prototypes/l3-native/desktop-apps-first.json",
           "qt_device_evidence": "prototypes/l3-native/qt-client-physical.json",
-          "qt_build": "prototypes/l3-native/qtwayland/README.md"
+          "qt_build": "prototypes/l3-native/qtwayland/README.md",
+          "app_descriptors": "prototypes/l3-native/desktop-app-fds.json"
         }
       },
       "source_checkpoints": {
@@ -734,7 +782,7 @@
         },
         "openkylin-xr-integration": {
           "locked_base": "02f4dc88cf9d85d99d7b48e43c246a623667ba64",
-          "lumen/l3-base-tailor": "5a89efbe7c56662339365367b1a2570a5e8e8cc3"
+          "lumen/l3-base-tailor": "04aa96a6232a3c8c9f21c8b1166a322ae18487ad"
         },
         "qtwayland5": {
           "source_version": "5.15.10-2ok56update1",

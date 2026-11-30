@@ -102,7 +102,7 @@ MESA_LOADER_DRIVER_OVERRIDE=zink GALLIUM_DRIVER=zink \
 
 `wsi-fence-resize.json` 单独记录真实主机 WSI 缩放验证。交换链信号量按图像持有，目标重建和退出等待 acquire/submit/present 完成；缺少所需 WSI feature 的目标明确报错。`frame-fence-performance.json` 记录第一版 frame fence 在 VR700 的独立复测，未显示 GPU 时间改善。最终源的验证与功耗不能用早期样本替代。九段公开逐帧数据共 61,788 条。
 
-`cadence-diagnosis.json` 记录已确认的上游调度预算问题。固定 3 ms 预算短于实测约 6.9 ms GPU 工作，最终目标大多跨两个刷新周期。该项需要完成反馈驱动的调度修复，等吞吐性能门禁保持未通过。
+`cadence-diagnosis.json` 记录已确认的上游调度预算问题。固定 3 ms 预算短于实测约 6.9 ms GPU 工作，最终目标大多跨两个刷新周期。后续 R3.2 实测改用了 GPU 完成反馈，相关结果见下节。
 
 历史 SteamVR 额外一条 layout 诊断仍待归属。新诊断版本为 validation 错误保留 Rust 调用栈；复跑只得到已知 44 条运行时错误、0 警告，未复现该条 01197，不能由对象名推定责任。
 
@@ -116,7 +116,7 @@ MESA_LOADER_DRIVER_OVERRIDE=zink GALLIUM_DRIVER=zink \
 
 双图像、匹配分辨率移窗时，5,225 个 Vulkan first-pixel 线程观测时刻与最近 DRM vblank 边沿的绝对相位差 P50/P95/P99 为 24/71/196 µs。该比较度量两个事件流的相位，单帧是否完成另外读取 present ID。
 
-按相同每眼 1552×1628、320×240 静止客户窗口执行的三段资源测量见 [SteamVR / 原生 / SteamVR](same-size-aba.json)。`per-frame/*-timing.json` 给出原生应用去重帧数、锁存间隔及 WSI 观测。每段 `*-resources.json` 保留各 DRM 客户的计数端点、GPU 温度曲线、净放电和外部输入；同段 `*-display.ndjson.gz` 保留 CRTC 时刻与可用的 OpenVR 帧记录。Files 活动段的 GPU 总数覆盖 shell 与运行时，窗口生产者自身 GPU 时间未纳入。两套运行时提供的帧时钟不同。三段吞吐与热态差异见对应测量记录。
+按相同每眼 1552×1628、320×240 静止客户窗口执行的三段资源测量见 [SteamVR / 原生 / SteamVR](same-size-aba.json)。`per-frame/*-timing.json` 给出原生应用去重帧数、锁存间隔及 WSI 观测。每段 `*-resources.json` 保留各 DRM 客户的计数端点、GPU 温度曲线、净放电和外部输入；同段 `*-display.ndjson.gz` 保留 CRTC 时刻与可用的 OpenVR 帧记录。该次双图像 Files 活动段只记录 shell 与运行时。三图像默认分辨率的 Files 活动段另行采集了窗口生产者的 DRM 计数。两套运行时提供的帧时钟不同。三段吞吐与热态差异见对应测量记录。
 
 原始文件保存在私有 `$LUMEN_BUILD_ROOT/l3-cadence-board/raw`。在本目录用以下命令从同一采样窗重新导出数值，目标目录需已存在。
 
@@ -124,6 +124,15 @@ MESA_LOADER_DRIVER_OVERRIDE=zink GALLIUM_DRIVER=zink \
 python3 resource-window.py "$LUMEN_BUILD_ROOT/l3-cadence-board/raw/baseline-before.tgz" motion ./per-frame --steam
 python3 resource-window.py "$LUMEN_BUILD_ROOT/l3-cadence-board/raw/final-matched.tgz" motion ./per-frame
 python3 resource-window.py "$LUMEN_BUILD_ROOT/l3-cadence-board/raw/baseline-after.tgz" motion ./per-frame --steam
+```
+
+三图像相位修正候选的三段采样使用同一每眼分辨率 1552×1628 和一个 320×240 的静止客户窗口。每段先用 90 秒按正弦轨迹发出 150 次位移，静置 30 秒，然后在 60 秒正式窗内按相同的 600 ms 间隔执行 100 次位移。采样期间记录上下 GPU 温度、时钟以及客户内容提交计数。对照每段的完整温度曲线、每秒 GPU 时间和原生应用新帧数判定热态和有效吞吐。SteamVR 的 OpenVR 帧编号与原生 present ID 各自在所属运行时内计数。
+
+```sh
+raw="$LUMEN_BUILD_ROOT/l3-cadence-board/raw"
+python3 resource-window.py "$raw/therm-a1.tgz" motion ./per-frame --steam
+python3 resource-window.py "$raw/therm-b.tgz" motion ./per-frame
+python3 resource-window.py "$raw/therm-a2.tgz" motion ./per-frame --steam
 ```
 
 R3.2 的输入来源、驱动版本和预测时间上界见 [VR700 输入记录](vr700-input.json)。默认应用映射见 [实机冒烟](desktop-apps-first.json)，Polkit 的 seat0 挑战与拒绝证据见 [ARM64 来宾记录](polkit-challenge.public.json)。
