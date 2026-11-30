@@ -1,0 +1,90 @@
+{
+  "schema": "vr700-gamescope-exit-identity-v1",
+  "device": "VR700",
+  "stock_r32": {
+    "sha256": "7777e31795b7f22483aae8948501e1d07851c67450ab84756700e21035474440",
+    "gnu_build_id": "d3e8529fab4c64ecab2f12febf4a622d89629280",
+    "architecture": "AArch64",
+    "verified_against": [
+      "five live graphics process digests",
+      "read-only R3.2 image executable",
+      "aligned release input",
+      "home release input"
+    ],
+    "symbol_table": true,
+    "dwarf_info_and_line_sections": false,
+    "source_lock": {
+      "xr_monado": "6c5c81b18343e2e2f1088cc375cf0eeb7168e53f",
+      "upstream": "ea3579ed612151eaa005d526a2533e8932854f58",
+      "version": "3.16.28-43-gea3579ed",
+      "patches": [
+        "openvr-defer-feature-notifications"
+      ],
+      "patch_sha256": "a53d2ced05ea0f803c5f85ae3edea552d179f3c3d125cb68a0af364de1c46c67"
+    }
+  },
+  "historical_comparisons": {
+    "historical_stock_package": {
+      "sha256": "b04704f0b5724165134ea28db611bbf704e4217ca53f9d95778687a20be6ff41",
+      "gnu_build_id": "c2b4501eb109bac8a81a73087bf98fe0a37971ea"
+    },
+    "historical_repaired_development": {
+      "sha256": "76c8407e2c4a1516f10d5b2bc52c533ed7af6c19154e141992b609d242e7f141",
+      "gnu_build_id": "a9db4e8775050225f1b1b4958c1c69e27a2d47d7"
+    },
+    "historical_repaired_intermediate": {
+      "sha256": "d961cf5be3bfef5686cb7e529e6857b9f289afbaf658435bebe187d0fb3cf670",
+      "gnu_build_id": "3cd04b223f1bd50782d33a987c3172e3ebcc2ece"
+    },
+    "historical_repaired_release": {
+      "sha256": "c9bc6445cd0b59343a396530e06365fedcf5212f624f3412ce05d9507e255865",
+      "gnu_build_id": "2b7e837e26ecca03ba8e5ce620b844ec2974b7a1"
+    },
+    "historical_release_unstripped": {
+      "sha256": "928c14ea4067678754ed1ad320790160968b8579a45e89e63439d1b538b68a18",
+      "gnu_build_id": "2b7e837e26ecca03ba8e5ce620b844ec2974b7a1"
+    },
+    "historical_stock_debug_file": {
+      "sha256": "8fdb51f6694d6d5fea76cc6296b1edc606be9afc541342741538453ff80337a5",
+      "gnu_build_id": "c2b4501eb109bac8a81a73087bf98fe0a37971ea"
+    }
+  },
+  "historical_fix_commit": "b10133a7fa61a850a86ec572168d25d56f54373a",
+  "historical_fix_present_in_stock_r32_teardown": false,
+  "binary_check": "R3.2 steamcompmgr_exit clears connector focus and immediately calls IBackend::Set(nullptr). The historical repaired release branches on the backend and drains direct output before that same call. Verified from the functions in both AArch64 ELF images.",
+  "current_cycles": [
+    {
+      "cycle": 1,
+      "exit": "clean",
+      "backtrace_lines": 0
+    },
+    {
+      "cycle": 2,
+      "exit": "clean",
+      "backtrace_lines": 0
+    },
+    {
+      "cycle": 3,
+      "exit": "signal_11",
+      "backtrace_lines": 0
+    },
+    {
+      "cycle": 4,
+      "exit": "signal_11",
+      "backtrace_lines": 0
+    },
+    {
+      "cycle": 5,
+      "exit": "signal_11",
+      "backtrace_lines": 0
+    }
+  ],
+  "matching_systemd_coredumps": 0,
+  "recent_core_candidates": 0,
+  "current_fault_pc": null,
+  "current_faulting_function": null,
+  "current_symbolic_stack": null,
+  "session_controller_shutdown_exit": 0,
+  "remaining_trial_processes": 0,
+  "attribution": "The current CPU fault site and owning shared object remain undetermined. The historical patch omission is independently proven but does not establish the cause of these three exits."
+}
