@@ -1,0 +1,83 @@
+{
+  "source": "9a5ecc6cad053cae3a2c3030e7966b2e6bd348bd",
+  "manager_source": "71dbe8f25b99fb55a35458d36ce420972814a04b",
+  "runtime_vuid_count": 0,
+  "timing_counts": {
+    "observed_present_ids": 1202
+  },
+  "owners_release": {
+    "tracking_pass": true,
+    "error": null,
+    "producer_exit": 0,
+    "controller": {
+      "started": true,
+      "pass": true,
+      "sdk_exit": 0,
+      "radio_exit": 0,
+      "relay_exit": 0,
+      "error": null
+    },
+    "endpoints_gone": {
+      "public_socket": true,
+      "controller_pose_socket": true
+    },
+    "dsp_before": {
+      "rc": 0,
+      "fastrpc_objects": 0,
+      "fastrpc_bytes": 0,
+      "open_cdsp_fds": []
+    },
+    "dsp_after": {
+      "rc": 0,
+      "fastrpc_objects": 0,
+      "fastrpc_bytes": 0,
+      "open_cdsp_fds": []
+    },
+    "relay_events": [
+      {
+        "kind": "controller_relay_ready"
+      },
+      {
+        "kind": "controller_relay_peer_connected"
+      },
+      {
+        "kind": "controller_relay_peer_closed",
+        "sent_packets": 3582,
+        "reason": "peer_readable",
+        "send_errno": null
+      },
+      {
+        "kind": "controller_relay_end",
+        "packets": 3660,
+        "cause": "source_eof",
+        "rejected_clients": 0,
+        "dropped_clients": 0,
+        "elapsed_seconds": 38.10971750899989
+      }
+    ]
+  },
+  "exit": 0,
+  "fixture_sha256": "b56ddb52a34da2f3d0b405e0a2f14f10d6ccdebd5177ae26e0b78c512606151e",
+  "client_stats_line": [
+    "submitted_projection_frames=1200 swapchains=1 application_shaders=0 application_semaphores=0 application_image_allocations=0"
+  ],
+  "client_validation": [
+    "validation_errors=0 validation_warnings=0 workload=stereo_projection"
+  ],
+  "number_frames": 1200,
+  "view_location_flags": {
+    "7": 26,
+    "15": 1174
+  },
+  "client_observed_hz": 89.94913886559112,
+  "frames": 1200,
+  "sha256": "862f6ef20e886702617c1abebfcbe55270c4095645991b2b260bcba8fd2b6e7f",
+  "raw_archive": "fc.tgz",
+  "projection_trace": "per-frame/fc-projection.ndjson.gz",
+  "projection_trace_sha256": "1d0732e91077bd83c7beaf85d41c3172359f5d788f700f85eabb76c86e2ba6c8",
+  "client_interval_p50_p95_p99_ms": [
+    11.115267,
+    11.260313,
+    11.45317
+  ]
+}

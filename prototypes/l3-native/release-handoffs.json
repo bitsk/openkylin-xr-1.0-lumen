@@ -1,0 +1,469 @@
+{
+  "source": "9a5ecc6cad053cae3a2c3030e7966b2e6bd348bd",
+  "manager_source": "71dbe8f25b99fb55a35458d36ce420972814a04b",
+  "raw_sha256": "a13596725a4f1b8ba5c207d90393b5084b022607749bec450917a91008b3cce2",
+  "runtime_vuid_count": 0,
+  "timing_counts": {
+    "observed_present_ids": 4204
+  },
+  "owners_release": {
+    "tracking_pass": true,
+    "error": null,
+    "producer_exit": 0,
+    "controller": {
+      "started": true,
+      "pass": true,
+      "sdk_exit": 0,
+      "radio_exit": 0,
+      "relay_exit": 0,
+      "error": null
+    },
+    "endpoints_gone": {
+      "public_socket": true,
+      "controller_pose_socket": true
+    },
+    "dsp_before": {
+      "rc": 0,
+      "fastrpc_objects": 0,
+      "fastrpc_bytes": 0,
+      "open_cdsp_fds": []
+    },
+    "dsp_after": {
+      "rc": 0,
+      "fastrpc_objects": 0,
+      "fastrpc_bytes": 0,
+      "open_cdsp_fds": []
+    },
+    "relay_events": [
+      {
+        "kind": "controller_relay_ready"
+      },
+      {
+        "kind": "controller_relay_peer_connected"
+      },
+      {
+        "kind": "controller_relay_peer_closed",
+        "sent_packets": 824,
+        "reason": "peer_readable",
+        "send_errno": null
+      },
+      {
+        "kind": "controller_relay_peer_connected"
+      },
+      {
+        "kind": "controller_relay_peer_closed",
+        "sent_packets": 240,
+        "reason": "peer_readable",
+        "send_errno": null
+      },
+      {
+        "kind": "controller_relay_peer_connected"
+      },
+      {
+        "kind": "controller_relay_peer_closed",
+        "sent_packets": 404,
+        "reason": "peer_readable",
+        "send_errno": null
+      },
+      {
+        "kind": "controller_relay_peer_connected"
+      },
+      {
+        "kind": "controller_relay_peer_closed",
+        "sent_packets": 224,
+        "reason": "peer_readable",
+        "send_errno": null
+      },
+      {
+        "kind": "controller_relay_peer_connected"
+      },
+      {
+        "kind": "controller_relay_peer_closed",
+        "sent_packets": 410,
+        "reason": "peer_readable",
+        "send_errno": null
+      },
+      {
+        "kind": "controller_relay_peer_connected"
+      },
+      {
+        "kind": "controller_relay_peer_closed",
+        "sent_packets": 236,
+        "reason": "peer_readable",
+        "send_errno": null
+      },
+      {
+        "kind": "controller_relay_peer_connected"
+      },
+      {
+        "kind": "controller_relay_peer_closed",
+        "sent_packets": 388,
+        "reason": "peer_readable",
+        "send_errno": null
+      },
+      {
+        "kind": "controller_relay_peer_connected"
+      },
+      {
+        "kind": "controller_relay_peer_closed",
+        "sent_packets": 228,
+        "reason": "peer_readable",
+        "send_errno": null
+      },
+      {
+        "kind": "controller_relay_peer_connected"
+      },
+      {
+        "kind": "controller_relay_peer_closed",
+        "sent_packets": 458,
+        "reason": "peer_readable",
+        "send_errno": null
+      },
+      {
+        "kind": "controller_relay_peer_connected"
+      },
+      {
+        "kind": "controller_relay_peer_closed",
+        "sent_packets": 240,
+        "reason": "peer_readable",
+        "send_errno": null
+      },
+      {
+        "kind": "controller_relay_peer_connected"
+      },
+      {
+        "kind": "controller_relay_peer_closed",
+        "sent_packets": 3436,
+        "reason": "peer_readable",
+        "send_errno": null
+      },
+      {
+        "kind": "controller_relay_end",
+        "packets": 9148,
+        "cause": "source_eof",
+        "rejected_clients": 0,
+        "dropped_clients": 0,
+        "elapsed_seconds": 93.24347970399958
+      }
+    ]
+  },
+  "exits": "minimal=0 five=0 controller=0",
+  "five_rounds": [
+    {
+      "cycle": 1,
+      "game": "OPENVR_SCENE frames=48 left=48 right=48 valid_head_poses=48",
+      "shutdown_exit": 0,
+      "remaining_graphics_count": 0,
+      "returned_files": {
+        "windows": 1,
+        "dma": 2,
+        "shm": 0
+      },
+      "closed_fd": {
+        "runtime": {
+          "total": 33,
+          "dmabuf": 17,
+          "snapshot": 0
+        },
+        "shell": {
+          "total": 11,
+          "dmabuf": 0,
+          "snapshot": 0
+        },
+        "provider": {
+          "total": 19,
+          "dmabuf": 0,
+          "snapshot": 0
+        }
+      }
+    },
+    {
+      "cycle": 2,
+      "game": "OPENVR_SCENE frames=48 left=48 right=48 valid_head_poses=48",
+      "shutdown_exit": 0,
+      "remaining_graphics_count": 0,
+      "returned_files": {
+        "windows": 1,
+        "dma": 2,
+        "shm": 0
+      },
+      "closed_fd": {
+        "runtime": {
+          "total": 33,
+          "dmabuf": 17,
+          "snapshot": 0
+        },
+        "shell": {
+          "total": 11,
+          "dmabuf": 0,
+          "snapshot": 0
+        },
+        "provider": {
+          "total": 19,
+          "dmabuf": 0,
+          "snapshot": 0
+        }
+      }
+    },
+    {
+      "cycle": 3,
+      "game": "OPENVR_SCENE frames=48 left=48 right=48 valid_head_poses=48",
+      "shutdown_exit": 0,
+      "remaining_graphics_count": 0,
+      "returned_files": {
+        "windows": 1,
+        "dma": 2,
+        "shm": 0
+      },
+      "closed_fd": {
+        "runtime": {
+          "total": 33,
+          "dmabuf": 17,
+          "snapshot": 0
+        },
+        "shell": {
+          "total": 11,
+          "dmabuf": 0,
+          "snapshot": 0
+        },
+        "provider": {
+          "total": 19,
+          "dmabuf": 0,
+          "snapshot": 0
+        }
+      }
+    },
+    {
+      "cycle": 4,
+      "game": "OPENVR_SCENE frames=48 left=48 right=48 valid_head_poses=48",
+      "shutdown_exit": 0,
+      "remaining_graphics_count": 0,
+      "returned_files": {
+        "windows": 1,
+        "dma": 1,
+        "shm": 0
+      },
+      "closed_fd": {
+        "runtime": {
+          "total": 33,
+          "dmabuf": 17,
+          "snapshot": 0
+        },
+        "shell": {
+          "total": 11,
+          "dmabuf": 0,
+          "snapshot": 0
+        },
+        "provider": {
+          "total": 19,
+          "dmabuf": 0,
+          "snapshot": 0
+        }
+      }
+    },
+    {
+      "cycle": 5,
+      "game": "OPENVR_SCENE frames=48 left=48 right=48 valid_head_poses=48",
+      "shutdown_exit": 0,
+      "remaining_graphics_count": 0,
+      "returned_files": {
+        "windows": 1,
+        "dma": 2,
+        "shm": 0
+      },
+      "closed_fd": {
+        "runtime": {
+          "total": 33,
+          "dmabuf": 17,
+          "snapshot": 0
+        },
+        "shell": {
+          "total": 11,
+          "dmabuf": 0,
+          "snapshot": 0
+        },
+        "provider": {
+          "total": 19,
+          "dmabuf": 0,
+          "snapshot": 0
+        }
+      }
+    }
+  ],
+  "initial_fd": {
+    "runtime": {
+      "total": 33,
+      "dmabuf": 17,
+      "snapshot": 0
+    },
+    "shell": {
+      "total": 10,
+      "dmabuf": 0,
+      "snapshot": 0
+    },
+    "provider": {
+      "total": 19,
+      "dmabuf": 0,
+      "snapshot": 0
+    }
+  },
+  "final_fd": {
+    "runtime": {
+      "total": 33,
+      "dmabuf": 17,
+      "snapshot": 0
+    },
+    "shell": {
+      "total": 11,
+      "dmabuf": 0,
+      "snapshot": 0
+    },
+    "provider": {
+      "total": 19,
+      "dmabuf": 0,
+      "snapshot": 0
+    }
+  },
+  "distinct_tracker_count": 1,
+  "shell_cleanup": [
+    "XR_SHELL_CLEANUP=1 FRAMES=193 EYES=[193, 193] VALIDATION_ERRORS=0",
+    "XR_SHELL_CLEANUP=1 FRAMES=75 EYES=[75, 75] VALIDATION_ERRORS=0",
+    "XR_SHELL_CLEANUP=1 FRAMES=85 EYES=[85, 85] VALIDATION_ERRORS=0",
+    "XR_SHELL_CLEANUP=1 FRAMES=63 EYES=[63, 63] VALIDATION_ERRORS=0",
+    "XR_SHELL_CLEANUP=1 FRAMES=118 EYES=[118, 118] VALIDATION_ERRORS=0",
+    "XR_SHELL_CLEANUP=1 FRAMES=2534 EYES=[2534, 2534] VALIDATION_ERRORS=0"
+  ],
+  "shell_loaded_validation_layers": 6,
+  "input_window": {
+    "accepted_window_seconds": 30.070367053,
+    "mapped_pixels": [
+      320,
+      240
+    ],
+    "window_checkpoints": 55,
+    "timeline_submitted_frames": 2438,
+    "min_frame": 34,
+    "max_frame": 2471,
+    "controller_flags": {
+      "left": {
+        "grip": {
+          "orientation_position_valid_frames": 0,
+          "nonzero_flags_frames": 0
+        },
+        "aim": {
+          "orientation_position_valid_frames": 0,
+          "nonzero_flags_frames": 0
+        }
+      },
+      "right": {
+        "grip": {
+          "orientation_position_valid_frames": 0,
+          "nonzero_flags_frames": 0
+        },
+        "aim": {
+          "orientation_position_valid_frames": 0,
+          "nonzero_flags_frames": 0
+        }
+      }
+    },
+    "three_native_processes_alive_at_end": true,
+    "closed_window": true
+  },
+  "window_interval_recorded": true,
+  "controller_xdev_roles": [
+    "vr700-L",
+    "vr700-R"
+  ],
+  "receiver_end": [
+    "INFO [receive] Controller receiver end: cause=owner_stop left_packets=412 right_packets=412",
+    "INFO [receive] Controller receiver end: cause=owner_stop left_packets=202 right_packets=202",
+    "INFO [receive] Controller receiver end: cause=owner_stop left_packets=205 right_packets=205",
+    "INFO [receive] Controller receiver end: cause=owner_stop left_packets=194 right_packets=194",
+    "INFO [receive] Controller receiver end: cause=owner_stop left_packets=229 right_packets=229",
+    "INFO [receive] Controller receiver end: cause=owner_stop left_packets=1718 right_packets=1718"
+  ],
+  "receiver_first": [
+    "INFO [receive] Controller first packet: hand=0 seq=21 age_ns=213584 flags=0 fresh=1 tracked=0",
+    "INFO [receive] Controller first packet: hand=0 seq=1467 age_ns=146452 flags=0 fresh=1 tracked=0",
+    "INFO [receive] Controller first packet: hand=0 seq=2477 age_ns=77132 flags=0 fresh=1 tracked=0",
+    "INFO [receive] Controller first packet: hand=0 seq=3543 age_ns=127494 flags=0 fresh=1 tracked=0",
+    "INFO [receive] Controller first packet: hand=0 seq=4541 age_ns=111557 flags=0 fresh=1 tracked=0",
+    "INFO [receive] Controller first packet: hand=0 seq=5643 age_ns=92496 flags=0x1 fresh=1 tracked=0"
+  ],
+  "controller_ipc_errors": 0,
+  "gamescope_shutdown": [
+    {
+      "cycle": 1,
+      "graphics_exe_basename": "gamescope",
+      "sha256": "7777e31795b7f22483aae8948501e1d07851c67450ab84756700e21035474440",
+      "disposition": [
+        "Deactivated successfully."
+      ]
+    },
+    {
+      "cycle": 2,
+      "graphics_exe_basename": "gamescope",
+      "sha256": "7777e31795b7f22483aae8948501e1d07851c67450ab84756700e21035474440",
+      "disposition": [
+        "Deactivated successfully."
+      ]
+    },
+    {
+      "cycle": 3,
+      "graphics_exe_basename": "gamescope",
+      "sha256": "7777e31795b7f22483aae8948501e1d07851c67450ab84756700e21035474440",
+      "disposition": [
+        "Main process exited, code=killed, status=11/SEGV",
+        "Failed with result 'signal'."
+      ]
+    },
+    {
+      "cycle": 4,
+      "graphics_exe_basename": "gamescope",
+      "sha256": "7777e31795b7f22483aae8948501e1d07851c67450ab84756700e21035474440",
+      "disposition": [
+        "Main process exited, code=killed, status=11/SEGV",
+        "Failed with result 'signal'."
+      ]
+    },
+    {
+      "cycle": 5,
+      "graphics_exe_basename": "gamescope",
+      "sha256": "7777e31795b7f22483aae8948501e1d07851c67450ab84756700e21035474440",
+      "disposition": [
+        "Main process exited, code=killed, status=11/SEGV",
+        "Failed with result 'signal'."
+      ]
+    }
+  ],
+  "gamescope_disposition_sha256": "85b3fb8c0dc65d9254a156771a90edde99d7799b5c0186eed5c33698d42838dc",
+  "raw_archive": "fw.tgz",
+  "steam_graphics_forensics": {
+    "same_selected_executable": true,
+    "gamescope_elf_sha256": "7777e31795b7f22483aae8948501e1d07851c67450ab84756700e21035474440",
+    "last_wait_status": {
+      "code": "CLD_KILLED",
+      "signal": 11
+    },
+    "matching_systemd_coredumps": 0,
+    "backtrace_lines_by_cycle": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "raw_receipt_sha256": "907fd848f07bc4e78853860bccb9111733b75e30958403d204f0bfeaecfb8d47",
+    "raw_logs": {
+      "final9-steam-cycles.json": "85b3fb8c0dc65d9254a156771a90edde99d7799b5c0186eed5c33698d42838dc",
+      "final9-core-info.json": "907fd848f07bc4e78853860bccb9111733b75e30958403d204f0bfeaecfb8d47",
+      "final9-execstart.json": "a806b95762c801305e5f32da01d87fc83a4fc82ea9b06663bfc35170ab758057"
+    },
+    "stock_elf_build_id": "d3e8529fab4c64ecab2f12febf4a622d89629280",
+    "previous_openvr_fix_elf_build_id": "2b7e837e26ecca03ba8e5ce620b844ec2974b7a1",
+    "previous_openvr_fix_source": "b10133a7fa61a850a86ec572168d25d56f54373a",
+    "matching_unstripped_stock_elf_available": true,
+    "interpretation": "The installed R3.2 Gamescope and the earlier fixed release have different ELF identities. The historical crash stack cannot identify an instruction address in these three exits."
+  },
+  "live_fd_scope": "The first pre-window shell count was 10. Window close in each of the five newly restored native desktops yielded shell 11, provider 19 and runtime 33 total descriptors. Window DMA-BUFs and snapshots were zero on close. The running runtime owned 17 swapchain DMA-BUFs until its process exited."
+}

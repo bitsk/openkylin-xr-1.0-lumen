@@ -595,12 +595,29 @@
             "verified": "Native host Vulkan initialization failures from second-eye lookup, partial LUT creation and upload submission reach the session owner. The ordinary WSI resize path also passed validation.",
             "upstream_open_issue": "The shared Vulkan immediate-submit helper can free a submitted command buffer and fence after its finite fence waits expire without confirmed completion. It needs a lifecycle fix across callers.",
             "evidence": "prototypes/l3-native/distortion-resource-errors.json"
+          },
+          "current_release": {
+            "artifacts": "prototypes/l3-native/release-artifacts.json",
+            "device": "prototypes/l3-native/release-min-client.json",
+            "validation_service_shell": {
+              "errors": [
+                0,
+                0
+              ],
+              "warnings": [
+                0,
+                0
+              ]
+            },
+            "physical_source": "9a5ecc6cad053cae3a2c3030e7966b2e6bd348bd",
+            "test_only_successor": "5683c657efb10fc2ffd057180ab2238f4e522f9c",
+            "arm64_test_suite": "prototypes/l3-native/release-arm-suite.json"
           }
         },
         "L3.2": {
           "status": "in_progress",
-          "verified": "Actual display mode sets the native HMD prediction horizon to two intervals. VR700 mode 89.985 Hz gives 22,225,926 ns. Production HMD checks passed 46 assertions and native controller checks passed five cases including 700 real SOCK_SEQPACKET messages through an idle graphics session on host and AArch64 QEMU. R3.2 supplies calibrated grip/aim anchors and separate model orientation. The native pair consumes the existing controller relay and rejects stale samples.",
-          "pending": "Fast turns and abrupt stops with a wearer, physical eye-centre translation, and live controller action/pose acceptance for the new native pair.",
+          "verified": "Actual display mode sets the native HMD prediction horizon to two intervals. VR700 mode 89.985 Hz gives 22,225,926 ns. Production HMD checks passed 46 assertions and native controller checks passed five cases including 700 real SOCK_SEQPACKET messages through an idle graphics session on host and AArch64 QEMU. R3.2 supplies calibrated grip/aim anchors and separate model orientation. The native pair consumes the existing controller relay and rejects stale samples. On the release binary the final 30.070-second window survived, closed normally and included 2,438 xrEndFrame completions. The receiver consumed 1,718 packets from each hand in this final session.",
+          "pending": "Real rapid head turns and stops, physical eye-centre translation, and purposeful native controller grip/aim/button activation. The unattended window saw zero grip/aim validity flags.",
           "source": "prototypes/l3-native/pose-source.json",
           "tests": "prototypes/l3-native/pose-tests.log",
           "sample": "prototypes/l3-native/pose-sample.json",
@@ -609,15 +626,16 @@
           "native_input_contract": "prototypes/l3-native/vr700-input.json"
         },
         "L3.3": {
-          "status": "complete",
-          "verified": "Final native source and parent arbiter completed five physical native/SteamVR/native round trips. Each actual OpenVR Scene submitted 48 frames per eye, returned 48 valid head poses and exited zero. Each Steam graphics shutdown completed with no remaining process. Native desktop restored a real Files DMA-BUF window with zero SHM every round. The single tracker PID was unchanged through all transitions. Host failed-start, forked-child, disconnected socket and command IPC regressions also passed.",
-          "pending": "Continuous hardware and compositor ownership has been verified. Physical controller and wearer acceptance remains separate.",
+          "status": "in_progress",
+          "verified": "On R3.2 the final native release and arbiter completed five round trips. All five OpenVR clients exited after 48 frames per eye. All native sessions closed, Files returned with DMA-BUF and no SHM, the same tracker persisted, and all owners released their descriptors on complete stop. Gamescope itself exited cleanly in cycles one and two and died with SIGSEGV in cycles three, four and five.",
+          "pending": "Clean Gamescope process exit on all five R3.2 handoffs. The Steam shutdown command returned zero even in the three signaled cycles.",
           "completed_round_trips": 5,
           "acceptance_level": "native_isolated_verified",
           "device_evidence": "prototypes/l3-native/five-handoffs.json",
-          "fd_scope": "Each cycle proves process exit and empty Steam shutdown.remaining. Direct live FD counts are recorded for the final Files close and complete parent stop; no unmeasured per-cycle live counts are inferred.",
+          "fd_scope": "After each Files close runtime/shell/provider descriptor totals were 33/11/19, including 17/0/0 DMA-BUFs. Runtime swapchain descriptors remained allocated until runtime exit. Complete stop released tracking and FastRPC owners.",
           "readiness_scope": "native_ready means process/socket readiness. Mapping can precede a valid binocular head sample; WM withholds placement until it observes that sample. An early external benchmark WindowIntent was explicitly rejected and retained as a negative case, separate from the successful movement window.",
-          "feedback_device_lifecycle": "prototypes/l3-native/feedback-handoffs.json"
+          "feedback_device_lifecycle": "prototypes/l3-native/feedback-handoffs.json",
+          "current_device_evidence": "prototypes/l3-native/release-handoffs.json"
         },
         "L3.4": {
           "status": "in_progress",
@@ -817,7 +835,7 @@
         "xr-monado": {
           "locked_base": "eff3a08df21a9fc15ab86370f979851f886ce3ed",
           "lumen/l3-pose-predict": "a38392135a5e11f56ca8ca9759b15f47e679c184",
-          "lumen/l3-native-xrt": "9a5ecc6cad053cae3a2c3030e7966b2e6bd348bd",
+          "lumen/l3-native-xrt": "5683c657efb10fc2ffd057180ab2238f4e522f9c",
           "pose_cherry_pick": "1bdedc8bc2a55322b71a25454c234fa70728c32e",
           "lumen/l3-render-fence": "efd77efb9288dde2fc2069d04321b2dc70186289",
           "controller_cherry_pick": "f3334cebf165cf0082c5c837ee00d75eaeb8fa19",
@@ -825,7 +843,9 @@
           "continuous_input_cherry_pick": "9a5ecc6cad053cae3a2c3030e7966b2e6bd348bd",
           "distortion_resource_ownership": "e3a46ddb9fb5afe5f1536737409a97274c084dff",
           "distortion_init_error_propagation": "79d9c4eb71c00e28013d7060b3522b8a33190ed6",
-          "phase_feedback": "26b9b9e4a2a906781f502b65c7503c618a6a0491"
+          "phase_feedback": "26b9b9e4a2a906781f502b65c7503c618a6a0491",
+          "physical_release": "9a5ecc6cad053cae3a2c3030e7966b2e6bd348bd",
+          "production_src_tree": "81df82055c1dd678a2be26a60d22b00e39f3fe85"
         },
         "xr-session-manager": {
           "locked_base": "73f778a99ee7030f2ecb230bf6690832d42282f2",
@@ -910,6 +930,7 @@
   ],
   "next_task_ids": [
     "L3.2",
+    "L3.3",
     "L3.4",
     "L3.5",
     "L2.1",

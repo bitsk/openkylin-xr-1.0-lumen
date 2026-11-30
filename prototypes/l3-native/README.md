@@ -154,6 +154,8 @@ wait "$observer"
 
 原始 `epoch-2` 和 `epoch-3` 冷启动测试只初始化了静态交换链布局，逐帧记录适用于调度测量。它们分别以 89.81 与 89.88 Hz 提交。帧标志和应用回调时刻保存在 `per-frame/*-projection.ndjson.gz`；对应的 `*-timing.json` 给出独立的系统锁存时间及完成的 present ID。
 
+最终发行二进制的实机记录和实验版本按精确源码区分。[发行产物](release-artifacts.json)对应 1,200 帧[最小投影](release-min-client.json)及[五轮切换和手柄窗口](release-handoffs.json)。这两个原始包分别为 `$LUMEN_BUILD_ROOT/l3-two-replay/raw/fc.tgz` 与 `fw.tgz`。独立调度试验在同一目录的 `pk.tgz`。完整停止后的系统服务、双眼首帧及追踪首包见[最终交接](r32-handoff.json)。测试专用后继提交只同步了 Vulkan 单测调用的设备能力参数，与实机发行版本的生产源码树相同。[ARM64 回归清单](release-arm-suite.json)
+
 ## 30 秒头姿采集
 
 在锁定的 xr-monado 构建目录执行 `cmake --build "$MONADO_BUILD" --target qiyu-pose-observe`。将 `src/xrt/targets/common/qiyu-pose-observe` 和本目录的 `capture-head-motion.py` 放入头显的隔离测试目录。在原生会话所属用户的环境中运行，沿用该会话的 `XR_DEVICE`、`A081_BRINGUP`、`A081_QVR_POSE_PROFILE` 和 `A081_QVR_TRACKING_SOCKET`。从当前已选显示模式读取周期；VR700 的 89.985 Hz 模式对应 11,112,963 ns。

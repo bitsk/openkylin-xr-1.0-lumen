@@ -1,0 +1,193 @@
+{
+  "shipping_source": "9a5ecc6cad053cae3a2c3030e7966b2e6bd348bd",
+  "shipping_bundle_sha256": "a9fac90a18be551e1fce12545ded54591342430655bdf1cd6ec8cf6bcbe76862",
+  "test_source": "5683c657efb10fc2ffd057180ab2238f4e522f9c",
+  "production_src_tree": "81df82055c1dd678a2be26a60d22b00e39f3fe85",
+  "test_fixture": {
+    "changed_path": "tests/tests_comp_client_vulkan.cpp",
+    "shipping_source_blob": "0193fe284e8f5e1a56b3839acd3decd7bae5d515",
+    "test_source_blob": "8e8acb5900217f3be531d0c6285595570e432c7e"
+  },
+  "environment": "QEMU ARM64 user mode with openKylin ARM64 libraries and Mesa llvmpipe. The release and test builds are separate. The test build enables BUILD_TESTING and the existing upstream mock compositor used by the Vulkan client test. The release has both disabled. The Vulkan client test is explicitly selected using [needgpu].",
+  "registered_test_executables": 25,
+  "test_rc_0": 25,
+  "case_count": 54,
+  "assertions": 4274,
+  "tests": [
+    {
+      "test": "tests_cxx_wrappers",
+      "returncode": 0,
+      "assertions": 3,
+      "case_count": 1,
+      "log_sha256": "ca21eff0b689c65a90b50c709dfb0f0849ab1ec5c5eea386d4a95288d9d8d2fe"
+    },
+    {
+      "test": "tests_deque",
+      "returncode": 0,
+      "assertions": 18,
+      "case_count": 1,
+      "log_sha256": "5fad9f3a883dd80aa56f3ce1f006171f7ed9ee8a73dd212e9e019900a7034b7b"
+    },
+    {
+      "test": "tests_generic_callbacks",
+      "returncode": 0,
+      "assertions": 61,
+      "case_count": 2,
+      "log_sha256": "aef914315d064b8ffc5b4eea3bc94bed923ffe5ca56560d3efb840c82eb9702b"
+    },
+    {
+      "test": "tests_glue_device",
+      "returncode": 0,
+      "assertions": 216,
+      "case_count": 8,
+      "log_sha256": "ba080129e8c392f41ece778267ad6f7e7074db160a38c06d39bbbd23a3463e84"
+    },
+    {
+      "test": "tests_history_buf",
+      "returncode": 0,
+      "assertions": 176,
+      "case_count": 4,
+      "log_sha256": "d1059f78a3b44ac717a8a1b7f5a844686627bc76a8524f212bde7f9205ddfa2a"
+    },
+    {
+      "test": "tests_id_ringbuffer",
+      "returncode": 0,
+      "assertions": 92,
+      "case_count": 1,
+      "log_sha256": "cc10f6e901955b55261c6f7c2cef2fcd5c6acc5454609478dc87aad53ca6da6e"
+    },
+    {
+      "test": "tests_json",
+      "returncode": 0,
+      "assertions": 22,
+      "case_count": 1,
+      "log_sha256": "5602d4942b95db6265993c64dc9f291389918a8edc0634929560c540e58b90b0"
+    },
+    {
+      "test": "tests_lowpass_float",
+      "returncode": 0,
+      "assertions": 585,
+      "case_count": 3,
+      "log_sha256": "5765f40f74bec27c6bd678ad809fcbaf8588ea572f2ebf5f0ce66272ca92da24"
+    },
+    {
+      "test": "tests_lowpass_integer",
+      "returncode": 0,
+      "assertions": 390,
+      "case_count": 3,
+      "log_sha256": "a81d7c50b120e64520f7ff72a266851659d8588eed717e790f540352200318e8"
+    },
+    {
+      "test": "tests_pacing",
+      "returncode": 0,
+      "assertions": 1086,
+      "case_count": 4,
+      "log_sha256": "454a065ffc5e4be1d78729eb603c8300dcc9a770fe174f2ec7c4fd0d485110d9"
+    },
+    {
+      "test": "tests_quatexpmap",
+      "returncode": 0,
+      "assertions": 52,
+      "case_count": 1,
+      "log_sha256": "668767f14df4aab3d8692c7bdd4519ce6426a24b8e91c282dd32d8aba15d0344"
+    },
+    {
+      "test": "tests_quat_change_of_basis",
+      "returncode": 0,
+      "assertions": 6,
+      "case_count": 1,
+      "log_sha256": "c7a7ea9a75f892c5fab31aae1cad5a911dcbf80efb5132caa146709f420db2c0"
+    },
+    {
+      "test": "tests_quat_swing_twist",
+      "returncode": 0,
+      "assertions": 40,
+      "case_count": 2,
+      "log_sha256": "114b8ff1f8d1d447e1a060b885ca5912d1a648530253d5547eddf9d0f890c1b1"
+    },
+    {
+      "test": "tests_rational",
+      "returncode": 0,
+      "assertions": 250,
+      "case_count": 4,
+      "log_sha256": "1eb0dd11712bc527a0714a4f4280b7fd9fddeeb0a13267ab13c6d80e85731adc"
+    },
+    {
+      "test": "tests_relation_chain",
+      "returncode": 0,
+      "assertions": 47,
+      "case_count": 1,
+      "log_sha256": "de8439267ebc154fda5193892e7046e9ceadff2f1c68807138deb39436d808b2"
+    },
+    {
+      "test": "tests_vector",
+      "returncode": 0,
+      "assertions": 5,
+      "case_count": 1,
+      "log_sha256": "6af3e0bd5576c582e321093dd11b340e9108cfdffa24c77b37fb296622c78323"
+    },
+    {
+      "test": "tests_worker",
+      "returncode": 0,
+      "assertions": 36,
+      "case_count": 1,
+      "log_sha256": "e4225a19336a9034372079325640010d44b4afdebe7a5ea82699400d2604156b"
+    },
+    {
+      "test": "tests_pose",
+      "returncode": 0,
+      "assertions": 11,
+      "case_count": 2,
+      "log_sha256": "f20ecefe2e2246ff399dd8c091435c1ff51640a40b1b59d5754ee14a5e89bdbd"
+    },
+    {
+      "test": "tests_a081_prediction",
+      "returncode": 0,
+      "assertions": 46,
+      "case_count": 2,
+      "log_sha256": "cf6505ed04a8855cdaaa10353bc8694771863f63e98294d7d05b39a1ec112bca"
+    },
+    {
+      "test": "tests_vec3_angle",
+      "returncode": 0,
+      "assertions": 3,
+      "case_count": 1,
+      "log_sha256": "13f761cf3b0fbe8a520fb46be186591a58ca3c1f92eb1abfc875fb3644ea1627"
+    },
+    {
+      "test": "tests_qiyu_controllers",
+      "returncode": 0,
+      "assertions": 743,
+      "case_count": 5,
+      "log_sha256": "609aa7ff2665c6b218f872bb2bf3361782af2667185d726855d8cf0ac50c759c"
+    },
+    {
+      "test": "tests_comp_client_vulkan",
+      "returncode": 0,
+      "assertions": 2,
+      "case_count": 1,
+      "log_sha256": "a7dce3699efaf4abfc13b659ebfc91aca8532d43621773ca9911cfe4bc6fc1d6"
+    },
+    {
+      "test": "tests_comp_layer_image_refs",
+      "returncode": 0,
+      "assertions": 23,
+      "case_count": 1,
+      "log_sha256": "38f6e6711e8af960dfc4b3295180af111b2f957e5876969dfc3945b7f45f5a25"
+    },
+    {
+      "test": "tests_uv_to_tangent",
+      "returncode": 0,
+      "assertions": 20,
+      "case_count": 1,
+      "log_sha256": "0b0b639570f43f5668e5a792dba59198a0d10499413bff3ece0ac187149b783e"
+    },
+    {
+      "test": "tests_input_transform",
+      "returncode": 0,
+      "assertions": 341,
+      "case_count": 2,
+      "log_sha256": "ca3666d8fbd989d76ec95ed2ef4b6857640b990ce508d04f50e921d135c1bfdf"
+    }
+  ]
+}

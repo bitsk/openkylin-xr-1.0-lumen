@@ -116,7 +116,7 @@ VR700 采用同一份 `xr-shell@dd0180f` ARM64 二进制切换投影与单 Quad�
 | --- | --- | --- |
 | L3.1 | Linux 原生 OpenXR 与 service-lib 已分包，使用系统 Turnip 的真实 VK_KHR_display。最小客户端进入 FOCUSED 并提交 32 帧双眼投影。最终版本实机五轮完整原生生命周期 validation 均为 0/0；UBWC Files 正常恢复。父会话退出后所属 DMA-BUF/SHM、FastRPC/CDSP 引用归零。 | 原生隔离运行门禁通过；光学目视与等吞吐性能分别归 L3.2/L3.4。 |
 | L3.2 | 按实际显示模式将单次预测限制在两个周期，VR700 为 22.226 ms。头显预测通过主机及 ARM64 QEMU 的 46 项断言。连续接收器使用真实 SOCK_SEQPACKET 接收两手各 350 包，覆盖前台未轮询、订阅端主动停止和远端断连。原生双手柄读取 R3.2 的 SDK 数据与 grip/aim 标定，模型角度独立。 | 原生双手柄实机动作、逐台眼位外参与快速转头急停待验。30 秒采集入口已就绪。 |
-| L3.3 | 父仲裁器复用现有 tracker、sensor pause/restore 与 SteamVR registry。每轮独立目录保留日志。最终源码已连续实机往返五轮，每轮真实 OpenVR Scene 提交左右眼各 48 帧、读取 48 个有效头姿并正常退出；Files 每次以 DMA-BUF 恢复，SHM 为 0，tracker PID 始终不变。 | 完整停止后五个所属进程和六个 IPC socket 均消失，Steam 无残留。每轮有进程退出证据；直接活体 FD 数仅测最后窗口关闭与父会话停止，未补写早期逐轮读数。 |
+| L3.3 | 最终版本五轮往返均恢复原生桌面及 DMA-BUF Files，五个 OpenVR 客户端各提交双眼 48 帧，原生关闭无 validation 诊断，每轮 shell/provider 都回到 11/19 FD。 | R3.2 Gamescope 第 1、2 轮正常退出，第 3、4、5 轮在退出时收到 SIGSEGV。五轮退出后 Steam 均无进程残留；该组件的干净退出门禁重新开放。 |
 | L3.4 | 1920×3664 输出只执行一次融合畸变及 timewarp 的 compute dispatch。三图像默认 FIFO 与显示相位反馈在匹配分辨率移窗达到合成 89.98 Hz、应用 88.90 Hz；实机最小双眼投影为 89.99 Hz。 | 默认分辨率活跃 Files 的应用仅 38.72 Hz。匹配移窗原生消耗 785.85 GPU ms/s，两侧 SteamVR 均约 488。L4 保持计划状态。 |
 | L3.5 | ARM64 全系统 QEMU 的真实 seat0、PAM 与 polkitd 通过请求绑定及取消负例。VR700 上 Pluma 与 Firefox 通过 SHM 映射和关闭，X11 计算器经 Xwayland 提交 3 次 DMA-BUF、0 次 SHM。 | 上游 Qt 修正后，默认计算器完成 3 次 SHM 提交和归还，Peony 完成 26 次并依次关闭提示框、主窗，均无协议错误。退出盘点中五种应用的窗口消失后，shell 与 provider 均有回到各自基线的记录。Firefox 两次返回状态 11，独立进程跟踪在主程序退出前捕获到空地址 SIGSEGV。浏览器干净退出、硬件加速及空间可信授权待验。 |
 
@@ -131,6 +131,8 @@ VR700 采用同一份 `xr-shell@dd0180f` ARM64 二进制切换投影与单 Quad�
 再将目标提前一个 FIFO 显示边沿后，结合 FIFO 顺序可唯一定位 5,173 个提交，其中 4,723 个跨一个边沿、450 个跨两个边沿。整体提交至候选 CRTC 的 P50/P95/P99 为 7.574/18.566/19.119 ms，合成降至 86.24 Hz，应用降至 85.76 Hz；锁存 P99 升至 21.93 ms。该方案未通过 90 Hz 验收。一次独立 Turnip 离屏试验合并了红、绿通道校准纹理，两眼输出逐像素一致，GPU 中位数由 6.748 变为 6.752 ms，生产着色器保留原实现。[FIFO 顺序和逐帧结果](prototypes/l3-native/fifo-ordered-presentation.json) · [畸变纹理逐眼读回与 GPU 时间戳](prototypes/l3-native/distortion-packed-lut.json)
 
 最后按过去一秒已完成帧的 GPU 预算提前唤醒，在相同预热、静置和移窗操作下完成了 5,348 个 present ID。合成 89.13 Hz、应用 88.78 Hz，52 个调度间隔为双周期。按顺序关联的 5,346 帧中有 112 帧跨两个显示边沿、1 帧跨三个。锁存 P50/P95/P99 为 11.116/11.220/13.063 ms。该分支保留用于复测，正式分支沿用上表已测的相位反馈调度。[独立峰值预算逐帧统计](prototypes/l3-native/per-frame/pk-motion-timing.json)
+
+最终原生发行二进制在 VR700 上完成已知像素最小客户端的 1,200 次双眼提交，应用 89.95 Hz；同一套运行时搭配最新仲裁器又完成五次往返和 30.070 秒窗口验证。该窗口有 2,438 次 `xrEndFrame` 完成，最后一轮原生接收端左右手各收到 1,718 包。佩戴者尚未操作，四组 grip/aim 位姿有效帧数均为零。[最小客户端与逐帧时刻](prototypes/l3-native/release-min-client.json) · [逐轮退出、FD 与输入](prototypes/l3-native/release-handoffs.json)
 
 [原生复现入口](prototypes/l3-native/README.md) · [最终源与产物](prototypes/l3-native/artifacts.json) · [五轮交接及退出盘点](prototypes/l3-native/five-handoffs.json) · [逐帧记录](prototypes/l3-native/per-frame/index.json) · [最终 60 秒](prototypes/l3-native/final-motion.json) · [调度根因](prototypes/l3-native/cadence-diagnosis.json) · [完整性能样本](prototypes/l3-native/native-performance.json) · [姿态来源](prototypes/l3-native/pose-source.json) · [原生实际样本](prototypes/l3-native/pose-sample.json) · [Xwayland 完整闭环](prototypes/l3-native/xwayland-glx.json) · [直启草案](prototypes/l3-native/appliance-draft.json)
 

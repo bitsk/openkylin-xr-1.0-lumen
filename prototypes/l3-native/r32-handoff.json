@@ -50,7 +50,7 @@
   ],
   "stock_controller_models_count": 2,
   "stock_optical_rotation_observed": true,
-  "private_receipt": "final-owner.json",
+  "private_receipt": "l3-two-replay/raw/final9-owner.json",
   "private_receipt_sha256": "0a5d73b2c0bb4e9d1faa5cb5b88ae56d7d3ee084e3d3e8c59f9d330d69bffb10",
   "cleanup": {
     "candidate_executables_running": false,
@@ -62,12 +62,12 @@
       "lumen-pacing-steam.service"
     ],
     "stock_xr_active": true,
-    "board_private_run_prefix_removed": true,
+    "board_private_prefix_removed": true,
+    "stock_xr_active_after_cleanup": true,
     "stock_tracking_active_after_cleanup": true,
-    "workstation_ephemeral_transfer_listener_closed": true,
-    "workstation_transfer_nonce_removed": true
+    "transfer_nonce_and_listener_removed": true
   },
   "cleanup_sha256": "fb66d3cdf65b080a949b0576b3b1e9c9ad7fccc4831bf71213a4d97184d52db0",
   "status_command": "sh r32-status.sh",
-  "status_report_sha256": "e88dd6bef64df595a99dfd69ad75f03575dad07bff5796c433aced22ee09cd55"
+  "earlier_r32_status_sha256": "e88dd6bef64df595a99dfd69ad75f03575dad07bff5796c433aced22ee09cd55"
 }
