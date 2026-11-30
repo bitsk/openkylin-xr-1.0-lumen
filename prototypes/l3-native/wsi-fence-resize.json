@@ -1,0 +1,31 @@
+{
+  "resize_requests": 7,
+  "render_target_creations": 8,
+  "frames": 896,
+  "validation_vuids": 0,
+  "source_commit": "efd77efb9288dde2fc2069d04321b2dc70186289",
+  "backend": "Xvfb/XCB, llvmpipe Vulkan 1.4.335, simulated XR, VK_LAYER_KHRONOS_validation",
+  "shell_clean_exit": true,
+  "shell_submitted_frames": 898,
+  "shell_eye_frames": [
+    898,
+    898
+  ],
+  "original_exit_vuid": "VUID-vkDestroySemaphore-semaphore-05149",
+  "validation_warnings": 0,
+  "validation_errors": 0,
+  "prior_commit": "29e6a2a12c6bcf27567332e1278b5a32a644cf70",
+  "service_log_sha256": "f9e00fe869e0f6845bb4d4db2ec99fd92625f91be3807cfe6acc986c4b680cdb",
+  "shell_log_sha256": "8657dfbd3cf1915e80b7cbb1b8b9b3cb2e888ed1abba990dc5b6cce0cf06920e",
+  "target_commit_strict_build": [
+    "host monado-service",
+    "arm64 comp_main",
+    "arm64 SDL peek and renderer"
+  ],
+  "wsi_required_features": [
+    "VK_EXT_surface_maintenance1",
+    "VK_EXT_swapchain_maintenance1",
+    "swapchainMaintenance1"
+  ],
+  "native_integration_commit": "374e01997678385e62f97f15045381e80034128c"
+}

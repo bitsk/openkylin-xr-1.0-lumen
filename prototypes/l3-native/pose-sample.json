@@ -1,0 +1,41 @@
+{
+  "query_count": 2824,
+  "distinct_samples": 2824,
+  "query_window_s": 11.991040777,
+  "requested_ahead_ns": 13888888,
+  "query_age_ms": {
+    "p50": 1.792735,
+    "p95": 3.308672,
+    "p99": 3.735391,
+    "max": 5.002526
+  },
+  "sample_regressions": 0,
+  "native_orientation_tracked": 2824,
+  "paired_future_samples": 2820,
+  "angular_speed_deg_s": {
+    "p50": 1.5278026813687404,
+    "p95": 1.651447555169763,
+    "p99": 1.7724434212946587,
+    "max": 2.0016528522331396
+  },
+  "predicted_angular_residual_deg": {
+    "p50": 0.025069325487055146,
+    "p95": 0.05179451670181889,
+    "p99": 0.05401905910562201,
+    "max": 0.14500392343087531
+  },
+  "held_angular_residual_deg": {
+    "p50": 0.023740617668551196,
+    "p95": 0.02762003451914544,
+    "p99": 0.030204181509351936,
+    "max": 0.13484031147927075
+  },
+  "paired_position_samples": 2820,
+  "predicted_eye_position_residual_mm": {
+    "p50": 0.04146030937711973,
+    "p95": 0.07494457293747071,
+    "p99": 0.09030902049598066,
+    "max": 0.22113151521684876
+  },
+  "reference": "Next measured OEM states, shortest-arc interpolation about the requested time; not an independent physical tracker."
+}

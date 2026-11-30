@@ -1,0 +1,20 @@
+{
+  "source_commit": "19c6377325178a53250208167acb4ca6d4214f06",
+  "package_version": "0.3.33+lumen1",
+  "build": "ARM64 package build, architecture-independent Python payload; no package installation or activation",
+  "packages": {
+    "xr-session-manager_0.3.33+lumen1_all.deb": "33e7ef9b3416fb083db3b7388871d345b7655b1c0a7b17490a34cb0ed16add36",
+    "xr-diagnostic-tools_0.3.33+lumen1_all.deb": "a22f412f80729870bd31d40b641e06c81e3d2ac569f6e35dc820f4129a3efb6f"
+  },
+  "verification": {
+    "command": "python3 -Werror tests/desktop-session.py",
+    "real_children_handoffs": 5,
+    "real_command_socket_handoffs": 5,
+    "failed_start_rejected": true,
+    "invalid_launch_rejected": true,
+    "forked_child_reaped_before_handoff": true,
+    "existing_assertion_thresholds_changed": false
+  },
+  "packaging_command": "CC=aarch64-linux-gnu-gcc DEB_BUILD_OPTIONS=crossbuildcanrunhostbinaries dpkg-buildpackage -us -uc -b -aarm64",
+  "build_warnings": 0
+}

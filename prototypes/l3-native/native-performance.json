@@ -1,0 +1,386 @@
+{
+  "headset": "VR700",
+  "runtime": "Native Monado",
+  "renderer_sync": "Pre-fence native baseline",
+  "counter_identity": "lumen-bench uses per-client DRM fdinfo deltas. The capture binds shell child, systemd monado-service MainPID, and (for DMA) the xr-files child in that order. The shell PID matches its own timeline. Shared DRM clients are counted once.",
+  "time_sources": "Native wake and latch intervals are observed inside the XRT service. The comparison uses the earlier SteamVR OpenVR client histories; the frame boundaries differ. Missing driver present feedback is null.",
+  "window_scope": "Same CLOCK_MONOTONIC resource window for DRM execution, external input power and battery net discharge. The CPU field covers the resource sampler and its optional observer.",
+  "workload": "Static SHM client plus WindowIntent moves for SHM; high-rate xr-files submissions for DMA. All native captures use projection layers.",
+  "native_default_shm": {
+    "stationary": {
+      "resource_sha256": "7db3d66db63c08d2024824822e945722c57beaa6eb7b6cfa559240191f91013c",
+      "config_sha256": "9a3ccf89b6ec0c81adff4cc391f8610deb61785d87e0b038d4974d3806550134",
+      "pb_sha256": "caece7017ad8fb9f9b322e7847b7e2f235926c98adf173a30d1884ca472f88bb",
+      "per_eye_pixels": [
+        2564,
+        2688
+      ],
+      "duration_s": 15.001817338,
+      "frame_wake_interval": {
+        "count": 738,
+        "p50_ms": 21.829427,
+        "p95_ms": 23.592552,
+        "p99_ms": 24.41573,
+        "max_ms": 31.678281
+      },
+      "latch_interval": {
+        "count": 640,
+        "p50_ms": 22.290625,
+        "p95_ms": 33.247552,
+        "p99_ms": 34.444844,
+        "max_ms": 36.500833
+      },
+      "system_gpu_timestamp_count": 0,
+      "actual_present_interval": null,
+      "app_frames": 739,
+      "discarded_frames": 0,
+      "latched_distinct_frames": 579,
+      "system_latches": 641,
+      "gpu_ms_per_s": {
+        "monado-service": 295.0793578735029,
+        "xr-shell": 284.433271552378
+      },
+      "mean_power_w": {
+        "mean_battery_net_discharge_w": 4.113898346394295,
+        "mean_input_w": 2.2062138765509776,
+        "samples": 16,
+        "window_s": 15.001816504
+      },
+      "resource_probe_one_core_percent": 0.08421343038218325,
+      "window_intents": 0,
+      "gpu_temperature": {
+        "points": 25,
+        "min_c": 53.8,
+        "max_c": 56.6
+      }
+    },
+    "motion": {
+      "resource_sha256": "bc0611eb82298984f838011d7144e322ea588c6fa2061b2bfa9116316a760619",
+      "config_sha256": "4c044287d9ff01b3306c39025d44e50cd7440585d40846f7babfb378cbe87a86",
+      "pb_sha256": "caece7017ad8fb9f9b322e7847b7e2f235926c98adf173a30d1884ca472f88bb",
+      "per_eye_pixels": [
+        2564,
+        2688
+      ],
+      "duration_s": 60.002272008,
+      "frame_wake_interval": {
+        "count": 3192,
+        "p50_ms": 21.284896,
+        "p95_ms": 23.277396,
+        "p99_ms": 24.188386,
+        "max_ms": 33.16375
+      },
+      "latch_interval": {
+        "count": 2586,
+        "p50_ms": 22.299323,
+        "p95_ms": 32.638698,
+        "p99_ms": 33.983334,
+        "max_ms": 35.536719
+      },
+      "system_gpu_timestamp_count": 0,
+      "actual_present_interval": null,
+      "app_frames": 3193,
+      "discarded_frames": 0,
+      "latched_distinct_frames": 2382,
+      "system_latches": 2587,
+      "gpu_ms_per_s": {
+        "monado-service": 300.0394067148286,
+        "xr-shell": 268.88764983418224
+      },
+      "mean_power_w": {
+        "mean_battery_net_discharge_w": 4.066106990242873,
+        "mean_input_w": 2.2064782409565993,
+        "samples": 61,
+        "window_s": 60.002270602
+      },
+      "resource_probe_one_core_percent": 0.07089904194682335,
+      "window_intents": 95,
+      "gpu_temperature": {
+        "points": 95,
+        "min_c": 53.8,
+        "max_c": 57.0
+      }
+    }
+  },
+  "native_default_dma": {
+    "resource_sha256": "c898c0226f90c71262307d49ee966670437e4cad63edc91404309742d97b98f8",
+    "config_sha256": "36593bd3e4ccc7b261013125a6fee5fa9afd5a456b820a8c53081c60d4edacdf",
+    "pb_sha256": "c1d514fdf8675cb4949951051b59a3c4077bb393211bf0dac62b673f96742b94",
+    "per_eye_pixels": [
+      2564,
+      2688
+    ],
+    "duration_s": 62.003134768,
+    "frame_wake_interval": {
+      "count": 2659,
+      "p50_ms": 22.431511,
+      "p95_ms": 32.518802,
+      "p99_ms": 33.646771,
+      "max_ms": 35.266198
+    },
+    "latch_interval": {
+      "count": 2671,
+      "p50_ms": 22.304791,
+      "p95_ms": 33.190573,
+      "p99_ms": 34.293177,
+      "max_ms": 35.561718
+    },
+    "system_gpu_timestamp_count": 0,
+    "actual_present_interval": null,
+    "app_frames": 2660,
+    "discarded_frames": 0,
+    "latched_distinct_frames": 2211,
+    "system_latches": 2672,
+    "gpu_ms_per_s": {
+      "monado-service": 297.3072088229854,
+      "xr-shell": 420.55545373873804,
+      "xr-files": 5.178868337375272
+    },
+    "mean_power_w": {
+      "mean_battery_net_discharge_w": 4.464748242258575,
+      "mean_input_w": 2.2066041584232043,
+      "samples": 63,
+      "window_s": 62.003133726
+    },
+    "resource_probe_one_core_percent": 0.07810710890862241
+  },
+  "native_matched_shm": {
+    "stationary": {
+      "resource_sha256": "cf03207d3faab5886871af098dd05b2703b0589408154f945733bfc99c89bff3",
+      "config_sha256": "36a24d6e1b11f0c32a8fbbc9ece701ecde1e2f8da540f5ce60750f27470d907e",
+      "pb_sha256": "5c2fd415eaf96bec4c236670d96507df0b4c6e6ba5fb266003151170df0a3ed3",
+      "per_eye_pixels": [
+        1552,
+        1628
+      ],
+      "duration_s": 15.00224239,
+      "frame_wake_interval": {
+        "count": 780,
+        "p50_ms": 21.594271,
+        "p95_ms": 23.283177,
+        "p99_ms": 24.15,
+        "max_ms": 25.350468
+      },
+      "latch_interval": {
+        "count": 673,
+        "p50_ms": 22.241041,
+        "p95_ms": 23.761823,
+        "p99_ms": 24.806042,
+        "max_ms": 32.284479
+      },
+      "system_gpu_timestamp_count": 0,
+      "actual_present_interval": null,
+      "app_frames": 781,
+      "discarded_frames": 0,
+      "latched_distinct_frames": 644,
+      "system_latches": 674,
+      "gpu_ms_per_s": {
+        "monado-service": 303.63336059982373,
+        "xr-shell": 120.1690890198508
+      },
+      "mean_power_w": {
+        "mean_battery_net_discharge_w": 3.7603758106584855,
+        "mean_input_w": 2.2094531934681383,
+        "samples": 16,
+        "window_s": 15.002241192
+      },
+      "resource_probe_one_core_percent": 0.09232091203399871,
+      "window_intents": 0,
+      "gpu_temperature": {
+        "points": 25,
+        "min_c": 50.3,
+        "max_c": 52.7
+      }
+    },
+    "motion": {
+      "resource_sha256": "7ab761af869d00f772b2a18b85097e41792c822c5eaf5bee46555964d096463c",
+      "config_sha256": "64bce5e6e4221aebdcf67b4a0bbc3134c8f75c7e3ab64929d3749dfef8586bf6",
+      "pb_sha256": "5c2fd415eaf96bec4c236670d96507df0b4c6e6ba5fb266003151170df0a3ed3",
+      "per_eye_pixels": [
+        1552,
+        1628
+      ],
+      "duration_s": 60.002045915,
+      "frame_wake_interval": {
+        "count": 3043,
+        "p50_ms": 21.809791,
+        "p95_ms": 23.372656,
+        "p99_ms": 24.018959,
+        "max_ms": 25.786042
+      },
+      "latch_interval": {
+        "count": 2696,
+        "p50_ms": 22.235156,
+        "p95_ms": 23.713229,
+        "p99_ms": 24.229427,
+        "max_ms": 32.098907
+      },
+      "system_gpu_timestamp_count": 0,
+      "actual_present_interval": null,
+      "app_frames": 3044,
+      "discarded_frames": 0,
+      "latched_distinct_frames": 2594,
+      "system_latches": 2697,
+      "gpu_ms_per_s": {
+        "monado-service": 303.93567943628557,
+        "xr-shell": 102.22771983449651
+      },
+      "mean_power_w": {
+        "mean_battery_net_discharge_w": 3.7329670986690484,
+        "mean_input_w": 2.2091922884700077,
+        "samples": 61,
+        "window_s": 60.002044612
+      },
+      "resource_probe_one_core_percent": 0.07584378550103098,
+      "window_intents": 94,
+      "gpu_temperature": {
+        "points": 94,
+        "min_c": 51.1,
+        "max_c": 53.5
+      }
+    }
+  },
+  "steam_projection": {
+    "per_eye_pixels": [
+      1552,
+      1628
+    ],
+    "runs": {
+      "repeat-a1": {
+        "stationary": {
+          "gpu_ms_per_s": {
+            "gamescope-wl": 0.0,
+            "vrcompositor": 322.3505316968976,
+            "xr-shell": 209.17928854236177
+          },
+          "mean_power_w": {
+            "mean_battery_net_discharge_w": 4.983640573762109,
+            "mean_input_w": 2.1997598699119414,
+            "samples": 16,
+            "window_s": 15.003612234
+          },
+          "client_frame_interval": {
+            "count": 1356,
+            "p50_ms": 7.73645782,
+            "p95_ms": 9.34921837,
+            "p99_ms": 10.3219271,
+            "runtime_missed_vblanks": 0
+          }
+        },
+        "motion": {
+          "gpu_ms_per_s": {
+            "gamescope-wl": 0.0,
+            "vrcompositor": 317.63889918664563,
+            "xr-shell": 177.24206360093092
+          },
+          "mean_power_w": {
+            "mean_battery_net_discharge_w": 4.837148260743075,
+            "mean_input_w": 2.2055877462440936,
+            "samples": 61,
+            "window_s": 60.002314716
+          },
+          "client_frame_interval": {
+            "count": 5399,
+            "p50_ms": 7.4840107,
+            "p95_ms": 8.9847393,
+            "p99_ms": 9.75598907,
+            "runtime_missed_vblanks": 1
+          }
+        }
+      },
+      "repeat-a2": {
+        "stationary": {
+          "gpu_ms_per_s": {
+            "gamescope-wl": 0.0,
+            "vrcompositor": 321.481945374107,
+            "xr-shell": 208.76536683317576
+          },
+          "mean_power_w": {
+            "mean_battery_net_discharge_w": 4.989752651487578,
+            "mean_input_w": 2.2010711521647783,
+            "samples": 16,
+            "window_s": 15.002755411
+          },
+          "client_frame_interval": {
+            "count": 1348,
+            "p50_ms": 7.7442708,
+            "p95_ms": 9.48005199,
+            "p99_ms": 10.3304682,
+            "runtime_missed_vblanks": 0
+          }
+        },
+        "motion": {
+          "gpu_ms_per_s": {
+            "gamescope-wl": 0.0,
+            "vrcompositor": 317.69518509495,
+            "xr-shell": 177.19331426162847
+          },
+          "mean_power_w": {
+            "mean_battery_net_discharge_w": 4.861739330538676,
+            "mean_input_w": 2.2068159542799113,
+            "samples": 61,
+            "window_s": 60.003781852
+          },
+          "client_frame_interval": {
+            "count": 5398,
+            "p50_ms": 7.474792,
+            "p95_ms": 9.07864571,
+            "p99_ms": 10.0085421,
+            "runtime_missed_vblanks": 1
+          }
+        }
+      }
+    }
+  },
+  "clock_and_temperature_repeats": {
+    "purpose": "Independent repetitions of the two SHM sizes. Their temperature ranges differ. Frequency recorded with the existing governor.",
+    "native_default": {
+      "stationary": {
+        "points": 25,
+        "min_c": 54.2,
+        "max_c": 57.7,
+        "frequency_min_hz": 587000000,
+        "frequency_max_hz": 587000000,
+        "governors": [
+          "performance"
+        ],
+        "samples_sha256": "82016620221e462eea3e77abc4f30dab1fcb9c2080c645dbfd44fa7933c13bcb"
+      },
+      "motion": {
+        "points": 95,
+        "min_c": 54.2,
+        "max_c": 57.4,
+        "frequency_min_hz": 587000000,
+        "frequency_max_hz": 587000000,
+        "governors": [
+          "performance"
+        ],
+        "samples_sha256": "6e93409c6ad4b11beff2713ebcd138e93f35a3478e7c70c23639bd180b783f70"
+      }
+    },
+    "native_matched": {
+      "stationary": {
+        "points": 25,
+        "min_c": 51.1,
+        "max_c": 53.9,
+        "frequency_min_hz": 587000000,
+        "frequency_max_hz": 587000000,
+        "governors": [
+          "performance"
+        ],
+        "samples_sha256": "993895deb8d503be6f86d74ec3f1b50640108d696938cd94b82f5a2c0e14d0e9"
+      },
+      "motion": {
+        "points": 94,
+        "min_c": 51.9,
+        "max_c": 54.3,
+        "frequency_min_hz": 587000000,
+        "frequency_max_hz": 587000000,
+        "governors": [
+          "performance"
+        ],
+        "samples_sha256": "3799bb2c928007bdaec1f25f9c5b3f6ce9d7ce40c19de7f6beb7ebc9ec86fdb7"
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "record_counts": {
+    "version": 1,
+    "session_frame": 781,
+    "used": 674,
+    "system_frame": 674,
+    "system_gpu_info": 0,
+    "system_present_info": 0
+  },
+  "sessions": {
+    "6": {
+      "distinct_session_frames_latched": 644,
+      "distinct_system_frames_latching_session": 674,
+      "latch_interval": {
+        "count": 673,
+        "p50_ms": 22.241041,
+        "p95_ms": 23.761823,
+        "p99_ms": 24.806042,
+        "max_ms": 32.284479
+      },
+      "records": 781,
+      "discarded": 0,
+      "app_wakeup_interval": {
+        "count": 780,
+        "p50_ms": 21.594271,
+        "p95_ms": 23.283177,
+        "p99_ms": 24.15,
+        "max_ms": 25.350468
+      },
+      "app_wakeup_to_begin_wall": {
+        "count": 781,
+        "p50_ms": 0.213542,
+        "p95_ms": 0.548177,
+        "p99_ms": 1.953959,
+        "max_ms": 2.377812
+      },
+      "app_begin_to_delivered_wall": {
+        "count": 781,
+        "p50_ms": 6.63,
+        "p95_ms": 8.8075,
+        "p99_ms": 10.021459,
+        "max_ms": 10.966823
+      },
+      "app_delivered_to_gpu_done_notification": {
+        "count": 781,
+        "p50_ms": 5.119218,
+        "p95_ms": 8.498073,
+        "p99_ms": 9.30875,
+        "max_ms": 9.934687
+      },
+      "predicted_display_period": {
+        "count": 781,
+        "p50_ms": 11.112963,
+        "p95_ms": 11.112963,
+        "p99_ms": 11.112963,
+        "max_ms": 11.112963
+      }
+    }
+  },
+  "system_predicted_display_period": {
+    "count": 674,
+    "p50_ms": 11.112963,
+    "p95_ms": 11.112963,
+    "p99_ms": 11.112963,
+    "max_ms": 11.112963
+  },
+  "compositor_gpu_duration": null,
+  "compositor_begin_to_submit_wall": null,
+  "actual_present_interval": null,
+  "actual_minus_desired_present": null,
+  "limits": "Null means no measured interval. Predicted periods describe scheduling. Host-wall intervals include off-CPU time. The app GPU endpoint is when the runtime marked completion, not a GPU timestamp. System GPU duration uses timestamp queries. Actual present requires driver feedback; optical scanout and motion-to-photon are unmeasured.",
+  "resource_window": {
+    "seconds": 15.00224239,
+    "resources_sha256": "cf03207d3faab5886871af098dd05b2703b0589408154f945733bfc99c89bff3",
+    "membership": {
+      "session_frame": "when_wait_woke_ns",
+      "used": "when_ns",
+      "system_frame": "wake_up_time_ns",
+      "system_gpu_info": "gpu_end_ns",
+      "system_present_info": "actual_present_time_ns"
+    }
+  },
+  "raw_bytes": 2504991,
+  "raw_sha256": "5c2fd415eaf96bec4c236670d96507df0b4c6e6ba5fb266003151170df0a3ed3"
+}

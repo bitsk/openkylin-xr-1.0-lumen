@@ -1,0 +1,284 @@
+{
+  "service_component": "1ff796d58912663952acb02a893ab6be26ae4852",
+  "renderer_patch": "29e6a2a12c6bcf27567332e1278b5a32a644cf70",
+  "per_eye_pixels": [
+    2564,
+    2688
+  ],
+  "scope": "The same running shell and compositor were used across the three resource windows. The DMA window includes xr-files. CPU stages are wall intervals. gpu_duration uses within-frame Vulkan query differences, even when calibrated GPU timestamps are unavailable. The latched frame is not a hardware present timestamp. The earlier samples had no per-frame compositor timing instrumentation enabled.",
+  "timing_raw_sha256": "7144d6fe1c83ab1aef1fbdab8756709b861d551e8010c592869013597ba67da9",
+  "windows": {
+    "stationary": {
+      "reported_window_s": 15.002506974,
+      "resources_sha256": "f0b2293570be0e37dc05bbfcc7ab71e68be7198c1360d4a3e07f7a511b04d494",
+      "pb_sha256": "3d695d7e8a801013941dc04414d6fa9fdcf2a749ab2f97ac9d2a7aab03a1af6c",
+      "app_frames": 746,
+      "app_discarded": 0,
+      "system_latches": 643,
+      "unique_app_frames_latched": 581,
+      "app_wakeup_interval": {
+        "count": 745,
+        "p50_ms": 21.772865,
+        "p95_ms": 23.706041,
+        "p99_ms": 25.347604,
+        "max_ms": 32.868021
+      },
+      "latch_interval": {
+        "count": 642,
+        "p50_ms": 22.309635,
+        "p95_ms": 32.915208,
+        "p99_ms": 34.014844,
+        "max_ms": 34.548802
+      },
+      "present_interval": null,
+      "gpu_ms_per_s": {
+        "monado-service": 295.9321035426939,
+        "xr-shell": 286.78413218521433
+      },
+      "power": {
+        "mean_battery_net_discharge_w": 4.171715192264533,
+        "mean_input_w": 2.209059717806655,
+        "samples": 16,
+        "window_s": 15.002506401
+      },
+      "source_before": "native-performance.json",
+      "delta_gpu_ms_per_s": {
+        "monado-service": 0.853,
+        "xr-shell": 2.351
+      },
+      "timed_frames": 643,
+      "valid_query_durations": 643,
+      "compositor_wall_stages": {
+        "acquire_update_ns": {
+          "p50_ms": 0.001198,
+          "p95_ms": 0.001771,
+          "p99_ms": 0.001979
+        },
+        "dispatch_ns": {
+          "p50_ms": 0.7275,
+          "p95_ms": 0.907552,
+          "p99_ms": 1.181718
+        },
+        "present_call_ns": {
+          "p50_ms": 0.252031,
+          "p95_ms": 0.300157,
+          "p99_ms": 0.357709
+        },
+        "frame_fence_ns": {
+          "p50_ms": 7.678802,
+          "p95_ms": 13.030729,
+          "p99_ms": 14.01974
+        },
+        "finish_query_ns": {
+          "p50_ms": 0.100625,
+          "p95_ms": 0.136927,
+          "p99_ms": 0.164792
+        },
+        "wait_present_ns": {
+          "p50_ms": 5.543906,
+          "p95_ms": 10.716875,
+          "p99_ms": 12.494323
+        },
+        "total_ns": {
+          "p50_ms": 14.106823,
+          "p95_ms": 24.698594,
+          "p99_ms": 25.99776
+        }
+      },
+      "compositor_gpu_duration": {
+        "p50_ms": 6.897968,
+        "p95_ms": 6.905572,
+        "p99_ms": 6.907708
+      },
+      "calibrated": [
+        0
+      ],
+      "present_wait_supported": [
+        0
+      ]
+    },
+    "motion": {
+      "reported_window_s": 60.005907894,
+      "resources_sha256": "63666af4796126b66064898d0082581b696776440c1615cd737a81c20c36c3f7",
+      "pb_sha256": "3d695d7e8a801013941dc04414d6fa9fdcf2a749ab2f97ac9d2a7aab03a1af6c",
+      "app_frames": 3194,
+      "app_discarded": 0,
+      "system_latches": 2592,
+      "unique_app_frames_latched": 2387,
+      "app_wakeup_interval": {
+        "count": 3193,
+        "p50_ms": 21.326146,
+        "p95_ms": 23.309374,
+        "p99_ms": 24.236354,
+        "max_ms": 33.662448
+      },
+      "latch_interval": {
+        "count": 2591,
+        "p50_ms": 22.27802,
+        "p95_ms": 32.547968,
+        "p99_ms": 33.99901,
+        "max_ms": 35.799271
+      },
+      "present_interval": null,
+      "gpu_ms_per_s": {
+        "monado-service": 300.59678745866205,
+        "xr-shell": 269.55022100876107
+      },
+      "power": {
+        "mean_battery_net_discharge_w": 4.0538567529428144,
+        "mean_input_w": 2.2060734846408545,
+        "samples": 61,
+        "window_s": 60.005906488
+      },
+      "source_before": "native-performance.json",
+      "delta_gpu_ms_per_s": {
+        "monado-service": 0.557,
+        "xr-shell": 0.663
+      },
+      "timed_frames": 2592,
+      "valid_query_durations": 2592,
+      "compositor_wall_stages": {
+        "acquire_update_ns": {
+          "p50_ms": 0.00125,
+          "p95_ms": 0.001823,
+          "p99_ms": 0.002083
+        },
+        "dispatch_ns": {
+          "p50_ms": 0.732396,
+          "p95_ms": 0.89026,
+          "p99_ms": 1.084636
+        },
+        "present_call_ns": {
+          "p50_ms": 0.255469,
+          "p95_ms": 0.297761,
+          "p99_ms": 0.378697
+        },
+        "frame_fence_ns": {
+          "p50_ms": 7.82724,
+          "p95_ms": 12.634896,
+          "p99_ms": 13.800521
+        },
+        "finish_query_ns": {
+          "p50_ms": 0.104688,
+          "p95_ms": 0.140469,
+          "p99_ms": 0.190833
+        },
+        "wait_present_ns": {
+          "p50_ms": 5.295989,
+          "p95_ms": 10.73875,
+          "p99_ms": 11.552292
+        },
+        "total_ns": {
+          "p50_ms": 14.11375,
+          "p95_ms": 24.123697,
+          "p99_ms": 25.386458
+        }
+      },
+      "compositor_gpu_duration": {
+        "p50_ms": 6.949062,
+        "p95_ms": 6.965624,
+        "p99_ms": 6.972551
+      },
+      "calibrated": [
+        0
+      ],
+      "present_wait_supported": [
+        0
+      ]
+    },
+    "dma": {
+      "reported_window_s": 62.003007008,
+      "resources_sha256": "f755bcf257b0041d08e2dfcf5342cc5389bec85e9376a3e09cb339549b212a46",
+      "pb_sha256": "c17cbf18c963f4ce822c18f571b57732ac49206ca3fcbc23f282090cf30c15ac",
+      "app_frames": 2695,
+      "app_discarded": 0,
+      "system_latches": 2701,
+      "unique_app_frames_latched": 2230,
+      "app_wakeup_interval": {
+        "count": 2694,
+        "p50_ms": 22.404114,
+        "p95_ms": 31.886563,
+        "p99_ms": 33.57625,
+        "max_ms": 35.653542
+      },
+      "latch_interval": {
+        "count": 2700,
+        "p50_ms": 22.272344,
+        "p95_ms": 32.900209,
+        "p99_ms": 33.948125,
+        "max_ms": 36.237239
+      },
+      "present_interval": null,
+      "gpu_ms_per_s": {
+        "monado-service": 300.2938385704285,
+        "xr-shell": 427.87272177109105,
+        "xr-files": 5.163464509304364
+      },
+      "power": {
+        "mean_battery_net_discharge_w": 4.61365598135074,
+        "mean_input_w": 2.204217861092254,
+        "samples": 63,
+        "window_s": 62.003006122
+      },
+      "source_before": "native-performance.json",
+      "delta_gpu_ms_per_s": {
+        "monado-service": 2.987,
+        "xr-shell": 7.317,
+        "xr-files": -0.015
+      },
+      "timed_frames": 2701,
+      "valid_query_durations": 2701,
+      "compositor_wall_stages": {
+        "acquire_update_ns": {
+          "p50_ms": 0.001302,
+          "p95_ms": 0.002187,
+          "p99_ms": 0.002396
+        },
+        "dispatch_ns": {
+          "p50_ms": 0.739687,
+          "p95_ms": 0.908646,
+          "p99_ms": 1.115469
+        },
+        "present_call_ns": {
+          "p50_ms": 0.249896,
+          "p95_ms": 0.299844,
+          "p99_ms": 0.389688
+        },
+        "frame_fence_ns": {
+          "p50_ms": 7.638229,
+          "p95_ms": 14.259791,
+          "p99_ms": 16.668698
+        },
+        "finish_query_ns": {
+          "p50_ms": 0.106719,
+          "p95_ms": 0.145208,
+          "p99_ms": 0.171145
+        },
+        "wait_present_ns": {
+          "p50_ms": 5.361302,
+          "p95_ms": 8.041875,
+          "p99_ms": 10.160729
+        },
+        "total_ns": {
+          "p50_ms": 13.997448,
+          "p95_ms": 24.55224,
+          "p99_ms": 25.444479
+        }
+      },
+      "compositor_gpu_duration": {
+        "p50_ms": 6.888853,
+        "p95_ms": 6.901874,
+        "p99_ms": 6.906666
+      },
+      "calibrated": [
+        0
+      ],
+      "present_wait_supported": [
+        0
+      ]
+    }
+  },
+  "previous_native_component": "0dc6ec2b877802a41ee21a1c570b66f3a492ad3c",
+  "later_present_fence_native_component": "374e01997678385e62f97f15045381e80034128c",
+  "later_present_fence_renderer_patch": "efd77efb9288dde2fc2069d04321b2dc70186289"
+}

@@ -317,7 +317,7 @@
           "blockers": [
             "No recorded physical head motion or controller squeeze during automated WindowIntent moves. Active VR700 profile lacks calibrated controller grip/aim anchors.",
             "Temperatures were measured during the six windows. Identical thermal steady state was not demonstrated. Both A arms are the candidate forced to projection; no Alpha release comparison.",
-            "Device Vulkan validation exceeds the zero-error gate."
+            "SteamVR baseline validation is accounted separately and does not block L3. The single additional repeat-Quad error remains unattributed."
           ],
           "completed_ab_runs": 1,
           "device_ab_verified": false,
@@ -349,13 +349,21 @@
             "warnings": 0
           },
           "repeat_quad": {
-            "errors": 1,
+            "errors": null,
             "warnings": 0,
-            "pending": "Scene create Vulkan, 1 layout attribution"
+            "pending": "The extra diagnostic is not attributed to application or runtime."
           }
         },
         "raw_diagnostics_retained": true,
-        "l3_entry_approved": true
+        "l3_entry_approved": true,
+        "repeat_quad_diagnostic": "prototypes/l3-native/steam-quad-diagnostic.json",
+        "unattributed_diagnostics": {
+          "repeat_quad": {
+            "errors": 1,
+            "warnings": 0,
+            "pending": "The extra original Scene create Vulkan, 1 layout error remains unattributed. A mapped-backtrace diagnostic repeat reproduced the known 44 runtime errors and zero warnings, with no 01197. No attribution is inferred from the Vulkan debug name."
+          }
+        }
       }
     },
     {
@@ -412,14 +420,14 @@
         "L2.1": {
           "status": "in_progress",
           "verified": "Native xr-files presented premultiplied AR24 through Mesa Vulkan WSI, Smithay and Vultra. Intel imported LINEAR; VR700 Turnip imported QCOM_COMPRESSED. Target opens, resizes and closes succeeded with no SHM.",
-          "pending": "Multi-plane window imports with distinct memory FDs still lack target samples. On VR700 the stock Xwayland GLX window produced 60 valid DMA-BUF frames, then its first resize submitted a buffer without an acquire point. The service rejected the commit and did not switch to SHM.",
+          "pending": "Target samples of multi-plane windows with distinct memory FDs remain outstanding. Zink/Turnip Xwayland resize now passes with the independently rebuilt upstream override; Gallium FD650 direct implicit flipping is explicitly rejected and is not covered by this qualification.",
           "intel": "prototypes/lumen-base-audit/intel-dmabuf.json",
           "vr700": "prototypes/lumen-bench/baselines/vr700-convergence/chain-session.json"
         },
         "L2.2": {
           "status": "in_progress",
           "verified": "Host Intel completed 52 acquire/import/release cycles and restored both endpoint FD inventories with validation 0/0. Real VR700 Files received three timeline-backed buffer releases. Shell FD count returned to 73 and provider to 12; both DMA-BUF counts returned to zero. Final candidate ran 623.042 seconds of native Files activity across 16 open/resize/close cycles. All 21,584 DMA-BUF imports had matching acquire and release, zero SHM and zero protocol errors. Every close restored shell/provider to 73/12 FDs and zero DMA-BUF/snapshot FDs. Both eyes submitted 56,715 frames.",
-          "pending": "Device validation through teardown returned 21 errors, zero warnings. Wearer tearing inspection remains open. Stock target Xwayland lost explicit synchronization on resize after 60 successful imports.",
+          "pending": "The historical SteamVR session returned 21 errors/zero warnings from the documented runtime baseline. Native runtime chain and Xwayland override have separate 0/0 evidence. Physical tearing inspection remains open.",
           "vr700_soak": "prototypes/lumen-bench/baselines/vr700-convergence/soak.json",
           "raw_imports": "prototypes/lumen-bench/baselines/vr700-convergence/soak-imports.tsv.gz"
         },
@@ -499,7 +507,16 @@
           "device_version": "2:24.1.12-1ok1",
           "device_upstream_archive_sha256": "6df02c511b92c1b9848734d9d1b03a4c24f8375ba3cada44e9684a21b5f78e21",
           "device_distribution_orig_sha256": "a60b645473354f49220f68637bb3cfd1b844d0dda2035e3cec5ee4c490261a30",
-          "qualification": "Upstream source takeover required for fully explicit X11 resize on the target. Current target package requires up to GLIBC_2.38; ARM64 target sysroot has libc6 2.43-ok2. Rebuilt replacement still requires package and hardware validation."
+          "qualification": "Independent upstream override is qualified on the target libc6 2.43 ABI. Two clean builds from Git and the Debian source package produce identical ELF and binary package. Native Zink/Turnip passed the required resize, explicit release and subsequent native window gates. The Gallium FD650 implicit path remains a separately rejected negative case.",
+          "override": {
+            "source": "6cccf75bc7e94789a1927cbd92ab134badc52992",
+            "code": "4dcef109690a95c7ce54c31bb0c8b3da9b62bc80",
+            "package_version": "2:24.1.12-1ok1+xros1",
+            "package_sha256": "7a73158cff55554816c047981504987ca298cef5aa1688cd31306e06321c059f",
+            "elf_sha256": "48d9bbd8dd9e9c19f18be7768fec471268eae66a35d3b3c0bd017de6f80c73d0",
+            "vr700": "prototypes/l3-native/xwayland-glx.json",
+            "verified": "120 Zink/Turnip alternating frames, resize 512x320 to 640x420, 121 acquire/release matched pairs, subsequent native xdg window and unchanged ready/closed shell/provider FD counts 11/19. Vulkan and protocol errors 0/0."
+          }
         }
       },
       "runtime_validation": {
@@ -528,13 +545,21 @@
             "warnings": 0
           },
           "repeat_quad": {
-            "errors": 1,
+            "errors": null,
             "warnings": 0,
-            "pending": "Scene create Vulkan, 1 layout attribution"
+            "pending": "The extra diagnostic is not attributed to application or runtime."
           }
         },
         "raw_diagnostics_retained": true,
-        "l3_entry_approved": true
+        "l3_entry_approved": true,
+        "repeat_quad_diagnostic": "prototypes/l3-native/steam-quad-diagnostic.json",
+        "unattributed_diagnostics": {
+          "repeat_quad": {
+            "errors": 1,
+            "warnings": 0,
+            "pending": "The extra original Scene create Vulkan, 1 layout error remains unattributed. A mapped-backtrace diagnostic repeat reproduced the known 44 runtime errors and zero warnings, with no 01197. No attribution is inferred from the Vulkan debug name."
+          }
+        }
       }
     },
     {
@@ -558,33 +583,110 @@
       },
       "progress": {
         "L3.1": {
-          "status": "in_progress"
+          "status": "complete",
+          "verified": "ARM64 locked native service library, OpenXR IPC loader and retained SteamVR driver are independently packaged. VR700 Vulkan display enters FOCUSED; the minimal client submitted 32 stereo Projection frames. Final source ran five native graphics lifecycles with real UBWC Files, service and Shell Khronos validation 0 errors/0 warnings. Complete parent stop removed all owned processes and six sockets; owned DMA-BUF/SHM and FastRPC/CDSP references returned to zero. No SteamVR processes or shared-memory objects remain.",
+          "pending": "Wearer optical acceptance, fast-motion prediction and equal-cadence performance remain in L3.2/L3.4.",
+          "render_sync": "Per-submit completion fences replace the frame-loop queue idle. WSI owns presentation semaphores and present fences by image and retires acquired images before generation destruction. Targets without swapchainMaintenance1 fail explicitly. Host real XCB swapchains completed seven resizes/eight generations and clean exit with validation 0/0. Final VR700 source is recorded separately from the earlier performance samples.",
+          "host_wsi": "prototypes/l3-native/wsi-fence-resize.json",
+          "acceptance_level": "native_isolated_verified",
+          "device_evidence": "prototypes/l3-native/five-handoffs.json"
         },
         "L3.2": {
-          "status": "in_progress"
+          "status": "in_progress",
+          "verified": "Locked driver changes passed 35 assertions on the host and in AArch64 QEMU; ARM64 production driver objects compiled with warnings denied. Freshness and prediction share the existing display-frame interval bound.",
+          "pending": "Recorded 90-second device motion remains below 2 degrees/second. Fast turns, abrupt stops, physical eye-centre calibration and wearer acceptance remain open. Native controller xdev integration is absent.",
+          "source": "prototypes/l3-native/pose-source.json",
+          "tests": "prototypes/l3-native/pose-tests.log",
+          "sample": "prototypes/l3-native/pose-sample.json",
+          "motion_sample": "prototypes/l3-native/motion-pose.json"
         },
         "L3.3": {
-          "status": "in_progress",
-          "verified": "Host real process/socket tests completed five handoffs through the actual command endpoint. Invalid relative application executable and failed component startup are rejected. Parent owns shared tracking units while native and SteamVR graphic owners alternate.",
-          "pending": "Physical DRM, tracking and five SteamVR application round trips are pending."
+          "status": "complete",
+          "verified": "Final native source and parent arbiter completed five physical native/SteamVR/native round trips. Each actual OpenVR Scene submitted 48 frames per eye, returned 48 valid head poses and exited zero. Each Steam graphics shutdown completed with no remaining process. Native desktop restored a real Files DMA-BUF window with zero SHM every round. The single tracker PID was unchanged through all transitions. Host failed-start, forked-child, disconnected socket and command IPC regressions also passed.",
+          "pending": "Continuous hardware and compositor ownership has been verified. Physical controller and wearer acceptance remains separate.",
+          "completed_round_trips": 5,
+          "acceptance_level": "native_isolated_verified",
+          "device_evidence": "prototypes/l3-native/five-handoffs.json",
+          "fd_scope": "Each cycle proves process exit and empty Steam shutdown.remaining. Direct live FD counts are recorded for the final Files close and complete parent stop; no unmeasured per-cycle live counts are inferred.",
+          "readiness_scope": "native_ready means process/socket readiness. Mapping can precede a valid binocular head sample; WM withholds placement until it observes that sample. An early external benchmark WindowIntent was explicitly rejected and retained as a negative case, separate from the successful movement window."
         },
         "L3.4": {
-          "status": "in_progress"
+          "status": "in_progress",
+          "verified": "Measured native projection workloads include 15-second stationary, 60-second SHM WindowIntent movement and 62-second Files DMA-BUF windows. Default per-eye extent is 2564x2688. Separately matched 1552x1628 movement measured 406.163 GPU ms/s and 3.733 W net discharge versus the historical SteamVR projection 494.881 GPU ms/s and 4.837 W. All defaults and repetitions are retained.",
+          "pending": "Same-thermal-state A/B/A and equal application/presentation cadence are not established. A confirmed upstream scheduling mismatch reserves 3 ms although measured compositor GPU duration is about 6.9 ms; observed scheduled targets span 2 or 3 display periods while the app is told a single nominal period. A measured-completion scheduling fix remains pending. Physical present feedback is unavailable. Wall-time GPU/power reductions do not close the equal-throughput gate.",
+          "resources": "prototypes/l3-native/native-performance.json",
+          "service_metrics": "prototypes/l3-native/native-compositor-metrics.json",
+          "frame_fence_followup": "prototypes/l3-native/frame-fence-performance.json",
+          "render_sync_result": "Replacing the frame-loop WaitIdle did not reduce measured compositor GPU usage: stationary/motion/DMA remained approximately 296/301/300 ms/s. This follow-up uses the first fence revision; the final WSI lifetime patch is qualified separately.",
+          "per_frame": "prototypes/l3-native/per-frame/index.json",
+          "cadence_diagnosis": "prototypes/l3-native/cadence-diagnosis.json",
+          "final_source_resources": "prototypes/l3-native/final-motion.json",
+          "final_source_metrics": "prototypes/l3-native/present-fence-motion-window.json",
+          "final_source_measurement": {
+            "source": "374e01997678385e62f97f15045381e80034128c",
+            "per_eye_pixels": [
+              2564,
+              2688
+            ],
+            "resource_window_s": 60.002564352,
+            "move_intents": 95,
+            "gpu_ms_per_s": 569.8560770890788,
+            "battery_net_discharge_w": 4.355594988842079,
+            "input_w": 2.202849517600046,
+            "app_wake_p50_p95_p99_ms": [
+              21.354844,
+              23.345729,
+              24.186667
+            ],
+            "latch_p50_p95_p99_ms": [
+              22.291406,
+              32.330469,
+              33.869479
+            ],
+            "client_shm_commits_delta": 0,
+            "successful_window_protocol_errors_delta": 0,
+            "earlier_rejected_layout_requests": 1,
+            "actual_present": null
+          },
+          "wearer_accepted": false
         },
         "L3.5": {
-          "status": "planned",
-          "pending": "Optional isolated base tailoring after native runtime and session gates."
+          "status": "in_progress",
+          "evidence": "prototypes/l3-native/appliance-draft.json",
+          "verified": "Reproducible isolated appliance profile package. Frozen ARM64 image apt plan removes two greeter packages and protects 117 packages. PAM/logind service template passes systemd validation. Host and full-system AArch64 guest use actual login1 inhibit FDs and enforce caller-owned ScreenSaver cookies, including disconnect cleanup.",
+          "pending": "Physical PAM/native/tracking integration, a physical trusted Polkit approval interface, spatial lock and full desktop application regression."
         }
       },
       "source_checkpoints": {
         "xr-monado": {
-          "locked_base": "eff3a08df21a9fc15ab86370f979851f886ce3ed"
+          "locked_base": "eff3a08df21a9fc15ab86370f979851f886ce3ed",
+          "lumen/l3-pose-predict": "0c3d728bc0f485155b745f22675aa226ab1e7a14",
+          "lumen/l3-native-xrt": "374e01997678385e62f97f15045381e80034128c",
+          "pose_cherry_pick": "638be5c941c85a900ce72f7038162d8ebcf0dac7",
+          "lumen/l3-render-fence": "efd77efb9288dde2fc2069d04321b2dc70186289"
         },
         "xr-session-manager": {
           "locked_base": "73f778a99ee7030f2ecb230bf6690832d42282f2",
-          "lumen/l3-session-handoff": "3eb08b16a03643fddfcee5fc7113088631765003"
+          "lumen/l3-session-handoff": "19c6377325178a53250208167acb4ca6d4214f06"
+        },
+        "xr-shell": {
+          "lumen/l3-shell-validation": "2332bf49bdb9b78ff2efe7d5822ce0aa42ba625c",
+          "locked_base": "f436a8e7d610e4bd07092c420f7c38c31003e321"
+        },
+        "xwayland": {
+          "upstream_tag": "xwayland-24.1.12",
+          "upstream_commit": "af4b3d7250366e1a3822919e41fcf66da4966af2",
+          "lumen/l3-xwayland-syncobj": "92f21788b8ba319ae70341e82c485d7148d971dd"
+        },
+        "openkylin-xr-integration": {
+          "locked_base": "02f4dc88cf9d85d99d7b48e43c246a623667ba64",
+          "lumen/l3-base-tailor": "bc1f869a5d2474edc56da29bd69a40970368efea"
         }
-      }
+      },
+      "device_ab_verified": false,
+      "wearer_accepted": false,
+      "wearer_status": "Deferred by the user; automatic acceptance continued. Do not treat telemetry as optical acceptance.",
+      "final_device_state": "prototypes/l3-native/final-handoff.json"
     },
     {
       "id": "L4",
@@ -639,10 +741,9 @@
     }
   ],
   "next_task_ids": [
-    "L3.1",
     "L3.2",
-    "L3.3",
     "L3.4",
+    "L3.5",
     "L2.1",
     "L2.2"
   ],

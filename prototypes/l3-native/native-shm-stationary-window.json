@@ -1,0 +1,85 @@
+{
+  "record_counts": {
+    "version": 1,
+    "session_frame": 739,
+    "used": 641,
+    "system_frame": 641,
+    "system_gpu_info": 0,
+    "system_present_info": 0
+  },
+  "sessions": {
+    "4": {
+      "distinct_session_frames_latched": 579,
+      "distinct_system_frames_latching_session": 641,
+      "latch_interval": {
+        "count": 640,
+        "p50_ms": 22.290625,
+        "p95_ms": 33.247552,
+        "p99_ms": 34.444844,
+        "max_ms": 36.500833
+      },
+      "records": 739,
+      "discarded": 0,
+      "app_wakeup_interval": {
+        "count": 738,
+        "p50_ms": 21.829427,
+        "p95_ms": 23.592552,
+        "p99_ms": 24.41573,
+        "max_ms": 31.678281
+      },
+      "app_wakeup_to_begin_wall": {
+        "count": 739,
+        "p50_ms": 0.228855,
+        "p95_ms": 0.599844,
+        "p99_ms": 1.974791,
+        "max_ms": 2.231146
+      },
+      "app_begin_to_delivered_wall": {
+        "count": 739,
+        "p50_ms": 6.723542,
+        "p95_ms": 9.174271,
+        "p99_ms": 10.352657,
+        "max_ms": 11.414479
+      },
+      "app_delivered_to_gpu_done_notification": {
+        "count": 739,
+        "p50_ms": 5.12198,
+        "p95_ms": 11.940573,
+        "p99_ms": 12.914427,
+        "max_ms": 13.325729
+      },
+      "predicted_display_period": {
+        "count": 739,
+        "p50_ms": 11.112963,
+        "p95_ms": 11.112963,
+        "p99_ms": 11.112963,
+        "max_ms": 11.112963
+      }
+    }
+  },
+  "system_predicted_display_period": {
+    "count": 641,
+    "p50_ms": 11.112963,
+    "p95_ms": 11.112963,
+    "p99_ms": 11.112963,
+    "max_ms": 11.112963
+  },
+  "compositor_gpu_duration": null,
+  "compositor_begin_to_submit_wall": null,
+  "actual_present_interval": null,
+  "actual_minus_desired_present": null,
+  "limits": "Null means no measured interval. Predicted periods describe scheduling. Host-wall intervals include off-CPU time. The app GPU endpoint is when the runtime marked completion, not a GPU timestamp. System GPU duration uses timestamp queries. Actual present requires driver feedback; optical scanout and motion-to-photon are unmeasured.",
+  "resource_window": {
+    "seconds": 15.001817338,
+    "resources_sha256": "7db3d66db63c08d2024824822e945722c57beaa6eb7b6cfa559240191f91013c",
+    "membership": {
+      "session_frame": "when_wait_woke_ns",
+      "used": "when_ns",
+      "system_frame": "wake_up_time_ns",
+      "system_gpu_info": "gpu_end_ns",
+      "system_present_info": "actual_present_time_ns"
+    }
+  },
+  "raw_bytes": 1783933,
+  "raw_sha256": "caece7017ad8fb9f9b322e7847b7e2f235926c98adf173a30d1884ca472f88bb"
+}

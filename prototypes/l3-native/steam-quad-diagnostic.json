@@ -1,0 +1,22 @@
+{
+  "workload": "SteamVR native Quad, mapped static SHM client, 15 s stationary followed by 60 s sinusoidal WindowIntent motion",
+  "shell_commit": "2332bf49bdb9b78ff2efe7d5822ce0aa42ba625c",
+  "shell_sha256": "2ff5b24d12798c9865efa53d3b42f126a322df713a4c61dd2d5635198c328c3c",
+  "runtime": "SteamVR 2.18.4, arm64 manifest, Turnip",
+  "move_intents": 97,
+  "frames": 8380,
+  "quad_frames": 6771,
+  "per_eye_projection_frames": [
+    1609,
+    1609
+  ],
+  "validation": {
+    "errors": 44,
+    "warnings": 0,
+    "outcome": "error",
+    "shell_exit": 1,
+    "oldLayout_01197_reproduced": false,
+    "oldLayout_01197_attribution": null
+  },
+  "raw_archive_sha256": "fa42b2ec835d659ac738d9dc5d3caca325dfed05e8ee11b5dc66dfe70116baa2"
+}

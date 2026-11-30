@@ -1,0 +1,64 @@
+{
+  "milestone": "L3.5",
+  "status": "draft_offline_verified",
+  "branch": "lumen/l3-base-tailor",
+  "commit": "bc1f869a5d2474edc56da29bd69a40970368efea",
+  "source_base": "02f4dc88cf9d85d99d7b48e43c246a623667ba64",
+  "package": "openkylin-xr-appliance-profile",
+  "version": "0.1.20+lumen1",
+  "package_arch": "all",
+  "min_session_manager": "0.3.33+lumen1",
+  "identical_offline_builds": 2,
+  "deb_sha256": "fc438c075cfcc64357496fa915706f21306333cc219e7a9fb4efa2bc4be9d339",
+  "apt_simulation": {
+    "target": "openKylin 3.0 huanghe ARM64",
+    "package_removals": [
+      "lightdm",
+      "ukui-greeter"
+    ],
+    "retained_installed_packages": 117,
+    "mask_system": [
+      "lightdm.service",
+      "apt-daily.timer",
+      "apt-daily-upgrade.timer",
+      "packagekit.service",
+      "kylin-source-update-timer.timer",
+      "kylin-source-update-timer.service",
+      "kylin-source-update.service",
+      "kylin-system-updater.service",
+      "kylin-unattended-upgrades.service",
+      "smartmontools.service"
+    ],
+    "mask_user": [
+      "kylin-wlcom.service",
+      "kylin-wlcom.target",
+      "ukui-session-service-manager.service",
+      "ukui-session.target"
+    ],
+    "all_mask_links_verified": true,
+    "protected_package_negative": "APT would remove protected packages: ukui-screensaver"
+  },
+  "package_installation": {
+    "maintainer_scripts": [],
+    "activated_units": []
+  },
+  "systemd_verify": "xr-login@xr.service: passed against target units and executables",
+  "idle_inhibit": {
+    "host": "regular user, private session bus, real login1",
+    "qemu": "ARM64 openKylin systemd, private session bus, real login1, disposable root",
+    "lock_sequence": [
+      0,
+      2,
+      1,
+      0
+    ],
+    "cross_owner_cookie": "AccessDenied",
+    "disconnect_releases_locks": true
+  },
+  "pending": [
+    "board-specific root-owned tracking handoff into the PAM session",
+    "physical login and seat/display ownership",
+    "spatial Polkit authentication agent with trusted physical approval bound to subject, action, cookie and active login session",
+    "spatial unlock, notifications, portals and graphical application suite"
+  ]
+}

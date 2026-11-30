@@ -109,6 +109,19 @@ VR700 采用同一份 `xr-shell@dd0180f` ARM64 二进制切换投影与单 Quad�
 | **L3.4** | 实机去 SteamVR 基准核验 | 在目标头显同场景下用 `lumen-bench` 对比“0.x SteamVR 路径”与“L3 原生 Monado 路径”的 GPU 总执行时间与整机热稳态功耗。 | 独立原生 OpenXR 测试客户端（如 `hello_xr`）同步验证接入可用。 | 桌面态彻底消除 `vrcompositor` 的 `~303 ms/s` 进程开销，系统总 GPU ms/s 与整机瓦数显著下降。 |
 | **L3.5** | `openkylin-xr-integration` + `xr-session-manager` (`lumen/l3-base-tailor`) | 改造 openKylin 3.0 空间系统基座：移除/屏蔽 `lightdm`、`ukui-greeter`、`kylin-wlcom`、`ukui-screensaver*`（2D 屏保与锁屏）、`ukui-panel`、全局 `/etc/xdg/autostart` 隐式自启及 `apt-daily`/`packagekit` 后台突发轮询；实现极简 PAM `logind` 空间直启会话登录器，保留 `libkysdk-*`、`qt5-ukui-platformtheme`、`ukui-icon-theme*`、`gvfs`、`xdg-desktop-portal` 与 `gschemas.compiled`，并在 `xr-settingsd` / `xr-panel-shell` 补齐 `org.freedesktop.ScreenSaver` 防超时兼容桩与空间 Polkit 鉴权代理。 | 严禁卸载麒麟/UKUI 共享运行库、图标字体或 GSettings Schema；锁屏改由头显近距检测与空间锁承载。 | 开机无需经过 2D 桌面直接进入空间会话（`logind` active seat、`user@$UID.service`、PipeWire 均正常）；GTK、Qt、`libkysdk` 原生应用（Peony）、WPS（X11 含放映防休眠）与浏览器在 `xr-wayland` 内图标完整、无双边框、0 阻塞超时、Polkit 空间弹窗授权通过。 |
 
+
+**L3 当前进度**
+
+| 任务 | 已取得证据 | 剩余门禁 |
+| --- | --- | --- |
+| L3.1 | Linux 原生 OpenXR 与 service-lib 已分包，使用系统 Turnip 的真实 VK_KHR_display。最小客户端进入 FOCUSED 并提交 32 帧双眼投影。最终版本实机五轮完整原生生命周期 validation 均为 0/0；UBWC Files 正常恢复。父会话退出后所属 DMA-BUF/SHM、FastRPC/CDSP 引用归零。 | 原生隔离运行门禁通过；光学目视与等吞吐性能分别归 L3.2/L3.4。 |
+| L3.2 | 在 get_pose(at) 对有效新鲜样本进行一次有界一阶预测。主机与 ARM64 QEMU 35 断言通过，真实样龄 P99 约 3.735 ms。厂商外参在原始 DSP wire 之后应用。 | 已采两段运动均低于 2°/s，快速转头与急停仍待实测；逐台眼位标定和原生 controller xdev 接入待完成。 |
+| L3.3 | 父仲裁器复用现有 tracker、sensor pause/restore 与 SteamVR registry。每轮独立目录保留日志。最终源码已连续实机往返五轮，每轮真实 OpenVR Scene 提交左右眼各 48 帧、读取 48 个有效头姿并正常退出；Files 每次以 DMA-BUF 恢复，SHM 为 0，tracker PID 始终不变。 | 完整停止后五个所属进程和六个 IPC socket 均消失，Steam 无残留。每轮有进程退出证据；直接活体 FD 数仅测最后窗口关闭与父会话停止，未补写早期逐轮读数。 |
+| L3.4 | 最终源码每眼 2564×2688 的 60 秒 SHM 移窗为 569.86 GPU ms/s、净放电 4.356 W，95 次移动期间客户像素提交增量为 0。早期独立匹配到 1552×1628 的采样为 406.16 GPU ms/s、3.733 W；历史 SteamVR A1 为 494.88 GPU ms/s、4.837 W。 | 已确认上游非反馈 pacer 固定预留 3 ms，实际合成 GPU 约 6.9 ms，目标跨 2～3 个刷新周期，应用却仍收到单周期预测。需实现基于实测完成的调度、核对相同吞吐和热态；实际 present 仍无反馈，此门禁未通过。 |
+| L3.5 | 可复现的隔离 appliance profile 包、ARM64 冻结镜像裁剪计划、PAM 模板检查与真实 logind 抑制锁生命周期均已离线验证。 | 实机 PAM、特权追踪与图形关联、物理 Polkit 网关以及应用套件验收待完成。 |
+
+[原生复现入口](prototypes/l3-native/README.md) · [最终源与产物](prototypes/l3-native/artifacts.json) · [五轮交接及退出盘点](prototypes/l3-native/five-handoffs.json) · [逐帧记录](prototypes/l3-native/per-frame/index.json) · [最终 60 秒](prototypes/l3-native/final-motion.json) · [调度根因](prototypes/l3-native/cadence-diagnosis.json) · [完整性能样本](prototypes/l3-native/native-performance.json) · [姿态来源](prototypes/l3-native/pose-source.json) · [原生实际样本](prototypes/l3-native/pose-sample.json) · [Xwayland 完整闭环](prototypes/l3-native/xwayland-glx.json) · [直启草案](prototypes/l3-native/appliance-draft.json)
+
 ---
 
 ## L4：`Vultra-Direct` 单遍畸变光线投射直显引擎与真空间多任务

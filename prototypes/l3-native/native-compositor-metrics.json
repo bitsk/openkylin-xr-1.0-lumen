@@ -1,0 +1,134 @@
+{
+  "record_counts": {
+    "version": 1,
+    "session_frame": 3700,
+    "used": 2606,
+    "system_frame": 2749,
+    "system_gpu_info": 0,
+    "system_present_info": 0
+  },
+  "sessions": {
+    "0": {
+      "distinct_session_frames_latched": 0,
+      "distinct_system_frames_latching_session": 0,
+      "latch_interval": null,
+      "records": 300,
+      "discarded": 300,
+      "app_wakeup_interval": null,
+      "app_wakeup_to_begin_wall": null,
+      "app_begin_to_delivered_wall": null,
+      "app_delivered_to_gpu_done_notification": null,
+      "predicted_display_period": null
+    },
+    "1": {
+      "distinct_session_frames_latched": 16,
+      "distinct_system_frames_latching_session": 16,
+      "latch_interval": {
+        "count": 15,
+        "p50_ms": 22.214271,
+        "p95_ms": 23.504948,
+        "p99_ms": 23.504948,
+        "max_ms": 23.504948
+      },
+      "records": 33,
+      "discarded": 1,
+      "app_wakeup_interval": {
+        "count": 31,
+        "p50_ms": 11.066875,
+        "p95_ms": 12.417396,
+        "p99_ms": 13.245156,
+        "max_ms": 13.245156
+      },
+      "app_wakeup_to_begin_wall": {
+        "count": 32,
+        "p50_ms": 0.221822,
+        "p95_ms": 0.405729,
+        "p99_ms": 0.469114,
+        "max_ms": 0.469114
+      },
+      "app_begin_to_delivered_wall": {
+        "count": 32,
+        "p50_ms": 1.54026,
+        "p95_ms": 3.220729,
+        "p99_ms": 3.98401,
+        "max_ms": 3.98401
+      },
+      "app_delivered_to_gpu_done_notification": {
+        "count": 32,
+        "p50_ms": 0.256094,
+        "p95_ms": 3.226927,
+        "p99_ms": 3.615885,
+        "max_ms": 3.615885
+      },
+      "predicted_display_period": {
+        "count": 32,
+        "p50_ms": 11.112963,
+        "p95_ms": 11.112963,
+        "p99_ms": 11.112963,
+        "max_ms": 11.112963
+      }
+    },
+    "2": {
+      "distinct_session_frames_latched": 2325,
+      "distinct_system_frames_latching_session": 2590,
+      "latch_interval": {
+        "count": 2587,
+        "p50_ms": 22.302813,
+        "p95_ms": 32.323906,
+        "p99_ms": 33.876718,
+        "max_ms": 35.235208
+      },
+      "records": 3367,
+      "discarded": 12,
+      "app_wakeup_interval": {
+        "count": 3352,
+        "p50_ms": 20.805938,
+        "p95_ms": 23.137447,
+        "p99_ms": 24.050365,
+        "max_ms": 41.74802
+      },
+      "app_wakeup_to_begin_wall": {
+        "count": 3355,
+        "p50_ms": 0.21875,
+        "p95_ms": 0.497239,
+        "p99_ms": 1.912917,
+        "max_ms": 2.324427
+      },
+      "app_begin_to_delivered_wall": {
+        "count": 3355,
+        "p50_ms": 6.590834,
+        "p95_ms": 8.82677,
+        "p99_ms": 9.764323,
+        "max_ms": 11.473489
+      },
+      "app_delivered_to_gpu_done_notification": {
+        "count": 3355,
+        "p50_ms": 8.312291,
+        "p95_ms": 11.248073,
+        "p99_ms": 12.117083,
+        "max_ms": 19.962448
+      },
+      "predicted_display_period": {
+        "count": 3355,
+        "p50_ms": 11.112963,
+        "p95_ms": 11.112963,
+        "p99_ms": 11.112963,
+        "max_ms": 11.112963
+      }
+    }
+  },
+  "system_predicted_display_period": {
+    "count": 2749,
+    "p50_ms": 11.112963,
+    "p95_ms": 11.112963,
+    "p99_ms": 11.112963,
+    "max_ms": 11.112963
+  },
+  "compositor_gpu_duration": null,
+  "compositor_begin_to_submit_wall": null,
+  "actual_present_interval": null,
+  "actual_minus_desired_present": null,
+  "limits": "Null means no measured interval. Predicted periods describe scheduling. Host-wall intervals include off-CPU time. The app GPU endpoint is when the runtime marked completion, not a GPU timestamp. System GPU duration uses timestamp queries. Actual present requires driver feedback; optical scanout and motion-to-photon are unmeasured.",
+  "raw_bytes": 484217,
+  "raw_sha256": "8956434b2c08880cff498915c0c966111360631cb3f89cb86472350f94bc4f0f"
+}

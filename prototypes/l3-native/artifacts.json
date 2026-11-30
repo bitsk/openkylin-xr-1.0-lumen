@@ -1,0 +1,96 @@
+{
+  "schema": "lumen-l3-artifacts.v1",
+  "components": {
+    "xr-monado": {
+      "locked_base": "eff3a08df21a9fc15ab86370f979851f886ce3ed",
+      "lumen/l3-pose-predict": "0c3d728bc0f485155b745f22675aa226ab1e7a14",
+      "lumen/l3-native-xrt": "374e01997678385e62f97f15045381e80034128c",
+      "pose_cherry_pick": "638be5c941c85a900ce72f7038162d8ebcf0dac7",
+      "lumen/l3-render-fence": "efd77efb9288dde2fc2069d04321b2dc70186289"
+    },
+    "xr-session-manager": {
+      "locked_base": "73f778a99ee7030f2ecb230bf6690832d42282f2",
+      "lumen/l3-session-handoff": "19c6377325178a53250208167acb4ca6d4214f06"
+    },
+    "xr-shell": {
+      "lumen/l3-shell-validation": "2332bf49bdb9b78ff2efe7d5822ce0aa42ba625c",
+      "locked_base": "f436a8e7d610e4bd07092c420f7c38c31003e321"
+    },
+    "xwayland": {
+      "upstream_tag": "xwayland-24.1.12",
+      "upstream_commit": "af4b3d7250366e1a3822919e41fcf66da4966af2",
+      "lumen/l3-xwayland-syncobj": "92f21788b8ba319ae70341e82c485d7148d971dd"
+    },
+    "openkylin-xr-integration": {
+      "locked_base": "02f4dc88cf9d85d99d7b48e43c246a623667ba64",
+      "lumen/l3-base-tailor": "bc1f869a5d2474edc56da29bd69a40970368efea"
+    }
+  },
+  "artifacts": {
+    "xr-monado-native-runtime_25.0.0+xr32~lumen1_arm64.deb": {
+      "sha256": "693e3af330f3417087c6c097c1b06bd9911b083688b9bb03296853556d3b8bb8",
+      "source_commit": "374e01997678385e62f97f15045381e80034128c"
+    },
+    "xr-monado-native-service_25.0.0+xr32~lumen1_arm64.deb": {
+      "sha256": "923bcb9e3cccc1707a106246fed8c5cc62500bee57b356e134339f05595dca27",
+      "source_commit": "374e01997678385e62f97f15045381e80034128c"
+    },
+    "xr-monado-steamvr-driver_25.0.0+xr32~lumen1_arm64.deb": {
+      "sha256": "13c96114e6b111585ab3ef938176aef19f265cd69370792d00cb614c024e6f79",
+      "source_commit": "374e01997678385e62f97f15045381e80034128c"
+    },
+    "xr-native-interop_25.0.0+xr32~lumen1_arm64.deb": {
+      "sha256": "73ded55b5618cfd087f87b3457eb64e885a042eb45fc6cc5d8d48c264331017b",
+      "source_commit": "374e01997678385e62f97f15045381e80034128c"
+    },
+    "xr-runtime-passthrough_25.0.0+xr32~lumen1_arm64.deb": {
+      "sha256": "7a31d48ce3a9841f1017accbe7cc5d96afa268081de2a670c11f59ace3e6be1f",
+      "source_commit": "374e01997678385e62f97f15045381e80034128c"
+    },
+    "xr-shell-validation": {
+      "sha256": "2ff5b24d12798c9865efa53d3b42f126a322df713a4c61dd2d5635198c328c3c",
+      "source_commit": "2332bf49bdb9b78ff2efe7d5822ce0aa42ba625c"
+    },
+    "session-manager-candidate.tgz": {
+      "sha256": "e5e90ba5148fd74806c81c829afb2c9245a5abd79adfcf75c109ed57efc80d3a",
+      "source_commit": "19c6377325178a53250208167acb4ca6d4214f06"
+    }
+  },
+  "build_policy": {
+    "cargo": "offline locked, unified disk target and pinned vendor snapshot",
+    "cpp": "locked ARM64 sysroot, -Werror",
+    "runtime_selection": "explicit per-session XR_RUNTIME_JSON; package install does not activate runtime",
+    "device": "VR700; existing system baseline and default selector preserved"
+  },
+  "offline_verification": {
+    "lumen": {
+      "command": "RUSTFLAGS=\"-D warnings\" cargo --config \"$LUMEN_BUILD_ROOT/vendor.toml\" test --workspace --offline --locked",
+      "passed_tests": 12,
+      "failed_tests": 0,
+      "warnings": 0,
+      "log_sha256": "07e0bfa2a1719b3843c5735b912b4ee1cd3bb3451e7885567f9a4b145641910f"
+    },
+    "session": "session-package.json",
+    "pose": "pose-tests.log",
+    "host_wsi": "wsi-fence-resize.json",
+    "arm64_monado": "Native service, loader module and retained SteamVR driver compiled with -Werror against locked headers/sysroot."
+  },
+  "test_changes": "New tests exercise pose freshness/invalid samples and real process/socket handoffs. Existing numerical, timing and leak assertions were not weakened.",
+  "diff_review": "Reviewed additions for implicit fallback, new legacy/compat shims, placeholders, swallowed errors and non-shutdown WaitIdle. No such additions. Existing xr_native_compat target is built as the existing independent interop package; no new compatibility adapter was introduced. OpenVR fixture WaitIdle occurs only immediately before runtime shutdown.",
+  "baseline_isolation": {
+    "examined_adjacent_git_checkouts": 22,
+    "main_or_cached_remote_main_ref_writes": 0,
+    "default_components_lock_sha256": "1f335cd192e6c0e9ff7454913e08a1d2dcb38e20e6915001ac756aa284463c46",
+    "default_lock_worktree_head_cached_remote_equal": true,
+    "existing_unrelated_changes": "Existing xr-debug-console offcpu edits were preserved. Other observed checkouts were clean. No claim that all unrelated worktrees are clean."
+  },
+  "final_device_state": "final-handoff.json",
+  "device_evidence": {
+    "native_and_switching": "five-handoffs.json",
+    "final_source_workload": "final-motion.json",
+    "cadence_issue": "cadence-diagnosis.json",
+    "per_frame": "per-frame/index.json",
+    "upstream_override": "xwayland-glx.json",
+    "steam_extra_unattributed": "steam-quad-diagnostic.json"
+  }
+}

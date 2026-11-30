@@ -1,0 +1,68 @@
+{
+  "component": "xr-monado",
+  "commit": "0c3d728bc0f485155b745f22675aa226ab1e7a14",
+  "base": "eff3a08df21a9fc15ab86370f979851f886ce3ed",
+  "head_producer": {
+    "repo": "xr-head-tracking",
+    "commit": "7deb5b77300880ee9e12e4f07aecef1b38f57a29",
+    "wire": "api/production-tracking-wire-v2.json",
+    "boundary": "include/xr/head/production-v2/a081_qvr_pose.h",
+    "gyro": "Original Android-portrait sensor axes in radians per second. Raw gyro is a diagnostic field. Prediction consumes angular_s of the same OEM pose record.",
+    "angular_s_units_evidence": "In SnapdragonXR SDK 4.0.6 svrApiPredictiveSensor.cpp, _predict_motion divides the delay in ms by 1000. Its first-order angle is angular_s times seconds. qIntegrate right-multiplies the starting orientation by the body-frame angular increment.",
+    "axis_mapping": "(-y, x, z) converts Android portrait to XR axes. Rotate this body angular velocity by the measured XR orientation to obtain tracking-world radians per second. Monado m_predict_relation integrates that world derivative at the body anchor.",
+    "position": "translation_s in metres. The SDK first derivative is translation_b / 1.021 in metres per second, transformed into the same XR world axes.",
+    "time": "One monotonic sample anchored to matching pose and IMU epochs. Invalid clocks, incoherent OEM records and disconnected sessions do not produce a new usable anchor."
+  },
+  "factory_extrinsics": {
+    "model_offsets_m": {
+      "A081": [
+        -0.057022,
+        0.032557,
+        0.068516
+      ],
+      "VR700": [
+        -0.057022,
+        0.032557,
+        0.068516
+      ]
+    },
+    "asset": "system/etc/qvr/svrapi_config.txt",
+    "source_sha256": {
+      "A081": "00dfabfd663dfa46a00d78dab2b134be89e23410a28a7f49da34549529151145",
+      "VR700": "77e29042f0b9d2e441c2f9db6b5d66e5f31492f5eeac99309355b9398f3d01e1"
+    },
+    "scope": "Independent model-wide factory files with differing display geometry. Offsets are expressed in head/view axes. Individual physical alignment was not measured.",
+    "producer_origin": {
+      "linux_producer": "At xr-head-tracking 7deb5b77300880ee9e12e4f07aecef1b38f57a29, Ring::copy_native maps the DSP pose ring for reading. src/a081_pose_output.hpp:137-151 decodes translation at byte 16 and translation_s at byte 128. src/imu-live.hpp:657-668 copies both unchanged and publishes the packet directly.",
+      "vendor_reader": "SnapdragonXR SDK 4.0.6 svrApiPredictiveSensor.cpp:766 passes the original QVRServiceClient tracking coefficients and translation into L_TrackingToReturn. Lines 354-358 use the raw or predicted translation. Only later do lines 487-501 apply gSensorHeadOffsetXYZ to the returned 6DoF position in the recentered SDK basis.",
+      "vendor_reader_sha256": "88438f921272904de15b5d563e88d33ffc49edd5df4b79a419288fd69857925c",
+      "verified_boundary": "The Linux stream precedes that SDK correction. Its one active runtime applies the model lever arm to its own tracked origin. SDK absolute recentered coordinates use a separate reference origin.",
+      "physical_gate": "The physical position of the proprietary DSP tracking reference inside each unit and the per-unit eye-center error have not been surveyed. Confirm fast rotation, abrupt stopping, and eye alignment with a wearer."
+    }
+  },
+  "native_get_pose": {
+    "source": "src/xrt/targets/common/a081_device.c",
+    "authority": "A fresh tracked body may be predicted once with m_predict_relation. Apply the rotated factory offset after prediction, then add angular velocity cross the rotated offset to the eye velocity.",
+    "horizon_display_intervals": 2,
+    "nominal_hz_in_locked_profile": 72,
+    "horizon_ns_at_this_nominal_rate": 27777776,
+    "stale": "Return a relation with no valid or tracked bits when a sample exceeds this budget. Suppress each untracked component velocity independently. A request at or before the anchor uses the measured body without backward extrapolation."
+  },
+  "openvr_get_pose": {
+    "source": "src/xrt/state_trackers/steamvr_drv/ovrd_driver.cpp",
+    "authority": "A separately selected SteamVR consumer reads the original body, epoch, and velocity via a081_qvr_latest_pose. SteamVR predicts this sample and applies DriverFromHead once. It does not call the native predicted path for the recognized QVR HMD."
+  },
+  "controllers": {
+    "native_builder": "src/xrt/targets/common/target_builder_a081.c registers only an HMD. No native controller grip/aim pose has been verified.",
+    "wire": "xr-controller-tracking/include/xr/controller/a081_controller_pose_wire.h carries one SDK measurement for each hand. This provides neither distinct grip/aim offsets nor physical alignment evidence."
+  },
+  "regression": {
+    "target": "tests_a081_prediction",
+    "host_ctest": "passed",
+    "aarch64_driver_object": "compiled",
+    "aarch64_test_execution": "QEMU user mode",
+    "assertions": 35,
+    "compiler_warnings": 0,
+    "limits": "Controlled mathematical motion and factory geometry only."
+  }
+}

@@ -1,0 +1,16 @@
+ELF64 AArch64
+source_tag=xwayland-24.1.12
+upstream_commit=af4b3d7250366e1a3822919e41fcf66da4966af2
+fix_commit=4dcef109690a95c7ce54c31bb0c8b3da9b62bc80
+recipe_commit=6cccf75bc7e94789a1927cbd92ab134badc52992
+source_and_worktree_elf_sha256=48d9bbd8dd9e9c19f18be7768fec471268eae66a35d3b3c0bd017de6f80c73d0
+source_and_worktree_deb_sha256=7a73158cff55554816c047981504987ca298cef5aa1688cd31306e06321c059f
+needed_sonames=ld-linux-aarch64.so.1,libGL.so.1,libXau.so.6,libXdmcp.so.6,libXfont2.so.2,libc.so.6,libdecor-0.so.0,libdrm.so.2,libei.so.1,libepoxy.so.0,libgbm.so.1,libgcrypt.so.20,libm.so.6,liboeffis.so.1,libpixman-1.so.0,libtirpc.so.3,libwayland-client.so.0,libxcvt.so.0,libxshmfence.so.1
+target_libc=2.43-ok2
+Package: xwayland
+Version: 2:24.1.12-1ok1+xros1
+Architecture: arm64
+Depends: xserver-common, libc6 (>= 2.43), libdecor-0-0 (>= 0.1.0), libdrm2 (>= 2.4.116), libei1 (>= 1.0.0), libepoxy0 (>= 1.5.2), libgbm1 (>= 21.3.0~rc1), libgcrypt20 (>= 1.12.1), libgl1, liboeffis1 (>= 1.0.0), libpixman-1-0 (>= 0.30.0), libtirpc3t64 (>= 1.0.2), libwayland-client0 (>= 1.20.0), libxau6 (>= 1:1.0.11), libxcvt0 (>= 0.1.0), libxdmcp6 (>= 1:1.1.5), libxfont2 (>= 1:2.0.1), libxshmfence1
+859: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND remainderf@GLIBC_2.43 (17)
+The X.Org Foundation Xwayland Version 24.1.12 (12401012)
+X Protocol Version 11, Revision 0

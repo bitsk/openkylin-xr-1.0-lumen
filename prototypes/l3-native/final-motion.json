@@ -1,0 +1,55 @@
+{
+  "source": "374e01997678385e62f97f15045381e80034128c",
+  "service_library_sha256": "757a8a238304a79586ff002a84dd78cec8e400e844dcc1da9fc0c5df184d45dd",
+  "workload": "Single-window Projection, per-eye 2564 x 2688, static SHM client and sinusoidal WindowIntent motion",
+  "measurement": {
+    "window_s": 60.003138727,
+    "move_intents": 95,
+    "client_shm_commits_delta": 0,
+    "protocol_errors_delta": 0,
+    "service_gpu_ms_s": 301.403,
+    "shell_gpu_ms_s": 268.453,
+    "total_gpu_ms_s": 569.8560770890788,
+    "input_w": 2.202849517600046,
+    "battery_net_discharge_w": 4.355594988842079,
+    "app_frame_count": 3190,
+    "latches": 2598,
+    "app_wake_interval_ms": {
+      "p50": 21.354844,
+      "p95": 23.345729,
+      "p99": 24.186667
+    },
+    "system_latch_interval_ms": {
+      "p50": 22.291406,
+      "p95": 32.330469,
+      "p99": 33.869479
+    },
+    "present_feedback": null,
+    "missed_vblanks": null,
+    "resource_window_s": 60.002564352,
+    "gpu_integral_window_s": 60.003138727,
+    "power_integral_window_s": 60.00256378
+  },
+  "startup": {
+    "earlier_window_intent_rejected": "valid binocular head pose required for placement",
+    "whole_session_protocol_errors": 1,
+    "successful_window_protocol_errors_delta": 0,
+    "relay_transport_bytes_before_retry": 240,
+    "first_valid_eye_pose_age_ms": null,
+    "native_ready_scope": "Process and IPC socket availability. Valid binocular pose for WM placement is a separate condition."
+  },
+  "close_fds": {
+    "xr-shell-final": {
+      "total": 11,
+      "dmabuf": 0,
+      "snapshot": 0
+    },
+    "xr-window-server-soak": {
+      "total": 12,
+      "dmabuf": 0,
+      "snapshot": 0
+    }
+  },
+  "raw_archive_sha256": "bb6e42d400ec243170ced2588b50cbc481b4d4d69a1d1d509c9902be27e9033f",
+  "raw_archive": "final-motion.tgz"
+}

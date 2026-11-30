@@ -1,0 +1,210 @@
+{
+  "headset": "VR700",
+  "time_base": "CLOCK_MONOTONIC nanoseconds. Each record retains its original frame identifiers and native timestamp values. Membership is tested on each record type separately.",
+  "format": "One numeric record per NDJSON line, grouped by type. Join session_frame and used by (session_id, frame_id/session_frame_id). Join used and system frames by system_frame_id/frame_id. In compositor_timing, frame is the system frame ID.",
+  "measurement": "SystemFrame describes a scheduling prediction. The Used timestamp is the service latch. App when_gpu_done_ns is a completion notification. A081_COMP_TIMING dispatch, present_call and frame_fence are elapsed CPU-wall intervals. gpu_duration_ns is a GPU duration when gpu_duration_valid is set. A missing SystemPresentInfo record leaves physical presentation unmeasured.",
+  "membership_field": {
+    "session_frame": "when_wait_woke_ns",
+    "used": "when_ns",
+    "system_frame": "wake_up_time_ns",
+    "system_gpu_info": "gpu_end_ns",
+    "system_present_info": "actual_present_time_ns",
+    "compositor_timing": "mono_start_ns"
+  },
+  "decoder": {
+    "python": "3.10.6",
+    "protobuf": "6.33.5",
+    "wire_version": "1.1",
+    "schema_checkout_commit": "374e01997678385e62f97f15045381e80034128c",
+    "schema_path": "src/external/metrics/monado_metrics.pb.h",
+    "schema_file_sha256": "284034960bc01d99b5f5651a549d5b249280fb3d73ff11ebab94e7475aa734c0",
+    "schema_source_change_commit": "b2f2fb300a6812faa83837b372f76d4af869940a",
+    "command": "python3 metrics-summary.py \"$MONADO_SOURCE\" \"$METRICS_PB\" --resources \"$RESOURCES_JSON\" --frames \"$NDJSON_GZ\"",
+    "timing_argument": "--compositor-timing \"$COMPOSITOR_LOG\" for runs with A081_COMP_TIMING"
+  },
+  "comparison": "Workloads share the named output geometry. Native app wake intervals and historical Steam client frame intervals have different observation boundaries. No shared thermal steady state or hardware present timestamps were established for this comparison.",
+  "deployed_service_library_sha256": {
+    "0dc6ec2b877802a41ee21a1c570b66f3a492ad3c": "0c8429120e6f0e99225c8be588c99ccfa5874b8d06ee2a497ca9cfa68e0d33f2",
+    "1ff796d58912663952acb02a893ab6be26ae4852": "d3e61699ec8fdbe5c2f8a3019170d257f3d3855fb8c3d64259d349e72e786924",
+    "374e01997678385e62f97f15045381e80034128c": "757a8a238304a79586ff002a84dd78cec8e400e844dcc1da9fc0c5df184d45dd"
+  },
+  "files": {
+    "native-default-stationary.ndjson.gz": {
+      "sha256": "eb500c5c3d2606d6410dc6961dcf6edbe3fd45165ac4fba8360ed2be7f58a575",
+      "records": {
+        "session_frame": 739,
+        "used": 641,
+        "system_frame": 641,
+        "system_gpu_info": 0,
+        "system_present_info": 0
+      },
+      "per_eye_pixels": [
+        2564,
+        2688
+      ],
+      "native_source_commit": "0dc6ec2b877802a41ee21a1c570b66f3a492ad3c",
+      "protocol_input_sha256": "caece7017ad8fb9f9b322e7847b7e2f235926c98adf173a30d1884ca472f88bb",
+      "resource_input_sha256": "7db3d66db63c08d2024824822e945722c57beaa6eb7b6cfa559240191f91013c",
+      "start_monotonic_ns": 46863347184308,
+      "end_monotonic_ns": 46878349001646
+    },
+    "native-default-motion.ndjson.gz": {
+      "sha256": "5fe79e9dc5bac06fb9f01d229e33ce0d73df24388a68c8fd57716c4292fcbd1d",
+      "records": {
+        "session_frame": 3193,
+        "used": 2587,
+        "system_frame": 2587,
+        "system_gpu_info": 0,
+        "system_present_info": 0
+      },
+      "per_eye_pixels": [
+        2564,
+        2688
+      ],
+      "native_source_commit": "0dc6ec2b877802a41ee21a1c570b66f3a492ad3c",
+      "protocol_input_sha256": "caece7017ad8fb9f9b322e7847b7e2f235926c98adf173a30d1884ca472f88bb",
+      "resource_input_sha256": "bc0611eb82298984f838011d7144e322ea588c6fa2061b2bfa9116316a760619",
+      "start_monotonic_ns": 46878471547584,
+      "end_monotonic_ns": 46938473819592
+    },
+    "native-matched-stationary.ndjson.gz": {
+      "sha256": "dd99f4332198c8df53b6f78f0b2c00636e89aa12cc0750189d0352b7e44436c3",
+      "records": {
+        "session_frame": 781,
+        "used": 674,
+        "system_frame": 674,
+        "system_gpu_info": 0,
+        "system_present_info": 0
+      },
+      "per_eye_pixels": [
+        1552,
+        1628
+      ],
+      "native_source_commit": "0dc6ec2b877802a41ee21a1c570b66f3a492ad3c",
+      "protocol_input_sha256": "5c2fd415eaf96bec4c236670d96507df0b4c6e6ba5fb266003151170df0a3ed3",
+      "resource_input_sha256": "cf03207d3faab5886871af098dd05b2703b0589408154f945733bfc99c89bff3",
+      "start_monotonic_ns": 47168869748515,
+      "end_monotonic_ns": 47183871990905
+    },
+    "native-matched-motion.ndjson.gz": {
+      "sha256": "9a2568c6e0a0658e38beaf27f2f4a6b010ba6aa81a8d56eb57276af3ad5d9526",
+      "records": {
+        "session_frame": 3044,
+        "used": 2697,
+        "system_frame": 2697,
+        "system_gpu_info": 0,
+        "system_present_info": 0
+      },
+      "per_eye_pixels": [
+        1552,
+        1628
+      ],
+      "native_source_commit": "0dc6ec2b877802a41ee21a1c570b66f3a492ad3c",
+      "protocol_input_sha256": "5c2fd415eaf96bec4c236670d96507df0b4c6e6ba5fb266003151170df0a3ed3",
+      "resource_input_sha256": "7ab761af869d00f772b2a18b85097e41792c822c5eaf5bee46555964d096463c",
+      "start_monotonic_ns": 47183964083092,
+      "end_monotonic_ns": 47243966129007
+    },
+    "native-dma.ndjson.gz": {
+      "sha256": "f2f598944d879d715de5479851fb666e49ca5904daad0b73c94287bf2afce27c",
+      "records": {
+        "session_frame": 2660,
+        "used": 2672,
+        "system_frame": 2672,
+        "system_gpu_info": 0,
+        "system_present_info": 0
+      },
+      "per_eye_pixels": [
+        2564,
+        2688
+      ],
+      "native_source_commit": "0dc6ec2b877802a41ee21a1c570b66f3a492ad3c",
+      "protocol_input_sha256": "c1d514fdf8675cb4949951051b59a3c4077bb393211bf0dac62b673f96742b94",
+      "resource_input_sha256": "c898c0226f90c71262307d49ee966670437e4cad63edc91404309742d97b98f8",
+      "start_monotonic_ns": 46770874139448,
+      "end_monotonic_ns": 46832877274216
+    },
+    "frame-fence-stationary.ndjson.gz": {
+      "sha256": "dc05d787caf6cb83a2250c0d013c5de4ad513360d16e576be1f8849c4267c9c7",
+      "records": {
+        "session_frame": 746,
+        "used": 643,
+        "system_frame": 643,
+        "system_gpu_info": 0,
+        "system_present_info": 0,
+        "compositor_timing": 643
+      },
+      "per_eye_pixels": [
+        2564,
+        2688
+      ],
+      "native_source_commit": "1ff796d58912663952acb02a893ab6be26ae4852",
+      "protocol_input_sha256": "3d695d7e8a801013941dc04414d6fa9fdcf2a749ab2f97ac9d2a7aab03a1af6c",
+      "resource_input_sha256": "f0b2293570be0e37dc05bbfcc7ab71e68be7198c1360d4a3e07f7a511b04d494",
+      "start_monotonic_ns": 47961756113212,
+      "end_monotonic_ns": 47976758620186,
+      "compositor_timing_input_sha256": "7144d6fe1c83ab1aef1fbdab8756709b861d551e8010c592869013597ba67da9"
+    },
+    "frame-fence-motion.ndjson.gz": {
+      "sha256": "bf66c2783627c8635a17d4b8d74fe01f977e3908b0e256cdfd1ec6a60594c64f",
+      "records": {
+        "session_frame": 3194,
+        "used": 2592,
+        "system_frame": 2592,
+        "system_gpu_info": 0,
+        "system_present_info": 0,
+        "compositor_timing": 2592
+      },
+      "per_eye_pixels": [
+        2564,
+        2688
+      ],
+      "native_source_commit": "1ff796d58912663952acb02a893ab6be26ae4852",
+      "protocol_input_sha256": "3d695d7e8a801013941dc04414d6fa9fdcf2a749ab2f97ac9d2a7aab03a1af6c",
+      "resource_input_sha256": "63666af4796126b66064898d0082581b696776440c1615cd737a81c20c36c3f7",
+      "start_monotonic_ns": 47976831826592,
+      "end_monotonic_ns": 48036837734486,
+      "compositor_timing_input_sha256": "7144d6fe1c83ab1aef1fbdab8756709b861d551e8010c592869013597ba67da9"
+    },
+    "frame-fence-dma.ndjson.gz": {
+      "sha256": "9d354f3463b78edea8a2d0e26c23ccc7cf422f99a52e62829c0761463eb7123e",
+      "records": {
+        "session_frame": 2695,
+        "used": 2701,
+        "system_frame": 2701,
+        "system_gpu_info": 0,
+        "system_present_info": 0,
+        "compositor_timing": 2701
+      },
+      "per_eye_pixels": [
+        2564,
+        2688
+      ],
+      "native_source_commit": "1ff796d58912663952acb02a893ab6be26ae4852",
+      "protocol_input_sha256": "c17cbf18c963f4ce822c18f571b57732ac49206ca3fcbc23f282090cf30c15ac",
+      "resource_input_sha256": "f755bcf257b0041d08e2dfcf5342cc5389bec85e9376a3e09cb339549b212a46",
+      "start_monotonic_ns": 48040327487349,
+      "end_monotonic_ns": 48102330494357,
+      "compositor_timing_input_sha256": "7144d6fe1c83ab1aef1fbdab8756709b861d551e8010c592869013597ba67da9"
+    },
+    "present-fence-motion.ndjson.gz": {
+      "sha256": "ae3cdcbd41b6730af767ff6327c686135840e0633d52cf34a2e6f338cd55da0c",
+      "records": {
+        "session_frame": 3190,
+        "used": 2598,
+        "system_frame": 2598,
+        "system_gpu_info": 0,
+        "system_present_info": 0
+      },
+      "per_eye_pixels": [
+        2564,
+        2688
+      ],
+      "native_source_commit": "374e01997678385e62f97f15045381e80034128c",
+      "protocol_input_sha256": "0ab5cefb73ab6ebb2728a0173a8170eaff49ad51fc749be995581832c4559071",
+      "resource_input_sha256": "e626980a73715a87f1ef324e3181dcabf89239cc3a58ac93a20fb0298d8f53b8",
+      "start_monotonic_ns": 50551904610974,
+      "end_monotonic_ns": 50611907175326
+    }
+  }
+}

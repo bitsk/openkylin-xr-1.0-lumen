@@ -1,0 +1,408 @@
+{
+  "native_renderer_commit": "1ff796d58912663952acb02a893ab6be26ae4852",
+  "per_frame_index": "per-frame/index.json",
+  "windows": {
+    "frame-fence-dma.ndjson.gz": {
+      "period_ns": 11112963,
+      "target_budget_ns": {
+        "3000000": 2701
+      },
+      "predicted_period_multiple_app": {
+        "1": 2693,
+        "2": 2
+      },
+      "system_prediction_spacing_nearest_periods": {
+        "2": 2522,
+        "3": 178
+      },
+      "app_gpu_done_notification_wall_ms": {
+        "p50_ms": 8.94375,
+        "p95_ms": 10.779271,
+        "p99_ms": 15.329948
+      },
+      "app_draw_wall_ms": {
+        "p50_ms": 6.662136,
+        "p95_ms": 8.967864,
+        "p99_ms": 9.945104
+      },
+      "app_cpu_wall_ms": {
+        "p50_ms": 0.21474,
+        "p95_ms": 0.494532,
+        "p99_ms": 1.923593
+      },
+      "joined_frames": 2701,
+      "physical_present_feedback_rows": 0,
+      "renderer_began_minus_scheduled_wake": {
+        "p50_ms": 0.195683,
+        "p95_ms": 1.466261,
+        "p99_ms": 1.862408
+      },
+      "earliest_gpu_end_after_desired_present": 2701,
+      "valid_gpu_timing_frames": 2701,
+      "fence_return_later_than_next_nominal_wake": 207,
+      "frame_end_later_than_next_nominal_wake": 2701,
+      "next_cycle_wake_slips_during_terminal_acquire": 2490,
+      "render_end_to_next_start": {
+        "p50_ms": 8.241979,
+        "p95_ms": 9.803334,
+        "p99_ms": 10.739063
+      },
+      "next_pacer_wake_minus_previous_render_end": {
+        "p50_ms": 8.003322,
+        "p95_ms": 9.302633,
+        "p99_ms": 9.745145
+      },
+      "render_wall": {
+        "p50_ms": 13.997448,
+        "p95_ms": 24.55224,
+        "p99_ms": 25.444479
+      },
+      "render_gpu": {
+        "p50_ms": 6.888853,
+        "p95_ms": 6.901874,
+        "p99_ms": 6.906666
+      },
+      "prefetch_next_acquire_wall": {
+        "p50_ms": 5.361302,
+        "p95_ms": 8.041875,
+        "p99_ms": 10.160729
+      },
+      "frame_fence_wall": {
+        "p50_ms": 7.638229,
+        "p95_ms": 14.259791,
+        "p99_ms": 16.668698
+      }
+    },
+    "frame-fence-motion.ndjson.gz": {
+      "period_ns": 11112963,
+      "target_budget_ns": {
+        "3000000": 2592
+      },
+      "predicted_period_multiple_app": {
+        "1": 3194
+      },
+      "system_prediction_spacing_nearest_periods": {
+        "2": 2377,
+        "3": 214
+      },
+      "app_gpu_done_notification_wall_ms": {
+        "p50_ms": 5.20448,
+        "p95_ms": 11.372448,
+        "p99_ms": 12.270052
+      },
+      "app_draw_wall_ms": {
+        "p50_ms": 6.707605,
+        "p95_ms": 9.131719,
+        "p99_ms": 10.12125
+      },
+      "app_cpu_wall_ms": {
+        "p50_ms": 0.219063,
+        "p95_ms": 0.511719,
+        "p99_ms": 1.955
+      },
+      "joined_frames": 2592,
+      "physical_present_feedback_rows": 0,
+      "renderer_began_minus_scheduled_wake": {
+        "p50_ms": 0.179959,
+        "p95_ms": 1.263449,
+        "p99_ms": 1.816262
+      },
+      "earliest_gpu_end_after_desired_present": 2592,
+      "valid_gpu_timing_frames": 2592,
+      "fence_return_later_than_next_nominal_wake": 743,
+      "frame_end_later_than_next_nominal_wake": 2592,
+      "next_cycle_wake_slips_during_terminal_acquire": 1842,
+      "render_end_to_next_start": {
+        "p50_ms": 8.171823,
+        "p95_ms": 9.625521,
+        "p99_ms": 10.06427
+      },
+      "next_pacer_wake_minus_previous_render_end": {
+        "p50_ms": 7.958374,
+        "p95_ms": 9.211759,
+        "p99_ms": 9.610041
+      },
+      "render_wall": {
+        "p50_ms": 14.11375,
+        "p95_ms": 24.123697,
+        "p99_ms": 25.386458
+      },
+      "render_gpu": {
+        "p50_ms": 6.949062,
+        "p95_ms": 6.965624,
+        "p99_ms": 6.972551
+      },
+      "prefetch_next_acquire_wall": {
+        "p50_ms": 5.295989,
+        "p95_ms": 10.73875,
+        "p99_ms": 11.552292
+      },
+      "frame_fence_wall": {
+        "p50_ms": 7.82724,
+        "p95_ms": 12.634896,
+        "p99_ms": 13.800521
+      }
+    },
+    "frame-fence-stationary.ndjson.gz": {
+      "period_ns": 11112963,
+      "target_budget_ns": {
+        "3000000": 643
+      },
+      "predicted_period_multiple_app": {
+        "1": 746
+      },
+      "system_prediction_spacing_nearest_periods": {
+        "2": 578,
+        "3": 64
+      },
+      "app_gpu_done_notification_wall_ms": {
+        "p50_ms": 5.235417,
+        "p95_ms": 11.735052,
+        "p99_ms": 12.412916
+      },
+      "app_draw_wall_ms": {
+        "p50_ms": 6.6775,
+        "p95_ms": 9.003125,
+        "p99_ms": 9.768125
+      },
+      "app_cpu_wall_ms": {
+        "p50_ms": 0.2225,
+        "p95_ms": 0.502344,
+        "p99_ms": 1.961145
+      },
+      "joined_frames": 643,
+      "physical_present_feedback_rows": 0,
+      "renderer_began_minus_scheduled_wake": {
+        "p50_ms": 0.174751,
+        "p95_ms": 1.375168,
+        "p99_ms": 1.804387
+      },
+      "earliest_gpu_end_after_desired_present": 643,
+      "valid_gpu_timing_frames": 643,
+      "fence_return_later_than_next_nominal_wake": 136,
+      "frame_end_later_than_next_nominal_wake": 643,
+      "next_cycle_wake_slips_during_terminal_acquire": 505,
+      "render_end_to_next_start": {
+        "p50_ms": 8.175105,
+        "p95_ms": 9.759063,
+        "p99_ms": 10.043125
+      },
+      "next_pacer_wake_minus_previous_render_end": {
+        "p50_ms": 7.969676,
+        "p95_ms": 9.316968,
+        "p99_ms": 9.770926
+      },
+      "render_wall": {
+        "p50_ms": 14.106823,
+        "p95_ms": 24.698594,
+        "p99_ms": 25.99776
+      },
+      "render_gpu": {
+        "p50_ms": 6.897968,
+        "p95_ms": 6.905572,
+        "p99_ms": 6.907708
+      },
+      "prefetch_next_acquire_wall": {
+        "p50_ms": 5.543906,
+        "p95_ms": 10.716875,
+        "p99_ms": 12.494323
+      },
+      "frame_fence_wall": {
+        "p50_ms": 7.678802,
+        "p95_ms": 13.030729,
+        "p99_ms": 14.01974
+      }
+    },
+    "native-default-motion.ndjson.gz": {
+      "period_ns": 11112963,
+      "target_budget_ns": {
+        "3000000": 2587
+      },
+      "predicted_period_multiple_app": {
+        "1": 3193
+      },
+      "system_prediction_spacing_nearest_periods": {
+        "2": 2361,
+        "3": 225
+      },
+      "app_gpu_done_notification_wall_ms": {
+        "p50_ms": 5.204115,
+        "p95_ms": 11.432292,
+        "p99_ms": 12.369792
+      },
+      "app_draw_wall_ms": {
+        "p50_ms": 6.707968,
+        "p95_ms": 9.136458,
+        "p99_ms": 10.033021
+      },
+      "app_cpu_wall_ms": {
+        "p50_ms": 0.223906,
+        "p95_ms": 0.525989,
+        "p99_ms": 1.948542
+      },
+      "joined_frames": 0
+    },
+    "native-default-stationary.ndjson.gz": {
+      "period_ns": 11112963,
+      "target_budget_ns": {
+        "3000000": 641
+      },
+      "predicted_period_multiple_app": {
+        "1": 739
+      },
+      "system_prediction_spacing_nearest_periods": {
+        "2": 572,
+        "3": 68
+      },
+      "app_gpu_done_notification_wall_ms": {
+        "p50_ms": 5.12198,
+        "p95_ms": 11.940573,
+        "p99_ms": 12.914427
+      },
+      "app_draw_wall_ms": {
+        "p50_ms": 6.723542,
+        "p95_ms": 9.174271,
+        "p99_ms": 10.352657
+      },
+      "app_cpu_wall_ms": {
+        "p50_ms": 0.228855,
+        "p95_ms": 0.599844,
+        "p99_ms": 1.974791
+      },
+      "joined_frames": 0
+    },
+    "native-dma.ndjson.gz": {
+      "period_ns": 11112963,
+      "target_budget_ns": {
+        "3000000": 2672
+      },
+      "predicted_period_multiple_app": {
+        "1": 2659,
+        "2": 1
+      },
+      "system_prediction_spacing_nearest_periods": {
+        "2": 2437,
+        "3": 234
+      },
+      "app_gpu_done_notification_wall_ms": {
+        "p50_ms": 8.815,
+        "p95_ms": 10.695052,
+        "p99_ms": 15.242031
+      },
+      "app_draw_wall_ms": {
+        "p50_ms": 6.912865,
+        "p95_ms": 9.172656,
+        "p99_ms": 10.151041
+      },
+      "app_cpu_wall_ms": {
+        "p50_ms": 0.21875,
+        "p95_ms": 0.541145,
+        "p99_ms": 1.915886
+      },
+      "joined_frames": 0
+    },
+    "native-matched-motion.ndjson.gz": {
+      "period_ns": 11112963,
+      "target_budget_ns": {
+        "3000000": 2697
+      },
+      "predicted_period_multiple_app": {
+        "1": 3044
+      },
+      "system_prediction_spacing_nearest_periods": {
+        "2": 2692,
+        "3": 4
+      },
+      "app_gpu_done_notification_wall_ms": {
+        "p50_ms": 5.039688,
+        "p95_ms": 8.088698,
+        "p99_ms": 9.044583
+      },
+      "app_draw_wall_ms": {
+        "p50_ms": 6.658802,
+        "p95_ms": 8.910573,
+        "p99_ms": 9.905989
+      },
+      "app_cpu_wall_ms": {
+        "p50_ms": 0.220938,
+        "p95_ms": 0.542135,
+        "p99_ms": 1.949323
+      },
+      "joined_frames": 0
+    },
+    "native-matched-stationary.ndjson.gz": {
+      "period_ns": 11112963,
+      "target_budget_ns": {
+        "3000000": 674
+      },
+      "predicted_period_multiple_app": {
+        "1": 781
+      },
+      "system_prediction_spacing_nearest_periods": {
+        "2": 671,
+        "3": 2
+      },
+      "app_gpu_done_notification_wall_ms": {
+        "p50_ms": 5.119218,
+        "p95_ms": 8.498073,
+        "p99_ms": 9.30875
+      },
+      "app_draw_wall_ms": {
+        "p50_ms": 6.63,
+        "p95_ms": 8.8075,
+        "p99_ms": 10.021459
+      },
+      "app_cpu_wall_ms": {
+        "p50_ms": 0.213542,
+        "p95_ms": 0.548177,
+        "p99_ms": 1.953959
+      },
+      "joined_frames": 0
+    },
+    "present-fence-motion.ndjson.gz": {
+      "period_ns": 11112963,
+      "target_budget_ns": {
+        "3000000": 2598
+      },
+      "predicted_period_multiple_app": {
+        "1": 3190
+      },
+      "system_prediction_spacing_nearest_periods": {
+        "2": 2395,
+        "3": 202
+      },
+      "app_gpu_done_notification_wall_ms": {
+        "p50_ms": 5.146979,
+        "p95_ms": 11.363438,
+        "p99_ms": 12.273385
+      },
+      "app_draw_wall_ms": {
+        "p50_ms": 6.756302,
+        "p95_ms": 9.018594,
+        "p99_ms": 10.142292
+      },
+      "app_cpu_wall_ms": {
+        "p50_ms": 0.223438,
+        "p95_ms": 0.502604,
+        "p99_ms": 1.885885
+      },
+      "joined_frames": 0
+    }
+  },
+  "final_source_commit": "374e01997678385e62f97f15045381e80034128c",
+  "selection": "The A081 driver declares 72 Hz as its model nominal timing. get_primary_display_mode selects the actual VK_KHR_display mode and writes the display refresh period to c->frame_interval_ns. The pacer and xrWaitFrame use 11.112963 ms in this capture. The driver nominal is also used for the bounded pose extrapolation and does not select the recorded cadence.",
+  "evidence": "The VR700 service reports FIFO, a direct-display vblank event thread and a non-feedback compositor pacer with a fixed 3 ms work budget (max of 20% period and a 3 ms minimum). In every instrumented stationary frame the measured GPU duration alone exceeds the actual time between compositor wake and the scheduled desired present. The final 60-second motion run still schedules system targets roughly two or three periods apart while all 3190 app predictions report one period.",
+  "renderer_and_prediction": "comp_renderer_draw submits work, enqueues present, waits the render fence to reuse its shared command buffer, pools and queries, then calls renderer_wait_for_present. With present_wait_supported=0 this pre-acquires exactly one next FIFO image. The next draw acquires only when no image has been prefetched. multi_main_loop predicts the next target after layer_commit returns. The non-feedback pacer advances by whole periods until the predicted wake is reachable. The data locates a missed scheduling opportunity between the serialized operations. It does not justify deleting a lifetime fence.",
+  "present_wait": "Board feature enumeration with the WSI instance extensions reports presentWait and swapchainMaintenance1. comp_target_swapchain_create_images independently gates wait_for_present_supported on has_KHR_present_wait and a stock target policy which defaults off. Presentation fences from swapchainMaintenance1 protect resource retirement. They do not measure display time. The available captures have no SystemPresentInfo.",
+  "pipeline_cost_semantics": "earliest_gpu_end_after_desired_present counts frames where even dispatch start plus the sequential measured GPU command duration is later than the scheduled target. Wake slips compare the renderer end on CLOCK_MONOTONIC to the current pacer wake plus one target period. Nearby period counts are rounded spacings of predicted targets. These are scheduling evidence, independent of actual optical scanout.",
+  "follow_up": "Drive the compositor work budget from measured submit-to-GPU completion with a bounded and tested update, then validate target selection with actual display feedback on the same scene. If terminal acquisition remains on the critical path, evaluate a separate resource slot with tracked fence ownership and the maximum available swapchain latency. Compare equal work and actual displayed frames in an A/B/A run at matched thermal conditions before making a performance claim.",
+  "source_functions": [
+    "src/xrt/targets/common/a081_device.c: a081 QVR head pose and nominal display timing",
+    "src/xrt/compositor/main/comp_window_direct.c: get_primary_display_mode",
+    "src/xrt/auxiliary/util/u_pacing_compositor_fake.c: u_pc_fake_create, predict_next_frame_present_time, pc_predict",
+    "src/xrt/compositor/multi/comp_multi_system.c: multi_main_loop",
+    "src/xrt/compositor/main/comp_renderer.c: comp_renderer_draw, renderer_wait_for_present",
+    "src/xrt/compositor/main/comp_target_swapchain.c: comp_target_swapchain_create_images",
+    "src/xrt/auxiliary/util/u_pacing_app.c: calc_app_period, predict_display_time, pa_mark_gpu_done"
+  ]
+}

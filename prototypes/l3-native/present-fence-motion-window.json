@@ -1,0 +1,158 @@
+{
+  "record_counts": {
+    "version": 1,
+    "session_frame": 3190,
+    "used": 2598,
+    "system_frame": 2598,
+    "system_gpu_info": 0,
+    "system_present_info": 0
+  },
+  "sessions": {
+    "0": {
+      "distinct_session_frames_latched": 2403,
+      "distinct_system_frames_latching_session": 2598,
+      "latch_interval": {
+        "count": 2597,
+        "p50_ms": 22.291406,
+        "p95_ms": 32.330469,
+        "p99_ms": 33.869479,
+        "max_ms": 35.328645
+      },
+      "records": 3190,
+      "discarded": 0,
+      "app_wakeup_interval": {
+        "count": 3189,
+        "p50_ms": 21.354844,
+        "p95_ms": 23.345729,
+        "p99_ms": 24.186667,
+        "max_ms": 32.263958
+      },
+      "app_wakeup_to_begin_wall": {
+        "count": 3190,
+        "p50_ms": 0.223438,
+        "p95_ms": 0.502604,
+        "p99_ms": 1.885885,
+        "max_ms": 2.264063
+      },
+      "app_begin_to_delivered_wall": {
+        "count": 3190,
+        "p50_ms": 6.756302,
+        "p95_ms": 9.018594,
+        "p99_ms": 10.142292,
+        "max_ms": 11.710312
+      },
+      "app_delivered_to_gpu_done_notification": {
+        "count": 3190,
+        "p50_ms": 5.146979,
+        "p95_ms": 11.363438,
+        "p99_ms": 12.273385,
+        "max_ms": 13.710885
+      },
+      "predicted_display_period": {
+        "count": 3190,
+        "p50_ms": 11.112963,
+        "p95_ms": 11.112963,
+        "p99_ms": 11.112963,
+        "max_ms": 11.112963
+      }
+    }
+  },
+  "system_predicted_display_period": {
+    "count": 2598,
+    "p50_ms": 11.112963,
+    "p95_ms": 11.112963,
+    "p99_ms": 11.112963,
+    "max_ms": 11.112963
+  },
+  "compositor_gpu_duration": null,
+  "compositor_begin_to_submit_wall": null,
+  "actual_present_interval": null,
+  "actual_minus_desired_present": null,
+  "limits": "Null means no measured interval. Predicted periods describe scheduling. Host-wall intervals include off-CPU time. The app GPU endpoint is when the runtime marked completion, not a GPU timestamp. System GPU duration uses timestamp queries. Actual present requires driver feedback; optical scanout and motion-to-photon are unmeasured.",
+  "resource_window": {
+    "seconds": 60.002564352,
+    "resources_sha256": "e626980a73715a87f1ef324e3181dcabf89239cc3a58ac93a20fb0298d8f53b8",
+    "membership": {
+      "session_frame": "when_wait_woke_ns",
+      "used": "when_ns",
+      "system_frame": "wake_up_time_ns",
+      "system_gpu_info": "gpu_end_ns",
+      "system_present_info": "actual_present_time_ns"
+    }
+  },
+  "raw_bytes": 2140790,
+  "raw_sha256": "0ab5cefb73ab6ebb2728a0173a8170eaff49ad51fc749be995581832c4559071",
+  "service_source_commit": "374e01997678385e62f97f15045381e80034128c",
+  "service_library_sha256": "757a8a238304a79586ff002a84dd78cec8e400e844dcc1da9fc0c5df184d45dd",
+  "raw_archive_sha256": "bb6e42d400ec243170ced2588b50cbc481b4d4d69a1d1d509c9902be27e9033f",
+  "workload": {
+    "exit": 0,
+    "elapsed": 60.54165638300037,
+    "move_intents": 95
+  },
+  "intent_start_monotonic_ns": 50551903489568,
+  "intent_end_monotonic_ns": 50612445281003,
+  "gpu_ms_per_s": {
+    "monado-service": 301.4031529630985,
+    "xr-shell": 268.4529241259803,
+    "total": 569.8560770890788
+  },
+  "power": {
+    "mean_battery_net_discharge_w": 4.355594988842079,
+    "mean_input_w": 2.202849517600046,
+    "samples": 61,
+    "window_s": 60.00256378
+  },
+  "per_eye_pixels": [
+    2564,
+    2688
+  ],
+  "thermal": {
+    "samples": 95,
+    "gpu_thermal_min_c": 59.2,
+    "gpu_thermal_max_c": 63.2,
+    "gpu_frequency_hz": [
+      587000000
+    ]
+  },
+  "client_shm_commits": {
+    "mapped": 2,
+    "moved": 2,
+    "closed": 2
+  },
+  "app_close_fd": {
+    "before": {
+      "xr-shell-final": {
+        "total": 11,
+        "dmabuf": 0,
+        "snapshot": 0
+      },
+      "xr-window-server-soak": {
+        "total": 12,
+        "dmabuf": 0,
+        "snapshot": 0
+      }
+    },
+    "after": {
+      "xr-shell-final": {
+        "total": 11,
+        "dmabuf": 0,
+        "snapshot": 0
+      },
+      "xr-window-server-soak": {
+        "total": 12,
+        "dmabuf": 0,
+        "snapshot": 0
+      }
+    }
+  },
+  "tracking": {
+    "first_request": "Rejected before the 95-motion workload: valid binocular head pose required for placement",
+    "initial_pose_age_ns": null,
+    "subsequent_read_only_tap_packet_bytes": 240,
+    "successful_window_pose_age_ns": null,
+    "limits": "The first failure belongs to WindowIntent placement. The tap packet was observed before the successful workload. A timestamped head-pose series was not captured alongside it."
+  },
+  "service_stage_trace": false,
+  "frames": "per-frame/present-fence-motion.ndjson.gz"
+}
