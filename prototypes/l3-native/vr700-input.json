@@ -30,7 +30,7 @@
   "automated_tests": {
     "host_and_aarch64_qemu": {
       "hmd_assertions": 46,
-      "controller_assertions": 17
+      "controller_assertions": 30
     }
   },
   "motion_capture": {
@@ -38,5 +38,28 @@
     "script": "capture-head-motion.py",
     "seconds": 30,
     "wearer_accepted": false
-  }
+  },
+  "hardware_candidate_commit": "0e158ebc0a4eb7caff49cd9eebe2b12f9fceee63",
+  "hardware_manager_commit": "09fb48e9c903672e9c3f076a10f66a808bb0a39f",
+  "native_device_run": {
+    "trial": "pad",
+    "left_and_right_xdev_enumerated": true,
+    "live_authenticated_socket": true,
+    "runtime_input_profile": "openvr-head-raw-v1",
+    "tracking_exit": 0,
+    "sdk_exit": 0,
+    "radio_exit": 0,
+    "relay_exit": 0,
+    "remaining_pose_sockets": 0,
+    "remaining_cdsp_fds": 0,
+    "observed_grip_valid": false,
+    "observed_aim_valid": false,
+    "observed_press": false,
+    "wearer_accepted": false,
+    "tracking_supervisor_pass": true,
+    "shell_frames": 0,
+    "native_session_pass": false,
+    "driver_rejected_full_wire_packet": true
+  },
+  "driver_freshness_fix": "2887cfa84682fcc83db109c1b5531b8424587e13"
 }

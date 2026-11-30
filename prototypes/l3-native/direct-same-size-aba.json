@@ -1,0 +1,506 @@
+{
+  "legs": [
+    {
+      "leg": "direct-a1",
+      "backend": "OpenXR on SteamVR",
+      "measurements": {
+        "stationary": {
+          "eye_extents": [
+            "1552x1628",
+            "1552x1628"
+          ],
+          "window_pixels": [
+            320,
+            240
+          ],
+          "operations": 0,
+          "resource_window_ns": [
+            4852897639372,
+            4867900095567
+          ],
+          "gpu_ms_per_s": 529.7171250597747,
+          "gpu_by_process": {
+            "vrcompositor": 318.1900947345918,
+            "shell": 211.5270303251829
+          },
+          "power": {
+            "mean_battery_net_discharge_w": 2.843121009360276,
+            "mean_input_w": 4.098139542264394,
+            "samples": 16,
+            "window_s": 15.002454476
+          },
+          "openvr_frames": {
+            "count": 1350,
+            "first_poll_mono_s": 4852.906583517,
+            "last_poll_mono_s": 4867.829639563,
+            "p50_ms": 6.6989069,
+            "p95_ms": 8.09864616,
+            "p99_ms": 10.3973961,
+            "runtime_missed_vblanks": 1,
+            "source": "OpenVR client frame intervals / compositor dropped frames"
+          },
+          "completion_fds": {
+            "before": {
+              "xr-shell-final": {
+                "total": 73,
+                "snapshot": 0
+              },
+              "xr-window-server-soak": {
+                "total": 12,
+                "snapshot": 0
+              }
+            },
+            "closed": {
+              "xr-shell-final": {
+                "total": 73,
+                "snapshot": 0
+              },
+              "xr-window-server-soak": {
+                "total": 12,
+                "snapshot": 0
+              }
+            }
+          },
+          "gpu_thermal": {
+            "samples": 26,
+            "frequency_hz": [
+              587000000
+            ],
+            "governors": [
+              "performance"
+            ],
+            "temperatures_mC": {
+              "gpu-bottom-thermal": {
+                "min": 52300,
+                "max": 53400
+              },
+              "gpu-top-thermal": {
+                "min": 53100,
+                "max": 54300
+              }
+            }
+          }
+        },
+        "motion": {
+          "eye_extents": [
+            "1552x1628",
+            "1552x1628"
+          ],
+          "window_pixels": [
+            320,
+            240
+          ],
+          "operations": 97,
+          "resource_window_ns": [
+            4868731466089,
+            4928734720953
+          ],
+          "gpu_ms_per_s": 489.1572689378104,
+          "gpu_by_process": {
+            "vrcompositor": 314.27214198582277,
+            "shell": 174.88512695198762
+          },
+          "power": {
+            "mean_battery_net_discharge_w": 3.0044658329590694,
+            "mean_input_w": 4.009869513733751,
+            "samples": 61,
+            "window_s": 60.003252573
+          },
+          "openvr_frames": {
+            "count": 5396,
+            "first_poll_mono_s": 4868.743685854,
+            "last_poll_mono_s": 4928.641650038,
+            "p50_ms": 6.24448013,
+            "p95_ms": 7.62234402,
+            "p99_ms": 9.88567734,
+            "runtime_missed_vblanks": 2,
+            "source": "OpenVR client frame intervals / compositor dropped frames"
+          },
+          "completion_fds": {
+            "before": {
+              "xr-shell-final": {
+                "total": 73,
+                "snapshot": 0
+              },
+              "xr-window-server-soak": {
+                "total": 12,
+                "snapshot": 0
+              }
+            },
+            "closed": {
+              "xr-shell-final": {
+                "total": 73,
+                "snapshot": 0
+              },
+              "xr-window-server-soak": {
+                "total": 12,
+                "snapshot": 0
+              }
+            }
+          },
+          "gpu_thermal": {
+            "samples": 97,
+            "frequency_hz": [
+              587000000
+            ],
+            "governors": [
+              "performance"
+            ],
+            "temperatures_mC": {
+              "gpu-bottom-thermal": {
+                "min": 52300,
+                "max": 54600
+              },
+              "gpu-top-thermal": {
+                "min": 53100,
+                "max": 55400
+              }
+            }
+          }
+        }
+      },
+      "raw_sha256": "4e480e3db96f60edc9dfe18b78abde598b143e82581c192a59dc30b8d192e882",
+      "shell_final_validation_errors": 21,
+      "exit_status": 1
+    },
+    {
+      "leg": "direct-matched",
+      "backend": "OpenXR native",
+      "measurements": {
+        "stationary": {
+          "eye_extents": [
+            "1552x1628",
+            "1552x1628"
+          ],
+          "window_pixels": [
+            320,
+            240
+          ],
+          "operations": 0,
+          "resource_window_ns": [
+            4973303369627,
+            4988305311853
+          ],
+          "gpu_ms_per_s": 820.1332879897035,
+          "power": {
+            "mean_battery_net_discharge_w": 3.053420929449464,
+            "mean_input_w": 3.9241709674101206,
+            "samples": 16,
+            "window_s": 15.001940403
+          },
+          "gpu_thermal": {
+            "samples": 13,
+            "frequency_hz": [
+              587000000
+            ],
+            "governors": [
+              "performance"
+            ],
+            "temperatures_mC": {
+              "gpu-bottom-thermal": {
+                "min": 51900,
+                "max": 55300
+              },
+              "gpu-top-thermal": {
+                "min": 53900,
+                "max": 58500
+              }
+            }
+          },
+          "window_delta": {
+            "shm_commits": 0,
+            "dmabuf_commits": 0,
+            "buffer_releases": 0,
+            "protocol_errors": 0
+          },
+          "completion_fds": {
+            "before": {
+              "runtime": {
+                "total": 32,
+                "dmabuf": 17,
+                "snapshot": 0
+              },
+              "shell": {
+                "total": 12,
+                "dmabuf": 0,
+                "snapshot": 0
+              },
+              "provider": {
+                "total": 19,
+                "dmabuf": 0,
+                "snapshot": 0
+              }
+            },
+            "after": {
+              "runtime": {
+                "total": 32,
+                "dmabuf": 17,
+                "snapshot": 0
+              },
+              "shell": {
+                "total": 11,
+                "dmabuf": 0,
+                "snapshot": 0
+              },
+              "provider": {
+                "total": 19,
+                "dmabuf": 0,
+                "snapshot": 0
+              }
+            }
+          }
+        },
+        "motion": {
+          "eye_extents": [
+            "1552x1628",
+            "1552x1628"
+          ],
+          "window_pixels": [
+            320,
+            240
+          ],
+          "operations": 97,
+          "resource_window_ns": [
+            4989552286389,
+            5049556779044
+          ],
+          "gpu_ms_per_s": 789.0802697033865,
+          "power": {
+            "mean_battery_net_discharge_w": 2.9130300228954544,
+            "mean_input_w": 3.9252404871964752,
+            "samples": 61,
+            "window_s": 60.004490832
+          },
+          "gpu_thermal": {
+            "samples": 49,
+            "frequency_hz": [
+              587000000
+            ],
+            "governors": [
+              "performance"
+            ],
+            "temperatures_mC": {
+              "gpu-bottom-thermal": {
+                "min": 54900,
+                "max": 56100
+              },
+              "gpu-top-thermal": {
+                "min": 57000,
+                "max": 58900
+              }
+            }
+          },
+          "window_delta": {
+            "shm_commits": 0,
+            "dmabuf_commits": 0,
+            "buffer_releases": 0,
+            "protocol_errors": 0
+          },
+          "completion_fds": {
+            "before": {
+              "runtime": {
+                "total": 32,
+                "dmabuf": 17,
+                "snapshot": 0
+              },
+              "shell": {
+                "total": 12,
+                "dmabuf": 0,
+                "snapshot": 0
+              },
+              "provider": {
+                "total": 19,
+                "dmabuf": 0,
+                "snapshot": 0
+              }
+            },
+            "after": {
+              "runtime": {
+                "total": 32,
+                "dmabuf": 17,
+                "snapshot": 0
+              },
+              "shell": {
+                "total": 11,
+                "dmabuf": 0,
+                "snapshot": 0
+              },
+              "provider": {
+                "total": 19,
+                "dmabuf": 0,
+                "snapshot": 0
+              }
+            }
+          }
+        }
+      },
+      "raw_sha256": "820ac221eae995470b750af899abb98cec10ed9b9aa5694b16d5672bc97eef8c",
+      "shell_final_validation_errors": 0,
+      "exit_status": 0
+    },
+    {
+      "leg": "direct-a2",
+      "backend": "OpenXR on SteamVR",
+      "measurements": {
+        "stationary": {
+          "eye_extents": [
+            "1552x1628",
+            "1552x1628"
+          ],
+          "window_pixels": [
+            320,
+            240
+          ],
+          "operations": 0,
+          "resource_window_ns": [
+            5080201299324,
+            5095203046629
+          ],
+          "gpu_ms_per_s": 531.7878032778477,
+          "gpu_by_process": {
+            "vrcompositor": 319.57534948532015,
+            "shell": 212.2124537925276
+          },
+          "power": {
+            "mean_battery_net_discharge_w": 3.565453439400014,
+            "mean_input_w": 3.9262020237772863,
+            "samples": 16,
+            "window_s": 15.001745743
+          },
+          "openvr_frames": {
+            "count": 1352,
+            "first_poll_mono_s": 5080.225844403,
+            "last_poll_mono_s": 5095.146320363,
+            "p50_ms": 6.70656204,
+            "p95_ms": 8.00229168,
+            "p99_ms": 10.5844803,
+            "runtime_missed_vblanks": 0,
+            "source": "OpenVR client frame intervals / compositor dropped frames"
+          },
+          "completion_fds": {
+            "before": {
+              "xr-shell-final": {
+                "total": 72,
+                "snapshot": 0
+              },
+              "xr-window-server-soak": {
+                "total": 12,
+                "snapshot": 0
+              }
+            },
+            "closed": {
+              "xr-shell-final": {
+                "total": 72,
+                "snapshot": 0
+              },
+              "xr-window-server-soak": {
+                "total": 12,
+                "snapshot": 0
+              }
+            }
+          },
+          "gpu_thermal": {
+            "samples": 26,
+            "frequency_hz": [
+              587000000
+            ],
+            "governors": [
+              "performance"
+            ],
+            "temperatures_mC": {
+              "gpu-bottom-thermal": {
+                "min": 55300,
+                "max": 57300
+              },
+              "gpu-top-thermal": {
+                "min": 55800,
+                "max": 58100
+              }
+            }
+          }
+        },
+        "motion": {
+          "eye_extents": [
+            "1552x1628",
+            "1552x1628"
+          ],
+          "window_pixels": [
+            320,
+            240
+          ],
+          "operations": 97,
+          "resource_window_ns": [
+            5095992769649,
+            5155997474023
+          ],
+          "gpu_ms_per_s": 489.02795718245716,
+          "gpu_by_process": {
+            "vrcompositor": 314.6033912362194,
+            "shell": 174.42456594623775
+          },
+          "power": {
+            "mean_battery_net_discharge_w": 2.874642109703812,
+            "mean_input_w": 3.961857500464859,
+            "samples": 61,
+            "window_s": 60.004702759
+          },
+          "openvr_frames": {
+            "count": 5391,
+            "first_poll_mono_s": 5096.012382482,
+            "last_poll_mono_s": 5155.908438497,
+            "p50_ms": 6.25432301,
+            "p95_ms": 7.61072969,
+            "p99_ms": 10.0610924,
+            "runtime_missed_vblanks": 5,
+            "source": "OpenVR client frame intervals / compositor dropped frames"
+          },
+          "completion_fds": {
+            "before": {
+              "xr-shell-final": {
+                "total": 72,
+                "snapshot": 0
+              },
+              "xr-window-server-soak": {
+                "total": 12,
+                "snapshot": 0
+              }
+            },
+            "closed": {
+              "xr-shell-final": {
+                "total": 72,
+                "snapshot": 0
+              },
+              "xr-window-server-soak": {
+                "total": 12,
+                "snapshot": 0
+              }
+            }
+          },
+          "gpu_thermal": {
+            "samples": 97,
+            "frequency_hz": [
+              587000000
+            ],
+            "governors": [
+              "performance"
+            ],
+            "temperatures_mC": {
+              "gpu-bottom-thermal": {
+                "min": 55300,
+                "max": 56500
+              },
+              "gpu-top-thermal": {
+                "min": 55400,
+                "max": 57000
+              }
+            }
+          }
+        }
+      },
+      "raw_sha256": "9afc4d189512df98d9d1e16fd821f17b53169ab2d08a272ae8749363438aec7a",
+      "shell_final_validation_errors": 21,
+      "exit_status": 1
+    }
+  ],
+  "scope": "Matched eye and client pixel extents, physical panel, and window moves. Thermal and delivered application throughput require separate checks. OpenVR reported frame durations are not native monotonic wake intervals."
+}

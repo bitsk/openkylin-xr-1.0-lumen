@@ -124,6 +124,8 @@ VR700 采用同一份 `xr-shell@dd0180f` ARM64 二进制切换投影与单 Quad�
 
 相同每眼 1552×1628、同一 320×240 窗口、每段 97 次移窗的 SteamVR / 原生 / SteamVR 实测为 487.51 / 763.20 / 489.33 GPU ms/s，净放电为 2.815 / 3.055 / 3.141 W。原生段 5,226 个 present ID 全部完成，锁存了 5,046 个不同应用帧。两侧 SteamVR 记录 5,396 / 5,405 帧；对应 60 秒 GPU 温度曲线和逐帧时间戳均已归档。原生段的资源消耗与有效吞吐未通过 L3.4。[完整 A/B/A](prototypes/l3-native/same-size-aba.json) · [冷启动时间戳](prototypes/l3-native/per-frame/epoch-2-timing.json) · [双槽五轮归还](prototypes/l3-native/feedback-handoffs.json)
 
+生产直显 FIFO 默认选择三图像后，匹配分辨率移窗的应用/合成为 89.93/89.96 Hz，锁存 P50/P95/P99 为 11.131/11.243/11.970 ms；5,398 个 present ID 全部完成，实际锁存 5,373 个新应用帧。同一段 GPU 结果为 SteamVR 489.16、原生 789.08、SteamVR 489.03 ms/s。默认分辨率的活跃 Files 为 38.72 个应用帧/s、89.87 次合成提交/s，实际 GPU 计数为运行时 619.76、shell 340.87、Files 13.65 ms/s。五次会话往返全部完成。该版本的 KHR 完成区间与独立 vblank 对应时，匹配移窗的候选显示边沿晚于原调度目标约 22.13 ms。[三图像 A/B/A](prototypes/l3-native/direct-same-size-aba.json) · [Files 的 GPU 与资源曲线](prototypes/l3-native/per-frame/direct-full-ubwc-resources.json) · [shell 栅栏实测](prototypes/l3-native/direct-full-ubwc-shell.json) · [五轮释放](prototypes/l3-native/direct-handoffs.json)
+
 [原生复现入口](prototypes/l3-native/README.md) · [最终源与产物](prototypes/l3-native/artifacts.json) · [五轮交接及退出盘点](prototypes/l3-native/five-handoffs.json) · [逐帧记录](prototypes/l3-native/per-frame/index.json) · [最终 60 秒](prototypes/l3-native/final-motion.json) · [调度根因](prototypes/l3-native/cadence-diagnosis.json) · [完整性能样本](prototypes/l3-native/native-performance.json) · [姿态来源](prototypes/l3-native/pose-source.json) · [原生实际样本](prototypes/l3-native/pose-sample.json) · [Xwayland 完整闭环](prototypes/l3-native/xwayland-glx.json) · [直启草案](prototypes/l3-native/appliance-draft.json)
 
 ---

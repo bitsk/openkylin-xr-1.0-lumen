@@ -616,7 +616,7 @@
         "L3.4": {
           "status": "in_progress",
           "verified": "VR700 direct-display target runs one fused compute distortion/timewarp dispatch. Default eye resolution measured 6.958 ms median; matched SteamVR extent measured 7.547 ms. No separate clear, copy or intermediate dispatch in these windows. A two-slot renderer and feedback pacer use completed GPU work, direct-display vblank, FIFO present IDs and per-image fences. VR700 independent CRTC median is 11.112 ms. The first two-slot default motion workload reached 78.30 compositor submissions/s and 64.38 application frames/s. Default active Files reached 49.69 compositor submissions/s and 41.21 application frames/s. Subsequent cold starts exclude the 4.48-second warm idle. The 1,200-frame minimal stereo client ran at 89.81/89.88 Hz with two/three images. Same-resolution A/B/A motion measured 487.507/763.198/489.325 GPU ms/s and 2.815/3.055/3.141 W net discharge. The native leg observed all 5,226 present IDs and latched 5,046 distinct application frames. The Steam legs recorded 5,396 and 5,405 OpenVR frames.",
-          "pending": "Sustained 90 Hz across matched-resolution motion and DMA-BUF workloads, equal application and presentation throughput in the complete A/B/A, and same-thermal-state performance acceptance remain open.",
+          "pending": "Matching GPU thermal trajectories and application throughput across window loads; GPU and net power acceptance. Presentation prediction and display queue latency are checked separately against present-ID bounds and CRTC observations.",
           "resources": "prototypes/l3-native/native-performance.json",
           "service_metrics": "prototypes/l3-native/native-compositor-metrics.json",
           "frame_fence_followup": "prototypes/l3-native/frame-fence-performance.json",
@@ -661,7 +661,43 @@
           "session_epoch": "prototypes/l3-native/epoch-2-client.json",
           "three_image_cold_start": "prototypes/l3-native/epoch-3-client.json",
           "lossless_shader_experiments": "prototypes/l3-native/distortion-shader-host.json",
-          "resource_method": "prototypes/l3-native/resource-window.py"
+          "resource_method": "prototypes/l3-native/resource-window.py",
+          "direct_fifo3": {
+            "commit": "0e158ebc0a4eb7caff49cd9eebe2b12f9fceee63",
+            "minimal": "prototypes/l3-native/direct-min-client.json",
+            "motion": "prototypes/l3-native/per-frame/direct-matched-motion-timing.json",
+            "aba": "prototypes/l3-native/direct-same-size-aba.json",
+            "matched_application_hz": 89.9266,
+            "matched_present_ids": 5398,
+            "matched_distinct_frames_latched": 5373,
+            "device_ab_verified": false,
+            "direct_full_motion": "prototypes/l3-native/per-frame/direct-full-motion-timing.json",
+            "direct_full_files": "prototypes/l3-native/per-frame/direct-full-ubwc-timing.json",
+            "files_cpu_fence": "prototypes/l3-native/direct-full-ubwc-shell.json",
+            "lifecycle": "prototypes/l3-native/direct-handoffs.json",
+            "matched_latch_p50_p95_p99_ms": [
+              11.130583,
+              11.24259,
+              11.969532
+            ],
+            "matched_gpu_ms_per_s": [
+              489.157269,
+              789.08027,
+              489.027957
+            ],
+            "matched_net_discharge_w": [
+              3.004466,
+              2.91303,
+              2.874642
+            ],
+            "matched_full_thermal_equivalence": false,
+            "default_files_gpu_ms_per_s": {
+              "runtime": 619.76,
+              "shell": 340.87,
+              "files": 13.65
+            },
+            "default_files_application_hz": 38.724564
+          }
         },
         "L3.5": {
           "status": "in_progress",
@@ -677,7 +713,7 @@
       "source_checkpoints": {
         "xr-monado": {
           "locked_base": "eff3a08df21a9fc15ab86370f979851f886ce3ed",
-          "lumen/l3-pose-predict": "d24fda87926158b2e739fc96f570be4f88903cd9",
+          "lumen/l3-pose-predict": "2887cfa84682fcc83db109c1b5531b8424587e13",
           "lumen/l3-native-xrt": "0e158ebc0a4eb7caff49cd9eebe2b12f9fceee63",
           "pose_cherry_pick": "1bdedc8bc2a55322b71a25454c234fa70728c32e",
           "lumen/l3-render-fence": "efd77efb9288dde2fc2069d04321b2dc70186289",
@@ -698,7 +734,7 @@
         },
         "openkylin-xr-integration": {
           "locked_base": "02f4dc88cf9d85d99d7b48e43c246a623667ba64",
-          "lumen/l3-base-tailor": "c3c99976f07d75f0b3acc4ca25a775bad7934204"
+          "lumen/l3-base-tailor": "5a89efbe7c56662339365367b1a2570a5e8e8cc3"
         },
         "qtwayland5": {
           "source_version": "5.15.10-2ok56update1",

@@ -1,0 +1,52 @@
+{
+  "archive": "direct-full.tgz",
+  "original_timeline_sha256": "14cf329b496d7fe4522c48a57a92bfbddea6bd263bb391d7ebb18fdcf8e4938e",
+  "resource_interval_ns": [
+    5311859781112,
+    5373861770842
+  ],
+  "included_first_start_to_last_retirement_ns": [
+    5311876682906,
+    5373874601046
+  ],
+  "frames": 2400,
+  "complete_resource_window": true,
+  "duration_ms": {
+    "desktop_before_wait": {
+      "p50": 2.297876,
+      "p95": 3.86184,
+      "p99": 4.668256
+    },
+    "xr_wait_frame": {
+      "p50": 6.284357,
+      "p95": 19.838422,
+      "p99": 23.097206
+    },
+    "xr_begin_frame": {
+      "p50": 0.02948,
+      "p95": 0.044948,
+      "p99": 0.064376
+    },
+    "xr_end_frame": {
+      "p50": 0.184585,
+      "p95": 0.264272,
+      "p99": 0.381512
+    },
+    "gpu_retirement_wait": {
+      "p50": 13.891518,
+      "p95": 18.072407,
+      "p99": 20.10955
+    },
+    "cpu": {
+      "p50": 4.34901,
+      "p95": 6.777445,
+      "p99": 7.498437
+    }
+  },
+  "gpu_timestamp_sample_status": {
+    "disabled": 2400
+  },
+  "frame_trace": "per-frame/direct-full-ubwc-shell.ndjson.gz",
+  "trace_sha256": "a367696845212c5fa3ea2f84cf5892aeee67468b051e8cf1be4cac0018956235",
+  "limits": "Numeric subset of the 4096-frame shell ring captured after the resource window. Retirement waits measure CPU wall time until the stereo fence is signaled and include shared GPU queue delay. Shell and compositor DRM times and the Files producer are measured independently. No poses or desktop content are exported."
+}

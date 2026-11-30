@@ -1,0 +1,396 @@
+{
+  "archive": "direct-full.tgz",
+  "archive_sha256": "8d25b4bfd89c88c929c5bde52e45c0f2f72f1ea2045f02ec3d84fb543fa54f0d",
+  "workload": "motion",
+  "start_mono_s": 5248.610053985,
+  "end_mono_s": 5308.612702945,
+  "operations": 96,
+  "drm_clients": [
+    {
+      "roles": [
+        "runtime"
+      ],
+      "drm_client_id": 715,
+      "start_ns": 0,
+      "end_ns": 0,
+      "gpu_ms_per_s": 0.0
+    },
+    {
+      "roles": [
+        "runtime"
+      ],
+      "drm_client_id": 716,
+      "start_ns": 0,
+      "end_ns": 0,
+      "gpu_ms_per_s": 0.0
+    },
+    {
+      "roles": [
+        "runtime"
+      ],
+      "drm_client_id": 717,
+      "start_ns": 518638275,
+      "end_ns": 38125892887,
+      "gpu_ms_per_s": 626.7537391635019
+    },
+    {
+      "roles": [
+        "shell"
+      ],
+      "drm_client_id": 718,
+      "start_ns": 0,
+      "end_ns": 0,
+      "gpu_ms_per_s": 0.0
+    },
+    {
+      "roles": [
+        "shell"
+      ],
+      "drm_client_id": 719,
+      "start_ns": 32052378,
+      "end_ns": 21740707488,
+      "gpu_ms_per_s": 361.7913858051703
+    },
+    {
+      "roles": [
+        "shell"
+      ],
+      "drm_client_id": 720,
+      "start_ns": 0,
+      "end_ns": 0,
+      "gpu_ms_per_s": 0.0
+    }
+  ],
+  "total_gpu_ms_per_s": 988.5451249686722,
+  "net_discharge_w": 3.25149875038124,
+  "input_w": 3.951463905114772,
+  "power_samples": 61,
+  "thermal": [
+    {
+      "mono_ns": 5249873740453,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 57700,
+      "bottom_millicelsius": 54200
+    },
+    {
+      "mono_ns": 5251128795927,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 58100,
+      "bottom_millicelsius": 54900
+    },
+    {
+      "mono_ns": 5252377382829,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 58900,
+      "bottom_millicelsius": 55700
+    },
+    {
+      "mono_ns": 5253621153719,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 59300,
+      "bottom_millicelsius": 55700
+    },
+    {
+      "mono_ns": 5254865065071,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 58900,
+      "bottom_millicelsius": 55300
+    },
+    {
+      "mono_ns": 5256129861604,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 59300,
+      "bottom_millicelsius": 55700
+    },
+    {
+      "mono_ns": 5257377314966,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 60100,
+      "bottom_millicelsius": 56500
+    },
+    {
+      "mono_ns": 5258630471395,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 59700,
+      "bottom_millicelsius": 56100
+    },
+    {
+      "mono_ns": 5259897919276,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 60100,
+      "bottom_millicelsius": 56100
+    },
+    {
+      "mono_ns": 5261165393973,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 60500,
+      "bottom_millicelsius": 56500
+    },
+    {
+      "mono_ns": 5262420108786,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 59700,
+      "bottom_millicelsius": 56500
+    },
+    {
+      "mono_ns": 5263675551502,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 59700,
+      "bottom_millicelsius": 56500
+    },
+    {
+      "mono_ns": 5264939587587,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 60100,
+      "bottom_millicelsius": 56500
+    },
+    {
+      "mono_ns": 5266186367598,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 60500,
+      "bottom_millicelsius": 56900
+    },
+    {
+      "mono_ns": 5267434184649,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 60500,
+      "bottom_millicelsius": 56500
+    },
+    {
+      "mono_ns": 5268688266225,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 60800,
+      "bottom_millicelsius": 56900
+    },
+    {
+      "mono_ns": 5269943631250,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 60800,
+      "bottom_millicelsius": 56500
+    },
+    {
+      "mono_ns": 5271210182950,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 60100,
+      "bottom_millicelsius": 56900
+    },
+    {
+      "mono_ns": 5272466928762,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 60500,
+      "bottom_millicelsius": 56900
+    },
+    {
+      "mono_ns": 5273733062307,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 60100,
+      "bottom_millicelsius": 56900
+    },
+    {
+      "mono_ns": 5274980559934,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 60800,
+      "bottom_millicelsius": 56900
+    },
+    {
+      "mono_ns": 5276233849806,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 60800,
+      "bottom_millicelsius": 56900
+    },
+    {
+      "mono_ns": 5277488754063,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 60800,
+      "bottom_millicelsius": 57300
+    },
+    {
+      "mono_ns": 5278724508694,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 60800,
+      "bottom_millicelsius": 57300
+    },
+    {
+      "mono_ns": 5279978322928,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 60500,
+      "bottom_millicelsius": 57600
+    },
+    {
+      "mono_ns": 5281243663782,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 61200,
+      "bottom_millicelsius": 57300
+    },
+    {
+      "mono_ns": 5282513371858,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 60800,
+      "bottom_millicelsius": 57300
+    },
+    {
+      "mono_ns": 5283758517086,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 61200,
+      "bottom_millicelsius": 57600
+    },
+    {
+      "mono_ns": 5285013334697,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 61200,
+      "bottom_millicelsius": 57300
+    },
+    {
+      "mono_ns": 5286267640689,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 60800,
+      "bottom_millicelsius": 57600
+    },
+    {
+      "mono_ns": 5287535067265,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 61200,
+      "bottom_millicelsius": 57300
+    },
+    {
+      "mono_ns": 5288793512498,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 60800,
+      "bottom_millicelsius": 57300
+    },
+    {
+      "mono_ns": 5290060779113,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 60500,
+      "bottom_millicelsius": 57600
+    },
+    {
+      "mono_ns": 5291302734670,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 60800,
+      "bottom_millicelsius": 57300
+    },
+    {
+      "mono_ns": 5292567583756,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 60800,
+      "bottom_millicelsius": 57300
+    },
+    {
+      "mono_ns": 5293814693515,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 60800,
+      "bottom_millicelsius": 57300
+    },
+    {
+      "mono_ns": 5295082063659,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 61200,
+      "bottom_millicelsius": 57300
+    },
+    {
+      "mono_ns": 5296349186199,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 60800,
+      "bottom_millicelsius": 57300
+    },
+    {
+      "mono_ns": 5297607422507,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 61200,
+      "bottom_millicelsius": 57600
+    },
+    {
+      "mono_ns": 5298849279040,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 61200,
+      "bottom_millicelsius": 57600
+    },
+    {
+      "mono_ns": 5300115265102,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 61200,
+      "bottom_millicelsius": 57300
+    },
+    {
+      "mono_ns": 5301371905359,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 61200,
+      "bottom_millicelsius": 58000
+    },
+    {
+      "mono_ns": 5302627817163,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 61200,
+      "bottom_millicelsius": 57600
+    },
+    {
+      "mono_ns": 5303875225255,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 61600,
+      "bottom_millicelsius": 57600
+    },
+    {
+      "mono_ns": 5305129784606,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 60800,
+      "bottom_millicelsius": 57600
+    },
+    {
+      "mono_ns": 5306391737875,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 62000,
+      "bottom_millicelsius": 58000
+    },
+    {
+      "mono_ns": 5307649172139,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 61600,
+      "bottom_millicelsius": 57600
+    }
+  ],
+  "window_fd_counts_before": {
+    "runtime": {
+      "total": 32,
+      "dmabuf": 17,
+      "snapshot": 0
+    },
+    "shell": {
+      "total": 12,
+      "dmabuf": 0,
+      "snapshot": 0
+    },
+    "provider": {
+      "total": 19,
+      "dmabuf": 0,
+      "snapshot": 0
+    }
+  },
+  "window_fd_counts_after_close": {
+    "runtime": {
+      "total": 32,
+      "dmabuf": 17,
+      "snapshot": 0
+    },
+    "shell": {
+      "total": 11,
+      "dmabuf": 0,
+      "snapshot": 0
+    },
+    "provider": {
+      "total": 19,
+      "dmabuf": 0,
+      "snapshot": 0
+    }
+  },
+  "crtc_events": 5400,
+  "host_display_event_abs_phase_to_nearest_crtc_ns": {
+    "p50": 82458,
+    "p95": 170471,
+    "p99": 274448,
+    "samples": 5399
+  },
+  "openvr": null,
+  "display_trace": "direct-full-motion-display.ndjson.gz",
+  "display_trace_sha256": "b03ecc79bbc12dd0970ea8a1a7361ebbe8e1c613b0f54c76bb54e664f9397c25"
+}

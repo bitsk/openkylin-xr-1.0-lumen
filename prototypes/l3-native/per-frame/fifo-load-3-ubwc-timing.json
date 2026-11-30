@@ -271,6 +271,45 @@
     "protocol_errors": 0
   },
   "limits": "Independent DRM CRTC edges describe the panel cadence. A KHR present ID has bounding observations, not an exact scanout or optical timestamp. A reported GPU completion interval includes queue, scheduling and fence observation.",
+  "scan_association": {
+    "method": "Exactly one independent DRM CRTC edge inside the complete KHR present-ID observation interval.",
+    "submit_to_candidate_scan_ms": {
+      "n": 5563,
+      "min": 18.466376,
+      "p50": 20.493929,
+      "p95": 21.319527,
+      "p99": 21.629825,
+      "max": 21.946707
+    },
+    "gpu_completion_to_candidate_scan_ms": {
+      "n": 5563,
+      "min": 6.900103,
+      "p50": 13.194159,
+      "p95": 14.298276,
+      "p99": 14.588783,
+      "max": 14.947287
+    },
+    "candidate_scan_minus_raw_desired_ms": {
+      "n": 5563,
+      "min": 10.269897,
+      "p50": 11.010181,
+      "p95": 11.095572,
+      "p99": 11.102011,
+      "max": 11.111677
+    },
+    "candidate_scan_minus_predicted_display_ms": {
+      "n": 5563,
+      "min": 6.269897,
+      "p50": 7.010181,
+      "p95": 7.095572,
+      "p99": 7.102011,
+      "max": 7.111677
+    },
+    "submit_to_scan_crtc_edge_count": {
+      "2": 5563
+    },
+    "scope": "predictedDisplayTime contains the configured 4 ms scan-to-display model; no optical measurement was taken."
+  },
   "gpu_devfreq_hz": {
     "587000000": 61
   },
@@ -292,6 +331,6 @@
       "max": 62.8
     }
   },
-  "slot_archive_sha256": "670dd999206c8c9484f5ccf81c92e45d2796bd83817a20ebbc74463253637010",
+  "slot_archive_sha256": "fb71e8f4137438e0fc9722050537de5ce8442f10474d9e38cd2f93b8a26d9e77",
   "app_crtc_archive_sha256": "510f6d152e4db2c16af03c3fd360d8b546c5e6a88a1d3affa796a71ee0a28760"
 }

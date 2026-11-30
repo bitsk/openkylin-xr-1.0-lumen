@@ -1,0 +1,77 @@
+{
+  "frames": 1200,
+  "valid_both": 1186,
+  "elapsed_s": 13.323002457,
+  "client_fps_whole": 89.99472933145313,
+  "intervals_ms": {
+    "50": 11.114388,
+    "95": 11.2071114,
+    "99": 11.330073379999998
+  },
+  "maximum_interval_ms": 11.706795,
+  "largest_period_reported_ms": 11.112963,
+  "first_twenty_period_ms": [
+    11.11296,
+    11.11296,
+    11.11296,
+    11.11296,
+    11.11296,
+    11.11296,
+    11.11296,
+    11.11296,
+    11.11296,
+    11.11296,
+    11.11296,
+    11.11296,
+    11.11296,
+    11.11296,
+    11.11296,
+    11.11296,
+    11.11296,
+    11.11296,
+    11.11296,
+    11.11296
+  ],
+  "first_twenty_intervals_ms": [
+    10.63183,
+    9.91416,
+    11.47179,
+    11.70679,
+    10.32167,
+    10.79902,
+    10.98772,
+    11.22137,
+    11.07074,
+    11.05663,
+    11.08178,
+    11.0821,
+    11.11699,
+    10.98251,
+    11.06574,
+    11.10694,
+    11.12246,
+    11.11184,
+    11.21491,
+    11.2559
+  ],
+  "raw_archive": "direct-min.tgz",
+  "sha256": "2cc56475b2c9ea1d4ad1e1537f2ea7d10abd44d3d56b72fa095ce2db43cfef78",
+  "source": "0e158ebc0a4eb7caff49cd9eebe2b12f9fceee63",
+  "requested_image_count": null,
+  "run_level_first_last_present_id": [
+    1,
+    1202
+  ],
+  "run_level_observed_completions": 1202,
+  "slot_counts": {
+    "3": 1204
+  },
+  "outstanding_counts": {
+    "1": 1204
+  },
+  "validation": "validation_errors=0 validation_warnings=0 workload=stereo_projection",
+  "projection_trace": "per-frame/direct-min-projection.ndjson.gz",
+  "projection_trace_sha256": "ce3b927752d3c48f69c937e43c6b4fa8947dd56173975c4205f138ea9855c650",
+  "client_elf_sha256": "b56ddb52a34da2f3d0b405e0a2f14f10d6ccdebd5177ae26e0b78c512606151e",
+  "client_source": "minimal-projection.c"
+}
