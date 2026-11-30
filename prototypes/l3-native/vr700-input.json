@@ -83,5 +83,77 @@
     "remaining_fastrpc_buffers": 0,
     "observed_native_button_press": false,
     "accepted": false
+  },
+  "continuous_receiver": {
+    "source": "a38392135a5e11f56ca8ca9759b15f47e679c184",
+    "manager_source": "71dbe8f25b99fb55a35458d36ce420972814a04b",
+    "host_and_arm64_qemu_cases": 5,
+    "real_seqpacket_test": {
+      "left_packets": 350,
+      "right_packets": 350,
+      "actions_polled_during_send": false,
+      "cases": [
+        "peer EOF",
+        "owner shutdown"
+      ]
+    },
+    "test_log": "controller-receiver-tests.json"
+  },
+  "first_continuous_receiver_trial": {
+    "raw_sha256": "a071da98b86706910a25274d574d258614daade8528aeee09b5faa21615b4b6b",
+    "native": "ddcf8ff2d0bfc00731f4e2dc6b062ffdb1a8bda8",
+    "manager": "71dbe8f25b99fb55a35458d36ce420972814a04b",
+    "trusted_peer_interval_ns": 33315452011,
+    "first_sample": {
+      "hand": 0,
+      "sequence": 17,
+      "age_ns": 173429,
+      "flags": 0,
+      "fresh": 1,
+      "tracked": 0
+    },
+    "native_termination": "owner_stop",
+    "left_packets": 1661,
+    "right_packets": 1661,
+    "relay": {
+      "total_packets": 3408,
+      "to_native": 3322,
+      "disconnect_reason": "peer_readable",
+      "send_errno": null,
+      "rejected_clients": 0,
+      "dropped_clients": 0
+    },
+    "shell": {
+      "frames": 2447,
+      "left_eye": 2447,
+      "right_eye": 2447,
+      "validation_errors": 0
+    },
+    "release": {
+      "tracking_pass": true,
+      "error": null,
+      "producer_exit": 0,
+      "controller": {
+        "started": true,
+        "pass": true,
+        "sdk_exit": 0,
+        "radio_exit": 0,
+        "relay_exit": 0,
+        "first_packet": null,
+        "error": null
+      },
+      "endpoints_gone": {
+        "public_socket": true,
+        "controller_pose_socket": true
+      },
+      "dsp_after": {
+        "rc": 0,
+        "fastrpc_objects": 0,
+        "fastrpc_bytes": 0,
+        "open_cdsp_fds": []
+      }
+    },
+    "scope": "The live transport and both rendered eyes are observed. Individual physical button, trigger and tracked pose activation require a wearer. The first record had no input validity flags.",
+    "harness_result": "The timing collector compared an integer with a three-element array after the observation. This prevented the original window-close check. Receiver, shell, relay and release counts come from independent logs."
   }
 }

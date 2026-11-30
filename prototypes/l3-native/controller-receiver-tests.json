@@ -1,0 +1,22 @@
+{
+  "scope": "Unprivileged Linux socketpair SOCK_SEQPACKET, native host and ARM64 QEMU user mode; no XR input poll during 700 sequential writes.",
+  "component_sha": "a38392135a5e11f56ca8ca9759b15f47e679c184",
+  "standalone_stack_sha": "ddcf8ff2d0bfc00731f4e2dc6b062ffdb1a8bda8",
+  "session_sha": "71dbe8f25b99fb55a35458d36ce420972814a04b",
+  "cases": {
+    "host": {
+      "assertions": 743,
+      "cases": 5,
+      "unexpected_eof_reports_failure": true,
+      "idle_owner_teardown": true,
+      "raw_sha256": "6971eb24b2d49c1d6a5d32145f34b9210bebff81ecfe17560d360d1532f60aeb"
+    },
+    "arm": {
+      "assertions": 743,
+      "cases": 5,
+      "unexpected_eof_reports_failure": true,
+      "idle_owner_teardown": true,
+      "raw_sha256": "86837add0d0fa3671eb2fd4ec1e6ea2d11503171f14e4c7cdd79ebfe54473937"
+    }
+  }
+}

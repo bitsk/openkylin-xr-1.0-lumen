@@ -48,6 +48,85 @@
           "nonincreasing_display_time": 0
         }
       }
+    },
+    "pk-motion": {
+      "source": "d37a6bac7fff748b58e57c4f8f26782383ffd0ba",
+      "system_frames_in_whole_service": 16482,
+      "corrected_nonincreasing_system_estimates": 3,
+      "events": [
+        [
+          {
+            "system_frame_id": 177,
+            "render_target_ns": 7220231186525,
+            "predicted_display_ns": 7220246299488,
+            "present_interval_first_pixel_host_observations_ns": [
+              7220231000067
+            ],
+            "used_application_frame_id": null,
+            "used_session_id": null
+          },
+          {
+            "system_frame_id": 178,
+            "render_target_ns": 7220242129769,
+            "predicted_display_ns": 7220246129769,
+            "present_interval_first_pixel_host_observations_ns": [
+              7220242111342
+            ],
+            "used_application_frame_id": null,
+            "used_session_id": null
+          }
+        ],
+        [
+          {
+            "system_frame_id": 3442,
+            "render_target_ns": 7256890557479,
+            "predicted_display_ns": 7256905670442,
+            "present_interval_first_pixel_host_observations_ns": [
+              7256890456373
+            ],
+            "used_application_frame_id": 3463,
+            "used_session_id": 0
+          },
+          {
+            "system_frame_id": 3443,
+            "render_target_ns": 7256901574394,
+            "predicted_display_ns": 7256905574394,
+            "present_interval_first_pixel_host_observations_ns": [
+              7256901595266
+            ],
+            "used_application_frame_id": 3463,
+            "used_session_id": 0
+          }
+        ],
+        [
+          {
+            "system_frame_id": 13926,
+            "render_target_ns": 7374580875095,
+            "predicted_display_ns": 7374595988058,
+            "present_interval_first_pixel_host_observations_ns": [
+              7374580843536
+            ],
+            "used_application_frame_id": 13920,
+            "used_session_id": 0
+          },
+          {
+            "system_frame_id": 13927,
+            "render_target_ns": 7374591969848,
+            "predicted_display_ns": 7374595969848,
+            "present_interval_first_pixel_host_observations_ns": [
+              7374591952524
+            ],
+            "used_application_frame_id": 13920,
+            "used_session_id": 0
+          }
+        ]
+      ],
+      "xr_wait_frame_by_session": {
+        "0": {
+          "wait_frame_count": 16461,
+          "nonincreasing_display_time": 0
+        }
+      }
     }
   }
 }

@@ -108,7 +108,7 @@ MESA_LOADER_DRIVER_OVERRIDE=zink GALLIUM_DRIVER=zink \
 
 实机原始包在私有构建盘的 `$LUMEN_BUILD_ROOT/l3-native/raw/`。各样本记录原始包名与哈希。包内包含真实部署环境和完整运行日志，公开摘要采用字段白名单。
 
-上一版设备的退出与 UKUI 恢复记录见 `final-handoff.json`。R3.2 的开机基线为 VR700 XR 服务。
+上一版设备的退出与 UKUI 恢复记录见 `final-handoff.json`。VR700 R3.2 的开机基线是 `xr-vr700.service` 和 `xr-vr700-tracking.service`。进入系统后，执行本目录的 `sh r32-status.sh` 可读取其运行状态与当前头追、手柄位姿 socket 的存在状态。[R3.2 会话交接记录](r32-handoff.json)
 
 ## VR700 R3.2 合成与显示测量
 
@@ -134,6 +134,8 @@ python3 resource-window.py "$raw/therm-a1.tgz" motion ./per-frame --steam
 python3 resource-window.py "$raw/therm-b.tgz" motion ./per-frame
 python3 resource-window.py "$raw/therm-a2.tgz" motion ./per-frame --steam
 ```
+
+逐帧的 `submit_ns` 来自调用 `vkQueueSubmit` 前的主机单调时钟。实机 GPU 时间戳查询支持计算派发耗时，两个 FIFO 试验均未得到 GPU 与主机的时钟标定。利用每个 present ID 的完成区间、独立 CRTC 序列和 FIFO 顺序可以确定提交对应的候选显示边沿。面板像素实际发光时刻仍需光学测量。[顺序约束及完整窗口](fifo-ordered-presentation.json)
 
 R3.2 的输入来源、驱动版本和预测时间上界见 [VR700 输入记录](vr700-input.json)。默认应用映射见 [实机冒烟](desktop-apps-first.json)，Polkit 的 seat0 挑战与拒绝证据见 [ARM64 来宾记录](polkit-challenge.public.json)。
 

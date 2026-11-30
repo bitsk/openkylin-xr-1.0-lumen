@@ -1,0 +1,97 @@
+{
+  "source_commits": [
+    "e3a46ddb9fb5afe5f1536737409a97274c084dff",
+    "79d9c4eb71c00e28013d7060b3522b8a33190ed6"
+  ],
+  "environment": "Host Linux XCB, Xvfb, llvmpipe, Vulkan validation and synchronization validation",
+  "runnable_evidence": "Real OpenXR service and graphics client; GDB injected the return value only at the specified error boundary.",
+  "negative": [
+    {
+      "client": "OpenXR graphics session without client swapchains",
+      "injected_failure": "Right eye first texel: return XRT_ERROR_VULKAN from the driver distortion callback.",
+      "error_propagated": "XRT_ERROR_VULKAN",
+      "owner_destructor_reached": true,
+      "validation_errors_or_warnings": 0,
+      "crash": false,
+      "private_gdb_log_sha256": "af3f6afb10e33a8c89c24f42177db4e3bdff19755dcb40ade5cb7ede0d4ff3d2"
+    },
+    {
+      "client": "OpenXR graphics session without client swapchains",
+      "injected_failure": "Third LUT image allocation: return VK_ERROR_OUT_OF_DEVICE_MEMORY before ownership transfer.",
+      "error_propagated": "XRT_ERROR_VULKAN",
+      "owner_destructor_reached": true,
+      "validation_errors_or_warnings": 0,
+      "crash": false,
+      "private_gdb_log_sha256": "e55441c2651e4c91e6b3e7c562c21074c01b5df4996b7eb321bb2b07dc8cf244"
+    },
+    {
+      "client": "OpenXR graphics session without client swapchains",
+      "injected_failure": "After recording the LUT commands, return VK_ERROR_DEVICE_LOST from the queue submit wrapper before native submission.",
+      "error_propagated": "XRT_ERROR_VULKAN",
+      "owner_destructor_reached": true,
+      "validation_errors_or_warnings": 0,
+      "crash": false,
+      "private_gdb_log_sha256": "3dceda7e8ae4e9f9c748ccf869bdc7589e3b740e70c723dba05d89304f23c300"
+    },
+    {
+      "client": "full xr-shell, terminate client and finish the server-side client shutdown before terminating the native owner",
+      "injected_failure": "Right eye first texel: return XRT_ERROR_VULKAN from the driver distortion callback.",
+      "error_propagated": "XRT_ERROR_VULKAN",
+      "owner_destructor_reached": true,
+      "validation_errors_or_warnings": 0,
+      "crash": false,
+      "private_gdb_log_sha256": "65118e12437cfbb3e6ba48761820110a8d2d67b5b6f84ed35de15596c0fe2ea0"
+    },
+    {
+      "client": "full xr-shell, terminate client and finish the server-side client shutdown before terminating the native owner",
+      "injected_failure": "Third LUT image allocation: return VK_ERROR_OUT_OF_DEVICE_MEMORY before ownership transfer.",
+      "error_propagated": "XRT_ERROR_VULKAN",
+      "owner_destructor_reached": true,
+      "validation_errors_or_warnings": 0,
+      "crash": false,
+      "private_gdb_log_sha256": "a1c341988824016ba11514e582403ddd7b833b45f553c6a117ec916caf20fac3"
+    },
+    {
+      "client": "full xr-shell, terminate client and finish the server-side client shutdown before terminating the native owner",
+      "injected_failure": "After recording the LUT commands, return VK_ERROR_DEVICE_LOST from the queue submit wrapper before native submission.",
+      "error_propagated": "XRT_ERROR_VULKAN",
+      "owner_destructor_reached": true,
+      "validation_errors_or_warnings": 0,
+      "crash": false,
+      "private_gdb_log_sha256": "9f263de847987522a1cc9d230def7bf0c69b9eae538f53c3a9ce7ec60f7fa6f4"
+    }
+  ],
+  "normal_resize_and_exit": {
+    "resize_requests": 7,
+    "render_target_creations": 8,
+    "frames": 467,
+    "validation_vuids": 0
+  },
+  "uncontrolled_shutdown_observation": {
+    "method": "The initial full-client experiment terminated the entire service while the client was allocating its own swapchain. This is a separate forced-shutdown case. No LUT objects appeared in these validation reports.",
+    "cases": {
+      "right-eye": {
+        "validation_device_child_leak_count": 0,
+        "names": {
+          "vk_image_collection image": 0,
+          "vk_image_collection device_memory": 0
+        }
+      },
+      "partial-image": {
+        "validation_device_child_leak_count": 10,
+        "names": {
+          "vk_image_collection image": 6,
+          "vk_image_collection device_memory": 4
+        }
+      },
+      "upload": {
+        "validation_device_child_leak_count": 10,
+        "names": {
+          "vk_image_collection image": 6,
+          "vk_image_collection device_memory": 4
+        }
+      }
+    }
+  },
+  "upstream_issue": "The shared vk_cmd_end_submit_wait_and_free_cmd_buffer_locked consumes the command buffer for every return value. Its existing finite wait path can free the fence and the referenced command buffer after timeout without proof of completion. The shared helper and its other consumers are unmodified."
+}

@@ -52,7 +52,8 @@
         "second_complete_minus_desired_ms": null,
         "scan_lag_periods_by_preceding_frames": {}
       },
-      "archive_sha256": "403357d7d9d9fdc5b37243510dda7f999e185ffedee0a3561ef35e7951fb44ee"
+      "archive_sha256": "403357d7d9d9fdc5b37243510dda7f999e185ffedee0a3561ef35e7951fb44ee",
+      "valid_uncalibrated_gpu_durations": 5399
     },
     "fifo-b-motion": {
       "source": "a0ee17ccdcc23c8a6fe34713f3917a2de6e9df70",
@@ -123,7 +124,82 @@
           "(1, 1)": 225
         }
       },
-      "archive_sha256": "c85702fd91a1b605c0e74212bf75adfce10ba0744a43f3fe0b477fd3700b2a8c"
+      "archive_sha256": "c85702fd91a1b605c0e74212bf75adfce10ba0744a43f3fe0b477fd3700b2a8c",
+      "valid_uncalibrated_gpu_durations": 5175
+    },
+    "pk-motion": {
+      "source": "d37a6bac7fff748b58e57c4f8f26782383ffd0ba",
+      "window_s": 60.002106113,
+      "compositor_hz": 89.13020469528664,
+      "application_hz": 88.78021698051457,
+      "window_present_ids": 5348,
+      "fully_in_range_individually": {
+        "1": 5242,
+        "2": 104
+      },
+      "uniquely_matched_with_order": 5346,
+      "measured_edges_after_submit": {
+        "1": 5233,
+        "2": 112,
+        "3": 1
+      },
+      "total_submit_to_candidate_scan_ms": {
+        "p05": 8.725066,
+        "p50": 9.340294,
+        "p95": 9.831865,
+        "p99": 19.729632,
+        "max": 22.546534
+      },
+      "signed_scan_model_error_ms": {
+        "p05": -0.082276,
+        "p50": -0.025493,
+        "p95": -0.006074,
+        "p99": 11.079513,
+        "max": 11.109375
+      },
+      "absolute_scan_model_error_ms": {
+        "p05": 0.007633,
+        "p50": 0.026197,
+        "p95": 0.105679,
+        "p99": 11.080875,
+        "max": 11.624588
+      },
+      "actual_latch_to_candidate_scan_ms": {
+        "p05": 9.132061,
+        "p50": 9.741344,
+        "p95": 10.476009,
+        "p99": 20.489955,
+        "max": 24.141449
+      },
+      "two_target_intervals_by_observed_pending_depth": {
+        "(1, 1)": 5283,
+        "(2, 2)": 52,
+        "(1, 2)": 9
+      },
+      "first_frame_completed_late_in_two_step_recoveries": {
+        "recovery_count": 52,
+        "late": 31,
+        "complete_minus_desired_ms": {
+          "p05": -0.203322,
+          "p50": 0.111006,
+          "p95": 1.323791,
+          "p99": 2.488114,
+          "max": 2.488114
+        },
+        "second_complete_minus_desired_ms": {
+          "p05": -2.399557,
+          "p50": -1.446937,
+          "p95": 1.040776,
+          "p99": 1.463835,
+          "max": 1.463835
+        },
+        "scan_lag_periods_by_preceding_frames": {
+          "(2, 1)": 52,
+          "(1, 1)": 52
+        }
+      },
+      "archive_sha256": "4677f291a29c1a2067ff35a7db0929b3a1284716fb86e0c539ad0179eb97f6ad"
     }
-  }
+  },
+  "submit_clock": "CLOCK_MONOTONIC immediately before the host calls vkQueueSubmit. GPU query pairs measure dispatch duration in the device clock. Neither trial reported calibrated GPU timestamps. Submit-to-edge intervals include driver and queue time."
 }

@@ -589,11 +589,17 @@
           "render_sync": "Per-submit completion fences replace the frame-loop queue idle. WSI owns presentation semaphores and present fences by image and retires acquired images before generation destruction. Targets without swapchainMaintenance1 fail explicitly. Host real XCB swapchains completed seven resizes/eight generations and clean exit with validation 0/0. Final VR700 source is recorded separately from the earlier performance samples.",
           "host_wsi": "prototypes/l3-native/wsi-fence-resize.json",
           "acceptance_level": "native_isolated_verified",
-          "device_evidence": "prototypes/l3-native/five-handoffs.json"
+          "device_evidence": "prototypes/l3-native/five-handoffs.json",
+          "optical_upload_error_paths": {
+            "source": "79d9c4eb71c00e28013d7060b3522b8a33190ed6",
+            "verified": "Native host Vulkan initialization failures from second-eye lookup, partial LUT creation and upload submission reach the session owner. The ordinary WSI resize path also passed validation.",
+            "upstream_open_issue": "The shared Vulkan immediate-submit helper can free a submitted command buffer and fence after its finite fence waits expire without confirmed completion. It needs a lifecycle fix across callers.",
+            "evidence": "prototypes/l3-native/distortion-resource-errors.json"
+          }
         },
         "L3.2": {
           "status": "in_progress",
-          "verified": "Actual display mode sets the native HMD prediction horizon to two intervals. VR700 mode 89.985 Hz gives 22,225,926 ns. Production HMD checks passed 46 assertions and native controller source checks passed 30 assertions on host and AArch64 QEMU. R3.2 supplies calibrated grip/aim anchors and separate model orientation. The native pair consumes the existing controller relay and rejects stale samples.",
+          "verified": "Actual display mode sets the native HMD prediction horizon to two intervals. VR700 mode 89.985 Hz gives 22,225,926 ns. Production HMD checks passed 46 assertions and native controller checks passed five cases including 700 real SOCK_SEQPACKET messages through an idle graphics session on host and AArch64 QEMU. R3.2 supplies calibrated grip/aim anchors and separate model orientation. The native pair consumes the existing controller relay and rejects stale samples.",
           "pending": "Fast turns and abrupt stops with a wearer, physical eye-centre translation, and live controller action/pose acceptance for the new native pair.",
           "source": "prototypes/l3-native/pose-source.json",
           "tests": "prototypes/l3-native/pose-tests.log",
@@ -774,6 +780,24 @@
                 18.566,
                 19.119
               ]
+            },
+            "tail_experiment": {
+              "branch": "lumen/l3-fifo-tail",
+              "source": "d37a6bac7fff748b58e57c4f8f26782383ffd0ba",
+              "timing": "prototypes/l3-native/per-frame/pk-motion-timing.json",
+              "resources": "prototypes/l3-native/per-frame/pk-motion-resources.json",
+              "counterfactual_replay": "prototypes/l3-native/fifo-tail-replay.json",
+              "completed_present_ids": 5348,
+              "compositor_hz": 89.130205,
+              "application_hz": 88.780217,
+              "distinct_latched": 5277,
+              "scheduled_double_periods": 52,
+              "latch_p50_p95_p99_ms": [
+                11.115603,
+                11.220133,
+                13.062529
+              ],
+              "retained_in_native": false
             }
           }
         },
@@ -792,15 +816,20 @@
       "source_checkpoints": {
         "xr-monado": {
           "locked_base": "eff3a08df21a9fc15ab86370f979851f886ce3ed",
-          "lumen/l3-pose-predict": "2887cfa84682fcc83db109c1b5531b8424587e13",
-          "lumen/l3-native-xrt": "0e158ebc0a4eb7caff49cd9eebe2b12f9fceee63",
+          "lumen/l3-pose-predict": "a38392135a5e11f56ca8ca9759b15f47e679c184",
+          "lumen/l3-native-xrt": "9a5ecc6cad053cae3a2c3030e7966b2e6bd348bd",
           "pose_cherry_pick": "1bdedc8bc2a55322b71a25454c234fa70728c32e",
           "lumen/l3-render-fence": "efd77efb9288dde2fc2069d04321b2dc70186289",
-          "controller_cherry_pick": "f3334cebf165cf0082c5c837ee00d75eaeb8fa19"
+          "controller_cherry_pick": "f3334cebf165cf0082c5c837ee00d75eaeb8fa19",
+          "lumen/l3-fifo-tail": "d37a6bac7fff748b58e57c4f8f26782383ffd0ba",
+          "continuous_input_cherry_pick": "9a5ecc6cad053cae3a2c3030e7966b2e6bd348bd",
+          "distortion_resource_ownership": "e3a46ddb9fb5afe5f1536737409a97274c084dff",
+          "distortion_init_error_propagation": "79d9c4eb71c00e28013d7060b3522b8a33190ed6",
+          "phase_feedback": "26b9b9e4a2a906781f502b65c7503c618a6a0491"
         },
         "xr-session-manager": {
           "locked_base": "73f778a99ee7030f2ecb230bf6690832d42282f2",
-          "lumen/l3-session-handoff": "09fb48e9c903672e9c3f076a10f66a808bb0a39f"
+          "lumen/l3-session-handoff": "71dbe8f25b99fb55a35458d36ce420972814a04b"
         },
         "xr-shell": {
           "lumen/l3-shell-validation": "2332bf49bdb9b78ff2efe7d5822ce0aa42ba625c",

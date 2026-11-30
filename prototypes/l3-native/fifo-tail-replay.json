@@ -1,0 +1,99 @@
+{
+  "source": "a0ee17ccdcc23c8a6fe34713f3917a2de6e9df70",
+  "evaluation": "Only actual completions timestamped before this prediction update the budget. Host submission, wake jitter, GPU work and contention are shifted together by the extra lead, capped at the elapsed prediction-to-wake slack. Counterfactual bounds do not measure a re-scheduled GPU. The fixed thresholds in the report are diagnostics and are not tuning parameters.",
+  "units": "host monotonic ns; modeled signed finish margin before the intended physical edge",
+  "frames_with_one_second_budget_longer_than_refresh": 0,
+  "total_frames": 5175,
+  "comparators": {
+    "iir": {
+      "first_missed_scanouts": 225,
+      "model_gpu_completion_before_intended_crtc": 28,
+      "model_completion_at_least_0_5ms_before_intended_crtc": 0,
+      "model_completion_at_least_1ms_before_intended_crtc": 0,
+      "extra_wake_lead_ms": {
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "completion_margin_ms": {
+        "p05": -1.6463,
+        "p50": -1.0187,
+        "p95": 0.1755,
+        "p99": 0.2066
+      }
+    },
+    "fast_attack": {
+      "first_missed_scanouts": 225,
+      "model_gpu_completion_before_intended_crtc": 36,
+      "model_completion_at_least_0_5ms_before_intended_crtc": 2,
+      "model_completion_at_least_1ms_before_intended_crtc": 0,
+      "extra_wake_lead_ms": {
+        "p05": 0.0028,
+        "p50": 0.0634,
+        "p95": 0.3912,
+        "p99": 0.647
+      },
+      "completion_margin_ms": {
+        "p05": -1.6088,
+        "p50": -0.878,
+        "p95": 0.2303,
+        "p99": 0.4822
+      }
+    },
+    "one_second_decay": {
+      "first_missed_scanouts": 225,
+      "model_gpu_completion_before_intended_crtc": 152,
+      "model_completion_at_least_0_5ms_before_intended_crtc": 83,
+      "model_completion_at_least_1ms_before_intended_crtc": 35,
+      "extra_wake_lead_ms": {
+        "p05": 0.5743,
+        "p50": 1.2405,
+        "p95": 1.4999,
+        "p99": 1.6269
+      },
+      "completion_margin_ms": {
+        "p05": -0.8653,
+        "p50": 0.2409,
+        "p95": 1.3815,
+        "p99": 1.7391
+      }
+    },
+    "preceding_second_peak": {
+      "first_missed_scanouts": 225,
+      "model_gpu_completion_before_intended_crtc": 204,
+      "model_completion_at_least_0_5ms_before_intended_crtc": 148,
+      "model_completion_at_least_1ms_before_intended_crtc": 68,
+      "extra_wake_lead_ms": {
+        "p05": 0.6611,
+        "p50": 1.762,
+        "p95": 2.1626,
+        "p99": 2.2287
+      },
+      "completion_margin_ms": {
+        "p05": -0.3898,
+        "p50": 0.6393,
+        "p95": 2.0339,
+        "p99": 2.3152
+      }
+    },
+    "one_second_peak_hold": {
+      "first_missed_scanouts": 225,
+      "model_gpu_completion_before_intended_crtc": 189,
+      "model_completion_at_least_0_5ms_before_intended_crtc": 130,
+      "model_completion_at_least_1ms_before_intended_crtc": 65,
+      "extra_wake_lead_ms": {
+        "p05": 0.052,
+        "p50": 1.6901,
+        "p95": 2.1626,
+        "p99": 2.2287
+      },
+      "completion_margin_ms": {
+        "p05": -1.1965,
+        "p50": 0.6042,
+        "p95": 2.0339,
+        "p99": 2.3152
+      }
+    }
+  }
+}
