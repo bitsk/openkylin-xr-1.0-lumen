@@ -1,0 +1,71 @@
+{
+  "initial": {
+    "xr-vr700.service": "active",
+    "lightdm.service": "inactive",
+    "vr700-dsp.service": "inactive",
+    "xr-vr700-tracking.service": "active",
+    "vr700-sensors-files.service": "inactive",
+    "vr700-cdsp.service": "inactive",
+    "vr700-slpi.service": "active"
+  },
+  "after": {
+    "xr-vr700.service": "active",
+    "lightdm.service": "inactive",
+    "vr700-dsp.service": "inactive",
+    "xr-vr700-tracking.service": "active",
+    "vr700-sensors-files.service": "inactive",
+    "vr700-cdsp.service": "inactive",
+    "vr700-slpi.service": "active"
+  },
+  "matches_initial": true,
+  "stock_processes": {
+    "xr-shell": 1,
+    "vrcompositor": 1,
+    "vrserver": 1
+  },
+  "stock_controller_relay": true,
+  "stock_head_relay": true,
+  "candidate_procs_before_stock": {
+    "candidate_executables": [],
+    "open_cdsp": 0,
+    "fastrpc_dmabuf_matches": 0
+  },
+  "private_worker_dropin_removed": true,
+  "stock_first_frame": 1,
+  "stock_first_frame_submitted_views": 2,
+  "startup_snapshot_scene_ready": true,
+  "shared_tracking_observer_saw_first_packet": true,
+  "stock_runtime_ready": true,
+  "ready_event_recorded": true,
+  "actual_shell_uses_this_capture_dir": true,
+  "eye_extents": [
+    [
+      "0",
+      "1552x1628"
+    ],
+    [
+      "1",
+      "1552x1628"
+    ]
+  ],
+  "stock_controller_models_count": 2,
+  "stock_optical_rotation_observed": true,
+  "private_receipt": "final-owner.json",
+  "private_receipt_sha256": "0a5d73b2c0bb4e9d1faa5cb5b88ae56d7d3ee084e3d3e8c59f9d330d69bffb10",
+  "cleanup": {
+    "candidate_executables_running": false,
+    "temporary_units_unlinked": [
+      "lumen-pacing-steam.service",
+      "lumen-pacing-tracker.service"
+    ],
+    "temporary_failed_units_cleared": [
+      "lumen-pacing-steam.service"
+    ],
+    "stock_xr_active": true,
+    "board_private_run_prefix_removed": true,
+    "stock_tracking_active_after_cleanup": true,
+    "workstation_ephemeral_transfer_listener_closed": true,
+    "workstation_transfer_nonce_removed": true
+  },
+  "cleanup_sha256": "fb66d3cdf65b080a949b0576b3b1e9c9ad7fccc4831bf71213a4d97184d52db0"
+}

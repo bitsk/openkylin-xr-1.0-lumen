@@ -61,5 +61,27 @@
     "native_session_pass": false,
     "driver_rejected_full_wire_packet": true
   },
-  "driver_freshness_fix": "2887cfa84682fcc83db109c1b5531b8424587e13"
+  "driver_freshness_fix": "2887cfa84682fcc83db109c1b5531b8424587e13",
+  "freshness_candidate_run": {
+    "trial": "hx",
+    "archive": "hx.tgz",
+    "sha256": "3b3e059154f87152b0c373c302b45f1bfd235ca0ad843fa03a2409c35eb39bdb",
+    "source": "918e0032efadf9d7b4e333e11e601c7518ce495f",
+    "session_manager": "09fb48e9c903672e9c3f076a10f66a808bb0a39f",
+    "left_and_right_xdev_enumerated": true,
+    "live_authenticated_socket": true,
+    "profile": "openvr-head-raw-v1",
+    "rendered_stereo_frames": 1,
+    "relay_received_packets": 674,
+    "relay_dropped_clients": 1,
+    "driver_transport_observation": "recv returned 0 (EOF); xrSyncActions reported instance loss",
+    "relay_final_cause": "source_eof",
+    "sdk_exit": 0,
+    "radio_exit": 0,
+    "relay_exit": 0,
+    "remaining_cdsp_fds": 0,
+    "remaining_fastrpc_buffers": 0,
+    "observed_native_button_press": false,
+    "accepted": false
+  }
 }

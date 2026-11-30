@@ -744,12 +744,43 @@
             ],
             "thermal_equivalence": false,
             "performance_gate": false
+          },
+          "packed_lut_test": "prototypes/l3-native/distortion-packed-lut.json",
+          "present_phase": {
+            "cross_run_timing": "prototypes/l3-native/fifo-presentation.json",
+            "warmup_predictions": "prototypes/l3-native/fifo-prediction-order.json",
+            "experimental_one_edge_source": "a0ee17ccdcc23c8a6fe34713f3917a2de6e9df70",
+            "tested_under_matching_recipe": "prototypes/l3-native/per-frame/fifo-b-motion-timing.json",
+            "candidate_edge_after_submit_p50_ms": [
+              18.918,
+              7.534
+            ],
+            "compositor_hz": [
+              89.98,
+              86.244
+            ],
+            "application_hz": [
+              88.897,
+              85.761
+            ],
+            "one_edge_gate_pass": false,
+            "order_constrained_windows": "prototypes/l3-native/fifo-ordered-presentation.json",
+            "one_edge_candidate_complete_analysis": {
+              "unambiguous_after_fifo_order": 5173,
+              "one_edge": 4723,
+              "two_edges": 450,
+              "submit_to_candidate_p50_p95_p99_ms": [
+                7.574,
+                18.566,
+                19.119
+              ]
+            }
           }
         },
         "L3.5": {
           "status": "in_progress",
           "evidence": "prototypes/l3-native/appliance-draft.json",
-          "verified": "Isolated appliance and ScreenSaver checks retained. A real unprivileged seat0 in AArch64 full-system QEMU received bound Polkit challenges from polkitd and rejected agent-channel self-approval, unrelated cancellation and stale requests. On R3.2 the default GTK editor and Firefox mapped and closed using SHM. An X11 Qt calculator mapped and closed via the patched Xwayland with three DMA-BUF commits and zero SHM. Default Qt and Peony in the released package negotiated no xdg role, attached no buffer and timed out. The isolated upstream Qt plugin requires the advertised UKUI shell before selecting that integration. On VR700 the default calculator and Peony mapped and closed normally with 3/3 and 26/26 SHM commits/releases and zero protocol errors. On an independent close test Qt, Peony, X11 calculator, Pluma and Firefox returned shell/provider descriptor counts to their own baselines. Firefox returned exit status 11 on both untraced closes.",
+          "verified": "Isolated appliance and ScreenSaver checks retained. A real unprivileged seat0 in AArch64 full-system QEMU received bound Polkit challenges from polkitd and rejected agent-channel self-approval, unrelated cancellation and stale requests. On R3.2 the default GTK editor and Firefox mapped and closed using SHM. An X11 Qt calculator mapped and closed via the patched Xwayland with three DMA-BUF commits and zero SHM. Default Qt and Peony in the released package negotiated no xdg role, attached no buffer and timed out. The isolated upstream Qt plugin requires the advertised UKUI shell before selecting that integration. On VR700 the default calculator and Peony mapped and closed normally with 3/3 and 26/26 SHM commits/releases and zero protocol errors. On an independent close test Qt, Peony, X11 calculator, Pluma and Firefox returned shell/provider descriptor counts to their own baselines. Firefox returned exit status 11 on both untraced closes. A separate traced close observed SIGSEGV at address zero in firefox-bin before that same process exited with status 11.",
           "pending": "Physical trusted card input and positive PAM authorization, browser GPU path and clean exit, WPS and the complete appliance boot/lock acceptance.",
           "polkit": "prototypes/l3-native/polkit-challenge.public.json",
           "app_smoke": "prototypes/l3-native/desktop-apps-first.json",
@@ -794,7 +825,7 @@
       "device_ab_verified": false,
       "wearer_accepted": false,
       "wearer_status": "Deferred by the user; automatic acceptance continued. Do not treat telemetry as optical acceptance.",
-      "final_device_state": "prototypes/l3-native/final-handoff.json"
+      "final_device_state": "prototypes/l3-native/r32-handoff.json"
     },
     {
       "id": "L4",

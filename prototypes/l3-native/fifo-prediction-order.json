@@ -1,0 +1,53 @@
+{
+  "contract": "https://registry.khronos.org/OpenXR/specs/1.1/man/html/xrWaitFrame.html",
+  "scope": "The monotonic OpenXR value is the time returned to the application. SystemFrame is a separate internal forecast consumed by the late pose query and the multi-compositor. FIRST_PIXEL_OUT values here are host observations within per-ID bounds, not photon timestamps.",
+  "runs": {
+    "therm-b-motion": {
+      "source": "26b9b9e4a2a906781f502b65c7503c618a6a0491",
+      "system_frames_in_whole_service": 16648,
+      "corrected_nonincreasing_system_estimates": 1,
+      "events": [
+        [
+          {
+            "system_frame_id": 2489,
+            "render_target_ns": 5933748784538,
+            "predicted_display_ns": 5933775010464,
+            "present_interval_first_pixel_host_observations_ns": [
+              5933757443955
+            ],
+            "used_application_frame_id": 2484,
+            "used_session_id": 0
+          },
+          {
+            "system_frame_id": 2490,
+            "render_target_ns": 5933759177759,
+            "predicted_display_ns": 5933774290722,
+            "present_interval_first_pixel_host_observations_ns": [
+              5933768863826
+            ],
+            "used_application_frame_id": 2485,
+            "used_session_id": 0
+          }
+        ]
+      ],
+      "xr_wait_frame_by_session": {
+        "0": {
+          "wait_frame_count": 16519,
+          "nonincreasing_display_time": 0
+        }
+      }
+    },
+    "fifo-b-motion": {
+      "source": "a0ee17ccdcc23c8a6fe34713f3917a2de6e9df70",
+      "system_frames_in_whole_service": 15930,
+      "corrected_nonincreasing_system_estimates": 0,
+      "events": [],
+      "xr_wait_frame_by_session": {
+        "0": {
+          "wait_frame_count": 15830,
+          "nonincreasing_display_time": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,932 @@
+{
+  "device": "VR700",
+  "mode": "Direct display FIFO, independent monotonic DRM CRTC events and bounded KHR present ID completions.",
+  "display_model_offset_ns": 4000000,
+  "timing_contracts": {
+    "fifo": "https://docs.vulkan.org/refpages/latest/refpages/source/VkPresentModeKHR.html",
+    "present_observation": "https://docs.vulkan.org/refpages/latest/refpages/source/vkWaitForPresentKHR.html",
+    "first_pixel_out": "https://docs.vulkan.org/refpages/latest/refpages/source/VkDisplayEventTypeEXT.html"
+  },
+  "boundary": "The only associated scan is the unique DRM edge within the complete per-ID polling bounds. Its panel photon time was not measured. The existing 4 ms optical offset is used only to compare the two predictions in the same convention. Predicted wake is a scheduling target; actual submit, application layer latch and GPU-completion observation use host monotonic time. Late view lookup occurs inside render dispatch after acquisition; its interval brackets the call and does not measure sensor-sample age.",
+  "cases": [
+    {
+      "case": "warm-match-motion",
+      "runtime_source": "228f4e44772a11204aacf9103d6b16b7a292a2c1",
+      "window_s": 60.002490152,
+      "frames": 5212,
+      "observed_wsi_ids": 5212,
+      "unique_crtc_associations": 5206,
+      "system_hz": 86.86306,
+      "application_wakes_hz": 86.22975,
+      "unique_application_latches": 4999,
+      "gpu_use_ms_s": {
+        "runtime": 587.2107300648579,
+        "shell": 173.40098304434673,
+        "provider": null
+      },
+      "mean_net_discharge_w": 2.9019017421971824,
+      "gpu_temperature_celsius": {
+        "gpu-bottom-thermal": {
+          "n": 48,
+          "min": 56.1,
+          "p50": 56.9,
+          "p95": 57.6,
+          "p99": 58.8,
+          "max": 58.8
+        },
+        "gpu-top-thermal": {
+          "n": 48,
+          "min": 57.4,
+          "p50": 59.3,
+          "p95": 60.1,
+          "p99": 60.8,
+          "max": 60.8
+        }
+      },
+      "gpu_frequency_hz_sample_counts": {
+        "587000000": 48
+      },
+      "resource_window": {
+        "begin_ns": 4129610884812,
+        "end_ns": 4189613374964
+      },
+      "window_moves": 97,
+      "buffer_counter_deltas": {
+        "shm_commits": 0,
+        "dmabuf_commits": 0,
+        "buffer_releases": 0,
+        "protocol_errors": 0
+      },
+      "submit_to_scan_ms": {
+        "n": 5206,
+        "p05": 7.45387,
+        "p50": 9.589544,
+        "p95": 10.869892,
+        "p99": 19.628066
+      },
+      "fence_wake_to_scan_ms": {
+        "n": 5206,
+        "p05": 0.501917,
+        "p50": 2.19757,
+        "p95": 3.941365,
+        "p99": 10.951732
+      },
+      "latch_wake_target_to_scan_ms": {
+        "n": 5206,
+        "p05": 7.814626,
+        "p50": 10.293591,
+        "p95": 19.415756,
+        "p99": 20.738957
+      },
+      "scan_minus_render_target_ms": {
+        "n": 5206,
+        "p05": -0.065954,
+        "p50": -0.023143,
+        "p95": 11.076767,
+        "p99": 11.098796
+      },
+      "scan_plus_display_model_minus_prediction_ms": {
+        "n": 5206,
+        "p05": -0.065954,
+        "p50": -0.023143,
+        "p95": 11.076767,
+        "p99": 11.098796
+      },
+      "absolute_phase_error_vs_model_ms": {
+        "n": 5206,
+        "p05": 0.00778,
+        "p50": 0.02528,
+        "p95": 11.076767,
+        "p99": 11.098796
+      },
+      "reported_display_minus_render_target_ms": {
+        "n": 5206,
+        "p05": 4.0,
+        "p50": 4.0,
+        "p95": 4.0,
+        "p99": 4.0
+      },
+      "gpu_duration_ms": {
+        "n": 5206,
+        "p05": 6.750416,
+        "p50": 6.752135,
+        "p95": 6.753281,
+        "p99": 6.75401
+      },
+      "application_latch_to_scan_ms": {
+        "n": 5206,
+        "p05": 7.80721,
+        "p50": 10.27744,
+        "p95": 19.3984,
+        "p99": 20.719578
+      },
+      "late_view_query_to_scan_lower_ms": {
+        "n": 5206,
+        "p05": 7.381448,
+        "p50": 9.475497,
+        "p95": 10.802104,
+        "p99": 19.469573
+      },
+      "late_view_query_to_scan_upper_ms": {
+        "n": 5206,
+        "p05": 7.656331,
+        "p50": 10.001912,
+        "p95": 11.055083,
+        "p99": 20.101034
+      },
+      "candidate_crtc_edges_after_submit": {
+        "1": 5020,
+        "2": 186
+      },
+      "depth_at_prediction": {}
+    },
+    {
+      "case": "fifo-load-3-motion",
+      "runtime_source": "228f4e44772a11204aacf9103d6b16b7a292a2c1",
+      "window_s": 60.004496275,
+      "frames": 5399,
+      "observed_wsi_ids": 5399,
+      "unique_crtc_associations": 5395,
+      "system_hz": 89.97659,
+      "application_wakes_hz": 89.27664,
+      "unique_application_latches": 5352,
+      "gpu_use_ms_s": {
+        "runtime": 608.1155867223247,
+        "shell": 179.0585639703716,
+        "provider": null
+      },
+      "mean_net_discharge_w": 3.042617247220273,
+      "gpu_temperature_celsius": {
+        "gpu-bottom-thermal": {
+          "n": 48,
+          "min": 56.9,
+          "p50": 56.9,
+          "p95": 58.4,
+          "p99": 59.6,
+          "max": 59.6
+        },
+        "gpu-top-thermal": {
+          "n": 48,
+          "min": 58.9,
+          "p50": 59.3,
+          "p95": 60.5,
+          "p99": 61.6,
+          "max": 61.6
+        }
+      },
+      "gpu_frequency_hz_sample_counts": {
+        "587000000": 48
+      },
+      "resource_window": {
+        "begin_ns": 4334843687193,
+        "end_ns": 4394848183468
+      },
+      "window_moves": 97,
+      "buffer_counter_deltas": {
+        "shm_commits": 0,
+        "dmabuf_commits": 0,
+        "buffer_releases": 0,
+        "protocol_errors": 0
+      },
+      "submit_to_scan_ms": {
+        "n": 5395,
+        "p05": 18.474678,
+        "p50": 18.949105,
+        "p95": 19.94014,
+        "p99": 20.251148
+      },
+      "fence_wake_to_scan_ms": {
+        "n": 5395,
+        "p05": 10.474743,
+        "p50": 11.853648,
+        "p95": 12.918422,
+        "p99": 13.244189
+      },
+      "latch_wake_target_to_scan_ms": {
+        "n": 5395,
+        "p05": 18.875682,
+        "p50": 19.394989,
+        "p95": 20.708345,
+        "p99": 21.058448
+      },
+      "scan_minus_render_target_ms": {
+        "n": 5395,
+        "p05": 10.947403,
+        "p50": 11.032577,
+        "p95": 11.103522,
+        "p99": 11.10898
+      },
+      "scan_plus_display_model_minus_prediction_ms": {
+        "n": 5395,
+        "p05": 10.947403,
+        "p50": 11.032577,
+        "p95": 11.103522,
+        "p99": 11.10898
+      },
+      "absolute_phase_error_vs_model_ms": {
+        "n": 5395,
+        "p05": 10.947403,
+        "p50": 11.032577,
+        "p95": 11.103522,
+        "p99": 11.10898
+      },
+      "reported_display_minus_render_target_ms": {
+        "n": 5395,
+        "p05": 4.0,
+        "p50": 4.0,
+        "p95": 4.0,
+        "p99": 4.0
+      },
+      "gpu_duration_ms": {
+        "n": 5395,
+        "p05": 6.750208,
+        "p50": 6.752031,
+        "p95": 6.753281,
+        "p99": 6.75401
+      },
+      "application_latch_to_scan_ms": {
+        "n": 5395,
+        "p05": 18.865401,
+        "p50": 19.384085,
+        "p95": 20.689026,
+        "p99": 21.034895
+      },
+      "late_view_query_to_scan_lower_ms": {
+        "n": 5395,
+        "p05": 18.39863,
+        "p50": 18.851672,
+        "p95": 19.836133,
+        "p99": 20.141645
+      },
+      "late_view_query_to_scan_upper_ms": {
+        "n": 5395,
+        "p05": 18.692493,
+        "p50": 19.191146,
+        "p95": 20.330115,
+        "p99": 20.679828
+      },
+      "candidate_crtc_edges_after_submit": {
+        "1": 2,
+        "2": 5392,
+        "3": 1
+      },
+      "depth_at_prediction": {}
+    },
+    {
+      "case": "direct-matched-motion",
+      "runtime_source": "0e158ebc0a4eb7caff49cd9eebe2b12f9fceee63",
+      "window_s": 60.004492655,
+      "frames": 5398,
+      "observed_wsi_ids": 5398,
+      "unique_crtc_associations": 5396,
+      "system_hz": 89.95993,
+      "application_wakes_hz": 89.9266,
+      "unique_application_latches": 5373,
+      "gpu_use_ms_s": {
+        "runtime": 608.2700153674433,
+        "shell": 180.81025433594323,
+        "provider": null
+      },
+      "mean_net_discharge_w": 2.9130300228954544,
+      "gpu_temperature_celsius": {
+        "gpu-bottom-thermal": {
+          "n": 48,
+          "min": 54.9,
+          "p50": 55.3,
+          "p95": 55.7,
+          "p99": 55.7,
+          "max": 55.7
+        },
+        "gpu-top-thermal": {
+          "n": 48,
+          "min": 57.0,
+          "p50": 57.7,
+          "p95": 58.1,
+          "p99": 58.1,
+          "max": 58.1
+        }
+      },
+      "gpu_frequency_hz_sample_counts": {
+        "587000000": 48
+      },
+      "resource_window": {
+        "begin_ns": 4989552286389,
+        "end_ns": 5049556779044
+      },
+      "window_moves": 97,
+      "buffer_counter_deltas": {
+        "shm_commits": 0,
+        "dmabuf_commits": 0,
+        "buffer_releases": 0,
+        "protocol_errors": 0
+      },
+      "submit_to_scan_ms": {
+        "n": 5396,
+        "p05": 21.236032,
+        "p50": 21.766532,
+        "p95": 21.91791,
+        "p99": 21.937577
+      },
+      "fence_wake_to_scan_ms": {
+        "n": 5396,
+        "p05": 13.652387,
+        "p50": 14.499438,
+        "p95": 14.909945,
+        "p99": 14.97716
+      },
+      "latch_wake_target_to_scan_ms": {
+        "n": 5396,
+        "p05": 30.255825,
+        "p50": 30.572265,
+        "p95": 30.989297,
+        "p99": 31.222714
+      },
+      "scan_minus_render_target_ms": {
+        "n": 5396,
+        "p05": 21.981304,
+        "p50": 22.132914,
+        "p95": 22.216161,
+        "p99": 22.221131
+      },
+      "scan_plus_display_model_minus_prediction_ms": {
+        "n": 5396,
+        "p05": 21.981304,
+        "p50": 22.132914,
+        "p95": 22.216161,
+        "p99": 22.221131
+      },
+      "absolute_phase_error_vs_model_ms": {
+        "n": 5396,
+        "p05": 21.981304,
+        "p50": 22.132914,
+        "p95": 22.216161,
+        "p99": 22.221131
+      },
+      "reported_display_minus_render_target_ms": {
+        "n": 5396,
+        "p05": 4.0,
+        "p50": 4.0,
+        "p95": 4.0,
+        "p99": 4.0
+      },
+      "gpu_duration_ms": {
+        "n": 5396,
+        "p05": 6.751354,
+        "p50": 6.752083,
+        "p95": 6.753385,
+        "p99": 6.754062
+      },
+      "application_latch_to_scan_ms": {
+        "n": 5396,
+        "p05": 30.246102,
+        "p50": 30.559375,
+        "p95": 31.007441,
+        "p99": 31.960919
+      },
+      "late_view_query_to_scan_lower_ms": {
+        "n": 5396,
+        "p05": 21.05313,
+        "p50": 21.686423,
+        "p95": 21.85066,
+        "p99": 21.87207
+      },
+      "late_view_query_to_scan_upper_ms": {
+        "n": 5396,
+        "p05": 21.851169,
+        "p50": 22.039404,
+        "p95": 22.110724,
+        "p99": 22.123364
+      },
+      "candidate_crtc_edges_after_submit": {
+        "2": 5396
+      },
+      "depth_at_prediction": {}
+    },
+    {
+      "case": "direct-full-motion",
+      "runtime_source": "0e158ebc0a4eb7caff49cd9eebe2b12f9fceee63",
+      "window_s": 60.00264896,
+      "frames": 5400,
+      "observed_wsi_ids": 5400,
+      "unique_crtc_associations": 5394,
+      "system_hz": 89.99603,
+      "application_wakes_hz": 72.26348,
+      "unique_application_latches": 4299,
+      "gpu_use_ms_s": {
+        "runtime": 626.7537391635019,
+        "shell": 361.7913858051703,
+        "provider": null
+      },
+      "mean_net_discharge_w": 3.25149875038124,
+      "gpu_temperature_celsius": {
+        "gpu-bottom-thermal": {
+          "n": 47,
+          "min": 54.2,
+          "p50": 57.3,
+          "p95": 57.6,
+          "p99": 58.0,
+          "max": 58.0
+        },
+        "gpu-top-thermal": {
+          "n": 47,
+          "min": 57.7,
+          "p50": 60.8,
+          "p95": 61.6,
+          "p99": 62.0,
+          "max": 62.0
+        }
+      },
+      "gpu_frequency_hz_sample_counts": {
+        "587000000": 47
+      },
+      "resource_window": {
+        "begin_ns": 5248610053985,
+        "end_ns": 5308612702945
+      },
+      "window_moves": 96,
+      "buffer_counter_deltas": {
+        "shm_commits": 0,
+        "dmabuf_commits": 0,
+        "buffer_releases": 0,
+        "protocol_errors": 0
+      },
+      "submit_to_scan_ms": {
+        "n": 5394,
+        "p05": 21.324759,
+        "p50": 21.619633,
+        "p95": 21.922235,
+        "p99": 21.947546
+      },
+      "fence_wake_to_scan_ms": {
+        "n": 5394,
+        "p05": 7.105496,
+        "p50": 9.98798,
+        "p95": 13.53829,
+        "p99": 14.456005
+      },
+      "latch_wake_target_to_scan_ms": {
+        "n": 5394,
+        "p05": 22.53405,
+        "p50": 24.949776,
+        "p95": 26.107663,
+        "p99": 26.527616
+      },
+      "scan_minus_render_target_ms": {
+        "n": 5394,
+        "p05": 10.942961,
+        "p50": 11.030913,
+        "p95": 11.105254,
+        "p99": 11.110637
+      },
+      "scan_plus_display_model_minus_prediction_ms": {
+        "n": 5394,
+        "p05": 10.942961,
+        "p50": 11.030913,
+        "p95": 11.105254,
+        "p99": 11.110637
+      },
+      "absolute_phase_error_vs_model_ms": {
+        "n": 5394,
+        "p05": 10.942961,
+        "p50": 11.030913,
+        "p95": 11.105254,
+        "p99": 11.110637
+      },
+      "reported_display_minus_render_target_ms": {
+        "n": 5394,
+        "p05": 4.0,
+        "p50": 4.0,
+        "p95": 4.0,
+        "p99": 4.0
+      },
+      "gpu_duration_ms": {
+        "n": 5394,
+        "p05": 6.93026,
+        "p50": 6.954895,
+        "p95": 6.988749,
+        "p99": 6.997499
+      },
+      "application_latch_to_scan_ms": {
+        "n": 5394,
+        "p05": 22.525345,
+        "p50": 24.935239,
+        "p95": 26.09252,
+        "p99": 26.508026
+      },
+      "late_view_query_to_scan_lower_ms": {
+        "n": 5394,
+        "p05": 21.138107,
+        "p50": 21.479986,
+        "p95": 21.855729,
+        "p99": 21.883256
+      },
+      "late_view_query_to_scan_upper_ms": {
+        "n": 5394,
+        "p05": 21.913972,
+        "p50": 22.048899,
+        "p95": 22.113833,
+        "p99": 22.128458
+      },
+      "candidate_crtc_edges_after_submit": {
+        "2": 5394
+      },
+      "depth_at_prediction": {}
+    },
+    {
+      "case": "direct-full-ubwc",
+      "runtime_source": "0e158ebc0a4eb7caff49cd9eebe2b12f9fceee63",
+      "window_s": 62.00198973,
+      "frames": 5572,
+      "observed_wsi_ids": 5572,
+      "unique_crtc_associations": 5559,
+      "system_hz": 89.86808,
+      "application_wakes_hz": 38.72456,
+      "unique_application_latches": 2400,
+      "gpu_use_ms_s": {
+        "runtime": 619.7637869685773,
+        "shell": 340.87477177856744,
+        "provider": null,
+        "files": 13.650892698111795
+      },
+      "mean_net_discharge_w": 3.643955994695414,
+      "gpu_temperature_celsius": {
+        "gpu-bottom-thermal": {
+          "n": 61,
+          "min": 58.4,
+          "p50": 59.6,
+          "p95": 61.1,
+          "p99": 61.9,
+          "max": 61.9
+        },
+        "gpu-top-thermal": {
+          "n": 61,
+          "min": 62.0,
+          "p50": 63.6,
+          "p95": 64.3,
+          "p99": 64.7,
+          "max": 64.7
+        }
+      },
+      "gpu_frequency_hz_sample_counts": {
+        "587000000": 61
+      },
+      "resource_window": {
+        "begin_ns": 5311859781112,
+        "end_ns": 5373861770842
+      },
+      "window_moves": 2417,
+      "buffer_counter_deltas": {
+        "shm_commits": 0,
+        "dmabuf_commits": 2417,
+        "buffer_releases": 0,
+        "protocol_errors": 0
+      },
+      "submit_to_scan_ms": {
+        "n": 5559,
+        "p05": 21.193,
+        "p50": 21.714536,
+        "p95": 21.892187,
+        "p99": 21.932165
+      },
+      "fence_wake_to_scan_ms": {
+        "n": 5559,
+        "p05": 4.947913,
+        "p50": 9.976135,
+        "p95": 14.582893,
+        "p99": 14.828448
+      },
+      "latch_wake_target_to_scan_ms": {
+        "n": 5559,
+        "p05": 22.791825,
+        "p50": 24.903619,
+        "p95": 28.466,
+        "p99": 29.885384
+      },
+      "scan_minus_render_target_ms": {
+        "n": 5559,
+        "p05": 10.877918,
+        "p50": 10.994904,
+        "p95": 11.097068,
+        "p99": 11.106642
+      },
+      "scan_plus_display_model_minus_prediction_ms": {
+        "n": 5559,
+        "p05": 10.877918,
+        "p50": 10.994904,
+        "p95": 11.097068,
+        "p99": 11.106642
+      },
+      "absolute_phase_error_vs_model_ms": {
+        "n": 5559,
+        "p05": 10.877918,
+        "p50": 10.994904,
+        "p95": 11.097068,
+        "p99": 11.106642
+      },
+      "reported_display_minus_render_target_ms": {
+        "n": 5559,
+        "p05": 4.0,
+        "p50": 4.0,
+        "p95": 4.0,
+        "p99": 4.0
+      },
+      "gpu_duration_ms": {
+        "n": 5559,
+        "p05": 6.874999,
+        "p50": 6.886406,
+        "p95": 6.900833,
+        "p99": 6.906614
+      },
+      "application_latch_to_scan_ms": {
+        "n": 5559,
+        "p05": 22.769367,
+        "p50": 24.87902,
+        "p95": 28.453433,
+        "p99": 29.875612
+      },
+      "late_view_query_to_scan_lower_ms": {
+        "n": 5559,
+        "p05": 20.97979,
+        "p50": 21.624334,
+        "p95": 21.822424,
+        "p99": 21.863346
+      },
+      "late_view_query_to_scan_upper_ms": {
+        "n": 5559,
+        "p05": 21.864735,
+        "p50": 22.022422,
+        "p95": 22.098234,
+        "p99": 22.119628
+      },
+      "candidate_crtc_edges_after_submit": {
+        "1": 1,
+        "2": 5550,
+        "3": 8
+      },
+      "depth_at_prediction": {}
+    },
+    {
+      "case": "therm-b-motion",
+      "runtime_source": "26b9b9e4a2a906781f502b65c7503c618a6a0491",
+      "window_s": 60.001941841,
+      "frames": 5399,
+      "observed_wsi_ids": 5399,
+      "unique_crtc_associations": 5393,
+      "system_hz": 89.98042,
+      "application_wakes_hz": 88.89712,
+      "unique_application_latches": 5329,
+      "gpu_use_ms_s": {
+        "runtime": 608.224264272008,
+        "shell": 177.62820058023473,
+        "provider": null
+      },
+      "mean_net_discharge_w": 3.227718237278434,
+      "gpu_temperature_celsius": {
+        "gpu-bottom-thermal": {
+          "n": 60,
+          "min": 56.9,
+          "p50": 57.6,
+          "p95": 59.2,
+          "p99": 60.3,
+          "max": 60.3
+        },
+        "gpu-top-thermal": {
+          "n": 60,
+          "min": 59.3,
+          "p50": 60.1,
+          "p95": 61.2,
+          "p99": 61.6,
+          "max": 61.6
+        }
+      },
+      "gpu_frequency_hz_sample_counts": {
+        "587000000": 60
+      },
+      "resource_window": {
+        "begin_ns": 6029779472309,
+        "end_ns": 6089781414150
+      },
+      "window_moves": 100,
+      "buffer_counter_deltas": {
+        "shm_commits": 0,
+        "dmabuf_commits": 0,
+        "buffer_releases": 0,
+        "protocol_errors": 0
+      },
+      "submit_to_scan_ms": {
+        "n": 5393,
+        "p05": 18.413037,
+        "p50": 18.918154,
+        "p95": 19.88937,
+        "p99": 20.214465
+      },
+      "fence_wake_to_scan_ms": {
+        "n": 5393,
+        "p05": 10.345569,
+        "p50": 11.827908,
+        "p95": 12.84155,
+        "p99": 13.203415
+      },
+      "latch_wake_target_to_scan_ms": {
+        "n": 5393,
+        "p05": 18.831141,
+        "p50": 19.476998,
+        "p95": 20.694882,
+        "p99": 21.008194
+      },
+      "scan_minus_render_target_ms": {
+        "n": 5393,
+        "p05": 10.929628,
+        "p50": 11.034679,
+        "p95": 11.101288,
+        "p99": 11.106606
+      },
+      "scan_plus_display_model_minus_prediction_ms": {
+        "n": 5393,
+        "p05": -0.183335,
+        "p50": -0.078284,
+        "p95": -0.011675,
+        "p99": -0.006357
+      },
+      "absolute_phase_error_vs_model_ms": {
+        "n": 5393,
+        "p05": 0.011675,
+        "p50": 0.078284,
+        "p95": 0.183335,
+        "p99": 0.301715
+      },
+      "reported_display_minus_render_target_ms": {
+        "n": 5393,
+        "p05": 15.112963,
+        "p50": 15.112963,
+        "p95": 15.112963,
+        "p99": 15.112963
+      },
+      "gpu_duration_ms": {
+        "n": 5393,
+        "p05": 6.750156,
+        "p50": 6.751822,
+        "p95": 6.753176,
+        "p99": 6.754635
+      },
+      "application_latch_to_scan_ms": {
+        "n": 5393,
+        "p05": 18.820471,
+        "p50": 19.460772,
+        "p95": 20.668831,
+        "p99": 20.982872
+      },
+      "late_view_query_to_scan_lower_ms": {
+        "n": 5393,
+        "p05": 18.33371,
+        "p50": 18.810411,
+        "p95": 19.753658,
+        "p99": 20.097623
+      },
+      "late_view_query_to_scan_upper_ms": {
+        "n": 5393,
+        "p05": 18.637553,
+        "p50": 19.238862,
+        "p95": 20.306712,
+        "p99": 20.609795
+      },
+      "candidate_crtc_edges_after_submit": {
+        "2": 5393
+      },
+      "depth_at_prediction": {}
+    },
+    {
+      "case": "fifo-b-motion",
+      "runtime_source": "a0ee17ccdcc23c8a6fe34713f3917a2de6e9df70",
+      "window_s": 60.003841624,
+      "frames": 5175,
+      "observed_wsi_ids": 5175,
+      "unique_crtc_associations": 4723,
+      "system_hz": 86.24448,
+      "application_wakes_hz": 85.76118,
+      "unique_application_latches": 4933,
+      "gpu_use_ms_s": {
+        "runtime": 582.8645895334129,
+        "shell": 171.89522790695838,
+        "provider": null
+      },
+      "mean_net_discharge_w": 2.9054700133306257,
+      "gpu_temperature_celsius": {
+        "gpu-bottom-thermal": {
+          "n": 59,
+          "min": 56.5,
+          "p50": 56.9,
+          "p95": 57.3,
+          "p99": 57.6,
+          "max": 57.6
+        },
+        "gpu-top-thermal": {
+          "n": 59,
+          "min": 57.7,
+          "p50": 59.7,
+          "p95": 60.5,
+          "p99": 60.5,
+          "max": 60.5
+        }
+      },
+      "gpu_frequency_hz_sample_counts": {
+        "587000000": 59
+      },
+      "resource_window": {
+        "begin_ns": 6489979943754,
+        "end_ns": 6549983785378
+      },
+      "window_moves": 100,
+      "buffer_counter_deltas": {
+        "shm_commits": 0,
+        "dmabuf_commits": 0,
+        "buffer_releases": 0,
+        "protocol_errors": 0
+      },
+      "submit_to_scan_ms": {
+        "n": 4723,
+        "p05": 7.352533,
+        "p50": 7.533957,
+        "p95": 8.482947,
+        "p99": 8.906687
+      },
+      "fence_wake_to_scan_ms": {
+        "n": 4723,
+        "p05": 0.380525,
+        "p50": 0.567344,
+        "p95": 1.479541,
+        "p99": 1.939739
+      },
+      "latch_wake_target_to_scan_ms": {
+        "n": 4723,
+        "p05": 7.758522,
+        "p50": 7.934822,
+        "p95": 9.359769,
+        "p99": 9.758299
+      },
+      "scan_minus_render_target_ms": {
+        "n": 4723,
+        "p05": -0.083984,
+        "p50": -0.024287,
+        "p95": -0.005863,
+        "p99": -0.002445
+      },
+      "scan_plus_display_model_minus_prediction_ms": {
+        "n": 4723,
+        "p05": -0.083984,
+        "p50": -0.024287,
+        "p95": -0.005863,
+        "p99": -0.002445
+      },
+      "absolute_phase_error_vs_model_ms": {
+        "n": 4723,
+        "p05": 0.005863,
+        "p50": 0.024287,
+        "p95": 0.083984,
+        "p99": 0.183711
+      },
+      "reported_display_minus_render_target_ms": {
+        "n": 4723,
+        "p05": 4.0,
+        "p50": 4.0,
+        "p95": 4.0,
+        "p99": 4.0
+      },
+      "gpu_duration_ms": {
+        "n": 4723,
+        "p05": 6.750885,
+        "p50": 6.751822,
+        "p95": 6.752812,
+        "p99": 6.753437
+      },
+      "application_latch_to_scan_ms": {
+        "n": 4723,
+        "p05": 7.750055,
+        "p50": 7.926218,
+        "p95": 9.338314,
+        "p99": 9.735032
+      },
+      "late_view_query_to_scan_lower_ms": {
+        "n": 4723,
+        "p05": 7.261881,
+        "p50": 7.445938,
+        "p95": 8.33118,
+        "p99": 8.782003
+      },
+      "late_view_query_to_scan_upper_ms": {
+        "n": 4723,
+        "p05": 7.587028,
+        "p50": 7.762128,
+        "p95": 8.97531,
+        "p99": 9.362125
+      },
+      "candidate_crtc_edges_after_submit": {
+        "1": 4723
+      },
+      "depth_at_prediction": {
+        "1": 4518,
+        "2": 205
+      }
+    }
+  ]
+}

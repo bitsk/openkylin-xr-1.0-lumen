@@ -1,0 +1,129 @@
+{
+  "method": "Intersect each complete per-ID WSI interval with independent CRTC event timestamps. In each consecutive segment with nonempty candidate sets, compute the earliest feasible strictly increasing FIFO assignment forward and the latest feasible assignment backward. Report an ID only if the two indices agree. The Vulkan FIFO mode removes at most one request at each blank. The KHR observation still does not measure panel photons.",
+  "fifo_specification": "https://docs.vulkan.org/refpages/latest/refpages/source/VkPresentModeKHR.html",
+  "runs": {
+    "therm-b-motion": {
+      "source": "26b9b9e4a2a906781f502b65c7503c618a6a0491",
+      "window_s": 60.001941841,
+      "compositor_hz": 89.98042120548178,
+      "application_hz": 88.89712293203182,
+      "window_present_ids": 5399,
+      "fully_in_range_individually": {
+        "1": 5393,
+        "0": 4
+      },
+      "uniquely_matched_with_order": 5393,
+      "measured_edges_after_submit": {
+        "2": 5393
+      },
+      "total_submit_to_candidate_scan_ms": {
+        "p05": 18.413037,
+        "p50": 18.918154,
+        "p95": 19.88937,
+        "p99": 20.214465,
+        "max": 21.577826
+      },
+      "signed_scan_model_error_ms": {
+        "p05": -0.183335,
+        "p50": -0.078284,
+        "p95": -0.011675,
+        "p99": -0.006357,
+        "max": 0.000981
+      },
+      "absolute_scan_model_error_ms": {
+        "p05": 0.011675,
+        "p50": 0.078284,
+        "p95": 0.183335,
+        "p99": 0.301715,
+        "max": 2.088402
+      },
+      "actual_latch_to_candidate_scan_ms": {
+        "p05": 18.820471,
+        "p50": 19.460772,
+        "p95": 20.668831,
+        "p99": 20.982872,
+        "max": 22.364281
+      },
+      "two_target_intervals_by_observed_pending_depth": {},
+      "first_frame_completed_late_in_two_step_recoveries": {
+        "recovery_count": 0,
+        "late": 0,
+        "complete_minus_desired_ms": null,
+        "second_complete_minus_desired_ms": null,
+        "scan_lag_periods_by_preceding_frames": {}
+      },
+      "archive_sha256": "403357d7d9d9fdc5b37243510dda7f999e185ffedee0a3561ef35e7951fb44ee"
+    },
+    "fifo-b-motion": {
+      "source": "a0ee17ccdcc23c8a6fe34713f3917a2de6e9df70",
+      "window_s": 60.003841624,
+      "compositor_hz": 86.24447801905623,
+      "application_hz": 85.76117563015718,
+      "window_present_ids": 5175,
+      "fully_in_range_individually": {
+        "1": 4723,
+        "2": 450
+      },
+      "uniquely_matched_with_order": 5173,
+      "measured_edges_after_submit": {
+        "1": 4723,
+        "2": 450
+      },
+      "total_submit_to_candidate_scan_ms": {
+        "p05": 7.355865,
+        "p50": 7.574445,
+        "p95": 18.565967,
+        "p99": 19.118571,
+        "max": 19.979799
+      },
+      "signed_scan_model_error_ms": {
+        "p05": -0.080876,
+        "p50": -0.022976,
+        "p95": 11.082834,
+        "p99": 11.1018,
+        "max": 11.114009
+      },
+      "absolute_scan_model_error_ms": {
+        "p05": 0.006158,
+        "p50": 0.025894,
+        "p95": 11.082834,
+        "p99": 11.1018,
+        "max": 11.114009
+      },
+      "actual_latch_to_candidate_scan_ms": {
+        "p05": 7.75268,
+        "p50": 7.978531,
+        "p95": 19.236585,
+        "p99": 20.015999,
+        "max": 20.895195
+      },
+      "two_target_intervals_by_observed_pending_depth": {
+        "(1, 1)": 4946,
+        "(2, 2)": 225
+      },
+      "first_frame_completed_late_in_two_step_recoveries": {
+        "recovery_count": 225,
+        "late": 186,
+        "complete_minus_desired_ms": {
+          "p05": -0.251528,
+          "p50": 1.001881,
+          "p95": 1.606292,
+          "p99": 1.860508,
+          "max": 2.265034
+        },
+        "second_complete_minus_desired_ms": {
+          "p05": -1.156138,
+          "p50": -0.52485,
+          "p95": 1.48573,
+          "p99": 1.658273,
+          "max": 1.8503
+        },
+        "scan_lag_periods_by_preceding_frames": {
+          "(2, 1)": 225,
+          "(1, 1)": 225
+        }
+      },
+      "archive_sha256": "c85702fd91a1b605c0e74212bf75adfce10ba0744a43f3fe0b477fd3700b2a8c"
+    }
+  }
+}

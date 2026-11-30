@@ -584,5 +584,23 @@
       ]
     }
   },
-  "interpretation": "Qt, Peony and X11 returned to their live baselines in the first run. In that run GTK observation failed and Firefox left three provider descriptors at the deadline. The independent rerun recovered the baseline for both GTK and Firefox and saw no additional connected provider sockets. Firefox returned positive exit status 11 twice. Browser hardware acceleration and clean process exit remain unverified."
+  "interpretation": "Qt, Peony and X11 returned to their live baselines in the first run. In that run GTK observation failed and Firefox left three provider descriptors at the deadline. The independent rerun recovered the baseline for both GTK and Firefox and saw no additional connected provider sockets. Firefox returned positive exit status 11 twice. Browser hardware acceleration and clean process exit remain unverified.",
+  "firefox_trace": {
+    "archive": "fxtrace.tgz",
+    "sha256": "2f271c8b87eeb1d4ae997b56bfd8830d91494bf53e30c8ed8329f78a1db3f417",
+    "target_build": "Firefox 146.0.1 ARM64",
+    "events_in_same_process": [
+      "execve(firefox-bin) = 0",
+      "SIGSEGV SEGV_MAPERR address 0",
+      "exit_group(11)",
+      "exited with 11"
+    ],
+    "symbolized_backtrace": false,
+    "scope": "Both untraced runs returned status 11. The additional separately traced close establishes the signal and exit order. No source-level defect is attributed from these records.",
+    "executable_sha256": {
+      "firefox": "47f049480faeb8ee8132be2b73fb59116fed6d0d22f30ba853a982161a1fe205",
+      "firefox-bin": "0ff1c21ba659f565a68120f7992066b1d0c399f0c797b14307b16757adbcd8c1"
+    },
+    "trace_sha256": "2f271c8b87eeb1d4ae997b56bfd8830d91494bf53e30c8ed8329f78a1db3f417"
+  }
 }
