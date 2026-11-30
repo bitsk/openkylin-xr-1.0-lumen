@@ -278,7 +278,7 @@
             "shell_commit": "ae8020959ec18ad76ff06772c3dbaf6be8ae6791",
             "close_observation": "Window teardown rejected in-flight surface input with stale focus. The reports distinguish these protocol errors from Vulkan validation."
           },
-          "pending": "Repeated VR700 validation through shutdown recorded 21/45/21 errors and zero warnings. Twenty shader module errors also occur within xrCreateSession in a session without application shaders, images or swapchains. Quad shutdown FD counts and other VUIDs require separate attribution.",
+          "pending": "VR700 recorded 21/45/21 Vulkan errors on the complete A/B/A and zero warnings. Independent orderly sessions submitted 32 layers each with no application shader, semaphore or image allocations: projection reproduced the 20 shader errors plus a retained VkSemaphore (21/0); Quad reproduced the runtime fragment density/layout errors and retained BlankEyeBuffer objects (44/0). Individual additional diagnostics and complete device validation parity remain open.",
           "vr700_attempts": {
             "xr_shell_source": "d39522f6b22c21e486e8cd53376cd9d5642463eb",
             "xr_shell_sha256": "0c5eb3fe6e2e60136db1cba39944a321f0a7c7b925ceb5e097bac3d6d1a9a0de",
@@ -287,7 +287,29 @@
             "second": "Retried with mode 0700. USB connection lost before results. After restart only the current boot journal was available and pstore was empty. Cause undetermined."
           },
           "vr700_repeat": "prototypes/lumen-bench/baselines/vr700-convergence/repeat/single-window-bench.json",
-          "qemu_quad_close": "prototypes/qemu/quad-close-arm64.log"
+          "qemu_quad_close": "prototypes/qemu/quad-close-arm64.log",
+          "quad_close": {
+            "previous": "prototypes/lumen-bench/baselines/vr700-convergence/quad-fds.json",
+            "retire_on_close": "prototypes/lumen-bench/baselines/vr700-convergence/quad-retire.json",
+            "note": "Three VR700 open/close cycles per build. Old shell retained 21 additional SteamVR-named shared memory descriptors at each close; new shell released the Quad swapchain and retained 15 at each close. Neither endpoint retained a DMA-BUF or snapshot FD. Total endpoint FD parity is still open."
+          },
+          "validation_reproducers": {
+            "empty_session": "prototypes/lumen-bench/baselines/vr700-convergence/runtime-proof.json",
+            "stereo_projection": "prototypes/lumen-bench/baselines/vr700-convergence/projection-proof.json",
+            "single_quad": "prototypes/lumen-bench/baselines/vr700-convergence/quad-proof.json",
+            "orderly_projection": "prototypes/lumen-bench/baselines/vr700-convergence/projection-ending.json",
+            "orderly_quad": "prototypes/lumen-bench/baselines/vr700-convergence/quad-ending.json"
+          },
+          "repeat_quad_extra_error": {
+            "object_debug_name": "Scene create Vulkan, 1",
+            "function": "vkCmdPipelineBarrier",
+            "aspect": 1,
+            "mip_level": 0,
+            "array_layer": 0,
+            "old_layout": "SHADER_READ_ONLY_OPTIMAL",
+            "known_layout": "GENERAL",
+            "attribution": "One extra diagnostic compared to the first physical B run after replacing per-run Vulkan handle values; independent orderly Quad reproduced the other 44."
+          }
         },
         "L1.4": {
           "status": "in_progress",
@@ -325,7 +347,7 @@
       "base_source_audit": {
         "target": "MIX ARM64 openKylin 3.0",
         "file": "prototypes/lumen-base-audit/capabilities.json",
-        "scope": "Both installed Turnip ICDs expose sampled-image DMA-BUF import/export for LINEAR and QCOM_COMPRESSED RGBA/BGRA/NV12; archive syncobj XML and Xwayland interface inventory checked; sixteen V4L2 NV12 DMA-BUF frames inspected with actual valid FDs.",
+        "scope": "Both installed Turnip ICDs expose sampled-image DMA-BUF import/export for LINEAR and QCOM_COMPRESSED RGBA/BGRA/NV12; archive syncobj XML and Xwayland interface inventory checked; sixteen V4L2 NV12 DMA-BUF frames inspected with actual valid FDs. This historical inventory was limited to the MIX image. Production findings on VR700 are recorded under upstream_findings.",
         "confirmed_archive_defects": [],
         "upstream_takeover_required": false,
         "full_sync_roundtrip_verified": false
@@ -333,7 +355,7 @@
       "source_checkpoints": {
         "xr-wayland": {
           "locked_base": "f1133ffadecbea68186c5856ddec32d35e47e426",
-          "lumen/l2-dmabuf-syncobj": "3ac7cebd8033851b7ea2135557cf9a7f8240a0ed",
+          "lumen/l2-dmabuf-syncobj": "ca2d5bba2a2eef800cbb9705112ed00ffd1278a2",
           "device_code": "9bd3fee9243761a8f66573133974d90d02cb1104"
         },
         "xr-files": {
@@ -344,7 +366,8 @@
         },
         "xr-cinema": {
           "locked_base": "1ba0756410c6648802e1c37398008ade94c807ab",
-          "lumen/l2-video-dmabuf": "4279e172929ed6650d1d97681b09374efcd1dee9"
+          "lumen/l2-video-dmabuf": "d321d9dc3f5aa3642e7e977c67436403a8ebe46e",
+          "device_application_code": "4279e172929ed6650d1d97681b09374efcd1dee9"
         },
         "xr-shell": {
           "readonly_protocol_input": "34b9acf89e4962462c0d5adc6fd3ece5a294b0a8",
@@ -361,14 +384,16 @@
         "L2.1": {
           "status": "in_progress",
           "verified": "Native xr-files presented premultiplied AR24 through Mesa Vulkan WSI, Smithay and Vultra. Intel imported LINEAR; VR700 Turnip imported QCOM_COMPRESSED. Target opens, resizes and closes succeeded with no SHM.",
-          "pending": "Real core-window samples used a single memory plane. Separate-FD multi-plane device submissions and the production X11 GPU client path need independent evidence.",
+          "pending": "Multi-plane window imports with distinct memory FDs still lack target samples. On VR700 the stock Xwayland GLX window produced 60 valid DMA-BUF frames, then its first resize submitted a buffer without an acquire point. The service rejected the commit and did not switch to SHM.",
           "intel": "prototypes/lumen-base-audit/intel-dmabuf.json",
           "vr700": "prototypes/lumen-bench/baselines/vr700-convergence/chain-session.json"
         },
         "L2.2": {
           "status": "in_progress",
-          "verified": "Host Intel completed 52 acquire/import/release cycles and restored both endpoint FD inventories with validation 0/0. Real VR700 Files received three timeline-backed buffer releases. Shell FD count returned to 73 and provider to 12; both DMA-BUF counts returned to zero.",
-          "pending": "The zero-validation and wearer tearing gates are open. Stock host Xwayland glamor omitted the explicit acquire point and was rejected. Separate the ten-minute sustained redraw result from short-cycle coverage."
+          "verified": "Host Intel completed 52 acquire/import/release cycles and restored both endpoint FD inventories with validation 0/0. Real VR700 Files received three timeline-backed buffer releases. Shell FD count returned to 73 and provider to 12; both DMA-BUF counts returned to zero. Final candidate ran 623.042 seconds of native Files activity across 16 open/resize/close cycles. All 21,584 DMA-BUF imports had matching acquire and release, zero SHM and zero protocol errors. Every close restored shell/provider to 73/12 FDs and zero DMA-BUF/snapshot FDs. Both eyes submitted 56,715 frames.",
+          "pending": "Device validation through teardown returned 21 errors, zero warnings. Wearer tearing inspection remains open. Stock target Xwayland lost explicit synchronization on resize after 60 successful imports.",
+          "vr700_soak": "prototypes/lumen-bench/baselines/vr700-convergence/soak.json",
+          "raw_imports": "prototypes/lumen-bench/baselines/vr700-convergence/soak-imports.tsv.gz"
         },
         "L2.3": {
           "status": "in_progress",
@@ -379,12 +404,14 @@
         },
         "L2.4": {
           "status": "in_progress",
-          "verified": "VR700 v4l2h264dec produced two NV12 planes sharing one DMA-BUF. Cinema submitted 85 frames, decoded 36 in the tagged SMPTE170M pass, sampled with Vulkan YCbCr and copied zero CPU pixel bytes. GStreamer metadata and native shader colour math were checked. Pause, seek, resume, status and quit completed; the control socket and process disappeared. Files presents via wgpu Wayland Vulkan WSI with explicit DRM timeline points and no desktop CPU pixel readback.",
-          "pending": "Cinema reported 39 validation errors and zero warnings. Reference-colour image comparison, runtime-wide FD census, real audio synchronization, GPU savings against baseline and wearer acceptance remain open.",
+          "verified": "VR700 v4l2h264dec produced two NV12 planes sharing one DMA-BUF. Cinema submitted 85 frames, decoded 36 in the tagged SMPTE170M pass, sampled with Vulkan YCbCr and copied zero CPU pixel bytes. GStreamer metadata and native shader colour math were checked. Pause, seek, resume, status and quit completed; the control socket and process disappeared. Files presents via wgpu Wayland Vulkan WSI with explicit DRM timeline points and no desktop CPU pixel readback. On the target, a separately verified two-patch H.264 fixture passed through the production hardware decoder, NV12 import and shader. Every pixel in the left/right 8x8 GPU readback ROIs measured RGBA (192,54,156,255)/(81,189,68,255), inside independent quantization bounds. Isolated color test validation was 0/0.",
+          "pending": "Cinema validation 39/0. Across two lifecycles with the same runtime, both application processes and control sockets disappeared. One additional shared-memory handle remained in each of vrcompositor and Gamescope after the second close; their DMA-BUF counts stayed 20/5. Full FD parity, audio sync, GPU savings against baseline and wearer acceptance remain open.",
           "cinema_binary_sha256": "d3676bd9fcccfe64978aa7042db743407dec24cdc0ae9bc5134a334220f44926",
           "cinema_package_sha256": "18469796b79f44ef2558473135e2042f4872a6d89f2aa4275df6ae322f845f75",
           "qemu_color_math_tests": 1,
-          "vr700_cinema": "prototypes/lumen-bench/baselines/vr700-convergence/cinema-sdr.json"
+          "vr700_cinema": "prototypes/lumen-bench/baselines/vr700-convergence/cinema-sdr.json",
+          "vr700_fd_census": "prototypes/lumen-bench/baselines/vr700-convergence/cinema-fds.json",
+          "vr700_color_readback": "prototypes/lumen-bench/baselines/vr700-convergence/cinema-color.json"
         }
       },
       "completed_ab_runs": 0,
@@ -439,8 +466,19 @@
           "host_version": "2:24.1.10-1",
           "upstream_source_sha256": "459762be8ea046c94386687d77a87add6073868bee14f02913eafebb945b7aa0",
           "reproducer": "xr-wayland upstream/xwayland-explicit-sync.md",
-          "scope": "Host Intel GLX glamor submitted a DMA-BUF without acquire or release points. The service rejected it and continued serving native windows. Distribution override qualification must include the target ABI and compositor."
+          "scope": "Host Intel GLX glamor submitted a DMA-BUF without acquire or release points. The service rejected it and continued serving native windows. Distribution override qualification must include the target ABI and compositor.",
+          "device_reproducer": "prototypes/lumen-bench/baselines/vr700-convergence/x11-glx.json",
+          "device_version": "2:24.1.12-1ok1",
+          "device_upstream_archive_sha256": "6df02c511b92c1b9848734d9d1b03a4c24f8375ba3cada44e9684a21b5f78e21",
+          "device_distribution_orig_sha256": "a60b645473354f49220f68637bb3cfd1b844d0dda2035e3cec5ee4c490261a30",
+          "qualification": "Upstream source takeover required for fully explicit X11 resize on the target. Current target package requires up to GLIBC_2.38; ARM64 target sysroot has libc6 2.43-ok2. Rebuilt replacement still requires package and hardware validation."
         }
+      },
+      "runtime_validation": {
+        "runtime": "SteamVR/OpenXR 2.18.4",
+        "evidence": "prototypes/lumen-bench/baselines/vr700-convergence/projection-ending.json",
+        "quad_evidence": "prototypes/lumen-bench/baselines/vr700-convergence/quad-ending.json",
+        "scope": "Orderly exit reproduced the baseline 21 projection errors and 44 Quad errors without any application semaphore, shader or image allocations. Host Intel native DMA-BUF validation was clean. No target-wide validation waiver."
       }
     },
     {

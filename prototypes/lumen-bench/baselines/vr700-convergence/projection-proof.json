@@ -1,0 +1,96 @@
+{
+  "validation_by_call": {
+    "xrCreateSession": {
+      "VUID-VkShaderModuleCreateInfo-pCode-08740": 10,
+      "VUID-VkShaderModuleCreateInfo-pCode-08742": 10
+    },
+    "xrDestroySession": {
+      "VUID-vkDestroyQueryPool-queryPool-00793": 1,
+      "VUID-vkDestroyBuffer-buffer-00922": 1
+    },
+    "vkDestroyDevice": {
+      "VUID-vkDestroyDevice-device-05137": 1
+    }
+  },
+  "workload": [
+    "submitted_projection_frames=32 swapchains=1 application_shaders=0 application_semaphores=0 application_image_allocations=0"
+  ],
+  "counters": [
+    [
+      "23",
+      "0"
+    ]
+  ],
+  "backtraces": [
+    {
+      "phase": "xrCreateSession",
+      "vuid": "VUID-VkShaderModuleCreateInfo-pCode-08740",
+      "frames": [
+        "runtime-projection(+0x1a30)",
+        "current.so(+0xf7826c)",
+        "current.so(+0xf7980c)",
+        "current.so(+0x476934)",
+        "current.so(+0x8e2958)",
+        "current.so(+0xc0b4e4)",
+        "current.so(+0x63aee0)",
+        "current.so(+0x44b10c)",
+        "vrclient.so(+0x3c75cc)",
+        "vrclient.so(+0x3ccf10)",
+        "vrclient.so(+0x15f93c)",
+        "vrclient.so(+0x136c10)",
+        "vrclient.so(+0x14fce4)",
+        "libopenxr_loader.so.1(xrCreateSession+0x6c)",
+        "runtime-projection(main+0x8c0)",
+        "libc.so.6(+0x22d44)",
+        "libc.so.6(__libc_start_main+0x9c)",
+        "runtime-projection(_start+0x30)"
+      ]
+    },
+    {
+      "phase": "xrDestroySession",
+      "vuid": "VUID-vkDestroyQueryPool-queryPool-00793",
+      "frames": [
+        "runtime-projection(+0x1a30)",
+        "current.so(+0xf7826c)",
+        "current.so(+0xf7980c)",
+        "current.so(+0x476934)",
+        "current.so(+0x512208)",
+        "current.so(+0x5c5750)",
+        "current.so(+0x7a6f80)",
+        "vrclient.so(+0x34195c)",
+        "vrclient.so(+0x1d708c)",
+        "vrclient.so(+0x142a14)",
+        "vrclient.so(+0x142adc)",
+        "vrclient.so(+0x183950)",
+        "vrclient.so(+0x183a5c)",
+        "vrclient.so(+0x17fa1c)",
+        "vrclient.so(+0x14fc58)",
+        "libopenxr_loader.so.1(xrDestroySession+0x5c)",
+        "runtime-projection(main+0x1754)",
+        "libc.so.6(+0x22d44)",
+        "libc.so.6(__libc_start_main+0x9c)",
+        "runtime-projection(_start+0x30)"
+      ]
+    },
+    {
+      "phase": "vkDestroyDevice",
+      "vuid": "VUID-vkDestroyDevice-device-05137",
+      "frames": [
+        "runtime-projection(+0x1a30)",
+        "current.so(+0xf7826c)",
+        "current.so(+0xf7980c)",
+        "current.so(+0x476934)",
+        "current.so(+0xa72c58)",
+        "current.so(+0x8996d4)",
+        "current.so(+0xa6968c)",
+        "current.so(+0x449e14)",
+        "libvulkan.so.1(+0x35fac)",
+        "libvulkan.so.1(vkDestroyDevice+0x58)",
+        "runtime-projection(main+0x17b4)",
+        "libc.so.6(+0x22d44)",
+        "libc.so.6(__libc_start_main+0x9c)",
+        "runtime-projection(_start+0x30)"
+      ]
+    }
+  ]
+}

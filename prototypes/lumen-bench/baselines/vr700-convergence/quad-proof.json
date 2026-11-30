@@ -1,0 +1,168 @@
+{
+  "validation_by_call": {
+    "xrCreateSession": {
+      "VUID-VkShaderModuleCreateInfo-pCode-08740": 10,
+      "VUID-VkShaderModuleCreateInfo-pCode-08742": 10
+    },
+    "xrEndFrame quad": {
+      "VUID-VkImageCreateInfo-usage-parameter": 1,
+      "VUID-vkCmdPipelineBarrier-dstStageMask-parameter": 2,
+      "VUID-VkImageMemoryBarrier-newLayout-parameter": 2,
+      "VUID-vkCmdPipelineBarrier-dstStageMask-04093": 2,
+      "VUID-vkCmdPipelineBarrier-srcStageMask-parameter": 1,
+      "VUID-VkImageMemoryBarrier-oldLayout-parameter": 1,
+      "VUID-vkCmdPipelineBarrier-srcStageMask-04093": 1,
+      "VUID-vkCmdDraw-None-09600": 10
+    },
+    "xrDestroySession": {
+      "VUID-vkDestroyQueryPool-queryPool-00793": 1,
+      "VUID-vkDestroyBuffer-buffer-00922": 1,
+      "../src/freedreno/vulkan/tu_knl_drm_msm.cc:330": 1,
+      "VUID-vkFreeCommandBuffers-pCommandBuffers-00047": 4
+    },
+    "vkDestroyDevice": {
+      "VUID-vkDestroyDevice-device-05137": 4
+    }
+  },
+  "workload": [
+    "submitted_quad_frames=32 swapchains=1 application_shaders=0 application_semaphores=0 application_image_allocations=0"
+  ],
+  "counters": [
+    [
+      "50",
+      "1"
+    ]
+  ],
+  "backtraces": [
+    {
+      "phase": "xrCreateSession",
+      "vuid": "VUID-VkShaderModuleCreateInfo-pCode-08740",
+      "frames": [
+        "runtime-quad(+0x19b0)",
+        "current.so(+0xf7826c)",
+        "current.so(+0xf7980c)",
+        "current.so(+0x476934)",
+        "current.so(+0x8e2958)",
+        "current.so(+0xc0b4e4)",
+        "current.so(+0x63aee0)",
+        "current.so(+0x44b10c)",
+        "vrclient.so(+0x3c75cc)",
+        "vrclient.so(+0x3ccf10)",
+        "vrclient.so(+0x15f93c)",
+        "vrclient.so(+0x136c10)",
+        "vrclient.so(+0x14fce4)",
+        "libopenxr_loader.so.1(xrCreateSession+0x6c)",
+        "runtime-quad(main+0x8c0)",
+        "libc.so.6(+0x22d44)",
+        "libc.so.6(__libc_start_main+0x9c)",
+        "runtime-quad(_start+0x30)"
+      ]
+    },
+    {
+      "phase": "xrEndFrame quad",
+      "vuid": "VUID-VkImageCreateInfo-usage-parameter",
+      "frames": [
+        "runtime-quad(+0x19b0)",
+        "current.so(+0xf7826c)",
+        "current.so(+0xf7980c)",
+        "current.so(+0x476934)",
+        "current.so(+0xc154c4)",
+        "current.so(+0x95b454)",
+        "current.so(+0x770a68)",
+        "vrclient.so(+0x3d10f4)",
+        "vrclient.so(+0x1d6218)",
+        "vrclient.so(+0x1cb028)",
+        "vrclient.so(+0x1cb5c8)",
+        "vrclient.so(+0x142be0)",
+        "vrclient.so(+0x1453d8)",
+        "vrclient.so(+0x1831ac)",
+        "vrclient.so(+0x14efac)",
+        "libopenxr_loader.so.1(xrEndFrame+0x64)",
+        "runtime-quad(main+0x1434)",
+        "libc.so.6(+0x22d44)",
+        "libc.so.6(__libc_start_main+0x9c)",
+        "runtime-quad(_start+0x30)"
+      ]
+    },
+    {
+      "phase": "vkDestroyDevice",
+      "vuid": "VUID-vkDestroyDevice-device-05137",
+      "frames": [
+        "runtime-quad(+0x19b0)",
+        "current.so(+0xf7826c)",
+        "current.so(+0xf7980c)",
+        "current.so(+0x476934)",
+        "current.so(+0xa72c58)",
+        "current.so(+0x8996bc)",
+        "current.so(+0xa6968c)",
+        "current.so(+0x449e14)",
+        "libvulkan.so.1(+0x35fac)",
+        "libvulkan.so.1(vkDestroyDevice+0x58)",
+        "runtime-quad(main+0x15e0)",
+        "libc.so.6(+0x22d44)",
+        "libc.so.6(__libc_start_main+0x9c)",
+        "runtime-quad(_start+0x30)"
+      ]
+    },
+    {
+      "phase": "vkDestroyDevice",
+      "vuid": "VUID-vkDestroyDevice-device-05137",
+      "frames": [
+        "runtime-quad(+0x19b0)",
+        "current.so(+0xf7826c)",
+        "current.so(+0xf7980c)",
+        "current.so(+0x476934)",
+        "current.so(+0xa72c58)",
+        "current.so(+0x8996d4)",
+        "current.so(+0xa6968c)",
+        "current.so(+0x449e14)",
+        "libvulkan.so.1(+0x35fac)",
+        "libvulkan.so.1(vkDestroyDevice+0x58)",
+        "runtime-quad(main+0x15e0)",
+        "libc.so.6(+0x22d44)",
+        "libc.so.6(__libc_start_main+0x9c)",
+        "runtime-quad(_start+0x30)"
+      ]
+    },
+    {
+      "phase": "vkDestroyDevice",
+      "vuid": "VUID-vkDestroyDevice-device-05137",
+      "frames": [
+        "runtime-quad(+0x19b0)",
+        "current.so(+0xf7826c)",
+        "current.so(+0xf7980c)",
+        "current.so(+0x476934)",
+        "current.so(+0xa72c58)",
+        "current.so(+0x899718)",
+        "current.so(+0xa6968c)",
+        "current.so(+0x449e14)",
+        "libvulkan.so.1(+0x35fac)",
+        "libvulkan.so.1(vkDestroyDevice+0x58)",
+        "runtime-quad(main+0x15e0)",
+        "libc.so.6(+0x22d44)",
+        "libc.so.6(__libc_start_main+0x9c)",
+        "runtime-quad(_start+0x30)"
+      ]
+    },
+    {
+      "phase": "vkDestroyDevice",
+      "vuid": "VUID-vkDestroyDevice-device-05137",
+      "frames": [
+        "runtime-quad(+0x19b0)",
+        "current.so(+0xf7826c)",
+        "current.so(+0xf7980c)",
+        "current.so(+0x476934)",
+        "current.so(+0xa72c58)",
+        "current.so(+0x899798)",
+        "current.so(+0xa6968c)",
+        "current.so(+0x449e14)",
+        "libvulkan.so.1(+0x35fac)",
+        "libvulkan.so.1(vkDestroyDevice+0x58)",
+        "runtime-quad(main+0x15e0)",
+        "libc.so.6(+0x22d44)",
+        "libc.so.6(__libc_start_main+0x9c)",
+        "runtime-quad(_start+0x30)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "validation_by_call": {
+    "xrCreateSession": {
+      "VUID-VkShaderModuleCreateInfo-pCode-08740": 10,
+      "VUID-VkShaderModuleCreateInfo-pCode-08742": 10
+    }
+  },
+  "workload": [],
+  "counters": [
+    [
+      "20",
+      "0"
+    ]
+  ],
+  "backtraces": [
+    {
+      "phase": "xrCreateSession",
+      "vuid": "VUID-VkShaderModuleCreateInfo-pCode-08740",
+      "frames": [
+        "runtime-session(+0xf00)",
+        "current.so(+0xf7826c)",
+        "current.so(+0xf7980c)",
+        "current.so(+0x476934)",
+        "current.so(+0x8e2958)",
+        "current.so(+0xc0b4e4)",
+        "current.so(+0x63aee0)",
+        "current.so(+0x44b10c)",
+        "vrclient.so(+0x3c75cc)",
+        "vrclient.so(+0x3ccf10)",
+        "vrclient.so(+0x15f93c)",
+        "vrclient.so(+0x136c10)",
+        "vrclient.so(+0x14fce4)",
+        "libopenxr_loader.so.1(xrCreateSession+0x6c)",
+        "runtime-session(+0x1408)",
+        "libc.so.6(+0x22d44)",
+        "libc.so.6(__libc_start_main+0x9c)",
+        "runtime-session(+0xd70)"
+      ]
+    }
+  ]
+}

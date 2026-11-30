@@ -1,0 +1,38 @@
+{
+  "target": "VR700 Turnip Adreno 650",
+  "validation_layer": "VK_LAYER_KHRONOS_validation 1.4.309",
+  "validation_errors": 0,
+  "validation_warnings": 0,
+  "test_passed": true,
+  "artifacts": {
+    "cinema-color-tests": "c921202ee14adb7275fd44e1a3427f69f8c3ac343bd3ab6862b60ad79f0fe833",
+    "smpte170m-two-patches.mp4": "0c5552d98132a1483e6bff0ac9eda2c786890eae2bf1d2060362a59aa998d24f"
+  },
+  "workload": {
+    "width": 1280,
+    "height": 720,
+    "format": "H.264 yuv420p limited BT.601 matrix + SMPTE170M transfer and primaries",
+    "input_ycbcr": [
+      [
+        92,
+        156,
+        192
+      ],
+      [
+        128,
+        90,
+        80
+      ]
+    ],
+    "target_attachment": "R8G8B8A8_SRGB",
+    "eye_patch": "8x8 centered",
+    "hardware_decoder": "v4l2h264dec",
+    "fourcc": "NV12",
+    "modifier": "LINEAR",
+    "cpu_pixel_bytes_in_production_path": 0
+  },
+  "readback": [
+    "XR_CINEMA_COLOR eye=0 roi=8x8 min=[192, 54, 156, 255] max=[192, 54, 156, 255] expected_min=[191, 53, 154, 255] expected_max=[194, 55, 158, 255]",
+    "XR_CINEMA_COLOR eye=1 roi=8x8 min=[81, 189, 68, 255] max=[81, 189, 68, 255] expected_min=[80, 187, 66, 255] expected_max=[83, 190, 70, 255]"
+  ]
+}

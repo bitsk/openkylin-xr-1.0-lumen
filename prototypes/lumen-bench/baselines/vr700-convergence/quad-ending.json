@@ -1,0 +1,108 @@
+{
+  "validation_by_call": {
+    "xrCreateSession": {
+      "VUID-VkShaderModuleCreateInfo-pCode-08740": 10,
+      "VUID-VkShaderModuleCreateInfo-pCode-08742": 10
+    },
+    "xrEndFrame quad": {
+      "VUID-VkImageCreateInfo-usage-parameter": 1,
+      "VUID-vkCmdPipelineBarrier-dstStageMask-parameter": 2,
+      "VUID-VkImageMemoryBarrier-newLayout-parameter": 2,
+      "VUID-vkCmdPipelineBarrier-dstStageMask-04093": 2,
+      "VUID-vkCmdPipelineBarrier-srcStageMask-parameter": 1,
+      "VUID-VkImageMemoryBarrier-oldLayout-parameter": 1,
+      "VUID-vkCmdPipelineBarrier-srcStageMask-04093": 1,
+      "VUID-vkCmdDraw-None-09600": 10
+    },
+    "vkDestroyDevice": {
+      "VUID-vkDestroyDevice-device-05137": 4
+    }
+  },
+  "workload": [
+    "submitted_quad_frames=32 swapchains=1 application_shaders=0 application_semaphores=0 application_image_allocations=0"
+  ],
+  "counters": [
+    [
+      "44",
+      "0"
+    ]
+  ],
+  "backtraces": [
+    {
+      "phase": "xrCreateSession",
+      "vuid": "VUID-VkShaderModuleCreateInfo-pCode-08740",
+      "frames": [
+        "runtime-quad-ending(+0x1b38)",
+        "current.so(+0xf7826c)",
+        "current.so(+0xf7980c)",
+        "current.so(+0x476934)",
+        "current.so(+0x8e2958)",
+        "current.so(+0xc0b4e4)",
+        "current.so(+0x63aee0)",
+        "current.so(+0x44b10c)",
+        "vrclient.so(+0x3c75cc)",
+        "vrclient.so(+0x3ccf10)",
+        "vrclient.so(+0x15f93c)",
+        "vrclient.so(+0x136c10)",
+        "vrclient.so(+0x14fce4)",
+        "libopenxr_loader.so.1(xrCreateSession+0x6c)",
+        "runtime-quad-ending(main+0x8c4)",
+        "libc.so.6(+0x22d44)",
+        "libc.so.6(__libc_start_main+0x9c)",
+        "runtime-quad-ending(_start+0x30)"
+      ]
+    },
+    {
+      "phase": "xrEndFrame quad",
+      "vuid": "VUID-VkImageCreateInfo-usage-parameter",
+      "frames": [
+        "runtime-quad-ending(+0x1b38)",
+        "current.so(+0xf7826c)",
+        "current.so(+0xf7980c)",
+        "current.so(+0x476934)",
+        "current.so(+0xc154c4)",
+        "current.so(+0x95b454)",
+        "current.so(+0x770a68)",
+        "vrclient.so(+0x3d10f4)",
+        "vrclient.so(+0x1d6218)",
+        "vrclient.so(+0x1cb028)",
+        "vrclient.so(+0x1cb5c8)",
+        "vrclient.so(+0x142be0)",
+        "vrclient.so(+0x1453d8)",
+        "vrclient.so(+0x1831ac)",
+        "vrclient.so(+0x14efac)",
+        "libopenxr_loader.so.1(xrEndFrame+0x64)",
+        "runtime-quad-ending(main+0x1438)",
+        "libc.so.6(+0x22d44)",
+        "libc.so.6(__libc_start_main+0x9c)",
+        "runtime-quad-ending(_start+0x30)"
+      ]
+    }
+  ],
+  "vulkan_children_reported": [
+    [
+      "VkImage",
+      "BlankEyeBuffer"
+    ],
+    [
+      "VkSemaphore",
+      ""
+    ],
+    [
+      "VkDeviceMemory",
+      "BlankEyeBuffer"
+    ],
+    [
+      "VkImageView",
+      "BlankEyeBuffer View"
+    ]
+  ],
+  "lifecycle": "xrRequestExitSession, XR_SESSION_STATE_STOPPING, xrEndSession, vkDeviceWaitIdle at teardown, xrDestroySwapchain, xrDestroySession, vkDestroyDevice",
+  "application_created": {
+    "semaphores": 0,
+    "shader_modules": 0,
+    "images": 0,
+    "fences": 1,
+    "fences_destroyed": 1
+  }
+}

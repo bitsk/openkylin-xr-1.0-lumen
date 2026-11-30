@@ -85,4 +85,37 @@ PY
 
 - [VR700 DMA-BUF 打开、缩放、关闭](chain-session.json) 使用进程私有 XDG 目录。[首次 DMA-BUF 实测](chain-final.json) 保留了较早的 Files 候选。启动同一对 Shell 和窗口服务，在已创建的独占私有 `PROFILE/xr-desktop` 内用 `ln -s "$SOCK" "$PROFILE/xr-desktop/shell.sock"` 关联候选 socket。运行 `XDG_RUNTIME_DIR="$PROFILE" WAYLAND_DISPLAY="$XDG_RUNTIME_DIR/$WL" WAYLAND_DEBUG=client xr-files --window "$EMPTY_DIR"`，提交带窗口键、`intent=resize`、`width=840`、`height=560` 的 `WindowIntent`，等到快照的尺寸更新，再发送 `close`。逐项比对 `XR_DMABUF_IMPORT`、Wayland acquire/release 点位、服务端 release 总数和关闭后的 FD。
 - [场景与弹窗](scene-readiness.json) 运行 `xr-shell --components --validation --debug-input`，以同一组件 socket 连接 `xr-dock --socket "$SOCK"` 与 `xr-system-ui run --socket "$SOCK"`。从 `GetSnapshot` 取出对应 component ID，依次用 `xr-shellctl --socket "$SOCK" --click "$DOCK_ID" launcher` 和 `xr-shellctl --socket "$SOCK" --click "$UI_ID" keyboard-toggle` 展开两者。向 capture 目录的 `capture.request` 写入采集标签即可保存左右眼交换链图像。公开记录含 SHA-256 和端点节点数。
-- [Cinema 硬解与控制](cinema-sdr.json) 使用 H.264 1280×720、SMPTE170M 输入。运行 `VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation xr-cinema --library "$MEDIA" "$MEDIA/smpte170m.mp4"`。连接运行目录内的 `xr-cinema/control.sock`，发送逐行 JSON，如 `{"protocol":"xr-app-control.v1","id":1,"command":{"op":"status"}}`。等待实际解码至少 16 帧，依次发送 `pause`、`{"op":"seek","seconds":0.5}`、`play` 和 `quit`，核对暂停点、恢复后的进度、退出状态和 socket 清理。[同一设备的 Vulkan 错误对照](cinema-vuid-comparison.json) 保留了单 Quad、投影与 Cinema 的差别。显示端色卡与运行时全局 FD 验收仍待测。
+- [Cinema 硬解与控制](cinema-sdr.json) 使用 H.264 1280×720、SMPTE170M 输入。运行 `VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation xr-cinema --library "$MEDIA" "$MEDIA/smpte170m.mp4"`。连接运行目录内的 `xr-cinema/control.sock`，发送逐行 JSON，如 `{"protocol":"xr-app-control.v1","id":1,"command":{"op":"status"}}`。等待实际解码至少 16 帧，依次发送 `pause`、`{"op":"seek","seconds":0.5}`、`play` 和 `quit`，核对暂停点、恢复后的进度、退出状态和 socket 清理。[同一设备的 Vulkan 错误对照](cinema-vuid-comparison.json) 保留了单 Quad、投影与 Cinema 的差别。同设备的独立色卡试验通过实际硬解与 GPU 渲染后读回两眼中心各 8 × 8 像素，validation 0/0。实际 XR 会话的退出仍报 39/0，两次完整播放后常驻运行时的 FD 清点另行归档。[色卡](cinema-color.json) · [退出 FD](cinema-fds.json)。
+
+## 十分钟窗口压力与退出
+
+在同一个 shell 和窗口服务会话中，打开 Files，缩放至 840 × 560，经 `xr-app-control.v1` 交替选择 `treemap3d`、`workbench`，关闭窗口并记录双方 FD，再打开下一轮。16 轮共 623.042 秒。每轮记录实际导入、Wayland acquire/release 点与关闭后的 FD。可用下面的命令比对生产端提交和消费端归还总数。[逐轮记录](soak.json) · [原始导入行](soak-imports.tsv.gz)
+
+```sh
+jq '{cycles: (.cycles | length), imports: .real_imports,
+     acquire: ([.cycles[].acquire] | add), release: ([.cycles[].release] | add),
+     shm_pools: ([.cycles[].create_shm_pool] | add),
+     close_fds: ([.cycles[].close_fds] | unique)}' soak.json
+gzip -dc soak-imports.tsv.gz | awk 'NR>1 { n++; if ($1<=0) bad++ } END { print n, bad+0 }'
+```
+
+原目标程序的三轮 Quad 关窗与释放专用交换链后的同设备结果可逐类对照。后者每次窗口服务恢复基线，shell 保留 15 个 SteamVR 命名共享内存 FD。[旧版](quad-fds.json) · [修复版](quad-retire.json)
+
+VR700 的 GLX 窗口使用 Zink/Turnip 直绘。在 512 × 320 时 60 帧成功，第一次 `XResizeWindow` 到 640 × 420 后缺少 acquire 点。复现需要包含尺寸变化。[目标包与实测](x11-glx.json)
+
+实机原始会话包位于私有构建盘的 `$LUMEN_BUILD_ROOT/device-acceptance/raw/`。六窗数据对应 `repeat-a1.tgz`、`repeat-b.tgz`、`repeat-a2.tgz`，压力采样为 `soak.tgz`，GLX 为 `x11-glx.tgz`，Cinema 解码与退出为 `cinema-sdr.tgz`、`cinema-fds.tgz`。公开数据保留了计数、类别和复核所需的逐帧或逐提交记录。
+
+## V4L2 色卡的逐眼像素读回
+
+在 Cinema 的 `d321d9dc3f5aa3642e7e977c67436403a8ebe46e` 运行色卡生成器。它将两块已知的 YCbCr 码值编码成 H.264，再以独立软件解码器逐字节核对全部 24 帧。中心取样的上下界从 BT.601 窄范围、SMPTE170M 逆传递、D65 原色变换和 sRGB 量化推导。把生成的 MP4 与同一提交的 ARM64 测试 ELF 放入设备上的同一个目录。
+
+```sh
+# 在构建主机上从 Cinema 工作树执行，Cargo 使用外部磁盘上的统一缓存。
+python3 tests/make_nv12_chart.py smpte170m-two-patches.mp4
+cargo --config "$LUMEN_BUILD_ROOT/vendor.toml" test --no-run --locked --offline \
+  --target aarch64-unknown-linux-gnu
+
+# 在实机文件所在的目录执行。cinema-color-tests 为上一步产生的 Rust 测试二进制。
+XR_CINEMA_AUDIO_SINK=fakesink VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation \
+  ./cinema-color-tests --ignored --exact renderer::readback::decoded_smpte170m_pixels --nocapture
+```

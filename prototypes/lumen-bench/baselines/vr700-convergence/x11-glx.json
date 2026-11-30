@@ -1,0 +1,74 @@
+{
+  "glx": [
+    "GL_RENDERER=zink Vulkan 1.3(Turnip Adreno (TM) 650 (MESA_TURNIP))",
+    "GL_VERSION=4.6 (Compatibility Profile) Mesa 26.0.3-ok3",
+    "GLX_DIRECT=1",
+    "MESA: error: zink: failed to update swapchain capabilities: VK_ERROR_SURFACE_LOST_KHR",
+    "MESA: error: zink: swapchain killed"
+  ],
+  "compositor_imports": 60,
+  "provider_session": [
+    "GLX initialized glamor GL provider",
+    "Wayland wl_surface protocol error: DMA-BUF acquire: DMA-BUF requires explicit acquire timeline",
+    "Wayland dispatch failed with protocol error",
+    "XR_WAYLAND_CLEANUP=1"
+  ],
+  "before_fds": {
+    "xr-shell-soak": {
+      "total": 74,
+      "dmabuf": 0,
+      "snapshot": 0
+    },
+    "xr-window-server-soak": {
+      "total": 18,
+      "dmabuf": 0,
+      "snapshot": 0
+    }
+  },
+  "closed_fds": {
+    "xr-shell-soak": {
+      "total": 74,
+      "dmabuf": 0,
+      "snapshot": 0
+    },
+    "xr-window-server-soak": {
+      "total": 17,
+      "dmabuf": 0,
+      "snapshot": 0
+    }
+  },
+  "closed_window_count": 0,
+  "closed_stats": {
+    "shm_commits": 0,
+    "dmabuf_commits": 60,
+    "protocol_errors": 0
+  },
+  "validation_errors": 21,
+  "validation_warnings": 0,
+  "eye_submissions": [
+    2482,
+    2482
+  ],
+  "client_signal": "SIGSEGV",
+  "package_versions": {
+    "xwayland": "2:24.1.12-1ok1",
+    "libdrm2": "2.4.131-ok1",
+    "mesa-vulkan-drivers": "26.0.3-ok3"
+  },
+  "successful_before_resize": {
+    "dimensions": [
+      512,
+      320
+    ],
+    "sampled_imports": 60,
+    "gpu_releases": 60,
+    "pixel_validation": "alternating red/green GL readback at (20,20) per loop"
+  },
+  "failed_resize": {
+    "dimensions": [
+      640,
+      420
+    ],
+    "before_swap_iteration": 61
+  }
+}

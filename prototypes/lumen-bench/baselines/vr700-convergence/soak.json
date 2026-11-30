@@ -1,0 +1,711 @@
+{
+  "headset": "VR700",
+  "gpu": "Turnip Adreno 650",
+  "input": "set_view treemap3d/workbench through xr-app-control.v1, Shell WindowIntent resize/close",
+  "component_binary_sha256": {
+    "xr-shell-soak": "06df0cd71274598040197bcb29f30e167d5a95fa9e2b90069d93c101b637af59",
+    "xr-files-soak": "c74ecd7ebbf8c24ead1353a3594477682bd11bae682a219ce37df69663f368e6",
+    "xr-window-server-soak": "58a0ed0685ec65aabc6d67f5f9ca1a135234331069952e83daa677cd54217ddc"
+  },
+  "cycles": [
+    {
+      "cycle": "cycle-00",
+      "elapsed_s": 39.048,
+      "accepted_content_changes": 1345,
+      "configure_extents": [
+        [
+          800,
+          600
+        ],
+        [
+          1600,
+          900
+        ],
+        [
+          840,
+          560
+        ]
+      ],
+      "window_count_after_close": 0,
+      "closed_stats": {
+        "dmabuf_commits": 1351,
+        "shm_commits": 0,
+        "protocol_errors": 0
+      },
+      "commits_after_open": 1351,
+      "acquire": 1351,
+      "release": 1351,
+      "create_shm_pool": 0,
+      "close_fds": {
+        "xr-shell-soak": {
+          "total": 73,
+          "dmabuf": 0,
+          "snapshot": 0
+        },
+        "xr-window-server-soak": {
+          "total": 12,
+          "dmabuf": 0,
+          "snapshot": 0
+        }
+      }
+    },
+    {
+      "cycle": "cycle-01",
+      "elapsed_s": 77.908,
+      "accepted_content_changes": 1344,
+      "configure_extents": [
+        [
+          800,
+          600
+        ],
+        [
+          1600,
+          900
+        ],
+        [
+          840,
+          560
+        ]
+      ],
+      "window_count_after_close": 0,
+      "closed_stats": {
+        "dmabuf_commits": 2699,
+        "shm_commits": 0,
+        "protocol_errors": 0
+      },
+      "commits_after_open": 1348,
+      "acquire": 1348,
+      "release": 1348,
+      "create_shm_pool": 0,
+      "close_fds": {
+        "xr-shell-soak": {
+          "total": 73,
+          "dmabuf": 0,
+          "snapshot": 0
+        },
+        "xr-window-server-soak": {
+          "total": 12,
+          "dmabuf": 0,
+          "snapshot": 0
+        }
+      }
+    },
+    {
+      "cycle": "cycle-02",
+      "elapsed_s": 116.893,
+      "accepted_content_changes": 1341,
+      "configure_extents": [
+        [
+          800,
+          600
+        ],
+        [
+          1600,
+          900
+        ],
+        [
+          840,
+          560
+        ]
+      ],
+      "window_count_after_close": 0,
+      "closed_stats": {
+        "dmabuf_commits": 4048,
+        "shm_commits": 0,
+        "protocol_errors": 0
+      },
+      "commits_after_open": 1349,
+      "acquire": 1349,
+      "release": 1349,
+      "create_shm_pool": 0,
+      "close_fds": {
+        "xr-shell-soak": {
+          "total": 73,
+          "dmabuf": 0,
+          "snapshot": 0
+        },
+        "xr-window-server-soak": {
+          "total": 12,
+          "dmabuf": 0,
+          "snapshot": 0
+        }
+      }
+    },
+    {
+      "cycle": "cycle-03",
+      "elapsed_s": 155.82,
+      "accepted_content_changes": 1343,
+      "configure_extents": [
+        [
+          800,
+          600
+        ],
+        [
+          1600,
+          900
+        ],
+        [
+          840,
+          560
+        ]
+      ],
+      "window_count_after_close": 0,
+      "closed_stats": {
+        "dmabuf_commits": 5396,
+        "shm_commits": 0,
+        "protocol_errors": 0
+      },
+      "commits_after_open": 1348,
+      "acquire": 1348,
+      "release": 1348,
+      "create_shm_pool": 0,
+      "close_fds": {
+        "xr-shell-soak": {
+          "total": 73,
+          "dmabuf": 0,
+          "snapshot": 0
+        },
+        "xr-window-server-soak": {
+          "total": 12,
+          "dmabuf": 0,
+          "snapshot": 0
+        }
+      }
+    },
+    {
+      "cycle": "cycle-04",
+      "elapsed_s": 194.717,
+      "accepted_content_changes": 1344,
+      "configure_extents": [
+        [
+          800,
+          600
+        ],
+        [
+          1600,
+          900
+        ],
+        [
+          840,
+          560
+        ]
+      ],
+      "window_count_after_close": 0,
+      "closed_stats": {
+        "dmabuf_commits": 6745,
+        "shm_commits": 0,
+        "protocol_errors": 0
+      },
+      "commits_after_open": 1349,
+      "acquire": 1349,
+      "release": 1349,
+      "create_shm_pool": 0,
+      "close_fds": {
+        "xr-shell-soak": {
+          "total": 73,
+          "dmabuf": 0,
+          "snapshot": 0
+        },
+        "xr-window-server-soak": {
+          "total": 12,
+          "dmabuf": 0,
+          "snapshot": 0
+        }
+      }
+    },
+    {
+      "cycle": "cycle-05",
+      "elapsed_s": 233.625,
+      "accepted_content_changes": 1343,
+      "configure_extents": [
+        [
+          800,
+          600
+        ],
+        [
+          1600,
+          900
+        ],
+        [
+          840,
+          560
+        ]
+      ],
+      "window_count_after_close": 0,
+      "closed_stats": {
+        "dmabuf_commits": 8093,
+        "shm_commits": 0,
+        "protocol_errors": 0
+      },
+      "commits_after_open": 1348,
+      "acquire": 1348,
+      "release": 1348,
+      "create_shm_pool": 0,
+      "close_fds": {
+        "xr-shell-soak": {
+          "total": 73,
+          "dmabuf": 0,
+          "snapshot": 0
+        },
+        "xr-window-server-soak": {
+          "total": 12,
+          "dmabuf": 0,
+          "snapshot": 0
+        }
+      }
+    },
+    {
+      "cycle": "cycle-06",
+      "elapsed_s": 272.553,
+      "accepted_content_changes": 1343,
+      "configure_extents": [
+        [
+          800,
+          600
+        ],
+        [
+          1600,
+          900
+        ],
+        [
+          840,
+          560
+        ]
+      ],
+      "window_count_after_close": 0,
+      "closed_stats": {
+        "dmabuf_commits": 9439,
+        "shm_commits": 0,
+        "protocol_errors": 0
+      },
+      "commits_after_open": 1346,
+      "acquire": 1346,
+      "release": 1346,
+      "create_shm_pool": 0,
+      "close_fds": {
+        "xr-shell-soak": {
+          "total": 73,
+          "dmabuf": 0,
+          "snapshot": 0
+        },
+        "xr-window-server-soak": {
+          "total": 12,
+          "dmabuf": 0,
+          "snapshot": 0
+        }
+      }
+    },
+    {
+      "cycle": "cycle-07",
+      "elapsed_s": 311.426,
+      "accepted_content_changes": 1343,
+      "configure_extents": [
+        [
+          800,
+          600
+        ],
+        [
+          1600,
+          900
+        ],
+        [
+          840,
+          560
+        ]
+      ],
+      "window_count_after_close": 0,
+      "closed_stats": {
+        "dmabuf_commits": 10788,
+        "shm_commits": 0,
+        "protocol_errors": 0
+      },
+      "commits_after_open": 1349,
+      "acquire": 1349,
+      "release": 1349,
+      "create_shm_pool": 0,
+      "close_fds": {
+        "xr-shell-soak": {
+          "total": 73,
+          "dmabuf": 0,
+          "snapshot": 0
+        },
+        "xr-window-server-soak": {
+          "total": 12,
+          "dmabuf": 0,
+          "snapshot": 0
+        }
+      }
+    },
+    {
+      "cycle": "cycle-08",
+      "elapsed_s": 350.444,
+      "accepted_content_changes": 1343,
+      "configure_extents": [
+        [
+          800,
+          600
+        ],
+        [
+          1600,
+          900
+        ],
+        [
+          840,
+          560
+        ]
+      ],
+      "window_count_after_close": 0,
+      "closed_stats": {
+        "dmabuf_commits": 12140,
+        "shm_commits": 0,
+        "protocol_errors": 0
+      },
+      "commits_after_open": 1352,
+      "acquire": 1352,
+      "release": 1352,
+      "create_shm_pool": 0,
+      "close_fds": {
+        "xr-shell-soak": {
+          "total": 73,
+          "dmabuf": 0,
+          "snapshot": 0
+        },
+        "xr-window-server-soak": {
+          "total": 12,
+          "dmabuf": 0,
+          "snapshot": 0
+        }
+      }
+    },
+    {
+      "cycle": "cycle-09",
+      "elapsed_s": 389.351,
+      "accepted_content_changes": 1344,
+      "configure_extents": [
+        [
+          800,
+          600
+        ],
+        [
+          1600,
+          900
+        ],
+        [
+          840,
+          560
+        ]
+      ],
+      "window_count_after_close": 0,
+      "closed_stats": {
+        "dmabuf_commits": 13489,
+        "shm_commits": 0,
+        "protocol_errors": 0
+      },
+      "commits_after_open": 1349,
+      "acquire": 1349,
+      "release": 1349,
+      "create_shm_pool": 0,
+      "close_fds": {
+        "xr-shell-soak": {
+          "total": 73,
+          "dmabuf": 0,
+          "snapshot": 0
+        },
+        "xr-window-server-soak": {
+          "total": 12,
+          "dmabuf": 0,
+          "snapshot": 0
+        }
+      }
+    },
+    {
+      "cycle": "cycle-10",
+      "elapsed_s": 428.292,
+      "accepted_content_changes": 1342,
+      "configure_extents": [
+        [
+          800,
+          600
+        ],
+        [
+          1600,
+          900
+        ],
+        [
+          840,
+          560
+        ]
+      ],
+      "window_count_after_close": 0,
+      "closed_stats": {
+        "dmabuf_commits": 14836,
+        "shm_commits": 0,
+        "protocol_errors": 0
+      },
+      "commits_after_open": 1347,
+      "acquire": 1347,
+      "release": 1347,
+      "create_shm_pool": 0,
+      "close_fds": {
+        "xr-shell-soak": {
+          "total": 73,
+          "dmabuf": 0,
+          "snapshot": 0
+        },
+        "xr-window-server-soak": {
+          "total": 12,
+          "dmabuf": 0,
+          "snapshot": 0
+        }
+      }
+    },
+    {
+      "cycle": "cycle-11",
+      "elapsed_s": 467.206,
+      "accepted_content_changes": 1344,
+      "configure_extents": [
+        [
+          800,
+          600
+        ],
+        [
+          1600,
+          900
+        ],
+        [
+          840,
+          560
+        ]
+      ],
+      "window_count_after_close": 0,
+      "closed_stats": {
+        "dmabuf_commits": 16187,
+        "shm_commits": 0,
+        "protocol_errors": 0
+      },
+      "commits_after_open": 1351,
+      "acquire": 1351,
+      "release": 1351,
+      "create_shm_pool": 0,
+      "close_fds": {
+        "xr-shell-soak": {
+          "total": 73,
+          "dmabuf": 0,
+          "snapshot": 0
+        },
+        "xr-window-server-soak": {
+          "total": 12,
+          "dmabuf": 0,
+          "snapshot": 0
+        }
+      }
+    },
+    {
+      "cycle": "cycle-12",
+      "elapsed_s": 506.122,
+      "accepted_content_changes": 1344,
+      "configure_extents": [
+        [
+          800,
+          600
+        ],
+        [
+          1600,
+          900
+        ],
+        [
+          840,
+          560
+        ]
+      ],
+      "window_count_after_close": 0,
+      "closed_stats": {
+        "dmabuf_commits": 17538,
+        "shm_commits": 0,
+        "protocol_errors": 0
+      },
+      "commits_after_open": 1351,
+      "acquire": 1351,
+      "release": 1351,
+      "create_shm_pool": 0,
+      "close_fds": {
+        "xr-shell-soak": {
+          "total": 73,
+          "dmabuf": 0,
+          "snapshot": 0
+        },
+        "xr-window-server-soak": {
+          "total": 12,
+          "dmabuf": 0,
+          "snapshot": 0
+        }
+      }
+    },
+    {
+      "cycle": "cycle-13",
+      "elapsed_s": 545.18,
+      "accepted_content_changes": 1342,
+      "configure_extents": [
+        [
+          800,
+          600
+        ],
+        [
+          1600,
+          900
+        ],
+        [
+          840,
+          560
+        ]
+      ],
+      "window_count_after_close": 0,
+      "closed_stats": {
+        "dmabuf_commits": 18889,
+        "shm_commits": 0,
+        "protocol_errors": 0
+      },
+      "commits_after_open": 1351,
+      "acquire": 1351,
+      "release": 1351,
+      "create_shm_pool": 0,
+      "close_fds": {
+        "xr-shell-soak": {
+          "total": 73,
+          "dmabuf": 0,
+          "snapshot": 0
+        },
+        "xr-window-server-soak": {
+          "total": 12,
+          "dmabuf": 0,
+          "snapshot": 0
+        }
+      }
+    },
+    {
+      "cycle": "cycle-14",
+      "elapsed_s": 584.184,
+      "accepted_content_changes": 1342,
+      "configure_extents": [
+        [
+          800,
+          600
+        ],
+        [
+          1600,
+          900
+        ],
+        [
+          840,
+          560
+        ]
+      ],
+      "window_count_after_close": 0,
+      "closed_stats": {
+        "dmabuf_commits": 20238,
+        "shm_commits": 0,
+        "protocol_errors": 0
+      },
+      "commits_after_open": 1349,
+      "acquire": 1349,
+      "release": 1349,
+      "create_shm_pool": 0,
+      "close_fds": {
+        "xr-shell-soak": {
+          "total": 73,
+          "dmabuf": 0,
+          "snapshot": 0
+        },
+        "xr-window-server-soak": {
+          "total": 12,
+          "dmabuf": 0,
+          "snapshot": 0
+        }
+      }
+    },
+    {
+      "cycle": "cycle-15",
+      "elapsed_s": 623.042,
+      "accepted_content_changes": 1341,
+      "configure_extents": [
+        [
+          800,
+          600
+        ],
+        [
+          1600,
+          900
+        ],
+        [
+          840,
+          560
+        ]
+      ],
+      "window_count_after_close": 0,
+      "closed_stats": {
+        "dmabuf_commits": 21584,
+        "shm_commits": 0,
+        "protocol_errors": 0
+      },
+      "commits_after_open": 1346,
+      "acquire": 1346,
+      "release": 1346,
+      "create_shm_pool": 0,
+      "close_fds": {
+        "xr-shell-soak": {
+          "total": 73,
+          "dmabuf": 0,
+          "snapshot": 0
+        },
+        "xr-window-server-soak": {
+          "total": 12,
+          "dmabuf": 0,
+          "snapshot": 0
+        }
+      }
+    }
+  ],
+  "window_intervals_s": 576,
+  "elapsed_s": 623.042,
+  "dmabuf_commits_per_elapsed_second": 34.643,
+  "real_imports": 21584,
+  "min_fd": 34,
+  "formats": [
+    {
+      "fourcc": "0x34325241",
+      "modifier": "0x500000000000001",
+      "planes": 1
+    }
+  ],
+  "wayland": {
+    "server_snapshots": 0,
+    "server_releases": 21584,
+    "create_shm_pool": 0,
+    "set_acquire_point": 21584,
+    "set_release_point": 21584
+  },
+  "before_fds": {
+    "xr-shell-soak": {
+      "total": 73,
+      "dmabuf": 0,
+      "snapshot": 0
+    },
+    "xr-window-server-soak": {
+      "total": 12,
+      "dmabuf": 0,
+      "snapshot": 0
+    }
+  },
+  "eye_submissions": [
+    56715,
+    56715
+  ],
+  "validation_errors": 21,
+  "validation_warnings": 0,
+  "validation_vuids": {
+    "VUID-VkShaderModuleCreateInfo-pCode-08740": 10,
+    "VUID-VkShaderModuleCreateInfo-pCode-08742": 10,
+    "VUID-vkDestroyDevice-device-05137": 1
+  },
+  "wearer_confirmed": false
+}
