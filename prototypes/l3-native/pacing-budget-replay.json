@@ -1,0 +1,420 @@
+{
+  "source": "228f4e44772a11204aacf9103d6b16b7a292a2c1",
+  "limits": "Diagnostic replay on captured timestamps, no rescheduling of downstream GPU/WSI or application. Reconstructed CPU interval starts at predicted wake and excludes the full acquire_update and slot wall interval, including some CPU overhead. Previous renderer return approximates the next predict call. First 61 intervals discarded only for estimator initialization. Same software uses more precise blocking measurements for a controlled device A/B.",
+  "runs": {
+    "warm-full-motion": {
+      "1": {
+        "samples": 4298,
+        "actual_lead_ms": [
+          18.1779,
+          21.3361,
+          22.2259
+        ],
+        "counterfactual_lead_ms": [
+          10.3243,
+          11.0864,
+          11.5855
+        ],
+        "replayed_old_lead_ms": [
+          18.1861,
+          21.3425,
+          22.2259
+        ],
+        "available_to_next_refresh_ms": [
+          21.7525,
+          32.6052,
+          32.784
+        ],
+        "preceding_acquire_update_and_slot_ms": [
+          6.6049,
+          8.1946,
+          8.96
+        ],
+        "preceding_predicted_wake_to_submit_ms": [
+          7.0056,
+          8.6818,
+          9.4624
+        ],
+        "preceding_dispatch_ms": [
+          0.3478,
+          0.8265,
+          0.9856
+        ],
+        "preceding_submit_to_completion_ms": [
+          8.3992,
+          10.9525,
+          11.7562
+        ],
+        "target_wake_to_draw_start_ms": [
+          0.0307,
+          0.064,
+          0.0796
+        ],
+        "would_fit_1x_with_observed_lead": 4298,
+        "would_fit_1x_with_replayed_old_lead": 4298,
+        "would_fit_1x_with_wait_removed_lead": 4298
+      },
+      "2": {
+        "samples": 43,
+        "actual_lead_ms": [
+          22.2259,
+          22.2259,
+          22.2259
+        ],
+        "counterfactual_lead_ms": [
+          12.0605,
+          12.6756,
+          12.8978
+        ],
+        "replayed_old_lead_ms": [
+          22.2259,
+          22.2259,
+          22.2259
+        ],
+        "available_to_next_refresh_ms": [
+          21.04,
+          21.7782,
+          21.7913
+        ],
+        "preceding_acquire_update_and_slot_ms": [
+          11.1379,
+          11.2918,
+          15.4359
+        ],
+        "preceding_predicted_wake_to_submit_ms": [
+          11.7115,
+          12.0829,
+          15.6657
+        ],
+        "preceding_dispatch_ms": [
+          0.7927,
+          0.9341,
+          2.5902
+        ],
+        "preceding_submit_to_completion_ms": [
+          7.2589,
+          12.025,
+          12.3331
+        ],
+        "target_wake_to_draw_start_ms": [
+          0.0579,
+          0.0745,
+          0.256
+        ],
+        "would_fit_1x_with_observed_lead": 1,
+        "would_fit_1x_with_replayed_old_lead": 1,
+        "would_fit_1x_with_wait_removed_lead": 42
+      },
+      "3": {
+        "samples": 315,
+        "actual_lead_ms": [
+          22.2259,
+          22.2259,
+          22.2259
+        ],
+        "counterfactual_lead_ms": [
+          11.1071,
+          11.5532,
+          11.6649
+        ],
+        "replayed_old_lead_ms": [
+          22.2259,
+          22.2259,
+          22.2259
+        ],
+        "available_to_next_refresh_ms": [
+          10.5051,
+          10.6864,
+          10.7304
+        ],
+        "preceding_acquire_update_and_slot_ms": [
+          17.5959,
+          18.62,
+          19.2996
+        ],
+        "preceding_predicted_wake_to_submit_ms": [
+          18.0417,
+          19.1938,
+          19.702
+        ],
+        "preceding_dispatch_ms": [
+          0.383,
+          0.9178,
+          0.9984
+        ],
+        "preceding_submit_to_completion_ms": [
+          7.1988,
+          7.5415,
+          8.8313
+        ],
+        "target_wake_to_draw_start_ms": [
+          0.0358,
+          0.0738,
+          0.0787
+        ],
+        "would_fit_1x_with_observed_lead": 0,
+        "would_fit_1x_with_replayed_old_lead": 0,
+        "would_fit_1x_with_wait_removed_lead": 1
+      }
+    },
+    "warm-full-ubwc": {
+      "1": {
+        "samples": 427,
+        "actual_lead_ms": [
+          22.2033,
+          22.2259,
+          22.2259
+        ],
+        "counterfactual_lead_ms": [
+          13.7035,
+          15.3659,
+          15.6323
+        ],
+        "replayed_old_lead_ms": [
+          22.2239,
+          22.2259,
+          22.2259
+        ],
+        "available_to_next_refresh_ms": [
+          32.6729,
+          32.8251,
+          32.869
+        ],
+        "preceding_acquire_update_and_slot_ms": [
+          0.2028,
+          8.3221,
+          10.4446
+        ],
+        "preceding_predicted_wake_to_submit_ms": [
+          0.4478,
+          9.0441,
+          9.8844
+        ],
+        "preceding_dispatch_ms": [
+          0.2926,
+          0.77,
+          0.8762
+        ],
+        "preceding_submit_to_completion_ms": [
+          13.5678,
+          15.4844,
+          15.8137
+        ],
+        "target_wake_to_draw_start_ms": [
+          0.0341,
+          0.0763,
+          0.1003
+        ],
+        "would_fit_1x_with_observed_lead": 427,
+        "would_fit_1x_with_replayed_old_lead": 427,
+        "would_fit_1x_with_wait_removed_lead": 427
+      },
+      "2": {
+        "samples": 2498,
+        "actual_lead_ms": [
+          22.2259,
+          22.2259,
+          22.2259
+        ],
+        "counterfactual_lead_ms": [
+          16.0332,
+          16.5937,
+          16.7582
+        ],
+        "replayed_old_lead_ms": [
+          22.2259,
+          22.2259,
+          22.2259
+        ],
+        "available_to_next_refresh_ms": [
+          21.6936,
+          21.7913,
+          21.8188
+        ],
+        "preceding_acquire_update_and_slot_ms": [
+          11.1477,
+          11.2332,
+          11.3131
+        ],
+        "preceding_predicted_wake_to_submit_ms": [
+          11.4295,
+          11.9368,
+          12.0327
+        ],
+        "preceding_dispatch_ms": [
+          0.3328,
+          0.854,
+          1.0185
+        ],
+        "preceding_submit_to_completion_ms": [
+          14.8864,
+          15.6918,
+          15.8857
+        ],
+        "target_wake_to_draw_start_ms": [
+          0.0344,
+          0.0779,
+          0.0995
+        ],
+        "would_fit_1x_with_observed_lead": 0,
+        "would_fit_1x_with_replayed_old_lead": 5,
+        "would_fit_1x_with_wait_removed_lead": 2497
+      },
+      "3": {
+        "samples": 12,
+        "actual_lead_ms": [
+          22.2259,
+          22.2259,
+          22.2259
+        ],
+        "counterfactual_lead_ms": [
+          13.9918,
+          15.0949,
+          15.0949
+        ],
+        "replayed_old_lead_ms": [
+          22.2259,
+          22.2259,
+          22.2259
+        ],
+        "available_to_next_refresh_ms": [
+          10.5592,
+          10.6275,
+          10.6275
+        ],
+        "preceding_acquire_update_and_slot_ms": [
+          21.7607,
+          21.847,
+          21.847
+        ],
+        "preceding_predicted_wake_to_submit_ms": [
+          21.5431,
+          22.0459,
+          22.0459
+        ],
+        "preceding_dispatch_ms": [
+          0.3383,
+          0.8486,
+          0.8486
+        ],
+        "preceding_submit_to_completion_ms": [
+          8.6902,
+          15.6399,
+          15.6399
+        ],
+        "target_wake_to_draw_start_ms": [
+          0.0358,
+          0.0655,
+          0.0655
+        ],
+        "would_fit_1x_with_observed_lead": 0,
+        "would_fit_1x_with_replayed_old_lead": 0,
+        "would_fit_1x_with_wait_removed_lead": 0
+      }
+    },
+    "warm-match-motion": {
+      "1": {
+        "samples": 4965,
+        "actual_lead_ms": [
+          9.8646,
+          13.4571,
+          14.2683
+        ],
+        "counterfactual_lead_ms": [
+          8.4611,
+          9.4943,
+          9.8313
+        ],
+        "replayed_old_lead_ms": [
+          9.8841,
+          13.4729,
+          14.3001
+        ],
+        "available_to_next_refresh_ms": [
+          20.1125,
+          21.7881,
+          21.8468
+        ],
+        "preceding_acquire_update_and_slot_ms": [
+          0.2762,
+          2.6375,
+          3.5224
+        ],
+        "preceding_predicted_wake_to_submit_ms": [
+          0.7797,
+          3.134,
+          4.136
+        ],
+        "preceding_dispatch_ms": [
+          0.3402,
+          0.7899,
+          0.9344
+        ],
+        "preceding_submit_to_completion_ms": [
+          6.9698,
+          8.7856,
+          8.9694
+        ],
+        "target_wake_to_draw_start_ms": [
+          0.0307,
+          0.0654,
+          0.0901
+        ],
+        "would_fit_1x_with_observed_lead": 4965,
+        "would_fit_1x_with_replayed_old_lead": 4965,
+        "would_fit_1x_with_wait_removed_lead": 4965
+      },
+      "2": {
+        "samples": 185,
+        "actual_lead_ms": [
+          13.8063,
+          14.9794,
+          21.2537
+        ],
+        "counterfactual_lead_ms": [
+          9.0249,
+          9.5022,
+          9.8652
+        ],
+        "replayed_old_lead_ms": [
+          13.8361,
+          14.9948,
+          21.272
+        ],
+        "available_to_next_refresh_ms": [
+          10.0663,
+          10.6993,
+          16.3065
+        ],
+        "preceding_acquire_update_and_slot_ms": [
+          8.9586,
+          10.0305,
+          15.3608
+        ],
+        "preceding_predicted_wake_to_submit_ms": [
+          9.503,
+          10.5754,
+          15.162
+        ],
+        "preceding_dispatch_ms": [
+          0.6938,
+          0.9507,
+          1.0871
+        ],
+        "preceding_submit_to_completion_ms": [
+          7.002,
+          7.066,
+          7.1715
+        ],
+        "target_wake_to_draw_start_ms": [
+          0.0551,
+          0.0793,
+          0.0893
+        ],
+        "would_fit_1x_with_observed_lead": 0,
+        "would_fit_1x_with_replayed_old_lead": 0,
+        "would_fit_1x_with_wait_removed_lead": 183
+      }
+    }
+  }
+}

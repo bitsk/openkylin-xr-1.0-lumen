@@ -599,7 +599,8 @@
           "tests": "prototypes/l3-native/pose-tests.log",
           "sample": "prototypes/l3-native/pose-sample.json",
           "motion_sample": "prototypes/l3-native/motion-pose.json",
-          "capture": "prototypes/l3-native/capture-head-motion.py"
+          "capture": "prototypes/l3-native/capture-head-motion.py",
+          "native_input_contract": "prototypes/l3-native/vr700-input.json"
         },
         "L3.3": {
           "status": "complete",
@@ -609,11 +610,12 @@
           "acceptance_level": "native_isolated_verified",
           "device_evidence": "prototypes/l3-native/five-handoffs.json",
           "fd_scope": "Each cycle proves process exit and empty Steam shutdown.remaining. Direct live FD counts are recorded for the final Files close and complete parent stop; no unmeasured per-cycle live counts are inferred.",
-          "readiness_scope": "native_ready means process/socket readiness. Mapping can precede a valid binocular head sample; WM withholds placement until it observes that sample. An early external benchmark WindowIntent was explicitly rejected and retained as a negative case, separate from the successful movement window."
+          "readiness_scope": "native_ready means process/socket readiness. Mapping can precede a valid binocular head sample; WM withholds placement until it observes that sample. An early external benchmark WindowIntent was explicitly rejected and retained as a negative case, separate from the successful movement window.",
+          "feedback_device_lifecycle": "prototypes/l3-native/feedback-handoffs.json"
         },
         "L3.4": {
           "status": "in_progress",
-          "verified": "VR700 direct-display target runs one fused compute distortion/timewarp dispatch. Default eye resolution measured 6.958 ms median; matched SteamVR extent measured 7.547 ms. No separate clear, copy or intermediate dispatch in these windows. A two-slot renderer and feedback pacer use completed GPU work, direct-display vblank, FIFO present IDs and per-image fences. VR700 independent CRTC median is 11.112 ms. The first two-slot default motion workload reached 78.30 compositor submissions/s and 64.38 application frames/s. Default active Files reached 49.69 compositor submissions/s and 41.21 application frames/s.",
+          "verified": "VR700 direct-display target runs one fused compute distortion/timewarp dispatch. Default eye resolution measured 6.958 ms median; matched SteamVR extent measured 7.547 ms. No separate clear, copy or intermediate dispatch in these windows. A two-slot renderer and feedback pacer use completed GPU work, direct-display vblank, FIFO present IDs and per-image fences. VR700 independent CRTC median is 11.112 ms. The first two-slot default motion workload reached 78.30 compositor submissions/s and 64.38 application frames/s. Default active Files reached 49.69 compositor submissions/s and 41.21 application frames/s. Subsequent cold starts exclude the 4.48-second warm idle. The 1,200-frame minimal stereo client ran at 89.81/89.88 Hz with two/three images. Same-resolution A/B/A motion measured 487.507/763.198/489.325 GPU ms/s and 2.815/3.055/3.141 W net discharge. The native leg observed all 5,226 present IDs and latched 5,046 distinct application frames. The Steam legs recorded 5,396 and 5,405 OpenVR frames.",
           "pending": "Sustained 90 Hz across matched-resolution motion and DMA-BUF workloads, equal application and presentation throughput in the complete A/B/A, and same-thermal-state performance acceptance remain open.",
           "resources": "prototypes/l3-native/native-performance.json",
           "service_metrics": "prototypes/l3-native/native-compositor-metrics.json",
@@ -654,29 +656,36 @@
             "earlier_rejected_layout_requests": 1,
             "actual_present": null
           },
-          "final_source_sample_revision": "374e01997678385e62f97f15045381e80034128c"
+          "final_source_sample_revision": "374e01997678385e62f97f15045381e80034128c",
+          "matched_aba": "prototypes/l3-native/same-size-aba.json",
+          "session_epoch": "prototypes/l3-native/epoch-2-client.json",
+          "three_image_cold_start": "prototypes/l3-native/epoch-3-client.json",
+          "lossless_shader_experiments": "prototypes/l3-native/distortion-shader-host.json",
+          "resource_method": "prototypes/l3-native/resource-window.py"
         },
         "L3.5": {
           "status": "in_progress",
           "evidence": "prototypes/l3-native/appliance-draft.json",
-          "verified": "Isolated appliance and ScreenSaver checks retained. A real unprivileged seat0 in AArch64 full-system QEMU received bound Polkit challenges from polkitd and rejected agent-channel self-approval, unrelated cancellation and stale requests. On R3.2 the default GTK editor and Firefox mapped and closed using SHM. An X11 Qt calculator mapped and closed via the patched Xwayland with three DMA-BUF commits and zero SHM.",
-          "pending": "Active-session trusted card input, successful PAM authorization, full native Qt/Peony and browser GPU acceptance, and spatial lock remain open.",
+          "verified": "Isolated appliance and ScreenSaver checks retained. A real unprivileged seat0 in AArch64 full-system QEMU received bound Polkit challenges from polkitd and rejected agent-channel self-approval, unrelated cancellation and stale requests. On R3.2 the default GTK editor and Firefox mapped and closed using SHM. An X11 Qt calculator mapped and closed via the patched Xwayland with three DMA-BUF commits and zero SHM. Default Qt and Peony in the released package negotiated no xdg role, attached no buffer and timed out. The isolated upstream Qt plugin requires the advertised UKUI shell before selecting that integration. On VR700 the default calculator and Peony mapped and closed normally with 3/3 and 26/26 SHM commits/releases and zero protocol errors.",
+          "pending": "Physical trusted card input and positive PAM authorization, browser GPU path, WPS and the complete appliance boot/lock acceptance.",
           "polkit": "prototypes/l3-native/polkit-challenge.public.json",
-          "app_smoke": "prototypes/l3-native/desktop-apps-first.json"
+          "app_smoke": "prototypes/l3-native/desktop-apps-first.json",
+          "qt_device_evidence": "prototypes/l3-native/qt-client-physical.json",
+          "qt_build": "prototypes/l3-native/qtwayland/README.md"
         }
       },
       "source_checkpoints": {
         "xr-monado": {
           "locked_base": "eff3a08df21a9fc15ab86370f979851f886ce3ed",
           "lumen/l3-pose-predict": "d24fda87926158b2e739fc96f570be4f88903cd9",
-          "lumen/l3-native-xrt": "228f4e44772a11204aacf9103d6b16b7a292a2c1",
+          "lumen/l3-native-xrt": "0e158ebc0a4eb7caff49cd9eebe2b12f9fceee63",
           "pose_cherry_pick": "1bdedc8bc2a55322b71a25454c234fa70728c32e",
           "lumen/l3-render-fence": "efd77efb9288dde2fc2069d04321b2dc70186289",
           "controller_cherry_pick": "f3334cebf165cf0082c5c837ee00d75eaeb8fa19"
         },
         "xr-session-manager": {
           "locked_base": "73f778a99ee7030f2ecb230bf6690832d42282f2",
-          "lumen/l3-session-handoff": "b1552917e36edf90322786366d09ca1dc4cf1f41"
+          "lumen/l3-session-handoff": "09fb48e9c903672e9c3f076a10f66a808bb0a39f"
         },
         "xr-shell": {
           "lumen/l3-shell-validation": "2332bf49bdb9b78ff2efe7d5822ce0aa42ba625c",
@@ -689,7 +698,13 @@
         },
         "openkylin-xr-integration": {
           "locked_base": "02f4dc88cf9d85d99d7b48e43c246a623667ba64",
-          "lumen/l3-base-tailor": "75223fd5c68a47e7b78d4126e1ae7d11eb3066e0"
+          "lumen/l3-base-tailor": "c3c99976f07d75f0b3acc4ca25a775bad7934204"
+        },
+        "qtwayland5": {
+          "source_version": "5.15.10-2ok56update1",
+          "upstream_import": "e89e04b0e644b9bb05c5727b5098172be46e7ac8",
+          "lumen/l3-qtwayland-shell": "a0acfd0df2b05d706d325a8f4d01123b8def7145",
+          "candidate_deb_sha256": "c368ac174cb9d0375f7a4d16a311fde8374f199398724a476027ad3255724a54"
         }
       },
       "device_ab_verified": false,

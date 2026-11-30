@@ -1,8 +1,11 @@
 """Export the measured DRM, power, thermal and frame records from a VR700 trial."""
 import argparse
+import bisect
 import gzip
 import hashlib
 import json
+import math
+import re
 import tarfile
 from pathlib import Path
 
@@ -52,7 +55,7 @@ def summarize(archive, workload, steam, destination):
         if not thermal:
             raise ValueError("no GPU temperature samples in the resource window")
         trace = destination / f"{trial}-{workload}-display.ndjson.gz"
-        crtc_count = 0
+        edges = []
         frame_count = 0
         with trace.open("wb") as file, gzip.GzipFile(filename="", mode="wb", fileobj=file, mtime=0) as output:
             def emit(row):
@@ -63,7 +66,7 @@ def summarize(archive, workload, steam, destination):
                 if row["kind"] == "crtc_event" and start <= row["event_ns"] / 1e9 <= end:
                     emit(dict(record="crtc", sequence=row["sequence"], event_ns=row["event_ns"],
                               read_mono_ns=row["read_mono_ns"]))
-                    crtc_count += 1
+                    edges.append(row["event_ns"])
             if steam:
                 for line in read(f"{workload}-frames.ndjson").splitlines():
                     row = json.loads(line)
@@ -79,13 +82,29 @@ def summarize(archive, workload, steam, destination):
             return {role: {key: row[key] for key in ("total", "dmabuf", "snapshot") if key in row}
                     for role, row in snapshot.items()}
 
+        phase = None
+        if not steam:
+            offsets = []
+            for value in re.findall(rb"^COMP_VBLANK_EVENT host_observed_ns=(\d+)", read("control/native-0.log"), re.M):
+                observed = int(value)
+                index = bisect.bisect_left(edges, observed)
+                if 0 < index < len(edges):
+                    closest = min(edges[index-1:index+1], key=lambda edge: abs(edge - observed))
+                    offsets.append(abs(observed - closest))
+            if offsets:
+                offsets.sort()
+                phase = {key: offsets[math.ceil(q * len(offsets)) - 1] for key, q
+                         in (("p50", .5), ("p95", .95), ("p99", .99))}
+                phase["samples"] = len(offsets)
+
         return dict(archive=archive.name, archive_sha256=hashlib.sha256(archive.read_bytes()).hexdigest(),
                     workload=workload, start_mono_s=start, end_mono_s=end, operations=operations,
                     drm_clients=clients, total_gpu_ms_per_s=sum(c["gpu_ms_per_s"] for c in clients),
                     net_discharge_w=bench["power"]["mean_battery_net_discharge_w"],
                     input_w=bench["power"]["mean_input_w"], power_samples=bench["power"]["samples"],
                     thermal=thermal, window_fd_counts_before=fd_counts(before),
-                    window_fd_counts_after_close=fd_counts(closed), crtc_events=crtc_count,
+                    window_fd_counts_after_close=fd_counts(closed), crtc_events=len(edges),
+                    host_display_event_abs_phase_to_nearest_crtc_ns=phase,
                     openvr=bench["frames"], display_trace=trace.name,
                     display_trace_sha256=hashlib.sha256(trace.read_bytes()).hexdigest())
 

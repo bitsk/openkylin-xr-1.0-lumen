@@ -132,6 +132,15 @@
     "p99": 14.667592,
     "max": 14.82071
   },
+  "wsi_wait_ms": null,
+  "slot_wait_ms": {
+    "n": 3081,
+    "min": 0.0,
+    "p50": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 0.0
+  },
   "submit_to_fence_ms": {
     "n": 3081,
     "min": 7.032972,
@@ -264,5 +273,27 @@
     "protocol_errors": 0
   },
   "limits": "Independent DRM CRTC edges describe the panel cadence. A KHR present ID has bounding observations, not an exact scanout or optical timestamp. A reported GPU completion interval includes queue, scheduling and fence observation.",
-  "slot_archive_sha256": "b1906e94454dcd689f93280bff787e14dfd7de6b4f18455a5d312d62d1e80a0e"
+  "gpu_devfreq_hz": {
+    "587000000": 62
+  },
+  "gpu_temperature_celsius": {
+    "gpu-bottom-thermal": {
+      "n": 62,
+      "min": 54.6,
+      "p50": 54.9,
+      "p95": 56.9,
+      "p99": 60.3,
+      "max": 60.3
+    },
+    "gpu-top-thermal": {
+      "n": 62,
+      "min": 55.8,
+      "p50": 57.7,
+      "p95": 58.9,
+      "p99": 62.0,
+      "max": 62.0
+    }
+  },
+  "slot_archive_sha256": "b1906e94454dcd689f93280bff787e14dfd7de6b4f18455a5d312d62d1e80a0e",
+  "app_crtc_archive_sha256": "cc0d7fdedd5602711614388cc07ac14816e4656874da11b87d8b575b5a2b9a62"
 }

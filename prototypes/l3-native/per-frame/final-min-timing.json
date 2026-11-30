@@ -1,0 +1,118 @@
+{
+  "source": "1bdedc8bc2a55322b71a25454c234fa70728c32e",
+  "window": "first accepted app wake through last accepted app delivery",
+  "begin_ns": 3172134473651,
+  "end_ns": 3193742375008,
+  "seconds": 21.607901357,
+  "application_predictions": 1200,
+  "application_hz_first_to_last_wake": 55.49030228198236,
+  "warm_start_gap_ns": 4478718905,
+  "period_before_idle_ns": 11112963,
+  "period_after_idle_ns": 4478524089,
+  "first_app_predicted_lead_ns": 4485691262,
+  "application_wake_interval_ms": {
+    "count": 1199,
+    "p50": 11.084051,
+    "p95": 12.457741,
+    "p99": 117.300226,
+    "max": 4284.630521
+  },
+  "application_wake_intervals_in_scan_periods": {
+    "1": 1176,
+    "386": 1,
+    "62": 1,
+    "61": 1,
+    "50": 1,
+    "40": 1,
+    "31": 1,
+    "26": 1,
+    "21": 1,
+    "17": 1,
+    "12": 1,
+    "11": 1,
+    "13": 1,
+    "6": 1,
+    "5": 2,
+    "4": 1,
+    "3": 4,
+    "2": 3
+  },
+  "application_draw_wall_ms": {
+    "count": 1200,
+    "p50": 0.365558,
+    "p95": 0.606849,
+    "p99": 0.754811,
+    "max": 4278.660518
+  },
+  "app_reported_scan_period_multipliers": {
+    "1": 1175,
+    "78": 1,
+    "62": 2,
+    "50": 1,
+    "40": 1,
+    "32": 1,
+    "26": 1,
+    "21": 1,
+    "17": 1,
+    "13": 1,
+    "11": 1,
+    "7": 2,
+    "6": 1,
+    "5": 1,
+    "4": 1,
+    "3": 2,
+    "2": 7
+  },
+  "latch_interval_ms": {
+    "count": 1550,
+    "p50": 11.120142,
+    "p95": 11.274563,
+    "p99": 11.299614,
+    "max": 17.541427
+  },
+  "latches": 1551,
+  "unique_application_ids_latched": 1177,
+  "slots": {
+    "2": 1936
+  },
+  "outstanding_at_submission": {
+    "1": 1936
+  },
+  "source_acquire_update_ms": {
+    "count": 1936,
+    "p50": 0.137442,
+    "p95": 2.526714,
+    "p99": 4.167683,
+    "max": 10.447464
+  },
+  "compositor_gpu_ms": {
+    "count": 1936,
+    "p50": 8.851874,
+    "p95": 8.853541,
+    "p99": 8.854322,
+    "max": 8.855781
+  },
+  "present_ids_observed": 1936,
+  "compositor_frame_starts": 1936,
+  "present_bounds_ms": {
+    "count": 1936,
+    "p50": 10.603029,
+    "p95": 10.74021,
+    "p99": 10.854165,
+    "max": 11.272429
+  },
+  "crtc_interval_ms": {
+    "count": 1944,
+    "p50": 11.112456,
+    "p95": 11.113986,
+    "p99": 11.114363,
+    "max": 11.114956
+  },
+  "compositor_log_vuids": 0,
+  "client_log_vuids": 0,
+  "client_final": "validation_errors=0 validation_warnings=0 workload=stereo_projection",
+  "raw_numeric_schema_sha256": "284034960bc01d99b5f5651a549d5b249280fb3d73ff11ebab94e7475aa734c0",
+  "raw_protobuf_sha256": "7254dbb60840f1f175be008cb632e1ee34a637ddd07e854df3c48849d8d2ab79",
+  "limits": "Present completion is bracketed by monotonic WSI polls. DRM CRTC counts independent physical refreshes. No optical presentation timestamp is available.",
+  "raw_export_sha256": "57a9429f987055523ba6d7a3e846120d81f62f68bff202d7905954f65fa6f13d"
+}

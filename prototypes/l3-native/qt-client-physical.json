@@ -1,0 +1,127 @@
+{
+  "raw_sha256": "e1542f066d2d386e0c3746bb87ac027e11d73b8fe9e808e7af83d4e4daa0e9d1",
+  "tested_candidate_sha256": "a767d9736b4c2a0e82d98c585c927636dcd79ee6657c98bb28f8ab83dd3d0811",
+  "rows": [
+    {
+      "case": "peony-xdg",
+      "candidate_plugin": false,
+      "exit": 1,
+      "frame_evidence": null,
+      "protocol_counts": {
+        "xdg_surface_requests": 2,
+        "xdg_toplevel_requests": 2,
+        "buffer_attaches": 1,
+        "acquire_points": 0
+      }
+    },
+    {
+      "case": "qt-xdg",
+      "candidate_plugin": false,
+      "exit": 0,
+      "frame_evidence": {
+        "case": "qt",
+        "first_observed_frame": "1",
+        "matched_app_id": "kylin-calculator",
+        "removed": true,
+        "role": "toplevel",
+        "session_counter_deltas": {
+          "buffer_releases": 1,
+          "dmabuf_commits": 0,
+          "protocol_errors": 0,
+          "shm_commits": 1
+        },
+        "size": [
+          432,
+          628
+        ]
+      },
+      "protocol_counts": {
+        "xdg_surface_requests": 1,
+        "xdg_toplevel_requests": 1,
+        "buffer_attaches": 1,
+        "acquire_points": 0
+      }
+    },
+    {
+      "case": "peony-native",
+      "candidate_plugin": false,
+      "exit": 1,
+      "frame_evidence": null,
+      "protocol_counts": {
+        "xdg_surface_requests": 0,
+        "xdg_toplevel_requests": 0,
+        "buffer_attaches": 0,
+        "acquire_points": 0
+      }
+    },
+    {
+      "case": "qt-native",
+      "candidate_plugin": false,
+      "exit": 1,
+      "frame_evidence": null,
+      "protocol_counts": {
+        "xdg_surface_requests": 0,
+        "xdg_toplevel_requests": 0,
+        "buffer_attaches": 0,
+        "acquire_points": 0
+      }
+    },
+    {
+      "case": "peony-default",
+      "candidate_plugin": true,
+      "exit": 0,
+      "frame_evidence": {
+        "case": "peony",
+        "closed_warning": true,
+        "first_observed_frame": "26",
+        "matched_app_id": "peony",
+        "removed": true,
+        "role": "toplevel",
+        "session_counter_deltas": {
+          "buffer_releases": 26,
+          "dmabuf_commits": 0,
+          "protocol_errors": 0,
+          "shm_commits": 26
+        },
+        "size": [
+          800,
+          600
+        ]
+      },
+      "protocol_counts": {
+        "xdg_surface_requests": 2,
+        "xdg_toplevel_requests": 2,
+        "buffer_attaches": 29,
+        "acquire_points": 0
+      }
+    },
+    {
+      "case": "qt-default",
+      "candidate_plugin": true,
+      "exit": 0,
+      "frame_evidence": {
+        "case": "qt",
+        "first_observed_frame": "3",
+        "matched_app_id": "kylin-calculator",
+        "removed": true,
+        "role": "toplevel",
+        "session_counter_deltas": {
+          "buffer_releases": 3,
+          "dmabuf_commits": 0,
+          "protocol_errors": 0,
+          "shm_commits": 3
+        },
+        "size": [
+          432,
+          628
+        ]
+      },
+      "protocol_counts": {
+        "xdg_surface_requests": 1,
+        "xdg_toplevel_requests": 1,
+        "buffer_attaches": 3,
+        "acquire_points": 0
+      }
+    }
+  ]
+}

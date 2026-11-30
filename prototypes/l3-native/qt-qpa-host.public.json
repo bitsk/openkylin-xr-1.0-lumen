@@ -1,0 +1,184 @@
+{
+  "platform": "ARM64 openKylin GUI client under QEMU user mode; native Intel Vulkan compositor and simulated Monado HMD",
+  "client_egl": "Mesa swrast after DRI initialization reported failure; this comparison exercises the Qt raster backing store",
+  "source": {
+    "package": "qtwayland-opensource-src",
+    "version": "5.15.10-2ok56update1",
+    "source_tar_sha256": "239fc40b0957a43c9e79d78186ee7151a349d83a368238377cf13df62060e57b",
+    "source_commit": "a0acfd0df2b05d706d325a8f4d01123b8def7145",
+    "plugin_sha256": "a767d9736b4c2a0e82d98c585c927636dcd79ee6657c98bb28f8ab83dd3d0811",
+    "candidate_deb_sha256": "c368ac174cb9d0375f7a4d16a311fde8374f199398724a476027ad3255724a54"
+  },
+  "results": [
+    {
+      "qpa": "stock_default",
+      "app": "qt",
+      "xdg_wm_base_advertised": true,
+      "ukui_shell_or_ukui_shell_v1_advertised": false,
+      "linux_dmabuf_advertised": true,
+      "drm_syncobj_advertised": true,
+      "get_xdg_surface": 0,
+      "get_toplevel": 0,
+      "shm_create_buffer": 0,
+      "dmabuf_create": 0,
+      "nonnull_attach": 0,
+      "acquire_point": 0,
+      "client_wire_sha256": "c772a377db450c0d756bd90b847783675eb7ac7487e951aa5213012b347f4d69",
+      "smoke": {
+        "mapped_frame": false,
+        "error": "Timed out waiting for a mapped window with a frame"
+      }
+    },
+    {
+      "qpa": "stock_default",
+      "app": "peony",
+      "xdg_wm_base_advertised": true,
+      "ukui_shell_or_ukui_shell_v1_advertised": false,
+      "linux_dmabuf_advertised": true,
+      "drm_syncobj_advertised": true,
+      "get_xdg_surface": 0,
+      "get_toplevel": 0,
+      "shm_create_buffer": 0,
+      "dmabuf_create": 0,
+      "nonnull_attach": 0,
+      "acquire_point": 0,
+      "client_wire_sha256": "57b5d0bbc236a1fa6e6f304807847777b633d816746984106d68f57e2b61ae9d",
+      "smoke": {
+        "mapped_frame": false,
+        "error": "Timed out waiting for a mapped window with a frame"
+      }
+    },
+    {
+      "qpa": "stock_xdg_selected",
+      "app": "qt",
+      "xdg_wm_base_advertised": true,
+      "ukui_shell_or_ukui_shell_v1_advertised": false,
+      "linux_dmabuf_advertised": true,
+      "drm_syncobj_advertised": true,
+      "get_xdg_surface": 1,
+      "get_toplevel": 1,
+      "shm_create_buffer": 3,
+      "dmabuf_create": 0,
+      "nonnull_attach": 6,
+      "acquire_point": 0,
+      "client_wire_sha256": "fbb32ba0942e771925a782b087b4b454173d89e656374b8fb1e93148929d61d8",
+      "smoke": {
+        "case": "qt",
+        "first_observed_frame": "3",
+        "matched_app_id": "kylin-calculator",
+        "removed": true,
+        "role": "toplevel",
+        "session_counter_deltas": {
+          "buffer_releases": 5,
+          "dmabuf_commits": 0,
+          "protocol_errors": 0,
+          "shm_commits": 5
+        },
+        "size": [
+          432,
+          628
+        ]
+      }
+    },
+    {
+      "qpa": "stock_xdg_selected",
+      "app": "peony",
+      "xdg_wm_base_advertised": true,
+      "ukui_shell_or_ukui_shell_v1_advertised": false,
+      "linux_dmabuf_advertised": true,
+      "drm_syncobj_advertised": true,
+      "get_xdg_surface": 2,
+      "get_toplevel": 2,
+      "shm_create_buffer": 4,
+      "dmabuf_create": 0,
+      "nonnull_attach": 16,
+      "acquire_point": 0,
+      "client_wire_sha256": "edafedb3fb6a0356c9897ddab22514db6d0895448d9464d4bac9242cfc880565",
+      "smoke": {
+        "case": "peony",
+        "first_observed_frame": "11",
+        "matched_app_id": "peony",
+        "removed": true,
+        "role": "toplevel",
+        "session_counter_deltas": {
+          "buffer_releases": 14,
+          "dmabuf_commits": 0,
+          "protocol_errors": 0,
+          "shm_commits": 14
+        },
+        "size": [
+          800,
+          600
+        ]
+      }
+    },
+    {
+      "qpa": "patched_default",
+      "app": "qt",
+      "xdg_wm_base_advertised": true,
+      "ukui_shell_or_ukui_shell_v1_advertised": false,
+      "linux_dmabuf_advertised": true,
+      "drm_syncobj_advertised": true,
+      "get_xdg_surface": 1,
+      "get_toplevel": 1,
+      "shm_create_buffer": 2,
+      "dmabuf_create": 0,
+      "nonnull_attach": 4,
+      "acquire_point": 0,
+      "client_wire_sha256": "7ddb2811f3a519b0523295979f29615a387ff903e0e296609df3b8ee7d5d1911",
+      "candidate_open_observed": true,
+      "smoke": {
+        "case": "qt",
+        "first_observed_frame": "3",
+        "matched_app_id": "kylin-calculator",
+        "removed": true,
+        "role": "toplevel",
+        "session_counter_deltas": {
+          "buffer_releases": 3,
+          "dmabuf_commits": 0,
+          "protocol_errors": 0,
+          "shm_commits": 3
+        },
+        "size": [
+          432,
+          628
+        ]
+      }
+    },
+    {
+      "qpa": "patched_default",
+      "app": "peony",
+      "xdg_wm_base_advertised": true,
+      "ukui_shell_or_ukui_shell_v1_advertised": false,
+      "linux_dmabuf_advertised": true,
+      "drm_syncobj_advertised": true,
+      "get_xdg_surface": 2,
+      "get_toplevel": 2,
+      "shm_create_buffer": 4,
+      "dmabuf_create": 0,
+      "nonnull_attach": 16,
+      "acquire_point": 0,
+      "client_wire_sha256": "34ca5bf68fd5501d5a518954ad4f4cb30ecb3ff2944468ea16dc4431c88676e5",
+      "candidate_open_observed": true,
+      "smoke": {
+        "case": "peony",
+        "closed_warning": true,
+        "first_observed_frame": "11",
+        "matched_app_id": "peony",
+        "removed": true,
+        "role": "toplevel",
+        "session_counter_deltas": {
+          "buffer_releases": 14,
+          "dmabuf_commits": 0,
+          "protocol_errors": 0,
+          "shm_commits": 14
+        },
+        "size": [
+          800,
+          600
+        ]
+      }
+    }
+  ],
+  "original_abi_plugin_gate": "Native UKUI desktop with its proprietary extensions was outside this experiment."
+}

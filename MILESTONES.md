@@ -118,7 +118,11 @@ VR700 采用同一份 `xr-shell@dd0180f` ARM64 二进制切换投影与单 Quad�
 | L3.2 | 按实际显示模式将单次预测限制在两个周期，VR700 为 22.226 ms。主机与 ARM64 QEMU 分别通过头显 46 项和原生手柄 17 项断言。原生双手柄读取 R3.2 的 SDK 数据与 grip/aim 标定，模型角度独立。 | 原生双手柄实机动作、逐台眼位外参与快速转头急停待验。30 秒采集入口已就绪。 |
 | L3.3 | 父仲裁器复用现有 tracker、sensor pause/restore 与 SteamVR registry。每轮独立目录保留日志。最终源码已连续实机往返五轮，每轮真实 OpenVR Scene 提交左右眼各 48 帧、读取 48 个有效头姿并正常退出；Files 每次以 DMA-BUF 恢复，SHM 为 0，tracker PID 始终不变。 | 完整停止后五个所属进程和六个 IPC socket 均消失，Steam 无残留。每轮有进程退出证据；直接活体 FD 数仅测最后窗口关闭与父会话停止，未补写早期逐轮读数。 |
 | L3.4 | 实机单次融合畸变及 timewarp 的 GPU 中位数为 6.958 ms（默认分辨率）与 7.547 ms（匹配分辨率）。反馈 pacer 与双槽在默认分辨率 60 秒移窗达 78.30 次合成提交/s、64.38 个应用帧/s；活跃 Files 为 49.69、41.21。面板 CRTC 中位周期 11.112 ms。 | 应用、合成及实际展示吞吐与等热态功耗尚未同时验收。L4 保持计划状态。 |
-| L3.5 | ARM64 全系统 QEMU 的真实 seat0、PAM 与 polkitd 通过请求绑定及取消负例。VR700 上 Pluma 与 Firefox 通过 SHM 映射和关闭，X11 计算器经 Xwayland 提交 3 次 DMA-BUF、0 次 SHM。 | 空间可信输入与成功授权、原生 Qt/Peony 和浏览器 GPU 路径仍待验。 |
+| L3.5 | ARM64 全系统 QEMU 的真实 seat0、PAM 与 polkitd 通过请求绑定及取消负例。VR700 上 Pluma 与 Firefox 通过 SHM 映射和关闭，X11 计算器经 Xwayland 提交 3 次 DMA-BUF、0 次 SHM。 | 上游 Qt 修正后，默认计算器完成 3 次 SHM 提交和归还，Peony 完成 26 次并依次关闭提示框、主窗，均无协议错误。空间可信输入与成功授权、浏览器 GPU 路径仍待验。 |
+
+在 R3.2 上，1,200 帧最小双眼客户端的冷启动实测为 89.81 Hz（双图像）和 89.88 Hz（三图像）。双图像实际锁存 P50/P95/P99 为 11.119/11.283/11.343 ms。修复前有 4.48 秒暖机空闲被计入帧周期，修复后通告 11.113 ms。
+
+相同每眼 1552×1628、同一 320×240 窗口、每段 97 次移窗的 SteamVR / 原生 / SteamVR 实测为 487.51 / 763.20 / 489.33 GPU ms/s，净放电为 2.815 / 3.055 / 3.141 W。原生段 5,226 个 present ID 全部完成，锁存了 5,046 个不同应用帧。两侧 SteamVR 记录 5,396 / 5,405 帧；对应 60 秒 GPU 温度曲线和逐帧时间戳均已归档。原生段的资源消耗与有效吞吐未通过 L3.4。[完整 A/B/A](prototypes/l3-native/same-size-aba.json) · [冷启动时间戳](prototypes/l3-native/per-frame/epoch-2-timing.json) · [双槽五轮归还](prototypes/l3-native/feedback-handoffs.json)
 
 [原生复现入口](prototypes/l3-native/README.md) · [最终源与产物](prototypes/l3-native/artifacts.json) · [五轮交接及退出盘点](prototypes/l3-native/five-handoffs.json) · [逐帧记录](prototypes/l3-native/per-frame/index.json) · [最终 60 秒](prototypes/l3-native/final-motion.json) · [调度根因](prototypes/l3-native/cadence-diagnosis.json) · [完整性能样本](prototypes/l3-native/native-performance.json) · [姿态来源](prototypes/l3-native/pose-source.json) · [原生实际样本](prototypes/l3-native/pose-sample.json) · [Xwayland 完整闭环](prototypes/l3-native/xwayland-glx.json) · [直启草案](prototypes/l3-native/appliance-draft.json)
 

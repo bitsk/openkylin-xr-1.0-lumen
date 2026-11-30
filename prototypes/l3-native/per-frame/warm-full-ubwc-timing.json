@@ -1,0 +1,299 @@
+{
+  "source": "228f4e44772a11204aacf9103d6b16b7a292a2c1",
+  "records_sha256": {
+    "bench.log": "7f21407cc306a51685ae8557c1665bc3cc83546e90cd59355ebdcb57f23c0ca3",
+    "crtc.log": "68ab1b175d9caa63162b57057cb6321d9835e7cd8c08f720e05cb3df855fe849",
+    "native.pb": "90927feed071f455ad101c52ed0cd1066b9c37f69be39f8e9aaf9b28f8b6c845",
+    "window.json": "5beab8abe56eff7717b81fb02bc585105b077607f16076d2fedb42c50c355668"
+  },
+  "start_ns": 4036734202236,
+  "end_ns": 4098738687115,
+  "window_s": 62.004484879,
+  "frame_starts": 2999,
+  "compositor_submit_hz": 48.36746899603252,
+  "gpu_ms_per_s_by_actor": {
+    "runtime": 333.53062297998554,
+    "shell": 373.266770711535,
+    "provider": null
+  },
+  "net_discharge_w": 3.0165699547577347,
+  "input_w": 3.89289960143684,
+  "cpu_and_gpu_ms": {
+    "acquire_update_ns": {
+      "n": 2999,
+      "min": 0.111974,
+      "p50": 11.141004,
+      "p95": 11.23251,
+      "p99": 11.387972,
+      "max": 21.847027
+    },
+    "dispatch_ns": {
+      "n": 2999,
+      "min": 0.206918,
+      "p50": 0.330142,
+      "p95": 0.848243,
+      "p99": 1.018495,
+      "max": 5.995821
+    },
+    "present_call_ns": {
+      "n": 2999,
+      "min": 0.080777,
+      "p50": 0.126349,
+      "p95": 0.27556,
+      "p99": 0.311184,
+      "max": 4.410841
+    },
+    "frame_fence_ns": {
+      "n": 2999,
+      "min": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.0
+    },
+    "finish_query_ns": {
+      "n": 2999,
+      "min": 0.000104,
+      "p50": 0.000469,
+      "p95": 0.001406,
+      "p99": 0.001667,
+      "max": 0.017499
+    },
+    "wait_present_ns": {
+      "n": 2999,
+      "min": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.0
+    },
+    "total_ns": {
+      "n": 2999,
+      "min": 0.399826,
+      "p50": 11.58541,
+      "p95": 12.327044,
+      "p99": 12.65932,
+      "max": 22.348306
+    },
+    "gpu_duration_ns": {
+      "n": 2999,
+      "min": 6.869166,
+      "p50": 6.888281,
+      "p95": 6.902395,
+      "p99": 6.907551,
+      "max": 6.914114
+    }
+  },
+  "start_intervals_ms": {
+    "n": 2998,
+    "min": 8.625961,
+    "p50": 22.217427,
+    "p95": 22.27107,
+    "p99": 22.450592,
+    "max": 32.940065
+  },
+  "target_interval_ms": {
+    "n": 2998,
+    "min": 10.712711,
+    "p50": 22.221646,
+    "p95": 22.264351,
+    "p99": 22.384533,
+    "max": 33.381981
+  },
+  "reported_target_period_ms": {
+    "n": 2999,
+    "min": 11.112963,
+    "p50": 22.225926,
+    "p95": 22.225926,
+    "p99": 22.225926,
+    "max": 33.338889
+  },
+  "target_wakeup_lead_ms": {
+    "n": 2999,
+    "min": 19.157725,
+    "p50": 22.225926,
+    "p95": 22.225926,
+    "p99": 22.225926,
+    "max": 22.225926
+  },
+  "submit_deadline_slack_ms": {
+    "n": 2999,
+    "min": -0.831879,
+    "p50": 10.801403,
+    "p95": 21.798821,
+    "p99": 21.860974,
+    "max": 21.944772
+  },
+  "fence_deadline_slack_ms": {
+    "n": 2999,
+    "min": -15.954963,
+    "p50": -4.034743,
+    "p95": 9.534951,
+    "p99": 14.687113,
+    "max": 14.845127
+  },
+  "wsi_wait_ms": null,
+  "slot_wait_ms": {
+    "n": 2999,
+    "min": 0.0,
+    "p50": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 0.0
+  },
+  "submit_to_fence_ms": {
+    "n": 2999,
+    "min": 7.026868,
+    "p50": 14.782608,
+    "p95": 15.672829,
+    "p99": 15.887506,
+    "max": 17.123075
+  },
+  "submit_to_fence_minus_gpu_ms": {
+    "n": 2999,
+    "min": 0.137285,
+    "p50": 7.885944,
+    "p95": 8.787308,
+    "p99": 8.999331,
+    "max": 10.245732
+  },
+  "completion_intervals_ms": {
+    "n": 2998,
+    "min": 9.459778,
+    "p50": 22.098473,
+    "p95": 22.930623,
+    "p99": 23.886986,
+    "max": 26.129592
+  },
+  "outstanding_at_submit": {
+    "1": 2999
+  },
+  "used_render_slots": {
+    "0": 1499,
+    "1": 1500
+  },
+  "drm_crtc_intervals_ms": {
+    "n": 5579,
+    "min": 11.110119,
+    "p50": 11.1124,
+    "p95": 11.114004,
+    "p99": 11.11439,
+    "max": 11.114672
+  },
+  "target_intervals_in_crtc_periods": {
+    "1": 431,
+    "2": 2554,
+    "3": 13
+  },
+  "app": [
+    {
+      "session": 0,
+      "wakes": 2632,
+      "hz": 42.4485423132903,
+      "discarded": 0,
+      "app_intervals_ms": {
+        "n": 2631,
+        "min": 10.061887,
+        "p50": 22.364815,
+        "p95": 33.644615,
+        "p99": 43.047312,
+        "max": 55.655228
+      },
+      "app_reported_period_ms": {
+        "n": 2632,
+        "min": 11.112963,
+        "p50": 22.225926,
+        "p95": 22.225926,
+        "p99": 22.225926,
+        "max": 33.338889
+      },
+      "app_delivery_wall_ms": {
+        "n": 2632,
+        "min": 0.995632,
+        "p50": 2.550456,
+        "p95": 3.160117,
+        "p99": 3.655719,
+        "max": 7.447526
+      },
+      "latches": 2999,
+      "distinct_application_frames_latched": 2468,
+      "latch_interval_ms": {
+        "n": 2998,
+        "min": 8.638721,
+        "p50": 22.219146,
+        "p95": 22.264924,
+        "p99": 22.45325,
+        "max": 32.916263
+      }
+    }
+  ],
+  "wsi_observed_count": 2999,
+  "wsi_unobserved_count": 0,
+  "wsi_bound_width_ms": {
+    "n": 2999,
+    "min": 0.185044,
+    "p50": 11.117151,
+    "p95": 11.201678,
+    "p99": 11.403075,
+    "max": 21.837391
+  },
+  "wsi_interval_lower_bound_ms": {
+    "n": 2998,
+    "min": 0.412481,
+    "p50": 11.092621,
+    "p95": 11.606191,
+    "p99": 12.700724,
+    "max": 14.315755
+  },
+  "wsi_interval_upper_bound_ms": {
+    "n": 2998,
+    "min": 18.919087,
+    "p50": 33.337389,
+    "p95": 33.431188,
+    "p99": 33.543995,
+    "max": 44.062423
+  },
+  "drm_ticks_between_present_bounds": {
+    "0": 4,
+    "1": 2980,
+    "2": 13
+  },
+  "counter_samples": 11996,
+  "counter_unique": 5551,
+  "counter_increment_histogram": {
+    "0": 6445,
+    "1": 5521,
+    "2": 29
+  },
+  "operations": 2425,
+  "buffer_stats_delta": {
+    "shm_commits": 0,
+    "dmabuf_commits": 2425,
+    "buffer_releases": 0,
+    "protocol_errors": 0
+  },
+  "limits": "Independent DRM CRTC edges describe the panel cadence. A KHR present ID has bounding observations, not an exact scanout or optical timestamp. A reported GPU completion interval includes queue, scheduling and fence observation.",
+  "gpu_devfreq_hz": {
+    "587000000": 62
+  },
+  "gpu_temperature_celsius": {
+    "gpu-bottom-thermal": {
+      "n": 62,
+      "min": 56.1,
+      "p50": 56.9,
+      "p95": 58.4,
+      "p99": 60.7,
+      "max": 60.7
+    },
+    "gpu-top-thermal": {
+      "n": 62,
+      "min": 57.7,
+      "p50": 59.7,
+      "p95": 60.8,
+      "p99": 63.2,
+      "max": 63.2
+    }
+  },
+  "slot_archive_sha256": "5ff31959cfb0ecbebe7a4066749dce2efe909a0a723def51a1895f2ec1dd3723",
+  "app_crtc_archive_sha256": "8ff7176e2875d2c7d8221302e5a1dd714e1dc2f19fa475f38b03c2253117f140"
+}

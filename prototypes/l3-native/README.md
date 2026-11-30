@@ -114,6 +114,8 @@ MESA_LOADER_DRIVER_OVERRIDE=zink GALLIUM_DRIVER=zink \
 
 单次融合畸变和 timewarp 的 Vulkan 时间戳、派发数及两种眼缓冲对照见 [逐帧派发摘要](profile-comparison.json)。[显示能力](physical-display.json) 记录 Turnip 的 FIFO、present ID/wait 与独立 DRM CRTC 时间戳。比较应用产帧、合成器锁存和面板刷新时分别使用 Monado session、used 和 CRTC 序列。present ID 完成时刻取两次轮询之间的区间。
 
+双图像、匹配分辨率移窗时，5,225 个 Vulkan first-pixel 线程观测时刻与最近 DRM vblank 边沿的绝对相位差 P50/P95/P99 为 24/71/196 µs。该比较度量两个事件流的相位，单帧是否完成另外读取 present ID。
+
 按相同每眼 1552×1628、320×240 静止客户窗口执行的三段资源测量见 [SteamVR / 原生 / SteamVR](same-size-aba.json)。`per-frame/*-timing.json` 给出原生应用去重帧数、锁存间隔及 WSI 观测。每段 `*-resources.json` 保留各 DRM 客户的计数端点、GPU 温度曲线、净放电和外部输入；同段 `*-display.ndjson.gz` 保留 CRTC 时刻与可用的 OpenVR 帧记录。Files 活动段的 GPU 总数覆盖 shell 与运行时，窗口生产者自身 GPU 时间未纳入。两套运行时提供的帧时钟不同。三段吞吐与热态差异见对应测量记录。
 
 原始文件保存在私有 `$LUMEN_BUILD_ROOT/l3-cadence-board/raw`。在本目录用以下命令从同一采样窗重新导出数值，目标目录需已存在。
@@ -125,6 +127,21 @@ python3 resource-window.py "$LUMEN_BUILD_ROOT/l3-cadence-board/raw/baseline-afte
 ```
 
 R3.2 的输入来源、驱动版本和预测时间上界见 [VR700 输入记录](vr700-input.json)。默认应用映射见 [实机冒烟](desktop-apps-first.json)，Polkit 的 seat0 挑战与拒绝证据见 [ARM64 来宾记录](polkit-challenge.public.json)。
+
+最小双眼投影程序使用同一张静态 400×300 sRGB 交换链图像，两眼分别按 `xrLocateViews` 返回的姿态和 FOV 提交。程序先将图像写成确定颜色，再提交 1,200 帧。可在目标 SDK 中编译以下三个测量工具。在已由仲裁器取得显示所有权的私有原生会话中运行，沿用该会话的 `XR_RUNTIME_JSON` 与 `XDG_RUNTIME_DIR`。运行 `crtc-events` 的账户需能读当前 DRM 显示节点。
+
+```sh
+$CC -std=c11 -O2 -Wall -Wextra -Werror minimal-projection.c -lopenxr_loader -lvulkan -o minimal-projection
+$CC -O2 -Wall -Wextra -Werror display-modes.c -lvulkan -o display-modes
+$CC -O2 -Wall -Wextra -Werror crtc-events.c $(pkg-config --cflags --libs libdrm) -o crtc-events
+./display-modes
+./crtc-events "$DRM_CARD" 30 > crtc.ndjson &
+observer=$!
+./minimal-projection > projection.log 2>&1
+wait "$observer"
+```
+
+原始 `epoch-2` 和 `epoch-3` 冷启动测试只初始化了静态交换链布局，逐帧记录适用于调度测量。它们分别以 89.81 与 89.88 Hz 提交。帧标志和应用回调时刻保存在 `per-frame/*-projection.ndjson.gz`；对应的 `*-timing.json` 给出独立的系统锁存时间及完成的 present ID。
 
 ## 30 秒头姿采集
 

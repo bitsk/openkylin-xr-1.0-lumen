@@ -1,0 +1,865 @@
+{
+  "source": "228f4e44772a11204aacf9103d6b16b7a292a2c1",
+  "period_ns": 11112963,
+  "method": "For consecutive non-discarded application records whose requested display times advance by two physical scan periods, find the single actual SystemFrame with display time strictly between those two targets after excluding a half-period on either side. Join that system ID to its actual Used.when_ns for the same session. Compare the new application frame GPU fence notification with the earlier latch. An optimistic immediate wake subtracts the entire measured wait from when_predicted to when_wait_woke, holding its real wake-to-GPU-notification wall time fixed.",
+  "limits": "GPU done is a runtime fence-notification timestamp. Advancing all following CPU/GPU work by the entire deferred wake is optimistic; submit/scheduler contention and actual unobserved GPU fence signal time can change. A candidate fitting that bound is not a guaranteed display. The application display target itself would also have to change.",
+  "windows": {
+    "fifo-load-3-ubwc": [
+      {
+        "session": 0,
+        "actual_two_step_targets": {
+          "2x_application_target": 2002,
+          "2x_target_with_nominal_period_1x": 2002
+        },
+        "eligible_latches": 2002,
+        "evidence": {
+          "only_optimistic_ready": {
+            "count": 625,
+            "observed_gpu_notice_minus_earlier_latch_ms": {
+              "n": 625,
+              "p05": 2.663524,
+              "p50": 3.532079,
+              "p95": 4.370842,
+              "p99": 10.702375
+            },
+            "max_possible_wake_advance_ms": {
+              "n": 625,
+              "p05": 5.59865,
+              "p50": 8.280402,
+              "p95": 10.239532,
+              "p99": 10.91997
+            },
+            "optimistic_gpu_notice_minus_earlier_latch_ms": {
+              "n": 625,
+              "p05": -6.408978,
+              "p50": -4.765563,
+              "p95": -1.94288,
+              "p99": -0.124943
+            },
+            "prediction_request_minus_earlier_latch_ms": {
+              "n": 625,
+              "p05": -11.169906,
+              "p50": -9.593832,
+              "p95": -7.652515,
+              "p99": -6.874841
+            },
+            "delivered_minus_earlier_latch_ms": {
+              "n": 625,
+              "p05": -0.62143,
+              "p50": 0.331756,
+              "p95": 1.083909,
+              "p99": 1.239058
+            },
+            "delivered_to_gpu_notice_ms": {
+              "n": 625,
+              "p05": 3.079703,
+              "p50": 3.258548,
+              "p95": 3.427239,
+              "p99": 9.662318
+            },
+            "target_phase_error_ms": {
+              "n": 625,
+              "p05": -0.11494,
+              "p50": -0.007029,
+              "p95": 0.093852,
+              "p99": 0.192755
+            },
+            "app_wake_to_gpu_notice_ms": {
+              "n": 625,
+              "p05": 4.343551,
+              "p50": 4.674213,
+              "p95": 5.811089,
+              "p99": 11.143188
+            },
+            "request_after_earlier_latch": 0
+          },
+          "optimistic_still_late": {
+            "count": 1377,
+            "observed_gpu_notice_minus_earlier_latch_ms": {
+              "n": 1377,
+              "p05": 10.564308,
+              "p50": 10.824661,
+              "p95": 11.477965,
+              "p99": 11.66905
+            },
+            "max_possible_wake_advance_ms": {
+              "n": 1377,
+              "p05": 6.26388,
+              "p50": 7.890941,
+              "p95": 10.282394,
+              "p99": 10.673418
+            },
+            "optimistic_gpu_notice_minus_earlier_latch_ms": {
+              "n": 1377,
+              "p05": 0.611326,
+              "p50": 2.988197,
+              "p95": 4.702025,
+              "p99": 5.360537
+            },
+            "prediction_request_minus_earlier_latch_ms": {
+              "n": 1377,
+              "p05": -10.776903,
+              "p50": -8.92855,
+              "p95": -7.518458,
+              "p99": -6.973743
+            },
+            "delivered_minus_earlier_latch_ms": {
+              "n": 1377,
+              "p05": 0.594244,
+              "p50": 1.206195,
+              "p95": 2.540352,
+              "p99": 3.038611
+            },
+            "delivered_to_gpu_notice_ms": {
+              "n": 1377,
+              "p05": 8.476331,
+              "p50": 9.78549,
+              "p95": 10.121203,
+              "p99": 10.226928
+            },
+            "target_phase_error_ms": {
+              "n": 1377,
+              "p05": -0.12494,
+              "p50": -0.008227,
+              "p95": 0.079582,
+              "p99": 0.172859
+            },
+            "app_wake_to_gpu_notice_ms": {
+              "n": 1377,
+              "p05": 10.959864,
+              "p50": 11.958671,
+              "p95": 12.595101,
+              "p99": 12.814362
+            },
+            "request_after_earlier_latch": 0
+          }
+        }
+      }
+    ],
+    "fifo-load-2-ubwc": [
+      {
+        "session": 0,
+        "actual_two_step_targets": {
+          "2x_application_target": 797,
+          "2x_target_with_nominal_period_1x": 715,
+          "no_actual_earlier_system_target": 7
+        },
+        "eligible_latches": 790,
+        "evidence": {
+          "optimistic_still_late": {
+            "count": 450,
+            "observed_gpu_notice_minus_earlier_latch_ms": {
+              "n": 450,
+              "p05": 4.838789,
+              "p50": 10.662586,
+              "p95": 13.647502,
+              "p99": 14.631207
+            },
+            "max_possible_wake_advance_ms": {
+              "n": 450,
+              "p05": 2.218492,
+              "p50": 6.545169,
+              "p95": 10.108444,
+              "p99": 10.629983
+            },
+            "optimistic_gpu_notice_minus_earlier_latch_ms": {
+              "n": 450,
+              "p05": 0.206294,
+              "p50": 2.633056,
+              "p95": 7.524813,
+              "p99": 9.84929
+            },
+            "prediction_request_minus_earlier_latch_ms": {
+              "n": 450,
+              "p05": -10.286822,
+              "p50": -5.714427,
+              "p95": -1.541024,
+              "p99": 0.48727
+            },
+            "delivered_minus_earlier_latch_ms": {
+              "n": 450,
+              "p05": 0.742623,
+              "p50": 2.471241,
+              "p95": 5.352464,
+              "p99": 6.9451
+            },
+            "delivered_to_gpu_notice_ms": {
+              "n": 450,
+              "p05": 3.057725,
+              "p50": 8.777359,
+              "p95": 10.041209,
+              "p99": 10.173702
+            },
+            "target_phase_error_ms": {
+              "n": 450,
+              "p05": -0.063013,
+              "p50": -0.004838,
+              "p95": 0.04141,
+              "p99": 0.227026
+            },
+            "app_wake_to_gpu_notice_ms": {
+              "n": 450,
+              "p05": 5.435377,
+              "p50": 11.020903,
+              "p95": 12.570572,
+              "p99": 13.03576
+            },
+            "request_after_earlier_latch": 9
+          },
+          "only_optimistic_ready": {
+            "count": 340,
+            "observed_gpu_notice_minus_earlier_latch_ms": {
+              "n": 340,
+              "p05": 3.63223,
+              "p50": 5.671876,
+              "p95": 8.497945,
+              "p99": 11.323806
+            },
+            "max_possible_wake_advance_ms": {
+              "n": 340,
+              "p05": 5.272832,
+              "p50": 8.222957,
+              "p95": 11.0058,
+              "p99": 13.284758
+            },
+            "optimistic_gpu_notice_minus_earlier_latch_ms": {
+              "n": 340,
+              "p05": -5.221169,
+              "p50": -2.218753,
+              "p95": -0.246551,
+              "p99": -0.050259
+            },
+            "prediction_request_minus_earlier_latch_ms": {
+              "n": 340,
+              "p05": -11.997265,
+              "p50": -7.582467,
+              "p95": -5.64068,
+              "p99": -5.15841
+            },
+            "delivered_minus_earlier_latch_ms": {
+              "n": 340,
+              "p05": 0.108901,
+              "p50": 2.009856,
+              "p95": 3.714518,
+              "p99": 5.337673
+            },
+            "delivered_to_gpu_notice_ms": {
+              "n": 340,
+              "p05": 3.055642,
+              "p50": 3.264538,
+              "p95": 7.115561,
+              "p99": 9.471911
+            },
+            "target_phase_error_ms": {
+              "n": 340,
+              "p05": -0.06895,
+              "p50": -0.004421,
+              "p95": 0.042243,
+              "p99": 0.282336
+            },
+            "app_wake_to_gpu_notice_ms": {
+              "n": 340,
+              "p05": 4.32022,
+              "p50": 5.454543,
+              "p95": 9.432382,
+              "p99": 11.037621
+            },
+            "request_after_earlier_latch": 0
+          }
+        }
+      }
+    ],
+    "fifo-load-3-motion": [
+      {
+        "session": 0,
+        "actual_two_step_targets": {
+          "2x_application_target": 43,
+          "2x_target_with_nominal_period_1x": 41,
+          "no_actual_earlier_system_target": 1
+        },
+        "eligible_latches": 42,
+        "evidence": {
+          "only_optimistic_ready": {
+            "count": 39,
+            "observed_gpu_notice_minus_earlier_latch_ms": {
+              "n": 39,
+              "p05": 1.535139,
+              "p50": 9.608884,
+              "p95": 10.469886,
+              "p99": 11.505984
+            },
+            "max_possible_wake_advance_ms": {
+              "n": 39,
+              "p05": 9.981679,
+              "p50": 10.976113,
+              "p95": 11.14923,
+              "p99": 21.899572
+            },
+            "optimistic_gpu_notice_minus_earlier_latch_ms": {
+              "n": 39,
+              "p05": -10.335465,
+              "p50": -1.220361,
+              "p95": -0.33087,
+              "p99": -0.295924
+            },
+            "prediction_request_minus_earlier_latch_ms": {
+              "n": 39,
+              "p05": -13.641303,
+              "p50": -11.639415,
+              "p95": -10.670815,
+              "p99": -10.157608
+            },
+            "delivered_minus_earlier_latch_ms": {
+              "n": 39,
+              "p05": 0.234365,
+              "p50": 1.445664,
+              "p95": 2.982415,
+              "p99": 5.237573
+            },
+            "delivered_to_gpu_notice_ms": {
+              "n": 39,
+              "p05": 1.676225,
+              "p50": 7.881567,
+              "p95": 8.502059,
+              "p99": 8.515236
+            },
+            "target_phase_error_ms": {
+              "n": 39,
+              "p05": -0.345796,
+              "p50": 0.001566,
+              "p95": 0.275147,
+              "p99": 4.401209
+            },
+            "app_wake_to_gpu_notice_ms": {
+              "n": 39,
+              "p05": 3.028247,
+              "p50": 10.536445,
+              "p95": 11.477027,
+              "p99": 14.947129
+            },
+            "request_after_earlier_latch": 0
+          },
+          "optimistic_still_late": {
+            "count": 2,
+            "observed_gpu_notice_minus_earlier_latch_ms": {
+              "n": 2,
+              "p05": 10.484625,
+              "p50": 10.484625,
+              "p95": 20.539687,
+              "p99": 20.539687
+            },
+            "max_possible_wake_advance_ms": {
+              "n": 2,
+              "p05": 8.972038,
+              "p50": 8.972038,
+              "p95": 10.213648,
+              "p99": 10.213648
+            },
+            "optimistic_gpu_notice_minus_earlier_latch_ms": {
+              "n": 2,
+              "p05": 1.512587,
+              "p50": 1.512587,
+              "p95": 10.326039,
+              "p99": 10.326039
+            },
+            "prediction_request_minus_earlier_latch_ms": {
+              "n": 2,
+              "p05": -7.519604,
+              "p50": -7.519604,
+              "p95": -2.520197,
+              "p99": -2.520197
+            },
+            "delivered_minus_earlier_latch_ms": {
+              "n": 2,
+              "p05": 5.192731,
+              "p50": 5.192731,
+              "p95": 14.082898,
+              "p99": 14.082898
+            },
+            "delivered_to_gpu_notice_ms": {
+              "n": 2,
+              "p05": 5.291894,
+              "p50": 5.291894,
+              "p95": 6.456789,
+              "p99": 6.456789
+            },
+            "target_phase_error_ms": {
+              "n": 2,
+              "p05": -2.03756,
+              "p50": -2.03756,
+              "p95": 0.666067,
+              "p99": 0.666067
+            },
+            "app_wake_to_gpu_notice_ms": {
+              "n": 2,
+              "p05": 9.032191,
+              "p50": 9.032191,
+              "p95": 12.846236,
+              "p99": 12.846236
+            },
+            "request_after_earlier_latch": 0
+          },
+          "already_notified": {
+            "count": 1,
+            "observed_gpu_notice_minus_earlier_latch_ms": {
+              "n": 1,
+              "p05": -1.140885,
+              "p50": -1.140885,
+              "p95": -1.140885,
+              "p99": -1.140885
+            },
+            "max_possible_wake_advance_ms": {
+              "n": 1,
+              "p05": 7.948647,
+              "p50": 7.948647,
+              "p95": 7.948647,
+              "p99": 7.948647
+            },
+            "optimistic_gpu_notice_minus_earlier_latch_ms": {
+              "n": 1,
+              "p05": -9.089532,
+              "p50": -9.089532,
+              "p95": -9.089532,
+              "p99": -9.089532
+            },
+            "prediction_request_minus_earlier_latch_ms": {
+              "n": 1,
+              "p05": -12.463545,
+              "p50": -12.463545,
+              "p95": -12.463545,
+              "p99": -12.463545
+            },
+            "delivered_minus_earlier_latch_ms": {
+              "n": 1,
+              "p05": -2.849141,
+              "p50": -2.849141,
+              "p95": -2.849141,
+              "p99": -2.849141
+            },
+            "delivered_to_gpu_notice_ms": {
+              "n": 1,
+              "p05": 1.708256,
+              "p50": 1.708256,
+              "p95": 1.708256,
+              "p99": 1.708256
+            },
+            "target_phase_error_ms": {
+              "n": 1,
+              "p05": -1.059549,
+              "p50": -1.059549,
+              "p95": -1.059549,
+              "p99": -1.059549
+            },
+            "app_wake_to_gpu_notice_ms": {
+              "n": 1,
+              "p05": 3.374013,
+              "p50": 3.374013,
+              "p95": 3.374013,
+              "p99": 3.374013
+            },
+            "request_after_earlier_latch": 0
+          }
+        }
+      }
+    ],
+    "warm-full-motion": [
+      {
+        "session": 0,
+        "actual_two_step_targets": {
+          "2x_application_target": 827,
+          "2x_target_with_nominal_period_1x": 806,
+          "no_actual_earlier_system_target": 294
+        },
+        "eligible_latches": 533,
+        "evidence": {
+          "only_optimistic_ready": {
+            "count": 504,
+            "observed_gpu_notice_minus_earlier_latch_ms": {
+              "n": 504,
+              "p05": 4.580261,
+              "p50": 8.438836,
+              "p95": 9.675498,
+              "p99": 10.098343
+            },
+            "max_possible_wake_advance_ms": {
+              "n": 504,
+              "p05": 9.385667,
+              "p50": 10.707378,
+              "p95": 11.112151,
+              "p99": 11.150067
+            },
+            "optimistic_gpu_notice_minus_earlier_latch_ms": {
+              "n": 504,
+              "p05": -4.692495,
+              "p50": -2.300052,
+              "p95": -0.681635,
+              "p99": -0.353629
+            },
+            "prediction_request_minus_earlier_latch_ms": {
+              "n": 504,
+              "p05": -13.089249,
+              "p50": -11.997527,
+              "p95": -10.590925,
+              "p99": -10.104125
+            },
+            "delivered_minus_earlier_latch_ms": {
+              "n": 504,
+              "p05": -0.977663,
+              "p50": 1.052765,
+              "p95": 2.368643,
+              "p99": 2.901847
+            },
+            "delivered_to_gpu_notice_ms": {
+              "n": 504,
+              "p05": 4.76093,
+              "p50": 7.478567,
+              "p95": 9.145782,
+              "p99": 9.790701
+            },
+            "target_phase_error_ms": {
+              "n": 504,
+              "p05": -0.052649,
+              "p50": -0.004674,
+              "p95": 0.030897,
+              "p99": 0.109435
+            },
+            "app_wake_to_gpu_notice_ms": {
+              "n": 504,
+              "p05": 6.952185,
+              "p50": 9.632895,
+              "p95": 11.106839,
+              "p99": 11.702541
+            },
+            "request_after_earlier_latch": 0
+          },
+          "optimistic_still_late": {
+            "count": 29,
+            "observed_gpu_notice_minus_earlier_latch_ms": {
+              "n": 29,
+              "p05": 9.81169,
+              "p50": 11.65046,
+              "p95": 13.0655,
+              "p99": 13.134352
+            },
+            "max_possible_wake_advance_ms": {
+              "n": 29,
+              "p05": 6.257789,
+              "p50": 9.576544,
+              "p95": 10.640454,
+              "p99": 10.794145
+            },
+            "optimistic_gpu_notice_minus_earlier_latch_ms": {
+              "n": 29,
+              "p05": 0.201865,
+              "p50": 1.865853,
+              "p95": 4.010496,
+              "p99": 5.735365
+            },
+            "prediction_request_minus_earlier_latch_ms": {
+              "n": 29,
+              "p05": -12.197311,
+              "p50": -10.319636,
+              "p95": -6.543401,
+              "p99": -6.095192
+            },
+            "delivered_minus_earlier_latch_ms": {
+              "n": 29,
+              "p05": -1.136824,
+              "p50": 1.099429,
+              "p95": 3.368649,
+              "p99": 6.02056
+            },
+            "delivered_to_gpu_notice_ms": {
+              "n": 29,
+              "p05": 5.972594,
+              "p50": 10.881016,
+              "p95": 11.759831,
+              "p99": 11.870867
+            },
+            "target_phase_error_ms": {
+              "n": 29,
+              "p05": -0.841332,
+              "p50": -0.006496,
+              "p95": 0.018399,
+              "p99": 0.029358
+            },
+            "app_wake_to_gpu_notice_ms": {
+              "n": 29,
+              "p05": 10.33354,
+              "p50": 12.409489,
+              "p95": 13.982541,
+              "p99": 14.642981
+            },
+            "request_after_earlier_latch": 0
+          }
+        }
+      }
+    ],
+    "warm-full-ubwc": [
+      {
+        "session": 0,
+        "actual_two_step_targets": {
+          "2x_application_target": 2343,
+          "no_actual_earlier_system_target": 2296,
+          "2x_target_with_nominal_period_1x": 61
+        },
+        "eligible_latches": 47,
+        "evidence": {
+          "optimistic_still_late": {
+            "count": 41,
+            "observed_gpu_notice_minus_earlier_latch_ms": {
+              "n": 41,
+              "p05": 7.672984,
+              "p50": 9.886112,
+              "p95": 16.213898,
+              "p99": 16.421493
+            },
+            "max_possible_wake_advance_ms": {
+              "n": 41,
+              "p05": 0.017656,
+              "p50": 1.617479,
+              "p95": 8.948707,
+              "p99": 10.14683
+            },
+            "optimistic_gpu_notice_minus_earlier_latch_ms": {
+              "n": 41,
+              "p05": 1.05818,
+              "p50": 8.146712,
+              "p95": 10.517489,
+              "p99": 11.352661
+            },
+            "prediction_request_minus_earlier_latch_ms": {
+              "n": 41,
+              "p05": -10.721804,
+              "p50": -4.689474,
+              "p95": -2.734563,
+              "p99": -2.443275
+            },
+            "delivered_minus_earlier_latch_ms": {
+              "n": 41,
+              "p05": -3.499424,
+              "p50": -1.109481,
+              "p95": 1.072503,
+              "p99": 1.253068
+            },
+            "delivered_to_gpu_notice_ms": {
+              "n": 41,
+              "p05": 8.518623,
+              "p50": 11.556662,
+              "p95": 15.314251,
+              "p99": 15.663662
+            },
+            "target_phase_error_ms": {
+              "n": 41,
+              "p05": -0.051058,
+              "p50": -0.003417,
+              "p95": 0.138402,
+              "p99": 2.698763
+            },
+            "app_wake_to_gpu_notice_ms": {
+              "n": 41,
+              "p05": 9.881218,
+              "p50": 12.808897,
+              "p95": 18.623267,
+              "p99": 19.316986
+            },
+            "request_after_earlier_latch": 0
+          },
+          "only_optimistic_ready": {
+            "count": 6,
+            "observed_gpu_notice_minus_earlier_latch_ms": {
+              "n": 6,
+              "p05": 6.558451,
+              "p50": 7.101448,
+              "p95": 8.049738,
+              "p99": 8.049738
+            },
+            "max_possible_wake_advance_ms": {
+              "n": 6,
+              "p05": 6.925623,
+              "p50": 8.179316,
+              "p95": 10.085218,
+              "p99": 10.085218
+            },
+            "optimistic_gpu_notice_minus_earlier_latch_ms": {
+              "n": 6,
+              "p05": -2.058604,
+              "p50": -1.4904,
+              "p95": -0.367172,
+              "p99": -0.367172
+            },
+            "prediction_request_minus_earlier_latch_ms": {
+              "n": 6,
+              "p05": -11.780922,
+              "p50": -11.355108,
+              "p95": -10.071782,
+              "p99": -10.071782
+            },
+            "delivered_minus_earlier_latch_ms": {
+              "n": 6,
+              "p05": -2.150579,
+              "p50": -1.445143,
+              "p95": -0.452219,
+              "p99": -0.452219
+            },
+            "delivered_to_gpu_notice_ms": {
+              "n": 6,
+              "p05": 8.364828,
+              "p50": 8.501957,
+              "p95": 8.793349,
+              "p99": 8.793349
+            },
+            "target_phase_error_ms": {
+              "n": 6,
+              "p05": -0.026051,
+              "p50": -0.006459,
+              "p95": 0.103132,
+              "p99": 0.103132
+            },
+            "app_wake_to_gpu_notice_ms": {
+              "n": 6,
+              "p05": 9.692841,
+              "p50": 9.70461,
+              "p95": 9.919288,
+              "p99": 9.919288
+            },
+            "request_after_earlier_latch": 0
+          }
+        }
+      }
+    ],
+    "warm-match-motion": [
+      {
+        "session": 0,
+        "actual_two_step_targets": {
+          "2x_application_target": 193,
+          "2x_target_with_nominal_period_1x": 44,
+          "no_actual_earlier_system_target": 1
+        },
+        "eligible_latches": 192,
+        "evidence": {
+          "only_optimistic_ready": {
+            "count": 159,
+            "observed_gpu_notice_minus_earlier_latch_ms": {
+              "n": 159,
+              "p05": 3.341566,
+              "p50": 5.005293,
+              "p95": 11.683582,
+              "p99": 11.86196
+            },
+            "max_possible_wake_advance_ms": {
+              "n": 159,
+              "p05": 9.667372,
+              "p50": 11.102202,
+              "p95": 12.834259,
+              "p99": 13.310175
+            },
+            "optimistic_gpu_notice_minus_earlier_latch_ms": {
+              "n": 159,
+              "p05": -7.764177,
+              "p50": -5.370067,
+              "p95": -0.291445,
+              "p99": -0.095829
+            },
+            "prediction_request_minus_earlier_latch_ms": {
+              "n": 159,
+              "p05": -12.516669,
+              "p50": -10.333852,
+              "p95": -8.952612,
+              "p99": -7.983126
+            },
+            "delivered_minus_earlier_latch_ms": {
+              "n": 159,
+              "p05": 1.158384,
+              "p50": 2.63488,
+              "p95": 4.021849,
+              "p99": 4.456828
+            },
+            "delivered_to_gpu_notice_ms": {
+              "n": 159,
+              "p05": 1.641748,
+              "p50": 1.906684,
+              "p95": 8.481905,
+              "p99": 8.563621
+            },
+            "target_phase_error_ms": {
+              "n": 159,
+              "p05": -0.044938,
+              "p50": -0.00145,
+              "p95": 0.031569,
+              "p99": 0.053235
+            },
+            "app_wake_to_gpu_notice_ms": {
+              "n": 159,
+              "p05": 2.82185,
+              "p50": 4.189653,
+              "p95": 11.088973,
+              "p99": 11.439427
+            },
+            "request_after_earlier_latch": 0
+          },
+          "optimistic_still_late": {
+            "count": 33,
+            "observed_gpu_notice_minus_earlier_latch_ms": {
+              "n": 33,
+              "p05": 9.769971,
+              "p50": 11.8955,
+              "p95": 12.689681,
+              "p99": 13.545841
+            },
+            "max_possible_wake_advance_ms": {
+              "n": 33,
+              "p05": 5.173358,
+              "p50": 11.030019,
+              "p95": 11.89477,
+              "p99": 11.959247
+            },
+            "optimistic_gpu_notice_minus_earlier_latch_ms": {
+              "n": 33,
+              "p05": 0.021613,
+              "p50": 0.53284,
+              "p95": 2.97502,
+              "p99": 7.368778
+            },
+            "prediction_request_minus_earlier_latch_ms": {
+              "n": 33,
+              "p05": -10.663004,
+              "p50": -9.693881,
+              "p95": -4.765096,
+              "p99": -3.931384
+            },
+            "delivered_minus_earlier_latch_ms": {
+              "n": 33,
+              "p05": 2.293073,
+              "p50": 3.843522,
+              "p95": 5.164608,
+              "p99": 7.916931
+            },
+            "delivered_to_gpu_notice_ms": {
+              "n": 33,
+              "p05": 5.391629,
+              "p50": 8.314413,
+              "p95": 8.534454,
+              "p99": 8.5481
+            },
+            "target_phase_error_ms": {
+              "n": 33,
+              "p05": -0.047386,
+              "p50": -0.001346,
+              "p95": 0.06412,
+              "p99": 0.480071
+            },
+            "app_wake_to_gpu_notice_ms": {
+              "n": 33,
+              "p05": 7.13082,
+              "p50": 10.605975,
+              "p95": 11.158866,
+              "p99": 12.704316
+            },
+            "request_after_earlier_latch": 0
+          }
+        }
+      }
+    ]
+  }
+}
