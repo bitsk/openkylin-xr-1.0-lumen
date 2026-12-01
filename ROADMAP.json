@@ -847,6 +847,29 @@
             "timing": "prototypes/l3-native/per-frame/mix-mb-motion-timing.json",
             "resources": "prototypes/l3-native/per-frame/mix-mb-motion-resources.json",
             "stock_display_hz": 72
+          },
+          "mix_72hz_motion_aba": {
+            "evidence": "prototypes/l3-native/mix-graphics-motion-aba.json",
+            "trial_ids": [
+              "ma2",
+              "m72",
+              "ma3"
+            ],
+            "gpu_ms_per_s": [
+              435.249,
+              297.687,
+              436.582
+            ],
+            "net_battery_w": [
+              0.2771,
+              0.0254,
+              0.2601
+            ],
+            "equal_scan_cadence_and_resolution": true,
+            "matched_gpu_temperature": false,
+            "whole_system_w_measured": false,
+            "distinct_steam_application_frames": null,
+            "device_ab_verified": false
           }
         },
         "L3.5": {

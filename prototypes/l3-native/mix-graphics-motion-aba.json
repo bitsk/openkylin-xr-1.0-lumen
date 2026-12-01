@@ -1,0 +1,298 @@
+{
+  "board": "MIX A081",
+  "gpu": "Turnip Adreno 650",
+  "target_pixels": [
+    1920,
+    3664
+  ],
+  "runtime_source": "09ca57607264740d04799f0939741b81f1cf1959",
+  "bench_elf_sha256": "097476cf2fbdbb2a65e8ad49319738713298161ec7d6ed1c38a40796045bf06a",
+  "bench_source": "cd11f9f18c6563b2912cf3a77e8e631009b227b7",
+  "bench_source_note": "The executable deployed before the final test-only addition was used for all arms. The release rebuilt with the additional test source has SHA-256 593e8b151fee2ba2e34089277db78290d6436195c22c2efa18f1c450ed255fb8.",
+  "recipe": "90 s warmup with 150 moves, 30 s settling, 60 s measurement of 100 window moves at 0.6 s spacing. Eye extent, GPU clock and kernel CRTC refresh verified per arm. Scripts used identical static 320x240 client content.",
+  "matched_72hz_order": [
+    "ma2",
+    "m72",
+    "ma3"
+  ],
+  "stock_native_default_order": [
+    "ma1",
+    "mb",
+    "ma2"
+  ],
+  "legs": [
+    {
+      "id": "ma2",
+      "runtime": "SteamVR",
+      "eye_pixels": [
+        1532,
+        1604
+      ],
+      "window_s": 60.00032179399932,
+      "operations": 100,
+      "content_delta": {
+        "shm_commits": 0,
+        "dmabuf_commits": null,
+        "protocol_errors": 0,
+        "buffer_releases": 0
+      },
+      "scan_hz": 72.00231290060614,
+      "crtc_events": 4320,
+      "cadence": {
+        "openvr_timing_records": 4326,
+        "openvr_system_interval_ms": {
+          "p50_ms": 13.888228765722488,
+          "p95_ms": 13.923751737138446,
+          "p99_ms": 14.040310974479553
+        },
+        "reported_drops": 0,
+        "distinct_application_frames": null
+      },
+      "gpu_ms_per_s": {
+        "gamescope": 0.0,
+        "shell": 171.05932047288886,
+        "vrcompositor": 264.18960374597697
+      },
+      "total_gpu_ms_per_s": 435.2489242188658,
+      "net_battery_discharge_w": 0.2771030837008006,
+      "external_input_w": null,
+      "gpu_top_range_C": [
+        53.9,
+        55.8
+      ],
+      "validation": {
+        "scope": "Shell with stock SteamVR",
+        "errors": 21,
+        "warnings": 0
+      },
+      "resources": "per-frame/mix-ma2-motion-resources.json",
+      "raw": "mix-ma2.tgz",
+      "raw_sha256": "4f4b7e73e3de7a6e1bb54d721e5b08df47e9629d28055750b836b6bfa6f86936"
+    },
+    {
+      "id": "m72",
+      "runtime": "native graphics",
+      "eye_pixels": [
+        1532,
+        1604
+      ],
+      "window_s": 60.00031851699896,
+      "operations": 100,
+      "content_delta": {
+        "shm_commits": 0,
+        "dmabuf_commits": 0,
+        "buffer_releases": 0,
+        "protocol_errors": 0
+      },
+      "scan_hz": 72.00226611652114,
+      "crtc_events": 4321,
+      "cadence": {
+        "latched_frames": 4319,
+        "distinct_application_frames": 4316,
+        "distinct_application_hz": 71.932951,
+        "latch_interval_ns": {
+          "p50_ns": 13893673,
+          "p95_ns": 13979608,
+          "p99_ns": 14055179
+        },
+        "completed_present_ids": 4319,
+        "compositor_hz": 71.982951,
+        "graphics_gpu_ns": {
+          "count": 4319,
+          "p50_ns": 1769166,
+          "p95_ns": 1776197,
+          "p99_ns": 1782395
+        },
+        "frame_timing": "per-frame/mix-m72-motion-timing.json"
+      },
+      "gpu_ms_per_s": {
+        "runtime": 127.94417346279255,
+        "shell": 169.7432337737304
+      },
+      "total_gpu_ms_per_s": 297.687407236523,
+      "net_battery_discharge_w": 0.025406289433186412,
+      "external_input_w": null,
+      "gpu_top_range_C": [
+        48.8,
+        50.4
+      ],
+      "validation": {
+        "service": {
+          "error_or_vuid_lines": 0,
+          "warning_lines": 0
+        },
+        "shell": {
+          "errors": 0,
+          "warnings": 0
+        }
+      },
+      "resources": "per-frame/mix-m72-motion-resources.json",
+      "raw": "mix-m72.tgz",
+      "raw_sha256": "6d9b6da568f07d7617763b141793aa200d2493a3a953201fbe845e8197ba69f6"
+    },
+    {
+      "id": "ma3",
+      "runtime": "SteamVR",
+      "eye_pixels": [
+        1532,
+        1604
+      ],
+      "window_s": 60.000201971000934,
+      "operations": 100,
+      "content_delta": {
+        "shm_commits": 0,
+        "dmabuf_commits": null,
+        "protocol_errors": 0,
+        "buffer_releases": 0
+      },
+      "scan_hz": 72.00224109304347,
+      "crtc_events": 4320,
+      "cadence": {
+        "openvr_timing_records": 4319,
+        "openvr_system_interval_ms": {
+          "p50_ms": 13.888178561387576,
+          "p95_ms": 13.925209865618626,
+          "p99_ms": 14.04229041102667
+        },
+        "reported_drops": 0,
+        "distinct_application_frames": null
+      },
+      "gpu_ms_per_s": {
+        "gamescope": 0.0,
+        "shell": 171.13332322565216,
+        "vrcompositor": 265.44884247537465
+      },
+      "total_gpu_ms_per_s": 436.58216570102684,
+      "net_battery_discharge_w": 0.2601192001359861,
+      "external_input_w": null,
+      "gpu_top_range_C": [
+        53.1,
+        55.8
+      ],
+      "validation": {
+        "scope": "Shell with stock SteamVR",
+        "errors": 21,
+        "warnings": 0
+      },
+      "resources": "per-frame/mix-ma3-motion-resources.json",
+      "raw": "mix-ma3.tgz",
+      "raw_sha256": "cfad6e15da133fc9e7f681fb1a1fc6aac0d6eef20a6622ae2654f71fa385a860"
+    },
+    {
+      "id": "ma1",
+      "runtime": "SteamVR",
+      "eye_pixels": [
+        1532,
+        1604
+      ],
+      "window_s": 60.00020167799812,
+      "operations": 100,
+      "content_delta": {
+        "shm_commits": 0,
+        "dmabuf_commits": null,
+        "protocol_errors": 0,
+        "buffer_releases": 0
+      },
+      "scan_hz": 72.00248763310033,
+      "crtc_events": 4320,
+      "cadence": {
+        "openvr_timing_records": 4319,
+        "openvr_system_interval_ms": {
+          "p50_ms": 13.887865542415057,
+          "p95_ms": 13.926405474450121,
+          "p99_ms": 14.049843874943235
+        },
+        "reported_drops": 0,
+        "distinct_application_frames": null
+      },
+      "gpu_ms_per_s": {
+        "gamescope": 0.0,
+        "shell": 171.1341067402535,
+        "vrcompositor": 264.71527638822613
+      },
+      "total_gpu_ms_per_s": 435.84938312847964,
+      "net_battery_discharge_w": 0.2819541872798165,
+      "external_input_w": null,
+      "gpu_top_range_C": [
+        53.9,
+        56.6
+      ],
+      "validation": {
+        "scope": "Shell with stock SteamVR",
+        "errors": 21,
+        "warnings": 0
+      },
+      "resources": "per-frame/mix-ma1-motion-resources.json",
+      "raw": "mix-ma1.tgz",
+      "raw_sha256": "b54cb661f1db0d02beb0c7ce3d4143ea9533b688c20f82988bac34d81784c852"
+    },
+    {
+      "id": "mb",
+      "runtime": "native graphics",
+      "eye_pixels": [
+        1532,
+        1604
+      ],
+      "window_s": 60.00019425600112,
+      "operations": 100,
+      "content_delta": {
+        "shm_commits": 0,
+        "dmabuf_commits": 0,
+        "buffer_releases": 0,
+        "protocol_errors": 0
+      },
+      "scan_hz": 89.98832725205204,
+      "crtc_events": 5400,
+      "cadence": {
+        "latched_frames": 5399,
+        "distinct_application_frames": 5398,
+        "distinct_application_hz": 89.966375,
+        "latch_interval_ns": {
+          "p50_ns": 11119422,
+          "p95_ns": 11197073,
+          "p99_ns": 11257177
+        },
+        "completed_present_ids": 5399,
+        "compositor_hz": 89.983042,
+        "graphics_gpu_ns": {
+          "count": 5399,
+          "p50_ns": 1769218,
+          "p95_ns": 1774531,
+          "p99_ns": 1780520
+        },
+        "frame_timing": "per-frame/mix-mb-motion-timing.json"
+      },
+      "gpu_ms_per_s": {
+        "runtime": 159.88902729188365,
+        "shell": 215.2239379519898
+      },
+      "total_gpu_ms_per_s": 375.1129652438734,
+      "net_battery_discharge_w": 0.13266812467917397,
+      "external_input_w": null,
+      "gpu_top_range_C": [
+        50.8,
+        51.9
+      ],
+      "validation": {
+        "service": {
+          "error_or_vuid_lines": 0,
+          "warning_lines": 0
+        },
+        "shell": {
+          "errors": 0,
+          "warnings": 0
+        }
+      },
+      "resources": "per-frame/mix-mb-motion-resources.json",
+      "raw": "mix-mb.tgz",
+      "raw_sha256": "c2779485a81cbc7194f07ec22d4d6c40f8fa1d4d14ce5f457697ebd12ff9a25e"
+    }
+  ],
+  "matched_gpu_reduction_vs_bracketing_mean_percent": 31.709843643250736,
+  "thermal_trace": "per-frame/mix-graphics-move-thermal.ndjson.gz",
+  "power_scope": "Signed net discharge at the battery. External input was unmetered. Across-arm whole-system watts and their difference are unknown.",
+  "thermal_scope": "The same preheat and settling schedule produced disjoint measured GPU top temperature ranges in the matched 72 Hz legs.",
+  "frame_scope": "SteamVR exposes OpenVR timing indices and CRTC refreshes. Unique latched application IDs are available for native Monado. Protocol window moves redistribute existing pixels.",
+  "private_raw_root": "$LUMEN_BUILD_ROOT/l3-gfx-board/raw",
+  "wearer_accepted": false
+}

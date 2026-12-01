@@ -162,6 +162,21 @@ wait "$observer"
 
 最终发行二进制的实机记录和实验版本按精确源码区分。[发行产物](release-artifacts.json)对应 1,200 帧[最小投影](release-min-client.json)及[五轮切换和手柄窗口](release-handoffs.json)。这两个原始包分别为 `$LUMEN_BUILD_ROOT/l3-two-replay/raw/fc.tgz` 与 `fw.tgz`。独立调度试验在同一目录的 `pk.tgz`。完整停止后的系统服务、双眼首帧及追踪首包见[最终交接](r32-handoff.json)。测试专用后继提交只同步了 Vulkan 单测调用的设备能力参数，与实机发行版本的生产源码树相同。[ARM64 回归清单](release-arm-suite.json)
 
+## MIX 图形网格与同刷新率对照
+
+MIX 在独占 Direct KMS 会话内运行 `display-modes`，枚举到 1920×3664 的模式 0（72.000 Hz）和模式 1（89.985 Hz）。原系统的 SteamVR 实际采用模式 0。原生 72 Hz 对照在该会话设置 `XRT_COMPOSITOR_DESIRED_MODE=0`、`XRT_COMPOSITOR_SCALE_PERCENTAGE=94`，以 `xr-shell --view-scale 0.88939262` 启动同一 Shell。SteamVR 使用其原设置与 `--view-scale 1`。每段按两条 `XR_EYE` 记录复核眼缓冲为 1532×1604，按 CRTC 事件复核实际扫描速率。
+
+三段均在同一静态 320×240 窗口预热 90 秒，静置 30 秒，再在 60 秒内按 0.6 秒间隔移动 100 次。Steam 段运行 `lumen-bench CONFIG.json`，原生段运行 `lumen-bench --resources-only CONFIG.json` 并记录 Monado 帧序列。原系统桌面通过已有 foreground yield 接口让出前台，原生候选通过会话管理器取得和归还显示。对照采样采用相同的 bench ELF，部署哈希见报告。扣除各进程共享的 DRM 客户后分别统计 GPU。此板实测外部输入功率为空，负载期间记录电池净放电。Steam 的 OpenVR 帧索引和原生的应用帧 ID 各自独立计数。
+
+用以下命令在本目录复核各窗口的资源、温度与显示时间戳。服务端 `graphics-pass-times.py` 和 `metrics-summary.py` 分别重建 GPU 与应用帧时间。A 段的 `ma2`、`ma3` 是同 72 Hz 的前后基线。按同一时钟执行的 `mb` 是原生 90 Hz 的独立样本。[各段参数、原始包摘要及逐帧记录](mix-graphics-motion-aba.json)
+
+```sh
+raw="$LUMEN_BUILD_ROOT/l3-gfx-board/raw"
+python3 resource-window.py "$raw/mix-ma2.tgz" motion ./per-frame --steam
+python3 resource-window.py "$raw/mix-m72.tgz" motion ./per-frame
+python3 resource-window.py "$raw/mix-ma3.tgz" motion ./per-frame --steam
+```
+
 ## 30 秒头姿采集
 
 在锁定的 xr-monado 构建目录执行 `cmake --build "$MONADO_BUILD" --target qiyu-pose-observe`。将 `src/xrt/targets/common/qiyu-pose-observe` 和本目录的 `capture-head-motion.py` 放入头显的隔离测试目录。在原生会话所属用户的环境中运行，沿用该会话的 `XR_DEVICE`、`A081_BRINGUP`、`A081_QVR_POSE_PROFILE` 和 `A081_QVR_TRACKING_SOCKET`。从当前已选显示模式读取周期；VR700 的 89.985 Hz 模式对应 11,112,963 ns。
