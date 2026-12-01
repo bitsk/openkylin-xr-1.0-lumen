@@ -49,11 +49,11 @@ openKylin XR 1.0（Project Lumen）定位为**跨硬件形态的通用空间操�
 
 ## 3. 三大形态的核心工程深度适配
 
-### 3.1 独立主机 + WiVRn + Quest/PICO：无损低延迟无线生产力工作站
-WiVRn 服务端与 XROS 同源于 Monado `xrt` 架构，1.0 对其做一等公民级深度整合：
+### 3.1 独立主机 + WiVRn + Quest 3 / PICO：无损低延迟无线生产力工作站
+WiVRn 服务端与 XROS 同源于 Monado `xrt` 架构，1.0 对其做一等公民级深度整合，并**以 Meta Quest 3 作为 WiVRn 无线串流与全彩透视的首选实机验证头显**：
 1. **零拷贝硬编直通管线**：在独立主机（AMD VAAPI / Intel QSV / NVIDIA NVENC / 国产或 ARM Vulkan Video / V4L2 编码器）上，`vultra-backend-wivrn` 跳过一体机专用的面板桶形反畸变步骤，将合成帧通过 `DMA-BUF` 直接送入硬件编码器，压缩运动到光子（MTP）串流延迟；对焦点阅读区域优先保障 1:1 像素采样精度，消除串流文字色度抽样发虚（优先协商 10-bit / 高码率低延迟配置）。
-2. **头显端全彩透视无缝联动**：当用户在 Quest 上将「天象 · Aether」切至「灵透（`aether.lingtou`）」时，主机立即通过 OpenXR `XR_ENVIRONMENT_BLEND_MODE_ALPHA_BLEND` 输出透明背景与预乘半透窗口，直接唤醒 Quest 原生高帧率双目彩色透视，实现“坐在自家书桌前，用真实机械键盘操作悬浮在空中的三块 openKylin 原生空间屏幕”。
-3. **物理键鼠一等公民化（Spatial Desk Mode）**：新增**物理鼠标跨三维窗口无缝漫游（Seamless Spatial Pointer）**——当用户手离开 Quest 手柄握住桌面鼠标时，自动收起空间射线，将二维鼠标增量映射在球面切向虚拟光标上，跨多个 2D/3D 空间窗口平滑穿行，彻底解决重度编码与办公场景下频繁举手柄的痛点。宿主 XR 窗口获焦时自动捕获物理鼠标；失焦时立即解除捕获、归还系统光标，并终止本次捕获的按键和拖动状态。捕获期间的相对运动由拥有该窗口的显示后端提供。
+2. **头显端全彩透视无缝联动**：当用户在 Quest 3 上将「天象 · Aether」切至「灵透（`aether.lingtou`）」时，主机立即通过 OpenXR `XR_ENVIRONMENT_BLEND_MODE_ALPHA_BLEND` 输出透明背景与预乘半透窗口，直接唤醒 Quest 3 原生高帧率双目彩色透视，实现“坐在自家书桌前，用真实机械键盘操作悬浮在空中的多块 openKylin 原生空间屏幕”。
+3. **物理键鼠一等公民化（Spatial Desk Mode）**：新增**物理鼠标跨三维窗口无缝漫游（Seamless Spatial Pointer）**——当用户手离开手柄握住桌面鼠标时，自动收起空间射线，将二维鼠标增量映射在球面切向虚拟光标上，跨多个 2D/3D 空间窗口平滑穿行，彻底解决重度编码与办公场景下频繁举手柄的痛点。宿主 XR 窗口获焦时自动捕获物理鼠标；失焦时立即解除捕获、归还系统光标，并终止本次捕获的按键和拖动状态。捕获期间的相对运动由拥有该窗口的显示后端提供。
 
 ### 3.2 USB-C DP 接口 AR 眼镜：加法光学与窄视场自适应编舞
 针对通过 USB-C DisplayPort Alt-Mode 直连的轻量化光学透视眼镜（单目 `1920×1080`、双目 `3840×1080` @ `90/120 Hz`）：
@@ -69,15 +69,31 @@ WiVRn 服务端与 XROS 同源于 Monado `xrt` 架构，1.0 对其做一等公�
 
 ---
 
-## 4. 双模系统基座部署架构（Appliance vs. Companion）
+## 4. 脱离硬件绑定、可插拔硬件优化与「镜像形态 × 支持设备矩阵」发布模型
 
-为同时满足“一体机/专用空间主机”与“日常 PC 外接 Quest / DP 眼镜”两类用户，`xr-image-tools` 与 `openkylin-xr-integration` 提供两套共享同一软件包池（`xros-apt`）的安装配置：
+虽然奇遇 MIX（A081）与 VR700 是 1.0 阶段的核心开发与参考验证一体机，但 **openKylin XR 1.0 的最终发行镜像严禁绑定特定芯片或头显硬件**。系统严格分为两层：
+- **通用核心层（`openkylin-xr-core`）**：零板级固件、零特定内核/芯片假设，在通用 `amd64` / `arm64` UEFI 主机与标准 Vulkan/Mesa（Intel、AMD、NVIDIA、Panfrost、llvmpipe）及标准 `DRM_FORMAT_MOD_LINEAR` 路径上保障完整一等公民体验；
+- **可插拔硬件优化层（Runtime Capability + `xr-board-*` 覆盖包）**：各组件保留特定硬件加速能力（如 Adreno `QCOM_COMPRESSED` UBWC、SM8250 大/小核 `cpuset`、A081/VR700 光学网格与 `QSP1`、Intel QSV / AMD VAAPI / NVENC / V4L2 硬编解），全部通过运行时 Vulkan/DRM/内核探测或独立板级覆盖包按需启用。
 
-1. **`openkylin-xr-appliance`（原生空间独占基座 —— 面向一体机与无头空间迷你主机）**：
-   - 应用 `openkylin-base-tailoring.md` 全量裁剪：移除 `lightdm`、传统 2D 合成器与 2D 屏保锁屏，开机经 `xr-login@.service` 直接进入空间桌面（或无头启动 `wivrn-server` 等待 Quest 连入即唤醒空间会话）。
+### 4.1 1.0 最终交付的「镜像形态 × 支持设备矩阵」
+
+| 镜像 / 交付形态 | 目标架构 | 适用设备与连接形态 | 是否绑定特定硬件 | 硬件优化启用方式 | 1.0 支持等级 |
+| :--- | :---: | :--- | :---: | :--- | :---: |
+| **1. 通用空间主机 ISO**<br>(`openkylin-xr-appliance-iso`) | `amd64` / `arm64` (UEFI) | 专用 Mini-PC / 空间算力盒 / 工作站 + WiVRn 头显（Quest 3/PICO）或 USB-C DP AR 眼镜 | **否（完全通用）** | 运行时自动探测 VAAPI / QSV / NVENC / Vulkan Video | **Tier 1 主力发布** |
+| **2. 工作站共生套件**<br>(`openkylin-xr-companion` APT) | `amd64` / `arm64` | 已有 openKylin/Linux PC 或笔记本 + Quest 3 (WiVRn) / DP AR 眼镜 | **否（完全通用）** | 复用宿主内核与 GPU 驱动，零破坏宿主物理屏桌面 | **Tier 1 主力发布** |
+| **3. 通用 ARM64 可启动底包**<br>(`openkylin-xr-arm64-generic.img`) | `arm64` (UEFI / microSD) | 通用 ARM64 SBC、分体算力盒、未来开放头显/掌机（如 Steam Frame microSD） | **否（通用核心 + 按需覆盖）** | 通过 `xr-board-*` 覆盖包按需附加 DTB/固件/光学标定 | **Tier 2 通用基线** |
+| **4. 参考一体机板级覆盖镜像**<br>(`openkylin-xr-board-{mix,vr700}`) | `arm64` | 奇遇 MIX (A081)、VR700 研发验证机 | **仅覆盖层绑定**（由通用核心 + `xr-board-*` 拼装） | 启用 `xr-kernel`、Adreno UBWC、SM8250 绑核、`QSP1` | **Tier 1 参考验证机** |
+| **5. 开发者模拟镜像**<br>(`openkylin-xr-dev-qemu`) | `amd64` / `arm64` | 无头显宿主桌面开发与自动化 CI 回归 | **否** | Venus / VirGL / llvmpipe 模拟栈 | **Tier 1 开发基线** |
+
+### 4.2 双模部署基座（Appliance vs. Companion）
+
+为同时满足“一体机/专用空间主机”与“日常 PC 外接 Quest 3 / DP 眼镜”两类用户，`xr-image-tools` 与 `openkylin-xr-integration` 共享同一自建软件源（`xros-apt`）输出两套运行态配置：
+
+1. **`openkylin-xr-appliance`（原生空间独占基座 —— 面向通用空间主机、一体机与无头算力盒）**：
+   - 应用 `openkylin-base-tailoring.md` 全量裁剪：移除 `lightdm`、传统 2D 合成器与 2D 屏保锁屏，开机经 `xr-login@.service` 直接进入空间桌面（或无头启动 `wivrn-server` 等待 Quest 3 连入即唤醒空间会话）。
 2. **`openkylin-xr-companion`（工作站共生套件 —— 面向带物理显示器的 PC 与笔记本）**：
    - 不卸载宿主现有的物理屏幕登录与办公环境；
-   - HyperSpace、`xr-wayland`（使用独立私有 `WAYLAND_DISPLAY` socket）、`xr-settingsd` 与 `DSH` 运行在完全隔离的空间会话作用域中——**插入 DP AR 眼镜或连上 Quest WiVRn 时秒级激活三维空间工作台，拔下眼镜或断开串流时自动归还资源，宿主物理屏幕上的原有工作毫发无损**。
+   - HyperSpace、`xr-wayland`（使用独立私有 `WAYLAND_DISPLAY` socket）、`xr-settingsd` 与 `DSH` 运行在完全隔离的空间会话作用域中——**插入 DP AR 眼镜或连上 Quest 3 WiVRn 时秒级激活三维空间工作台，拔下眼镜或断开串流时自动归还资源，宿主物理屏幕上的原有工作毫发无损**。
 
 ---
 

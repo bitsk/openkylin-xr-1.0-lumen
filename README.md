@@ -5,8 +5,8 @@
 > - **1.0 五大核心技术品牌（十字无重字命名矩阵）**：
 >   - **寰宇 · HyperSpace** · 空间桌面与纯逻辑窗口/工作区仲裁器（`hyperspace-wm`）—— 纳二维与三维万窗于无界寰宇
 >   - **曜镜 · Vultra** · 硬实时单遍畸变光线投射直显合成微内核（`vultra-compositor`）—— 如曜石明镜，单次光学采样纤毫毕现
->   - **天象 · Aether** · 全天候连续光谱空间主题系统（`xr-aether`）—— 取代传统明/暗二元开关，涵盖晴空/流霞/星野/灵透/晶透及实时演化
->   - **知微 · Cortex** · 空间认知智能中枢（底层由 **DSH** 引擎与 **AG-XRUI** 协议驱动）—— 见微知著，随视线指代无形编排桌面与自愈系统
+>   - **天象 · Aether** · 全天候连续光谱空间主题系统（`xr-aether`）—— 取代传统明/暗二元开关，涵盖晴空/流霞/星野/灵透/晶透及实时演化（静态全景参照「晴空」由 Codex 图像生成）
+>   - **知微 · Cortex** · 空间认知智能中枢（底层由 **DSH** 引擎、**A2XRUI / AG-XRUI** 协议与可热插拔 3D 伴生体 `xr-agent-avatar` 驱动）—— 见微知著，随视线指代编排桌面与自愈系统
 >   - **灵犀 · Synapse** · 五域异构空间融合总线（`xr-synapse`，受控于知微插件）—— 心有灵犀，打通本地/云端安卓、实体手机与远程 Win/Mac 万端突触
 
 ---
@@ -16,13 +16,13 @@
 | 核心维度 | 0.x Alpha 预览版现状 | 1.0 Project Lumen（澄光）目标架构 |
 | :--- | :--- | :--- |
 | **合成与显示链路** | `xr-wayland (SHM 拷贝)` → `xr-shell (画双眼投影缓冲 ~235 ms/s)` → `SteamVR vrcompositor (二次畸变合成 ~303 ms/s)` → KMS | **四频解耦 + 单遍光线投射直显（`vultra-compositor`）**：日常桌面摘除 `vrcompositor`，在最终畸变 Pass 中用视线射线直接采样客户端 `DMA-BUF` 并原位解算光学玻璃 SDF 直写 KMS |
-| **`xr-shell` 与组件解耦** | 单仓 `1.38 万行` 巨石进程，强绑 Cairo/Pango C 库，写死 3 个特权角色；系统设置与状态栏混装常驻 | **一拆为四**（`xr-protocols` / `vultra-compositor` / `hyperspace-wm` / `xr-input-avatars`），剥离 Cairo/Pango；重组微常驻三岛 `xr-panel-shell`、独立 `xr-ime-keyboard` 与闲时 `0 MB` 按需 `xr-settings` |
+| **`xr-shell` 与独立仓库拆分** | 单仓 `1.38 万行` 巨石进程，强绑 Cairo/Pango C 库，写死 3 个特权角色；系统设置与状态栏混装常驻 | **彻底拆分为独立仓库**：`xr-protocols`、`vultra-compositor`、`hyperspace-wm`、`xr-input-avatars`（剥离 Cairo/Pango），并新建 `xr-agxrui-bridge`、`xr-agent-dsh`、`xr-agent-avatar`、`xr-synapse`、`xr-settings`；全部汇入唯一单目录 1.0 工作区 `openkylin-xr-1.0/`（`lumen/main`） |
 | **Monado 角色定位** | 仅启用 `driver_monado` 给 SteamVR 喂设备数据，原生 OpenXR 与合成能力关闭 | **Monado 为骨，Vultra 为魂**：全面扶正 `xrt_device`（含前向预测与刚体外参）+ `oxr/ipc`（原生承载第三方 3D OpenXR 应用），`Vultra` 接管合成后端；SteamVR 退为按需游戏兼容租约模式 |
-| **原生系统工具生态** | `xr-files` 被迫自建 `1.22 万行` 渲染栈并走 `GPU → CPU wl_shm` 回读 | **双层应用 SDK + 统一 `.ctl` 智能接口**：Tier-A 轻量 `spatial_applet`（0 自建 GPU，百行代码写工具）+ Tier-B `xr-app-sdk`（`DMA-BUF` 直出，共享 SIMD/字形/轮盘），标配 `xr-app-control.v1` 供 DSH 直接操控 |
-| **空间主题体系** | 静态单一「晴空」贴图 + 割裂的传统 2D 明/暗二元开关 | **「天象 · Aether」连续光谱主题系统**：废除机械明/暗开关，联动远景天穹、光学玻璃、2D Portal 配色与微声场；支持 **DSH 实时主题生成**（经 OKLCH/APCA 对比度编译器兜底，`< 100ms` 生效） |
-| **空间智能与桌面管理** | 手动射线摆窗，无系统级 AI 协同 | **DSH（`xros` profile）+ `AG-XRUI` 协议**：快慢双平面硬隔离，支持关系型多窗口球面编舞、即席设置微件、指代消解、虚影预演与系统故障自愈 |
+| **原生系统工具生态（1.0 范围收敛）** | `xr-files` 被迫自建 `1.22 万行` 渲染栈并走 `GPU → CPU wl_shm` 回读 | **1.0 聚焦操作系统核心与 SDK 契约**：抽取 `xr-app-sdk` 与 `xr-app-control.v1`（`.ctl`），保留 L2 已验证零拷贝基线的 `xr-files` / `xr-cinema` 不扩写新功能，日常需求由 2D 应用兼容与 A2XRUI 即席微件承接；**空间相册、完整空间播放器、`xr-terminal`、`xr-monitor` 等原生应用明确列入 1.1+ 下一期开发** |
+| **空间主题体系** | 静态单一「晴空」贴图 + 割裂的传统 2D 明/暗二元开关 | **「天象 · Aether」连续光谱主题系统**：废除机械明/暗开关，明确资产生成清单——「流霞」「星野」参照当前「晴空」6 向球面融合管线由 **Codex 图像生成**；「灵透」「晶透」纯透视零贴图；支持 **DSH 实时主题生成**（经 OKLCH/APCA 对比度编译器兜底，`< 100ms` 生效） |
+| **空间智能与桌面管理** | 手动射线摆窗，无系统级 AI 协同 | **DSH（`xros` profile）+ `A2XRUI / AG-XRUI` 组件系统 + 可热插拔 3D 伴生体（`xr-agent-avatar`）**：快慢双平面硬隔离，支持默认澄光光学晶核与可选高审美 3D 桌宠，覆盖 6 大深度空间场景、虚影预演、可信物理门控与系统故障自愈 |
 | **openKylin 3.0 系统基座** | 沿用通用 PC UKUI 镜像并默认依赖官方源包，启动 XR 时靠脚本强停 `kylin-wlcom` | **原生空间直启基座 + 自建 `xros-apt` 软件源**：移除 `lightdm`/2D 合成器/屏保锁屏并补齐 2D 兼容桩；**不盲信现有源软件质量**，对存在缺陷或滞后的图形/Wayland/音视频栈直接精选上游独立打包并通过 APT Pinning 强压制 |
-| **多硬件形态与部署覆盖** | 逻辑分散在 MIX 单机脚本与早期实验入口，窄视场眼镜无自适应 | **一套核心通吃三大主力形态**：通过 `DeviceCapabilityProfile` 统一驱动 **① 一体机原生直驱**、**② 独立主机 + WiVRn + Quest/PICO（硬编零拷贝 + 物理键鼠空间漫游）**、**③ USB-C DP 光学 AR 眼镜（`90/120Hz` DRM Lease + 晶透加法光学 + 窄 FOV 轨道编舞）** |
+| **硬件解耦与多形态镜像矩阵** | 逻辑分散在 MIX/VR700 单机脚本，窄视场眼镜无自适应 | **最终镜像脱离硬件绑定，按「镜像形态 × 支持设备矩阵」发布**：组件内保留可插拔硬件优化（如 Adreno UBWC / SM8250 绑核 / 硬编解），同时保障通用 x86_64/ARM64 GPU 与 UEFI 设备一等公民体验；覆盖一体机、独立主机 + **WiVRn + Quest 3/PICO**、USB-C DP 光学 AR 眼镜及开发者模拟器 |
 | **异构生态与跨端融合互联** | 佩戴头显时与手机/外部电脑割裂，无移动应用与跨桌面融合总线 | **「灵犀 · Synapse」五域异构融合总线（由 DSH 插件统管调度）**：统一将 **① 本地虚拟安卓（Waydroid 多窗口零编码 `DMA-BUF`）**、**② 实体手机**、**③ 云端虚拟安卓**、**④/⑤ 局域网与远程 Windows / macOS（YUV444 高清流 + RDP 单应用无缝窗口）** 融入同一三维空间 |
 
 ---
@@ -37,9 +37,10 @@
 - [`docs/cross-device-fusion-bus.md`](docs/cross-device-fusion-bus.md)：**「灵犀 · Synapse」跨设备空间融合总线规范**——手机通知智能分级投射、零拷贝手机真机操控窗、手机化身触控板与电脑键鼠/文件/声场跨端协同。
 - [`docs/modular-shell-and-apps.md`](docs/modular-shell-and-apps.md)：**`xr-shell` 深度解耦、桌面壳层组件、双层原生工具 SDK、系统设置与「天象 · Aether」主题管理规范**。
 - [`docs/openkylin-base-tailoring.md`](docs/openkylin-base-tailoring.md)：**openKylin 3.0 空间系统基座裁剪、影响评估与传统 2D 应用兼容保障规范**——显示管理器/屏保/锁屏/UKUI 守护进程裁剪矩阵、D-Bus 兼容桩与六大 2D 应用回归基准。
-- [`docs/ag-xrui-and-dsh.md`](docs/ag-xrui-and-dsh.md)：**AG-XRUI v0.1 协议与 DSH 认知控制面规范**——五大空间跃迁、空间语义与光学主题编译器（`xr-agxrui-bridge`）、三级权限沙箱与 DSH Cordis 插件体系。
-- [`docs/spatial-aesthetics-lumen.md`](docs/spatial-aesthetics-lumen.md)：**澄光美学与「天象 · Aether」空间主题及实时生成规范**——无形光影存在感、三级物质密度、球面测地线微错峰编舞、天象四相基准与 Agent 实时主题合成。
-- [`prototypes/`](prototypes/)：供 `L0` 阶段存放独立协议 Schema、解析几何求解器、Aether 色彩对比度编译器与性能采集探针的沙箱目录。
+- [`docs/ag-xrui-and-dsh.md`](docs/ag-xrui-and-dsh.md)：**A2XRUI / AG-XRUI v0.1 组件协议与 DSH 认知控制面规范**——五大空间跃迁、完整容器/原子组件目录、6 大深度空间场景、空间编译器（`xr-agxrui-bridge`）、三级权限沙箱与 DSH Cordis 插件体系。
+- [`docs/spatial-aesthetics-lumen.md`](docs/spatial-aesthetics-lumen.md)：**澄光美学、可热插拔 3D 空间伴生体（`xr-agent-avatar`）与「天象 · Aether」图像生成及实时演化规范**。
+- [`docs/concepts/`](docs/concepts/)：**1.0 视觉概念图与组件细节规范图**（晴空驾驶舱 + 3D 灵宠、A2XRUI 组件规范、灵透实景书桌与灵犀跨端融合）。
+- [`prototypes/`](prototypes/)：供 `L0`–`L5` 阶段存放独立协议 Schema、解析几何求解器、Aether 色彩对比度编译器与性能采集探针的沙箱目录。
 
 ---
 

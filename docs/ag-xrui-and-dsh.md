@@ -1,19 +1,21 @@
-# 「知微 · Cortex」空间认知智能中枢：AG-XRUI v0.1 协议与 DSH 控制面规范
+# 「知微 · Cortex」空间认知智能中枢：A2XRUI / AG-XRUI 组件协议与 DSH 深度场景规范
 
-本文档定义 openKylin XR 1.0 的核心智能品牌 **「知微 · Cortex」**——即如何以 **DSH（`@deepseek-ai/dsh`）** 为认知推理内核、以 **AG-XRUI（Agent–XR User Interaction Protocol）** 为空间交互神经脉络，实现“见微知著、无形编排”的智能空间桌面管理、实时天象主题生成、五域异构总线调度与系统自治自愈。
+本文档定义 openKylin XR 1.0 的核心智能品牌 **「知微 · Cortex」**——即如何以 **DSH（`@deepseek-ai/dsh`）** 为认知推理内核、以 **A2XRUI / AG-XRUI（Agent-to-XR User Interface & Interaction Protocol）** 为空间交互与声明式组件神经脉络、以可热插拔 3D 伴生体（`xr-agent-avatar`）为空间存在锚点，实现“见微知著、自然陪伴、精准编排”的智能空间桌面管理、实时天象主题生成、五域异构总线调度与系统自治自愈。
 
 ---
 
-## 1. 协议定位：从二维 AG-UI 到三维空间 AG-XRUI
+## 1. 协议定位：融合 AG-UI 事件流与 A2UI 声明式组件树 → 三维空间 A2XRUI / AG-XRUI
 
-在现代智能体协议栈中，**MCP** 连接工具，**A2A/ACP** 连接智能体，而 **AG-UI** 解决了智能体与二维前端之间的双向事件流、`STATE_SNAPSHOT / STATE_DELTA` 状态同步、生成式界面（GenUI）与人机回环（HitL）。
+在现代智能体协议栈中，**MCP** 连接工具，**A2A/ACP** 连接智能体，**AG-UI** 解决了智能体与前端之间的双向事件流与状态增量同步，而 **A2UI** 确立了安全、跨平台的声明式生成式组件目录（Adjacency-List Surface Tree + Data Model Binding）。
 
-面向三维空间操作系统，**AG-XRUI v0.1** 作为 **AG-UI 的严格空间超集**（保留全部基础事件以兼容 2D 调试端与 DSH Web，扩展 `xr.*` 空间事件族），完成五大核心升维：
+面向三维空间操作系统，**A2XRUI / AG-XRUI v0.1** 将两者统一升维为空间严格超集（保留 AG-UI 基础事件兼容 DSH Web/调试端，扩展 `xr.*` 空间事件族与受控空间组件目录），完成五大核心跃迁：
 1. **关系型空间锚点**：Agent 仅输出拓扑关系与编舞模板，绝不直接计算裸三维笛卡尔坐标或四元数；
-2. **定框原子刷新与轨迹委托**：流式输出期间外框物理尺寸恒定锁定，位姿与天光主题过渡委托合成器按 `72/90 Hz` 本地插值；
-3. **上行空间指代帧（Spatial Deixis）**：原生携带双目视线、双手射线悬停目标、活动焦点代次 `focus_epoch` 与虚实天光状态；
-4. **受控 `xr-spatial-kit` 光学原语目录**：零 WebView 内存开销，在协议层锁死晴空·澄光材质美学下限；
-5. **空间虚影预演与合成器可信门控（Ghost Dry-Run & Trusted Spatial Gate）**：硬件级验证真实物理输入确认，附带单帧级一键空间回滚。
+2. **结构树与数据模型解耦（A2UI 模式）+ 定框原子刷新**：组件树一次声明、动态读数走轻量 JSON Patch 增量更新，流式输出期间外框物理尺寸恒定锁定，位姿与天光过渡委托合成器按 `72/90 Hz` 本地插值；
+3. **上行空间指代帧（Spatial Deixis）**：原生携带双目视线、双手射线悬停目标、活动焦点代次 `focus_epoch`、用户姿态（`seated/standing/walking`）与当前天象状态；
+4. **受控 `xr-spatial-kit` 空间组件目录**：零 WebView 内存开销，协议层锁死澄光光学玻璃美学、命中角尺寸与对比度下限；
+5. **空间虚影预演、3D 伴生体联动与合成器可信门控（Ghost Dry-Run & Trusted Spatial Gate）**：硬件级验证真实物理输入确认，附带单帧级一键空间回滚。
+
+![A2XRUI 空间组件家族与 3D 光学晶核三态细节规范](concepts/lumen-a2xrui-component-spec.jpg)
 
 ---
 
@@ -74,7 +76,53 @@
 针对 Tier 2 敏感操作，由 `xr-panel-shell` 在受保护通道弹出带随机 `gate_nonce` 的特权确认卡，**仅接受真实手柄扳机或实体手势物理命中签发的回执**，协议层拒绝 Agent 自发事件伪造点击。
 
 ### 3.7 原生空间撤销：`AG_XRUI_UNDO`
-绑定 `hyperspace-wm` 内存中的 `SpatialUndoStack`（同时覆盖**窗口三维拓扑**与**晴空主题状态**），无需重新调用大模型，1 帧内本地原子回滚。
+绑定 `hyperspace-wm` 内存中的 `SpatialUndoStack`（同时覆盖**窗口三维拓扑**与**天象主题状态**），无需重新调用大模型，1 帧内本地原子回滚。
+
+---
+
+## 3.8 A2XRUI 声明式空间组件目录、数据绑定与多形态自适应设计
+
+为使 DSH 能够在零 WebView 前提下按场景动态生成高审美、零卡顿、跨设备自适应的空间界面，A2XRUI 定义标准受控组件目录（由 `xr-agxrui-bridge` 校验并下发给 `xr-spatial-kit` / `vultra-compositor`）：
+
+### A. 6 类空间容器原语（Spatial Containers）
+| 容器原语 | 空间职责与适用对象 | 物理形态与安全约束 |
+| :--- | :--- | :--- |
+| **`OrbitCard`** | 通用瞬态云母微件卡（即席设置、诊断解析、通知简报） | 厚度 `1.5 mm`；四档锁定尺寸预设（`compact_pill` / `glance_card` / `action_sheet` / `inspector_panel`），流式刷新绝不跳变外框 |
+| **`AttachedBadge`** | 贴附在目标 2D/3D 窗口边缘的上下文微标签（如输入框旁 `[填入验证码 · 482910]`、报错行旁 `[一键诊断]`） | 随宿主窗口同步球面移动与隐藏；严禁遮盖窗口内焦点输入区域 |
+| **`SpatialToast`** | 跨五域归一化微通知胶囊（手机短信、远程构建完成、来电） | 带来源生态微标 + `<120ms` 方位轻提示音，默认 3 秒柔和淡出 |
+| **`GhostVolume`** | 窗口重排或新建空间布局的几何预演虚影（`AG_XRUI_PREVIEW_GHOST`） | 单层细轮廓 + Alpha `0.10` 水痕填充、零阴影；确认后 `220ms` 凝结过渡为实体窗 |
+| **`RadialQuickRing`** | 围绕手部、空间光标或 3D 伴生体展开的 4~6 扇区径向快捷环 | 替代深层传统菜单，支持手柄/手势/鼠标轻拨一步触发 |
+| **`TrustedGateCard`** | Tier 2 特权操作物理确认卡（`AG_XRUI_TRUSTED_GATE`） | **仅允许由受保护壳层通道（`xr-panel-shell`）独立渲染**，带安全盾牌语义与随机 `gate_nonce`，拒绝任何 Agent 模拟点击 |
+
+### B. 10 类空间原子控件（Spatial Atoms）
+全部强制满足有效命中角尺寸 $\ge 2.2^\circ$、动态数字启用 OpenType `tnum` 等宽防抖、OKLCH/APCA 对比度 $L_c \ge 75$：
+- **信息展示类（5 类）**：`MetricGauge`（弧形/条形指标仪，用于码率/延迟/功耗/进度）、`DiffPreview`（代码/配置红绿差异速览）、`TimelineStep`（`dsh-goal` 多步任务进度轨）、`MediaPreview`（单图/小视频/轻 3D 缩略预览）、`StatusChip`（状态微徽章）；
+- **空间交互类（5 类）**：`SpatialButton`（主/次/危险三级，单卡主动作 $\le 2$ 个）、`PrecisionSlider`（带触觉刻度与滚轮/手捏精调）、`TogglePill`（开关胶囊）、`OptionCarousel`（横向弧形单选，如选天象主题/工作区模板）、`VoiceOrTextInput`（语音优先 + 按需唤起 `xr-ime-keyboard`）。
+
+### C. A2UI 风格结构与数据解耦 + 5 种空间锚定模式
+- **结构与数据分离（Surface Tree + Data Model Delta）**：组件拓扑通过 `SURFACE_UPSERT` 一次声明，高频实时读数（编译进度、WiVRn 延迟、下载速率）仅通过轻量 JSON Patch 更新数据模型键值，实现零重排、零卡顿更新。
+- **5 种语义锚定模式**：
+  1. `window_attached`：贴附在目标活动窗口右外缘 `+3.0°` 或顶缘，随窗联动；
+  2. `companion_docked`：由 3D 空间伴生体（`xr-agent-avatar`）身侧自然展开，收起时收回伴生体；
+  3. `hand_anchored`：翻腕/抬手时浮于左手掌侧的微工具盘；
+  4. `world_pinned`：锚定在真实书桌或空间环境固定坐标（如书桌边缘日程卡/任务盒）；
+  5. `head_hud_soft`：起身走动透视模式下的轻缓惯性随行边角胶囊，绝不锁死视野正中心。
+- **多硬件形态自动降级**：同一份 A2XRUI 组件树在宽视场头显（`~100°`）完整展开 3D 伴生体 + 伴随微件卡；在窄视场 AR 眼镜（`<60°`）自动折叠为边角晶透单行胶囊；在物理键鼠模式下自动附加快捷键提示（`[Enter]` 确认 / `[Esc]` 撤销）。
+
+---
+
+## 3.9 DSH 深度融入空间系统的 6 大标志性使用场景
+
+![灵透实景融合工作台：物理键鼠 + 灵犀跨端 + 桌角 3D 伴生体](concepts/lumen-lingtou-passthrough-synapse.jpg)
+
+| 场景 | 用户意图与触发方式 | 3D 伴生体（`xr-agent-avatar`）表现 | A2XRUI 组件与系统全链路联动 |
+| :--- | :--- | :--- | :--- |
+| **1. 空间编程驾驶舱与指代排错** | 语音“进入内核调试模式”或指向报错终端说“看看这行错在哪” | 从三岛侧滑出转向倾听 → 轻掠至报错窗右上缘探看 | 先投出 `GhostVolume` 虚影预演三窗驾驶舱，确认后 `40ms` 折扇错峰落位并切流霞；报错窗细边泛起 Fresnel 流动微光，右侧贴出 `OrbitCard`（`DiffPreview` + `[Apply Fix / Undo]`，写盘走 `TrustedGateCard`） |
+| **2. 灵犀五域跨端协同与验证码直填** | 口袋手机收到短信 / 语音“连书房 Win 拉出 CAD 到左边，右边开安卓微信” | 收到验证码轻振提示；跨端唤醒时外周亮起三段进度光环 | 浏览器输入框旁瞬间浮出 `AttachedBadge` `[Fill OTP · 482910]` 一键直填；跨端任务以 `TimelineStep` 展示（WoL → FreeRDP RAIL YUV444 → Waydroid 单窗），全程零手动配 IP |
+| **3. 实景书桌办公与走动随行 HUD** | 佩戴 Quest 3（WiVRn）或 DP AR 眼镜切入「灵透/晶透」，起身离开书桌 | 办公时静栖于真实书桌角（不挡键鼠）；察觉 `posture=walking` 后缩小伴飞右上余光区 | 办公大窗原地锚定书桌不动，正在运行的编译进度/来电摘要自动收敛为右上 `head_hud_soft` 微胶囊随行，坐回书桌自动复原 |
+| **4. 零菜单即席系统设置** | 语音“WiVRn 码率调高到 120 兆，顺便连客厅 Wi-Fi” | 伴生体身侧展开极薄 `1.5mm` 云母卡 | 直接投出 `OrbitCard`（`PrecisionSlider` 码率 + `MetricGauge` 实时延迟 + Wi-Fi 列表），调完手指一挥或 5 秒无操作自动消散，免翻完整 `xr-settings` |
+| **5. 天象氛围营造与专注免打扰** | 语音“切到流霞护眼，安静读一小时论文” | 伴生体进入低饱和静坐态，过滤所有非紧急消息 | 天穹与 2D Portal `600ms` 丝滑切入流霞；专注期间静默收拢手机/安卓/远程桌面群聊通知，结束时伴生体递交一张高信噪比摘要卡支持语音 `RemoteInput` 批量回复 |
+| **6. 长任务管家与摘镜无头接力** | 交代 `dsh-goal` 后台构建/巡检，或佩戴分体算力盒摘镜离开 | 后台执行时呈微弱呼吸光环；发现异常时泛柔琥珀光提示 | `xros-doctor` 主动投递单键自愈卡（如 `[冻结空闲 Waydroid 释放 1.8 GB]`）；分体算力盒摘镜后无头续跑任务，重戴瞬间伴生体迎上前呈交完成简报 |
 
 ---
 

@@ -2,11 +2,15 @@
 
 本目录是 **openKylin XR 1.0（Project Lumen · 澄光）** 下一代架构重构的独立预研与工程分解入口。当前相邻仓库维护的是 **0.x Alpha 预览版** 基线；Codex 在推进 1.0 各里程碑开发时，必须严格遵守以下工程边界与验收铁律。
 
-## 1. 与 0.x Alpha 生产基线的隔离规则
+## 1. 1.0 统一单目录工作区、仓库拆分与 0.x 基线隔离规则
 
-1. **零污染原则**：在对应里程碑（`L0`–`L6`）未完成实机或目标环境门禁前，**严禁**直接覆盖相邻 0.x 仓库的 `main` 分支、`xr-image-tools/components.lock.json` 默认锁或设备上的已验证恢复基线。
-2. **分支与 Worktree 规范**：涉及相邻组件仓库（`xr-shell`、`xr-wayland`、`xr-monado`、`xr-session-manager`、`xr-spatial-kit`、`xr-system-ui` 等）的 1.0 代码开发，统一从当前锁定的干净提交切出 `lumen/<milestone>-<topic>` 分支（如 `lumen/l2-dmabuf-syncobj`），并在源码树之外的独立目录执行 `git worktree` 与产物构建。
-3. **单套清洁实现**：在 `lumen/*` 分支内部践行“单一权威实现”，重构模块直接演进目标接口并同步更新分支内生产者与消费者，不在 1.0 新架构中堆叠临时环境变量开关或双重历史兼容死代码；回退依靠 Git 分支与 0.x 已验证包完成。
+1. **零污染原则**：0.x Alpha 预览版源码保留在 `openkylin-xr-repos/`；在对应里程碑未完成正式 GA 晋升前，**严禁**覆盖 0.x 仓库的 `main` 分支、`xr-image-tools/components.lock.json` 0.x 默认锁或设备上的已验证恢复基线。
+2. **唯一 1.0 统一工作区与单集成分支（`openkylin-xr-1.0/` + `lumen/main`）**：
+   - 所有 1.0 活跃仓库统一汇聚在 `../openkylin-xr-1.0/` 目录（附 `openkylin-xr-1.0.code-workspace` 与 `repositories.json`），供开发者用 VS Code 单目录总览 1.0 全部仓库状态。
+   - **禁止无限堆积按小实验命名的分散 worktree**：每个演进自 0.x 的仓库在 `openkylin-xr-1.0/<repo>/` 下只保留**唯一长期集成分支 `lumen/main`** 的持久化 worktree；如需并行试验切出临时分支，合入 `lumen/main` 后**当场移除临时 worktree**。
+   - **已拆出与新建的独立 1.0 仓库**直接以独立 Git 仓库（默认 `main` 分支）维护在 `openkylin-xr-1.0/` 下：包括由原 `xr-shell` 彻底一拆为四的 `xr-protocols`、`vultra-compositor`、`hyperspace-wm`、`xr-input-avatars`，以及新建的 `xr-agxrui-bridge`、`xr-agent-dsh`、`xr-agent-avatar`、`xr-synapse`、`xr-settings`（原 `xr-shell` 退回 0.x 归档）。
+3. **单套清洁实现**：在 `lumen/main` 及新独立仓内部践行“单一权威实现”，重构模块直接演进目标接口并同步更新生产者与消费者，不在 1.0 新架构中堆叠临时环境变量开关或双重历史兼容死代码；回退依靠 Git 提交与 0.x 已验证包完成。
+4. **1.0 应用范围收敛红线**：原生 XR 扩展桌面应用（如 3D 空间相册、完整产品化空间播放器/影院新特性、`xr-terminal`、`xr-monitor`、计算器/时钟/便签/主题工坊完整应用）**明确列入 1.1+ 下一期开发**，1.0 不展开上述新应用开发；`xr-files` 与 `xr-cinema` 仅保持 L2 零拷贝验证基线。
 
 ## 2. 核心架构红线（不可违背）
 
@@ -16,20 +20,21 @@
    - **空间几何与交互频段（事件/动画期激活）**：平面（Quad）与柱面（Cylinder）的射线求交和最终合成采样必须共享同一份解析几何定义；窗口搬运与 AI 编舞只更新变换矩阵。
    - **光学直显呈现频段（锁相 `72/90 Hz`）**：`Vultra-Direct` 后端基于 `xr-monado` 的 `xrt_device` 硬件/光学底座，在最终畸变 Pass 中单遍投射视线射线直接采样窗口缓冲并计算晴空 SDF 材质，消灭未畸变双眼投影中间缓冲。
 2. **唯一硬件所有权**：继续由 `xr-device-io` 独占相机与 800 Hz IMU 采集，由 `xr-session-manager` 统一仲裁 SDSP/CDSP 生命周期与 DRM Master / Lease 交接（日常桌面跑原生 `Vultra-Direct`，SteamVR 游戏按需移交租约）。Agent 与 UI 组件只允许订阅无阻塞只读 Tap。
-3. **空间安全与美学门卫**：
-   - 严禁让大模型直接输出裸三维笛卡尔坐标或四元数上屏；Agent 仅输出 `AG-XRUI` 关系型语义意图，由 `xr-agxrui-bridge` 与 `hyperspace-scene` 强制约束在 `[-25°, +10°]` 俯仰舒适区、`>= 0.6m` 安全距离、`>= 3.0°` 视角防遮挡间隙及 `>= 2.2°` 有效命中角尺寸内。
+3. **空间安全、3D 伴生体与美学门卫**：
+   - 严禁让大模型直接输出裸三维笛卡尔坐标或四元数上屏；Agent 仅输出 **A2XRUI / AG-XRUI** 关系型语义意图与受控组件树，由 `xr-agxrui-bridge` 与 `hyperspace-scene` 强制约束在 `[-25°, +10°]` 俯仰舒适区、`>= 0.6m` 安全距离、`>= 3.0°` 视角防遮挡间隙及 `>= 2.2°` 有效命中角尺寸内。
    - Tier 2 敏感操作必须走合成器级 **Trusted Spatial Gate（可信物理输入确认）**，协议层拒绝 Agent 自发事件伪造确认。
-   - **`xr-shell` 模块化与零 C 图形库铁律**：1.0 合成微内核 `vultra-compositor` 严禁链接 `Cairo / Pango / librsvg`；协议独立为 `xr-protocols`，窗口与频段槽位策略独立为 `hyperspace-wm`。
-   - **「天象 · Aether」主题与实时生成铁律**：全面废除传统 2D 明/暗二元开关，统一由 `xr-aether/1.0` 连续光谱主题系统（内置晴空、流霞、星野、灵透四相及 Agent 实时生成）驱动；任何 Agent 实时生成的空间主题必须经过 `aether-compiler` 的 `OKLCH / APCA (Lc >= 75)` 对比度硬钳位与“面板内部零阴影衰减”校验，严禁引入彩色霓虹外发光、双层脏暗晕或弹性过冲（Bouncy Overshoot）动画。
+   - **可热插拔 3D 空间伴生体（`xr-agent-avatar`）规范**：以独立可选模块承载空间 Agent 的具象存在感——默认「澄光光学晶核」，支持切换高审美「折纸晶鸟 / 瓷釉小宠」3D 桌宠皮肤或「纯光影零形象」模式；强制执行“避让主视窗中心、与当前天象光学材质同频、严禁廉价荧光/霓虹污染、观影与窄 FOV (`<50°`) 自动收敛为微胶囊”四条红线。
+   - **`xr-shell` 独立拆仓与零 C 图形库铁律**：1.0 合成微内核 `vultra-compositor` 严禁链接 `Cairo / Pango / librsvg`；原 `xr-shell` 拆为独立仓库 `xr-protocols`、`vultra-compositor`、`hyperspace-wm`、`xr-input-avatars`，所有消费者直接依赖 `xr-protocols`，彻底消灭对 `../xr-shell/` 的目录耦合。
+   - **「天象 · Aether」主题与 Codex 图像生成铁律**：全面废除传统 2D 明/暗二元开关，统一由 `xr-aether/1.0` 连续光谱主题系统驱动。需要全景贴图的官方内置天象（**「流霞」「星野」**，以及后续扩展静态天象包）参照现有「晴空 0.1.1」的 **6 方向原图 → 连续球面低频归一化融合（`4096×2048` sRGB）** 管线，**统一由 Codex 图像生成功能产出并锁定 SHA-256**；「灵透」（VST）与「晶透」（OST）严禁生成虚拟天空贴图；任何 Agent 实时生成的空间主题必须经过 `aether-compiler` 的 `OKLCH / APCA (Lc >= 75)` 对比度硬钳位与“面板内部零阴影衰减”校验，严禁引入彩色霓虹外发光、双层脏暗晕或弹性过冲动画。
    - **openKylin 3.0 基座裁剪与 2D 兼容红线**：执行系统基座减负（移除 `lightdm`、2D 合成器 `kylin-wlcom`、`ukui-screensaver` 2D 屏保锁屏及冗余后台轮询）时，严禁粗暴卸载 `libkysdk-*`、`qt5-ukui-platformtheme`、`ukui-icon-theme*`、`gvfs`、`xdg-desktop-portal` 或编译后的 GSettings Schemas；必须补齐极简 PAM `logind` 会话登录器、`org.freedesktop.ScreenSaver` 防超时兼容桩与空间 Polkit 鉴权代理，确保 GTK/Qt/X11/WPS/Peony 等传统 2D 应用在空间桌面内零退化运行。
 4. **XR 最高优先级与上游独立打包授权（不盲信基础发行版源）**：
    - **一切以服务 XR 系统的稳定性、帧时序确定性、零拷贝能力与视觉质量为最高优先级**。不要默认信任 openKylin 3.0 官方基础源中现有软件包的代码质量、版本新鲜度或下游补丁合理性。
    - 当发现基础源软件包存在崩溃缺陷、版本滞后（如缺少 `linux-drm-syncobj-v1`、DMA-BUF modifier、Vulkan/OpenXR 扩展、V4L2 零拷贝导出）、携带强绑传统 UKUI 守护进程的侵入式下游魔改补丁或引发帧率毛刺时，**严禁在 XROS 核心代码中堆砌扭曲的兼容绕过逻辑（Workaround）**；允许并鼓励直接选取上游干净源码（Khronos / Freedesktop / Mesa / Wayland / PipeWire / Debian Trixie 等），以清晰补丁栈独立打包并纳入 **XROS 自建软件源（`xros-apt`）**，通过 APT Pinning 优先级强制覆盖基础源缺陷包。
    - 每次独立接管上游包时，须在配方中明确记录：基础源缺陷现象、所选上游精确版本与源码 SHA-256、补丁栈及对宿主 `libc6`/基础 ABI 兼容性的核验结果。
-5. **多硬件形态中立与统一体验铁律（严禁单设备硬编码）**：
-   - 系统必须同等支持三大主力硬件形态：**① 独立一体机原生直驱（如 MIX A081、VR700 等）**、**② 独立算力主机 + WiVRn 无线串流 + Quest/PICO 等头显**、**③ 主机/笔记本 + USB-C DP 接口光学 AR 眼镜（Birdbath / 光波导）**。
-   - 上层组件（`hyperspace-wm`、`xr-panel-shell`、`xr-settings`、`xr-agxrui-bridge` 及所有空间应用）**严禁硬编码特定头显型号路径或固定 FOV/分辨率假设**；必须全部通过运行时协商的 `DeviceCapabilityProfile`（视场角 `fov_deg`、自由度 `6dof/3dof`、光学混合模式 `OPAQUE / ALPHA_BLEND / ADDITIVE`、物理键鼠/手柄/手势输入能力）动态适配空间构型、输入漫游与天象主题。
-   - 系统打包须同时维护 `standalone-appliance`（一体机/专用主机直启裁剪基座）与 `workstation-companion`（带物理屏幕 PC 外接 WiVRn 或 DP 眼镜的无损共生模式）两种部署 Profile。
+5. **硬件解耦、可插拔优化与镜像支持矩阵铁律（严禁单设备硬编码与硬件绑定镜像）**：
+   - **MIX / VR700 仅作为研发参考设备，最终 1.0 发行镜像必须脱离特定硬件绑定**。各组件可保留针对性硬件优化（如 Adreno UBWC、SM8250 绑核、A081/VR700 光学网格与 QSP1、Intel QSV / AMD VAAPI / NVENC / V4L2 硬编解），但必须通过运行时能力探测或独立可选板级覆盖包（`xr-board-*`）按需启用，并**确保通用 x86_64 / ARM64 GPU 与标准 UEFI 设备上的完整一等公民表现**。
+   - 上层组件（`hyperspace-wm`、`xr-panel-shell`、`xr-settings`、`xr-agxrui-bridge`、`xr-agent-avatar` 及所有空间应用）**严禁硬编码特定头显型号路径或固定 FOV/分辨率假设**；必须全部通过运行时协商的 `DeviceCapabilityProfile` 动态适配空间构型、输入漫游与天象主题。
+   - 最终交付物按 **「镜像形态 × 支持设备矩阵」** 发布：通用空间主机 ISO（`amd64`/`arm64` UEFI）、工作站共生套件 `openkylin-xr-companion`（APT 元包，**WiVRn 首选实机验证目标为 Quest 3**）、通用 ARM64 可启动底包（UEFI/microSD）、参考一体机板级覆盖镜像（通用核心 + `xr-board-{mix,vr700}`）及开发者 QEMU 模拟镜像。
 6. **跨端与异构融合总线（`xr-synapse`）隐私隔离与零拷贝约束**：
    - 覆盖五大异构接入域（本地虚拟安卓容器 Waydroid、实体手机、云端虚拟安卓、局域网/远程 Windows 与 macOS 桌面）：本地手机与局域网桌面连接严格走本地蓝牙或点对点双向加密隧道（Noise / TLS 1.3），严禁经外部公网中转通知、验证码或剪贴板；本地虚拟安卓容器须限制在独立 Namespace/cgroup 内且在无活动窗口时冻结回收内存，严禁触碰原始追踪相机或系统启动分区。
    - 本地虚拟安卓走 `xr-wayland` 原生多窗口 `DMA-BUF` 零编码直通；实体手机、云端安卓及远程 Windows/macOS 桌面流统一走硬件解码 `DMA-BUF`（办公桌面优先支持 YUV 4:4:4 保文字锐度）直入 `vultra-compositor` 单遍采样，禁止高开销 CPU 软解或整帧 RGB 内存拷贝。

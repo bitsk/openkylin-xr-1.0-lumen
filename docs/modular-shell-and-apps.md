@@ -4,14 +4,17 @@
 
 ---
 
-## 1. `xr-shell` 本体“一拆为四”：微内核化与零 C 图形库污染
+## 1. `xr-shell` 彻底独立拆仓（一拆为四）与新建独立 1.0 仓库
 
-| 拆分后模块 | 原 `xr-shell` 对应代码 | 1.0 核心职责与瘦身边界 |
+为消除单仓巨石与 `../xr-shell/protocols` 兄弟目录硬耦合，1.0 不再把四部分混装在 `xr-shell` 单仓内，而是拆为独立 Git 仓库（统一汇入 `openkylin-xr-1.0/` 工作区，原 `xr-shell` 退回 0.x 历史归档）：
+
+| 独立仓库 | 原 `xr-shell` / 对应来源 | 1.0 核心职责与瘦身边界 |
 | :--- | :--- | :--- |
-| **`xr-protocols`**<br>（独立零依赖协议与客户端 SDK） | `protocols/` | 脱离 `xr-shell` 独立发包，消除相邻仓库编译期的兄弟目录源码强依赖。**废除固定的三角色硬编码（`dock`/`system_ui`/`window_server`）**，升级为开放能力令牌模型：`shell_chrome`、`spatial_applet`、`surface_provider`、`cognitive_agent`。 |
-| **`vultra-compositor`**<br>（硬实时光学合成微内核） | `gpu.rs`、`renderer.rs`、`timeline.rs` + `xr-monado` 直显后端 | **仅保留 `< 3500` 行高可靠硬实时代码**：持有 KMS 原子直显、800 Hz 晚期姿态锁存、`DMA-BUF` 表面池、`AetherUniformBlock` 实时天象光学插值与单遍畸变光线投射 Shader。**彻底剥离 `raster.rs`（移除 Cairo/Pango/librsvg 链接依赖）**，字形与矢量光栅改由客户端纯 Rust 库或独立异步图集服务通过只读缓冲提供。 |
-| **`hyperspace-wm`**<br>（纯逻辑空间窗口与场景仲裁器） | `desktop.rs`、`spatial_ui.rs`、`taskbar_follow.rs`、`recenter.rs` | 纯 Rust 几何与状态机库（零 Vulkan 依赖，毫秒级纯离线单测）：管理工作区空间胶囊、全局弹出面板频段槽位分配器（根治键盘与启动器前后遮挡）、双手抓握/缩放、焦点代次 `focus_epoch` 与 `SpatialUndoStack`（涵盖布局与主题状态）。 |
-| **`xr-input-avatars`**<br>（空间输入替身插件） | `controller_model.rs`、`hand_model.rs` | 将手柄 GLB 模型与手部关节网格渲染从核心合成循环解耦为按需加载的独立渲染层/数据模块，无手柄或纯凝视模式下零资源驻留。 |
+| **`xr-protocols`**<br>（独立协议与公共 SDK 仓） | `xr-shell/{protocols,component-ipc}` + `xr-files/crates/xr-app-sdk` | 独立发包，消除所有组件对 `../xr-shell/` 的目录依赖。**废除固定三角色硬编码**，升级为开放能力令牌模型：`shell_chrome`、`spatial_applet`、`surface_provider`、`cognitive_agent`，并统一承载 `xr-app-sdk` 与 `xr-app-control.v1`（`.ctl`）协议契约。 |
+| **`vultra-compositor`**<br>（硬实时光学合成微内核与多形态后端仓） | `xr-shell/{vultra-gpu,vultra-compositor,vultra-backend-*,src}` | 持有 KMS 原子直显、WiVRn 零拷贝硬编出口、AR DP 租约后端、800 Hz 晚期姿态锁存、`DMA-BUF` 表面池、`AetherUniformBlock` 实时天象光学插值与单遍畸变光线投射 Shader。**彻底剥离 Cairo/Pango/librsvg 链接依赖**。 |
+| **`hyperspace-wm`**<br>（纯逻辑空间窗口与场景仲裁仓） | `xr-shell/{hyperspace-scene,hyperspace-wm,xr-shell-raster}` | 纯 Rust 几何、状态机与纯 Rust 字形/SVG 光栅库（核心 WM 零 Vulkan 依赖，毫秒级离线单测）：管理工作区空间胶囊、全局弹出面板频段槽位分配器、双手抓握/缩放、物理键鼠空间漫游、焦点代次 `focus_epoch` 与 `SpatialUndoStack`（涵盖布局与主题状态）。 |
+| **`xr-input-avatars`**<br>（空间输入替身独立仓） | `xr-shell/xr-input-avatars` | 将手柄 GLB 模型与手部关节网格渲染解耦为独立可选模块，无手柄或纯凝视/键鼠模式下零资源驻留。 |
+| **新建 1.0 独立子系统仓** | 全新 1.0 架构能力 | `xr-agxrui-bridge`（A2XRUI / AG-XRUI 空间编译器，自预研仓迁出独立）、`xr-agent-dsh`（TypeScript DSH `xros` profile 与 5 大 Cordis 插件）、`xr-agent-avatar`（可热插拔 3D 空间伴生体/桌宠）、`xr-synapse`（灵犀五域异构融合总线）、`xr-settings`（按需空间设置前端）。 |
 
 ---
 
@@ -29,17 +32,20 @@
 
 ---
 
-## 3. 原生系统工具（Native Spatial Apps）：双层 SDK 与统一 `.ctl` 接口
+## 3. 原生系统工具（Native Spatial Apps）：1.0 范围收敛与下一期（1.1+）规划
+
+> **1.0 范围边界**：1.0 阶段聚焦空间操作系统核心底座、双层应用 SDK 契约与 `.ctl` 智能体接口。除系统壳层必选组件（`xr-panel-shell`、`xr-ime-keyboard`、`xr-launcher`、`xr-settings`）及 L2 已打通零拷贝验证基线的 `xr-files` / `xr-cinema`（不再扩写新产品功能）外，**其余衍生原生 XR 桌面应用（空间相册、完整产品化空间播放器/影院、`xr-terminal`、`xr-monitor`、计算器/时钟/便签/主题工坊完整 App 等）统一列入 1.1+ 下一期开发**；1.0 阶段日常轻需求通过传统 2D 应用兼容与 DSH A2XRUI 即席微件承接。
 
 ### 3.1 Tier-A：声明式轻量空间应用（`spatial_applet` 模式 —— 零 GPU 上下文）
-- **适用工具**：系统设置（`xr-settings`）、空间任务与能效监视器（`xr-monitor`）、空间主题工坊预览器、空间计算器、时钟/番茄钟、便签与硬件自检向导。
-- **机制**：仅链接 `xr-spatial-kit` + `xr-protocols`（二进制 1~2 MB，点开秒启、关闭即退），直接提交声明式控件树交由 `vultra-compositor` 单遍渲染，自动跟随当前「晴空 2.0」或 Agent 实时生成的玻璃光学主题无缝变色。
+- **1.0 必选交付**：按需系统设置（`xr-settings`，点开秒启、关闭即退、闲时 `0 MB`）与 A2XRUI 即席微件。
+- **移入下一期（1.1+）**：空间任务与能效监视器（`xr-monitor`）、空间主题工坊完整预览器、空间计算器、时钟/番茄钟、空间便签与硬件自检向导独立 App。
+- **机制**：仅链接 `xr-spatial-kit` + `xr-protocols`，直接提交声明式控件树交由 `vultra-compositor` 单遍渲染，自动跟随当前「天象 · Aether」光学主题无缝变色。
 
 ### 3.2 Tier-B：自定义 GPU 渲染空间应用（`xr-app-sdk` + `DMA-BUF` 零拷贝模式）
-- **适用工具**：`xr-files`（空间文件：6 卡货架、3D 星图与全息模型检视）、`xr-cinema`（空间影院：NV12 零拷贝与球幕切换）、`xr-terminal`（原生雾银透明空间终端）、3D 空间相册。
-- **1.0 核心升级**：
-  1. `xr-files` 的 `wgpu`（Vulkan）画布直接导出预乘透明 `DMA-BUF`，彻底淘汰 `wl_shm` CPU 像素回读；
-  2. 将 `xr-files` 已验证的纯 Rust 字形光栅、NEON/AVX2 SIMD Mipmap、SoA 批量射线求交与六扇区径向轮盘沉淀为共享 **`xr-app-sdk`**，并自动订阅 `xr-theme/2.0` 令牌使自定义渲染工具与系统天光色温保持一致。
+- **1.0 保留与沉淀**：
+  1. 将 L2 已验证的 `xr-files` 预乘透明 `DMA-BUF` 零拷贝输出、纯 Rust 字形光栅、NEON/AVX2 SIMD Mipmap、SoA 批量射线求交与径向轮盘沉淀入独立仓库 **`xr-protocols/app-sdk`（`xr-app-sdk`）**；
+  2. `xr-files` 与 `xr-cinema` 保留为 L2 零拷贝/V4L2 NV12 硬解参考样板与回归基线，1.0 不展开大型功能扩写。
+- **移入下一期（1.1+）**：**3D 空间相册（Spatial Gallery）**、**完整产品化空间播放器/全景球幕影院新特性**、**原生雾银透明空间终端（`xr-terminal`，1.0 直接通过 `xr-wayland` 跑系统 2D 终端）**。
 
 ### 3.3 全系统标配：`xr-app-control.v1`（`.ctl` 结构化智能体接口）
 推广标准化本地控制端点（`$XDG_RUNTIME_DIR/<app>/control.sock`，权限 `0600`），供 **DSH** 自动发现并直接调用原生工具的 `status / search / open / set_view / undo` 事务接口，免除脆弱的屏幕模拟点击。

@@ -131,19 +131,9 @@
     ],
     "planned_new_components": [
       {
-        "id": "xr-protocols & xr-app-sdk",
-        "language": "Rust",
-        "responsibility": "Decoupled protocol SDK (shell_chrome, spatial_applet, surface_provider, cognitive_agent roles) + shared native tool SDK + xr-app-control.v1 structured agent socket"
-      },
-      {
-        "id": "xr-settings",
-        "language": "Rust (Declarative spatial_applet)",
-        "responsibility": "On-demand 0-MB-idle spatial settings app decoupled from xr-settingsd backend, covering OS network/audio/power, XROS optics/passthrough/tracking calibration, and DSH privacy ledger"
-      },
-      {
         "id": "xr-agxrui-bridge",
         "language": "Rust",
-        "responsibility": "AG-XRUI v0.1 daemon: read-only telemetry debouncer, relational spatial geometry solver, aether-compiler (OKLCH/APCA contrast & zero-muddy-film live theme compiler), and gated sealed-memfd snapshot broker"
+        "responsibility": "Standalone A2XRUI/AG-XRUI v0.1 spatial compiler daemon (extracted from lumen/l5-agxrui-bridge): 6 spatial containers, 10 atoms, data-model delta binding, ergonomic solver, aether-compiler (OKLCH/APCA Lc>=75), and sealed-memfd snapshot broker"
       },
       {
         "id": "xr-agent-dsh",
@@ -151,9 +141,41 @@
         "responsibility": "Managed xros profile for @deepseek-ai/dsh with 5 typed Cordis plugins (vultra-scene, aether-theme, synapse, xros-session, xros-doctor) + automatic discovery of native app .ctl sockets"
       },
       {
+        "id": "xr-agent-avatar",
+        "language": "Rust + glTF/SDF assets",
+        "responsibility": "Pluggable 3D Spatial Agent Companion module (default optical_crystal_core, optional origami_sky_bird / porcelain_spirit 3D desktop pets, and light_only focus mode) with occlusion avoidance and narrow-FOV auto-retraction"
+      },
+      {
         "id": "xr-synapse",
         "language": "Rust",
-        "responsibility": "Five-realm heterogeneous spatial fusion daemon: BLE ANCS/AMS/HID + LAN Noise/TLS companion, Waydroid multi-window DMA-BUF lifecycle, Cloud Android & Remote Windows/macOS (Moonlight/FreeRDP RAIL) hardware-decode DMA-BUF ingestion, cross-realm file drop & libei input routing"
+        "responsibility": "Five-realm heterogeneous spatial fusion daemon (Waydroid, physical phone, cloud Android, LAN/remote Windows & macOS)"
+      },
+      {
+        "id": "xr-settings",
+        "language": "Rust (Declarative spatial_applet)",
+        "responsibility": "On-demand 0-MB-idle spatial settings frontend decoupled from xr-settingsd backend"
+      }
+    ],
+    "split_from_legacy_xr_shell": [
+      {
+        "repo": "xr-protocols",
+        "language": "Rust",
+        "responsibility": "Standalone protocol SDK (protocols, component-ipc) and shared native tool SDK (app-sdk + xr-app-control.v1); eliminates ../xr-shell sibling path dependencies"
+      },
+      {
+        "repo": "vultra-compositor",
+        "language": "Rust",
+        "responsibility": "Hard-realtime single-pass optical compositor microkernel (vultra-gpu, vultra-compositor, vultra-backend-direct, vultra-backend-wivrn, vultra-backend-ar-dp) and direct scanout entrypoint without Cairo/Pango"
+      },
+      {
+        "repo": "hyperspace-wm",
+        "language": "Rust",
+        "responsibility": "Pure-logic spatial window manager, scene geometry, global popup slot arbiter, spatial pointer, undo stack (hyperspace-scene, hyperspace-wm, xr-shell-raster)"
+      },
+      {
+        "repo": "xr-input-avatars",
+        "language": "Rust",
+        "responsibility": "Optional controller GLB and hand mesh avatar rendering layer"
       }
     ]
   },
@@ -1598,6 +1620,98 @@
   "development_targets": {
     "primary": "VR700",
     "follow_up": "MIX when its shared hardware window is free",
-    "baseline_scope": "Record each device and Alpha runtime independently."
-  }
+    "baseline_scope": "Record each device and Alpha runtime independently.",
+    "wivrn_primary_headset": "Meta Quest 3 (user-verified when L4.5 encoder/client integration reaches device gate)"
+  },
+  "workspace_model": {
+    "unified_directory": "../openkylin-xr-1.0",
+    "vscode_workspace_file": "../openkylin-xr-1.0/openkylin-xr-1.0.code-workspace",
+    "integration_branch": "lumen/main",
+    "policy": "All active 1.0 repositories live side-by-side in openkylin-xr-1.0/ (evolved 0.x repos on single lumen/main worktree; split and newly created 1.0 repos on standalone main). Temporary feature worktrees must be removed once merged into lumen/main."
+  },
+  "post_1_0_deferred_apps": {
+    "target_phase": "1.1+ Native Spatial App Ecosystem",
+    "policy": "Not blocking 1.0 GA; 1.0 ships system shell chrome, xr-settings, SDK contracts, 2D app compatibility, and retains L2 zero-copy verification baselines (xr-files, xr-cinema) without expanding product features.",
+    "deferred_components": [
+      "3D Spatial Gallery (空间相册)",
+      "Full Spatial Media Player / Cinema product expansion (空间播放器完整版)",
+      "xr-terminal (原生雾银透明空间终端; 1.0 uses 2D terminal via xr-wayland)",
+      "xr-monitor (空间任务与能效监视器独立 App)",
+      "Standalone Spatial Theme Studio, Calculator, Clock/Pomodoro, Sticky Notes, Hardware Self-Check Wizard Apps"
+    ]
+  },
+  "aether_asset_generation_policy": {
+    "reference_pipeline": "Qingkong 0.1.1 six-direction generated views -> spherical low-frequency color normalization -> linear angular blend into 4096x2048 sRGB equirectangular PNG + SHA-256 lock",
+    "generator": "Codex image generation capability",
+    "themes_requiring_generation": [
+      "aether.liuxia (4096x2048 twilight panorama + 512x288 preview card)",
+      "aether.xingye (4096x2048 low-frequency dark nebula panorama without high-frequency aliasing stars + 512x288 preview card)",
+      "Theme selector preview thumbnails for all presets and future curated static themes"
+    ],
+    "themes_reusing_existing": [
+      "aether.qingkong (existing xr-environments qingkong-360.png)"
+    ],
+    "themes_forbidding_sky_textures": [
+      "aether.lingtou (VST camera / remote ALPHA_BLEND passthrough)",
+      "aether.jingtou (OST ADDITIVE pure-black transparent AR glasses)"
+    ]
+  },
+  "image_support_matrix": {
+    "hardware_decoupling_policy": "MIX and VR700 are primary development reference devices, but final 1.0 images must decouple from hardware binding. Component-level hardware optimizations (UBWC, cpuset, board optics, VAAPI/QSV/NVENC/V4L2) remain opt-in via runtime capability detection or xr-board-* overlay packages while generic amd64/arm64 GPU and UEFI paths are first-class release gates.",
+    "release_forms": [
+      {
+        "id": "openkylin-xr-appliance-iso",
+        "arch": [
+          "amd64",
+          "arm64"
+        ],
+        "hardware_bound": false,
+        "tier": "Tier 1",
+        "targets": "Generic Mini-PC / Spatial Host + WiVRn (Quest 3 / PICO) or USB-C DP AR Glasses"
+      },
+      {
+        "id": "openkylin-xr-companion",
+        "arch": [
+          "amd64",
+          "arm64"
+        ],
+        "hardware_bound": false,
+        "tier": "Tier 1",
+        "targets": "Existing openKylin/Linux PC or laptop + Quest 3 WiVRn / DP AR Glasses"
+      },
+      {
+        "id": "openkylin-xr-arm64-generic",
+        "arch": [
+          "arm64"
+        ],
+        "hardware_bound": false,
+        "tier": "Tier 2",
+        "targets": "Generic ARM64 UEFI / microSD SBCs, compute pucks, open handhelds/headsets"
+      },
+      {
+        "id": "openkylin-xr-board-overlay",
+        "arch": [
+          "arm64"
+        ],
+        "hardware_bound": true,
+        "tier": "Tier 1 Reference",
+        "targets": "Generic core + xr-board-{mix,vr700} overlays"
+      },
+      {
+        "id": "openkylin-xr-dev-qemu",
+        "arch": [
+          "amd64",
+          "arm64"
+        ],
+        "hardware_bound": false,
+        "tier": "Tier 1 Dev",
+        "targets": "Headless developer simulator and CI regression"
+      }
+    ]
+  },
+  "concept_visuals": [
+    "docs/concepts/lumen-qingkong-cockpit-companion.jpg",
+    "docs/concepts/lumen-a2xrui-component-spec.jpg",
+    "docs/concepts/lumen-lingtou-passthrough-synapse.jpg"
+  ]
 }
