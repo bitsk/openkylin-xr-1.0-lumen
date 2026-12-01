@@ -66,5 +66,19 @@
     },
     "mechanism": "The manifest used a bare shared object basename, allowing the loader to resolve the installed layer. The observer fingerprint and semaphore VUID match the stock layer. The process mappings were not captured during this failed attempt."
   },
-  "corrected_capture": "mix-rgbp2-alpha.json"
+  "corrected_capture": "mix-rgbp2-alpha.json",
+  "separate_turnip_observer_after_fault": {
+    "shell": {
+      "shell": "1b4a3f65bd68fc6536a81cc63c51b0ba4858c15bd1a1893fbc4c28c1d41c346b",
+      "direct_libraries": [
+        "faf738393473e8e12608f4d9a1c3a54826c23ac7fec6aaf7052b3024021b2c93"
+      ]
+    },
+    "result": 0,
+    "direct_validation": "DIRECT_VALIDATION errors=0 warnings=0",
+    "passes": 688,
+    "unique_turnip_frames_with_a_pass": 688,
+    "all_single_ubwc_panel_target": true,
+    "raw": "raw/rgbv-pass.jsonl.gz"
+  }
 }
