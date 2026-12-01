@@ -1107,7 +1107,8 @@
             "xr-monado": "4f107103ca6baa4df28d85c0bdc3f896bb6ca351",
             "xr-session-manager": "3690ffe3c997aacc3cca831544e36c0cd82ab832",
             "endurance_candidate_xr_shell": "f8c6be1c4452fcace2bd1049ce2c9ec01c4d20cc",
-            "xr-shell": "7bfb614baf7a3f24676ab3c6e50ca427d74066dd"
+            "xr-shell": "b9e3f4b612218bbd370663744083f4dbf1a02564",
+            "historical_shared_uv_xr_shell": "7bfb614baf7a3f24676ab3c6e50ca427d74066dd"
           },
           "display": {
             "surface": "VK_KHR_display",
@@ -1150,11 +1151,11 @@
           "optical_emission_verified": false,
           "evidence": [
             "prototypes/l4-direct/native-provider.json",
-            "prototypes/l4-direct/mix-i4-image-inventory.json",
-            "prototypes/l4-direct/mix-k3t-trace.json",
-            "prototypes/l4-direct/mix-k3c2-close.json",
-            "prototypes/l4-direct/mix-final-handoff.json",
-            "prototypes/l4-direct/qemu-desktop.json"
+            "prototypes/l4-direct/mix-opt-live-trace.json",
+            "prototypes/l4-direct/mix-optc-close.json",
+            "prototypes/l4-direct/mix-rgbp2-alpha.json",
+            "prototypes/l4-direct/rgb-build-readback.json",
+            "prototypes/l4-direct/mix-final-handoff.json"
           ],
           "continuous_device_scanout": {
             "seconds": 1800,
@@ -1165,7 +1166,8 @@
             "crtc_hz": 89.988,
             "latch_p99_ms": 21.6802,
             "scene": "4096x2048 panorama and a static 1600x900 Files window",
-            "evidence": "prototypes/l4-direct/mix-endurance.json"
+            "evidence": "prototypes/l4-direct/mix-endurance.json",
+            "sampling_scope": "Historical common-UV candidate. No 30-minute endurance measurement for the independent RGB release is claimed here."
           },
           "scheduler": {
             "fifo_in_isolated_session": "EPERM",
@@ -1180,7 +1182,8 @@
                 17.1834,
                 17.9262,
                 19.0262
-              ]
+              ],
+              "sampling_scope": "Historical common-UV release."
             },
             "scope": "Time from the real pose latch to the kernel edge for the matched present ID. Absolute panel emission remains unmeasured.",
             "evidence": "prototypes/l4-direct/mix-scan-phase-diagnosis.json"
@@ -1212,7 +1215,8 @@
             "previous_multiscene_pass_p50_ms": 43.058,
             "real_desktop_unique_hz": 24.6994,
             "real_desktop_gpu_p50_ms": 40.4077,
-            "heavy_frames_with_zero_final_wait": 371
+            "heavy_frames_with_zero_final_wait": 371,
+            "measurements_scope": "Historical common-UV complex scene. The independent RGB optical geometry, analytic island coverage and direct KMS release have separate evidence."
           },
           "historical_common_uv_same_frequency_motion_comparison_complete": true,
           "isothermal_system_energy_comparison_complete": false,
@@ -1228,7 +1232,6 @@
           "scene_source_ownership": "prototypes/l4-direct/scene-inputs.md",
           "remaining": [
             "复杂多窗达到实时帧预算",
-            "分别含分数 alpha 的独立前后窗合色与全景遮挡",
             "外部输入功率与严格同温能效",
             "佩戴确认边缘色差、文字闪烁与天象玻璃观感"
           ],
@@ -1241,7 +1244,7 @@
             "motion_stability_wearer_accepted": false
           },
           "current_rgb": {
-            "xr_shell": "7038c8beca15152f254bcbaf1331314bbace7107",
+            "xr_shell": "b9e3f4b612218bbd370663744083f4dbf1a02564",
             "max_window_samples_per_channel": 3,
             "alpha_cutoff": 0.995,
             "per_ray_surface_selection": true,
@@ -1249,9 +1252,31 @@
             "premultiplied_wayland_storage": "sRGB(straight linear colour) times alpha; alpha formats use UNORM views and per-channel conversion to linear premultiplied colour.",
             "spec_and_unit_verified": true,
             "host_and_arm64_build": "prototypes/l4-direct/rgb-build-readback.json",
-            "shader_control_flow": "prototypes/l4-direct/rgb-optical-spirv.json",
+            "shader_control_flow": "prototypes/l4-direct/rgb-window-sky-spirv.json",
             "geometry": "prototypes/l4-direct/rgb-geometry.json",
-            "plane_cutoff_and_sky": "prototypes/l4-direct/rgb-plane-sampling.json"
+            "plane_cutoff_and_sky": "prototypes/l4-direct/rgb-plane-sampling.json",
+            "three_gpu_colour_and_depth_oracle": "prototypes/l4-direct/rgb-alpha-readback.json",
+            "real_wayland_colour_capture": "prototypes/l4-direct/mix-rgbp2-alpha.json",
+            "cold_arm64_desktop": "prototypes/l4-direct/qemu-desktop.json",
+            "same_board_motion": "prototypes/l4-direct/mix-rgb-motion-aba.json",
+            "wearer_accepted": false,
+            "first_motion_aba_xr_shell": "e1c5eb1dc8fd2f4fd2cab7ec867fcec9129c1ae0",
+            "first_files_result": "prototypes/l4-direct/mix-rgbf-ubwc.json",
+            "normal_wayland_stacking": "prototypes/l4-direct/mix-rgb-uninstrumented.json",
+            "kms_single_pass_and_image_inventory": "prototypes/l4-direct/mix-opt-live-trace.json",
+            "five_files_lifecycles": "prototypes/l4-direct/mix-optc-close.json",
+            "analytic_island_coverage": "prototypes/l4-direct/analytic-islands.json",
+            "production_optical_regression": "prototypes/l4-direct/rgb-islands-optical-retest.json",
+            "diagnostic_failures": "prototypes/l4-direct/mix-rgb-instrumentation.json",
+            "whole_eye_release": "761e78604a6f7a953f801c977514cec546300bc4",
+            "whole_eye_release_motion": "prototypes/l4-direct/mix-glsm-motion.json",
+            "whole_eye_release_files": "prototypes/l4-direct/mix-glsf-ubwc.json",
+            "partitioned_files": "prototypes/l4-direct/mix-optf-ubwc.json",
+            "real_wm_movement_across_channel_boundaries": "prototypes/l4-direct/host-window-move-replay.json",
+            "host_independent_optics": "prototypes/l4-direct/intel-window-sky.json",
+            "native_isolated_verified": true,
+            "partitioned_motion": "prototypes/l4-direct/mix-optm-motion.json",
+            "partition_comparison": "prototypes/l4-direct/mix-rgb-files-comparison.json"
           }
         },
         "L4.3": {

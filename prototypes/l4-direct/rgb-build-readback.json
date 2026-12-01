@@ -125,5 +125,76 @@
         "sha256": "101e332580bd2e0c920437e8410d517e48a44906a229c6667a28baf73bfaed69"
       }
     ]
+  },
+  "sky_only_desktop": {
+    "xr_shell": "e1c5eb1dc8fd2f4fd2cab7ec867fcec9129c1ae0",
+    "arm64_elf_sha256": "1b4a3f65bd68fc6536a81cc63c51b0ba4858c15bd1a1893fbc4c28c1d41c346b",
+    "tests_passed": {
+      "host": 41,
+      "arm64_full_system": 41
+    },
+    "deb_sha256_independent_clean_builds": [
+      "31395f4a7f40bfea53e7189259f28543de79a25f7c360b2c3735013f666f00f7",
+      "31395f4a7f40bfea53e7189259f28543de79a25f7c360b2c3735013f666f00f7"
+    ],
+    "qemu_cold_desktop": {
+      "guest_exit": 0,
+      "real_window_present": true,
+      "validation_errors": 0,
+      "validation_warnings": 0,
+      "shm_snapshots": 1,
+      "buffer_releases": 1,
+      "component_and_wayland_sockets_released": true
+    },
+    "host_real_scene": {
+      "mapped_clients": 2,
+      "max_visible_surfaces": 140,
+      "validation_errors": 0,
+      "validation_warnings": 0,
+      "shm_snapshots": 2,
+      "buffer_releases": 2
+    },
+    "spirv": "rgb-sky-spirv.json",
+    "cold_start_diagnosis": "qemu-desktop.json"
+  },
+  "island_desktop": {
+    "xr_shell": "761e78604a6f7a953f801c977514cec546300bc4",
+    "arm64_elf_sha256": "46500327f6d8b151a76ce7b36913ac49914eb130fc828163a12b98db98f8c52c",
+    "deb_sha256_independent_clean_builds": [
+      "3647a05baeaff6fc2b4441508589623063c056675132f2a5061fb7573774d0ad",
+      "3647a05baeaff6fc2b4441508589623063c056675132f2a5061fb7573774d0ad"
+    ],
+    "tests_passed": {
+      "host": 42,
+      "arm64_full_system": 42
+    },
+    "spirv": "rgb-island-spirv.json",
+    "arm64_cold_desktop": {
+      "exit": 0,
+      "window_present": 1,
+      "direct_validation_errors": 0,
+      "direct_validation_warnings": 0,
+      "shm_snapshots": 1,
+      "shm_releases": 1
+    }
+  },
+  "window_sky_partition": {
+    "xr_shell": "b9e3f4b612218bbd370663744083f4dbf1a02564",
+    "arm64_elf_sha256": "8a784c27eb6e55347e0e968048873883339e1b55d0f6d720f018c5bb62c232ae",
+    "deb_sha256_independent_clean_builds": [
+      "6bb98af4c7c384b59e0661afb24787b9235578cd3c6fe13c9da9bbd0602dea1e",
+      "6bb98af4c7c384b59e0661afb24787b9235578cd3c6fe13c9da9bbd0602dea1e"
+    ],
+    "tests_passed": {
+      "host": 42,
+      "arm64_full_system": 42
+    },
+    "shader_and_elf_verification": "rgb-window-sky-spirv.json",
+    "full_viewport_and_partition_equivalence": [
+      "host-window-sky.json",
+      "intel-window-sky.json",
+      "host-window-move-replay.json"
+    ],
+    "movement_fixture_xr_shell": "1d3f0cc6da4c46f8b55aa3c7fec9962f0aa7af71"
   }
 }

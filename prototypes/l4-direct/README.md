@@ -2,6 +2,27 @@
 
 `xr-session desktop` 的隔离 profile 使用 `xr-direct-desktop.v1` 启动 `xr-shell-direct` 和 `xr-window-server`。直显进程从进程内 Monado 驱动获得双眼视图，把 WM 的场景直接写入三图 FIFO 的 sRGB 显示附件。两组渲染资源分别由提交围栏回收，显示图像由 presentation fence 单独回收。可在 profile 的直显进程参数中使用 `--fifo-priority N`，日志记录内核是否授予该线程实时优先级。
 
+## 三色直采验收
+
+每眼的红、绿、蓝校正光线独立命中表面、天空或光学黑边。窗口在各自的 UV 上直接采样原始内容，每条光线最多读取三个窗口。以下记录包含实际 GPU 读回和对应的软件版本。
+
+- MIX、Intel 和 llvmpipe 的透明叠窗、采样顺序、两眼原图及分通道 MTF 见[色度与分辨率实测](rgb-alpha-readback.md)。
+- 图形模块与正式 ARM64 ELF 的逐字节核对见[采样控制流](optical-sampling.md)。宿主、QEMU、独立断网制包与多窗读回见[构建记录](rgb-build-readback.json)。
+- 独立 Wayland 窗口的构建和实机命令见[生产窗口验证](wayland-alpha-acceptance.md)。MIX 的[双眼 KMS 原图与取色](mix-rgbp2-alpha.json)、[逐帧 Turnip Pass 与图像创建](mix-opt-live-trace.json)、[五轮 FD 与缓冲归还](mix-optc-close.json)均记录实际映射的 ELF。旧截图层的误差和一次组合观测工具导致的设备丢失见[独立诊断记录](mix-rgb-instrumentation.json)。
+
+## 直显组件版本
+
+| 组件 | 本地分支 | 提交 |
+|---|---|---|
+| xr-shell | `lumen/l4-direct-kms`、`lumen/l4-raycast-warp` | `b9e3f4b612218bbd370663744083f4dbf1a02564` |
+| xr-monado | `lumen/l4-direct-kms`、`lumen/l4-scan-phase` | `4f107103ca6baa4df28d85c0bdc3f896bb6ca351` |
+| xr-session-manager | `lumen/l4-direct-kms` | `3690ffe3c997aacc3cca831544e36c0cd82ab832` |
+| xr-monado 呈现相位实验 | `lumen/l4-present-phase` | `0d0ad69c07b5ebadc6c56227e5d82e185b98ddc5` |
+| Mesa 宿主 X11 WSI 诊断 | `lumen/l4-host-mesa-wsi` | `74e4023dd4f22eff432291d06487b7f942d551e2` |
+| xr-shell 单窗与天空分区及移窗回放 | `lumen/l4-single-sky-regions` | `1d3f0cc6da4c46f8b55aa3c7fec9962f0aa7af71` |
+
+实机复验所用的进程参数、预热时间、100 次窗口位移轨迹、2,426 次 Files 内容变化和主题控制命令见[实机配方](board-verification.md)。着色器、观测工具、图卡和压缩逐帧记录的版本分别随各项读回归档。
+
 ## 构建与复验
 
 使用与 L1/L2 相同的离线 Cargo 源缓存。并行开发的各分支在持久磁盘上使用独立 target，避免同名工作区混用构建产物。下列命令中的 `SHELL_TREE` 是 L4 xr-shell 工作树，其相邻 `xr-spatial-kit` 来自 L1 的锁定版本。

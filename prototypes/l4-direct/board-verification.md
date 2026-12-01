@@ -1,5 +1,7 @@
 # MIX 单遍直显验收
 
+当前生产验收使用每眼独立的三色光线。实机命令与负载配方在下文，当前 [A/B/A](mix-rgb-motion-aba.json)、[KMS 三色与透明叠窗](mix-rgbp2-alpha.json)、[单遍与中间图像清单](mix-opt-live-trace.json)均锁定被测 ELF。下文使用 M1–M8、F1–F4 和 T2–T6 编号的数据是共同绿色 UV 方案的历史记录。
+
 正式入口是 `xr-session desktop` 的 `xr-direct-desktop.v1` 隔离 profile。共享跟踪器由会话管理器独占，首个头姿包和跟踪标志就绪后开始测试。用已锁定的 Turnip 直显 ICD、一个连通的 DSI 输出和 Khronos 验证层。profile 的两个子进程按下列顺序启动，各自登记 readiness socket。
 
 ```sh

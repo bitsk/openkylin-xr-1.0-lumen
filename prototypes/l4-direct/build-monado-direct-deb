@@ -38,12 +38,13 @@ def main():
         selector = "-p" + package
         for helper in ("dh_install", "dh_installdocs", "dh_installchangelogs", "dh_compress"):
             run(helper, selector)
+        payload = work / "debian" / package
+        (payload / "DEBIAN").mkdir(exist_ok=True)
         shutil.copyfile(shlibs, work / "debian/shlibs.local")
         run("dpkg-shlibdeps", *libraries, "-pshlibs", "-Tdebian/" + package + ".substvars",
             "debian/" + package + "/usr/lib/aarch64-linux-gnu/libvultra-direct.so")
         run("dh_gencontrol", selector, "--", "-DArchitecture=arm64")
         run("dh_md5sums", selector)
-        payload = work / "debian" / package
         stamp = int(epoch)
         for member in [payload, *payload.rglob("*")]:
             os.utime(member, (stamp, stamp), follow_symlinks=False)
