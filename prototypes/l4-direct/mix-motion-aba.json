@@ -214,5 +214,40 @@
   "mean_bracketing_gpu_ms_per_s": 372.57926557559057,
   "power_scope": "Signed net battery power while externally connected. Input power unmetered.",
   "full_aether_sky_reference": "mix-m5-motion.json",
-  "thermal_note": "GPU frequency is verified every second. Reported temperature ranges cover the complete measured windows. Workload preconditioning is identical; temperature readings and any cross-run intersection are recorded explicitly."
+  "thermal_note": "GPU frequency is verified every second. Reported temperature ranges cover the complete measured windows. Workload preconditioning is identical; temperature readings and any cross-run intersection are recorded explicitly.",
+  "common_latch_reduction": {
+    "method": "Adjacent latch differences; linear interpolation at (n - 1) * p/100.",
+    "runs": {
+      "l3a-latches.jsonl.gz": {
+        "frames": 5399,
+        "intervals": 5398,
+        "interval_rate_hz": 89.98831696934457,
+        "interval_ms": {
+          "p50": 11.126143500000001,
+          "p95": 11.2508176,
+          "p99": 11.34665871
+        }
+      },
+      "m6-frames.jsonl.gz": {
+        "frames": 5399,
+        "intervals": 5398,
+        "interval_rate_hz": 89.98771354653537,
+        "interval_ms": {
+          "p50": 11.10343,
+          "p95": 11.24782525,
+          "p99": 11.356833689999998
+        }
+      },
+      "l3b-latches.jsonl.gz": {
+        "frames": 5399,
+        "intervals": 5398,
+        "interval_rate_hz": 89.9877983558743,
+        "interval_ms": {
+          "p50": 11.1272375,
+          "p95": 11.26540045,
+          "p99": 11.38964704
+        }
+      }
+    }
+  }
 }
