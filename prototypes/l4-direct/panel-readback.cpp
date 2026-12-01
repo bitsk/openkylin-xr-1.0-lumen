@@ -8,6 +8,7 @@
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <optional>
 #include <stdexcept>
 #include <vector>
 #include <vulkan/vulkan.hpp>
@@ -94,9 +95,17 @@ Vec projection_bounds(const DirectShape &shape, float eye_x) {
 }
 
 int main(int argc, char **argv) try {
+    std::optional<float> anisotropy;
+    if (argc >= 3 && std::string_view(argv[argc - 2]) == "--anisotropy") {
+        const auto value = std::string_view(argv[argc - 1]);
+        if (value != "4" && value != "8" && value != "16")
+            throw runtime_error("anisotropy must be 4, 8 or 16");
+        anisotropy = std::stof(argv[argc - 1]);
+        argc -= 2;
+    }
     if (argc < 7 || argc > 9)
         throw runtime_error(
-            "usage: panel-readback two-pass|direct|direct-trim|direct-tiles|direct-scissor|window-sky|underlay|transparent-ui|depth-stack shader-dir mesh-prefix source.rgba panel.rgba local|ubwc [direct_curve_m [aether-uniform.bin]]");
+            "usage: panel-readback two-pass|direct|direct-trim|direct-tiles|direct-scissor|window-sky|underlay|transparent-ui|depth-stack shader-dir mesh-prefix source.rgba panel.rgba local|ubwc [direct_curve_m [aether-uniform.bin]] [--anisotropy 4|8|16]");
     std::string domain = argv[6];
     if (domain != "ubwc" && domain != "local")
         throw runtime_error("unknown input memory domain");
@@ -305,7 +314,9 @@ int main(int argc, char **argv) try {
                              SamplerAddressMode::eClampToEdge, SamplerAddressMode::eClampToEdge,
                              SamplerAddressMode::eClampToEdge);
         si.anisotropyEnable = VK_TRUE;
-        si.maxAnisotropy = min(2.f, prop.limits.maxSamplerAnisotropy);
+        if (anisotropy && *anisotropy > prop.limits.maxSamplerAnisotropy)
+            throw runtime_error("sampler anisotropy exceeds the physical device limit");
+        si.maxAnisotropy = anisotropy.value_or(min(2.f, prop.limits.maxSamplerAnisotropy));
         auto surfaceSampler = dev->createSamplerUnique(si);
         si.anisotropyEnable = VK_FALSE;
         si.addressModeU = si.addressModeV = si.addressModeW = SamplerAddressMode::eClampToBorder;
