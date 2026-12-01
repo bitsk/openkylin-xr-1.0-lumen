@@ -29,6 +29,8 @@ cargo build --manifest-path "$SHELL_TREE/Cargo.toml" --workspace --release --off
 ./build-monado-direct-deb "$MONADO_TREE" "$MONADO_ARM_BUILD" "$TARGET_SHLIBS" "$OUTPUT_DIR" "$TARGET_LIBRARY_DIR" "$VULKAN_LIBRARY_DIR"
 ```
 
+以下为共同绿色 UV 版本的历史光学基线。当前验收要求三色独立求交与读回。
+
 同一张终端和细线图用于两条硬件路径。图像、测量脚本和 MTF 定义见[光学复测说明](optical-readback.md)。`check-panel-geometry` 将 Intel 与 llvmpipe 的真实 Vulkan 回读逐像素对照 WM 拾取。核对的是共同绿色光线的 UV。独立的红蓝误差按参考眼图像素计。[宿主与 ARM64 回读](host-gpu-checks.json) · [共用 UV 的色差](chromatic-mix.json)
 
 发布 ARM64 ELF 内的八个 SPIR-V 模块已与编译输入逐字节对应。每片元窗口读取上限、独立全景取色条件以及零逐像素光学 LUT 的证据见[直显光学校正与采样核验](optical-sampling.md)。

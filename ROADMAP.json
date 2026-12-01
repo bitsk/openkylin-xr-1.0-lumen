@@ -1095,8 +1095,8 @@
         "shell_base": "f436a8e7d610e4bd07092c420f7c38c31003e321",
         "monado_base": "f799514ed27fa5fb079d4382f2281a65d81a5be3",
         "authorization": "L3 佩戴、快转、SteamVR 退场与等热功耗继续独立登记。",
-        "sample_policy": "绿色校正视线选择最近表面及共用 UV，每像素对窗口纹理做一次各向异性 RGB 采样，另测红蓝边缘偏差。",
-        "performance_xr_shell": "45ed8e5123b23f22aa391618a2cb4529b22163b7"
+        "sample_policy": "每眼从 164×164 标定网格插值 R/G/B 三条校正视线。各通道独立与平面或柱面求交，使用自己的 UV 与梯度从原始窗口 DMA-BUF 取对应色分量及同点 alpha。每条射线按深度从近到远作预乘累积，不透明命中或累计 alpha ≥ 0.995 即停止；最多采样三个窗口，达到上限后以该通道的天空补足剩余透过率。",
+        "historical_common_uv_performance_xr_shell": "45ed8e5123b23f22aa391618a2cb4529b22163b7"
       },
       "progress": {
         "L4.1": {
@@ -1188,15 +1188,19 @@
         },
         "L4.2": {
           "status": "in_progress",
-          "scope": "Single-pass graphics, original calibrated mesh, common green UV, bounded optical tiles, three analytic skies and equirectangular panorama.",
-          "common_uv": {
+          "scope": "Independent calibrated RGB intersections, UV gradients, premultiplied front-to-back composition of up to three sampled windows per channel in one graphics pass.",
+          "historical_common_uv": {
             "source_image_reads_per_fragment_max": 1,
             "red_blue_edge_max_reference_eye_px": [
               3.86,
               4.412
             ],
             "max_measured_pick_error_source_px": 0.018787,
-            "wearer_accepted": false
+            "wearer_accepted": false,
+            "optics": "prototypes/l4-direct/mix-final-optical-readback.json",
+            "geometry": "prototypes/l4-direct/mix-geometry-readback.json",
+            "host_and_guest": "prototypes/l4-direct/host-gpu-checks.json",
+            "xr_shell": "7bfb614baf7a3f24676ab3c6e50ca427d74066dd"
           },
           "visibility": {
             "max_candidates_per_tile": 12,
@@ -1210,9 +1214,9 @@
             "real_desktop_gpu_p50_ms": 40.4077,
             "heavy_frames_with_zero_final_wait": 371
           },
-          "same_frequency_motion_comparison_complete": true,
+          "historical_common_uv_same_frequency_motion_comparison_complete": true,
           "isothermal_system_energy_comparison_complete": false,
-          "workloads": {
+          "historical_common_uv_workloads": {
             "equal_image_90hz": "prototypes/l4-direct/mix-motion-aba.json",
             "full_sky_90hz": "prototypes/l4-direct/mix-m5-motion.json",
             "active_files_with_sky": "prototypes/l4-direct/mix-f4-ubwc.json",
@@ -1221,8 +1225,6 @@
             "motion_before_two_stage_latch": "prototypes/l4-direct/mix-m7-motion.json",
             "final_black_motion_repeat": "prototypes/l4-direct/mix-m8-motion.json"
           },
-          "optics": "prototypes/l4-direct/mix-final-optical-readback.json",
-          "host_and_guest": "prototypes/l4-direct/host-gpu-checks.json",
           "scene_source_ownership": "prototypes/l4-direct/scene-inputs.md",
           "remaining": [
             "复杂多窗达到实时帧预算",
@@ -1230,14 +1232,26 @@
             "外部输入功率与严格同温能效",
             "佩戴确认边缘色差、文字闪烁与天象玻璃观感"
           ],
-          "geometry": "prototypes/l4-direct/mix-geometry-readback.json",
-          "final_motion_latch_p99_below_11_5_ms": true,
+          "historical_common_uv_final_motion_latch_p99_below_11_5_ms": true,
           "device_ab_verified": false,
           "wearer_accepted": false,
           "texture_filtering": {
             "direct_window": "Uses optical UV gradients and anisotropic sampling of the imported image. The measured UBWC client supplied one mip level.",
             "panels_and_panorama": "SHM and panorama images have mip chains.",
             "motion_stability_wearer_accepted": false
+          },
+          "current_rgb": {
+            "xr_shell": "7038c8beca15152f254bcbaf1331314bbace7107",
+            "max_window_samples_per_channel": 3,
+            "alpha_cutoff": 0.995,
+            "per_ray_surface_selection": true,
+            "per_ray_anisotropic_gradient": true,
+            "premultiplied_wayland_storage": "sRGB(straight linear colour) times alpha; alpha formats use UNORM views and per-channel conversion to linear premultiplied colour.",
+            "spec_and_unit_verified": true,
+            "host_and_arm64_build": "prototypes/l4-direct/rgb-build-readback.json",
+            "shader_control_flow": "prototypes/l4-direct/rgb-optical-spirv.json",
+            "geometry": "prototypes/l4-direct/rgb-geometry.json",
+            "plane_cutoff_and_sky": "prototypes/l4-direct/rgb-plane-sampling.json"
           }
         },
         "L4.3": {

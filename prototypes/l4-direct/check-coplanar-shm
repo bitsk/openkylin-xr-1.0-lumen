@@ -34,23 +34,24 @@ def image(file):
     raw = np.frombuffer(data,dtype='u1',offset=size+12*colors).reshape(height,stride)
     return raw[:,:width*4].reshape(height,width,4)[:720,:1280,:3]
 
-def solid_count(rgb,colour):
-    hit = np.all(rgb==colour,axis=2)
+def solid_count(hit, description):
     summed = np.pad(hit.astype(np.int32).cumsum(0).cumsum(1),((1,0),(1,0)))
     blocks = summed[16:,16:]-summed[:-16,16:]-summed[16:,:-16]+summed[:-16,:-16]
-    assert np.any(blocks==16*16), f'No solid 16x16 patch with BGR {colour}'
+    assert np.any(blocks==16*16), f'No solid 16x16 patch in {description}'
     return int(hit.sum())
 
 out=Path(sys.argv[1])
-# Standard window chrome composites the Qingkong glass over the blue underlay in linear light.
-glass_bgr = [248,240,232]
-linear = lambda v: ((v/255+.055)/1.055)**2.4
-encode = lambda v: round(255*(1.055*v**(1/2.4)-.055))
-through = [encode(.68*linear(c)+.32*b) for c,b in zip(glass_bgr,[1,0,0])]
 rows=[]
-for eye,(overlapped,back) in enumerate(zip(np.hsplit(image(out/'pair.xwd'),2),np.hsplit(image(out/'back.xwd'),2))):
-    rows.append(dict(eye=eye,restored_blue_through_glass=solid_count(overlapped,through),
-                     opaque_red_foreground=solid_count(overlapped,[0,0,255]),pure_blue_underlay=solid_count(back,[255,0,0])))
+for eye,(pair,back) in enumerate(zip(np.hsplit(image(out/'pair.xwd'),2),np.hsplit(image(out/'back.xwd'),2))):
+    red = np.all(pair == [0,0,255], axis=2)
+    blue = np.all(pair == [255,0,0], axis=2)
+    # The aperture is enclosed by the red foreground on all four sides.
+    # A blue region outside the front window cannot satisfy this assertion.
+    enclosed = (np.maximum.accumulate(red,axis=0) & np.maximum.accumulate(red[::-1],axis=0)[::-1]
+                & np.maximum.accumulate(red,axis=1) & np.maximum.accumulate(red[:,::-1],axis=1)[:,::-1])
+    rows.append(dict(eye=eye, blue_through_aperture=solid_count(blue & enclosed,"aperture"),
+                     opaque_red_foreground=solid_count(red,"foreground"),
+                     pure_blue_underlay=solid_count(np.all(back == [255,0,0],axis=2),"underlay")))
 (out/'coplanar-pixels.json').write_text(json.dumps(rows,indent=2)+'\n')
 print(json.dumps(rows))
 PIXELS

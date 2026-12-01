@@ -1,0 +1,129 @@
+{
+  "xr_shell": "7038c8beca15152f254bcbaf1331314bbace7107",
+  "rustflags": "-D warnings",
+  "cargo_flags": [
+    "--offline",
+    "--locked",
+    "--workspace"
+  ],
+  "tests": {
+    "host": 41,
+    "arm64_full_system": 41
+  },
+  "arm64_elf_sha256": "85f433572b83065f4e07de5afb5d516aa6d3df42dd6f4be5d1a54b4960e18e9e",
+  "package_sha256_independent_builds": [
+    "1b42e2b29541bd637a56cb83251565063005055efbc2326b362f63db9f9b56ab",
+    "1b42e2b29541bd637a56cb83251565063005055efbc2326b362f63db9f9b56ab"
+  ],
+  "package_depends": "libc6 (>= 2.43), libgcc-s1, xr-monado-direct, libvulkan1",
+  "arm64_llvmpipe_full_system_readback": {
+    "both_modes_validation": [
+      "validation_errors=0 validation_warnings=0",
+      "validation_errors=0 validation_warnings=0"
+    ],
+    "two_pass_and_direct_panel_sha256": [
+      "4dbfb4860adaa82f1edb15bac1a3356ca7c26dd5c275ec0429abd0b6bb85f385",
+      "e011fa4a6030e9824511514c6dff0c078ee027d548ae59d652b837be0ebbce43"
+    ],
+    "exit": "L4_QEMU_OPTICS_EXIT=0"
+  },
+  "host_shm_coplanar": {
+    "colour_input": "Opaque red foreground with an 80 by 60 transparent aperture over a distinct opaque blue Wayland window at the same world pose. Pure blue must appear inside four red borders in an uninterrupted 16 by 16 block in each eye.",
+    "eyes": [
+      {
+        "eye": 0,
+        "blue_through_aperture": 6808,
+        "opaque_red_foreground": 104788,
+        "pure_blue_underlay": 112203
+      },
+      {
+        "eye": 1,
+        "blue_through_aperture": 6779,
+        "opaque_red_foreground": 104319,
+        "pure_blue_underlay": 111705
+      }
+    ],
+    "end_validation": "DIRECT_VALIDATION errors=0 warnings=0",
+    "server_release": "XR_WAYLAND_SUMMARY snapshots=2 releases=2",
+    "server_cleanup": "XR_WAYLAND_CLEANUP=1",
+    "protocol_errors": 0,
+    "reproduce": "check-coplanar-shm static-window-cargo-project xr-shell-direct output-directory"
+  },
+  "host_warp_mesh_culling": {
+    "reproduce": "check-mesh-trim xr-shell-worktree calibrated-mesh-prefix",
+    "trim": "DIRECT_OPTICAL_MESH skipped_triangles=[13962, 13962] driver_indices=108896 draw_indices=81160",
+    "validation_0_0_runs": 12,
+    "full_trim_and_tile_outputs_byte_identical_for": [
+      "clear",
+      "lit procedural atmosphere"
+    ],
+    "crops_byte_identical_to_full_panel": [
+      {
+        "pose": "center",
+        "scissor": [
+          [
+            720,
+            458,
+            480,
+            916
+          ],
+          [
+            720,
+            2290,
+            480,
+            916
+          ]
+        ],
+        "nonblack_pixels": [
+          377143,
+          377202
+        ],
+        "sha256": "8eee8e02dffa76f972d09fd4e8caac490a2e45bf7ee7cfe91e7b9be32924ead4"
+      },
+      {
+        "pose": "left-edge",
+        "scissor": [
+          [
+            840,
+            0,
+            600,
+            458
+          ],
+          [
+            840,
+            1832,
+            600,
+            344
+          ]
+        ],
+        "nonblack_pixels": [
+          123950,
+          103440
+        ],
+        "sha256": "9895e840e4de51eb60c98a83703cb87759b70acdc13129579cb10f4496146e0e"
+      },
+      {
+        "pose": "near-crossing",
+        "scissor": [
+          [
+            0,
+            0,
+            1920,
+            1832
+          ],
+          [
+            0,
+            1832,
+            1920,
+            1832
+          ]
+        ],
+        "nonblack_pixels": [
+          2151316,
+          1451274
+        ],
+        "sha256": "101e332580bd2e0c920437e8410d517e48a44906a229c6667a28baf73bfaed69"
+      }
+    ]
+  }
+}
