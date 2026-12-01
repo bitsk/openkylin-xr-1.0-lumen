@@ -1,0 +1,692 @@
+{
+  "device": "MIX A081 / Adreno 650 Turnip",
+  "measurements": {
+    "complex-desktop-device-lost": {
+      "device": "MIX A081 / Adreno 650 Turnip",
+      "shell_source": "ece31b2af6df2d267533d42022eaa2adc31b1249",
+      "provider_source": "0394f51e2ed8a715d91521a5c7775a8d062f62f2",
+      "binary": {
+        "shell": "4a1828a0ce471615307432ff5d5d72d50274842926f00e2274988004c36e3a67",
+        "runtime": [
+          "3cbd40ec030717dde284a6e5a3970784999efe92c5e3be1eb53941ae2ef24614"
+        ],
+        "provider": "29fac996a4e7c0ae2ecc6dcf8508da252192380b67bb1fda17dfaba42704e2df"
+      },
+      "exit_code": 1,
+      "status": {
+        "device_lost": true
+      },
+      "validation": [
+        {
+          "errors": 0,
+          "warnings": 1
+        }
+      ],
+      "provider_validation": {},
+      "validation_diagnostics": {
+        "device_lost": 1
+      },
+      "stock_before": {
+        "stock_units": {
+          "qiyu-openkylin-xr": "active",
+          "qiyu-openkylin-xr-tracking": "active",
+          "qiyu-openkylin-xr-boot": "active",
+          "lightdm": "inactive"
+        },
+        "stock_scene_ready": true,
+        "first_head_packet": true,
+        "stock_pose_socket_live": true
+      },
+      "stock_after": {
+        "stock_units": {
+          "qiyu-openkylin-xr": "active",
+          "qiyu-openkylin-xr-tracking": "active",
+          "qiyu-openkylin-xr-boot": "active",
+          "lightdm": "inactive"
+        },
+        "stock_scene_ready": true,
+        "first_head_packet": true,
+        "stock_pose_socket_live": true
+      },
+      "retired": null,
+      "visible_histogram": {
+        "27": 61
+      },
+      "max_surface_pixels": [
+        10880880,
+        11005560
+      ],
+      "optical_draws": {
+        "584": 2,
+        "598": 59
+      },
+      "panel_renderpasses": {
+        "frames_by_pass_count": {
+          "1": 61
+        },
+        "formats": [
+          {
+            "width": 1920,
+            "height": 3664,
+            "ubwc": "y",
+            "attachment_count": 1,
+            "frames": 61
+          }
+        ]
+      },
+      "timing": {
+        "latch_hz": 7.995405274054835,
+        "latch_ms": {
+          "p50": 122.7785895,
+          "p95": 133.4667591,
+          "p99": 134.34686652,
+          "max": 134.665273
+        },
+        "gpu_ms": {
+          "p50": 124.856976,
+          "p95": 128.7924966,
+          "p99": 131.94499484000002,
+          "max": 132.49385
+        },
+        "frames": 61,
+        "confirmed_presents": 59
+      },
+      "panorama_fade": null,
+      "producer_delta": null,
+      "frequency_histogram": null,
+      "temperature_mC": null,
+      "drm": null,
+      "camera": [],
+      "ordinary_camera_directory_access": null,
+      "camera_process_access": null,
+      "camera_app": null,
+      "mixed_presented_frames": 0,
+      "mixed_gpu_ms": null,
+      "mixed_exit": null,
+      "mixed_reopen": null,
+      "kernel_gpu_faults": {
+        "ring_faults": 1,
+        "hangcheck_recoveries": 1
+      },
+      "protocol_cleanup": true,
+      "physical_display_mode_hz": 89.985354705318,
+      "raw_frames": "complex-desktop-device-lost-frames.csv.gz",
+      "note": "The 27-surface cohort ended at the GPU fault. The isolated coordinator restored the stock session."
+    },
+    "mixed-desktop-initial": {
+      "device": "MIX A081 / Adreno 650 Turnip",
+      "shell_source": "213583827587c4769d9985210fb892352d4722ed",
+      "provider_source": "0394f51e2ed8a715d91521a5c7775a8d062f62f2",
+      "binary": {
+        "shell": "bb89c752a59fc273c8c8506628214c7f297721489499968cf6a033ec685cd93a",
+        "runtime": [
+          "3cbd40ec030717dde284a6e5a3970784999efe92c5e3be1eb53941ae2ef24614"
+        ],
+        "provider": "29fac996a4e7c0ae2ecc6dcf8508da252192380b67bb1fda17dfaba42704e2df"
+      },
+      "exit_code": 1,
+      "status": {
+        "natural_completion_timeout": true
+      },
+      "validation": [
+        {
+          "errors": 10,
+          "warnings": 0
+        }
+      ],
+      "provider_validation": {
+        "natural": {
+          "summary": null,
+          "stderr_diagnostics": 0
+        }
+      },
+      "validation_diagnostics": {
+        "image_view_unresolved": 10
+      },
+      "stock_before": {
+        "stock_units": {
+          "qiyu-openkylin-xr": "active",
+          "qiyu-openkylin-xr-tracking": "active",
+          "qiyu-openkylin-xr-boot": "active",
+          "lightdm": "inactive"
+        },
+        "stock_scene_ready": true,
+        "first_head_packet": true,
+        "stock_pose_socket_live": true
+      },
+      "stock_after": {
+        "stock_units": {
+          "qiyu-openkylin-xr": "active",
+          "qiyu-openkylin-xr-tracking": "active",
+          "qiyu-openkylin-xr-boot": "active",
+          "lightdm": "inactive"
+        },
+        "stock_scene_ready": true,
+        "first_head_packet": true,
+        "stock_pose_socket_live": true
+      },
+      "retired": null,
+      "visible_histogram": {
+        "8": 133,
+        "7": 490
+      },
+      "max_surface_pixels": [
+        9728880,
+        9757200
+      ],
+      "optical_draws": {
+        "352": 64,
+        "354": 6,
+        "350": 5,
+        "339": 32,
+        "334": 8,
+        "336": 15,
+        "335": 3,
+        "345": 11,
+        "341": 19,
+        "343": 9,
+        "340": 2,
+        "338": 7,
+        "333": 9,
+        "306": 1,
+        "342": 7,
+        "304": 1,
+        "330": 5,
+        "348": 3,
+        "359": 4,
+        "370": 2,
+        "361": 4,
+        "360": 2,
+        "358": 5,
+        "349": 5,
+        "347": 14,
+        "332": 5,
+        "323": 4,
+        "321": 3,
+        "351": 1,
+        "357": 1,
+        "355": 2,
+        "353": 4,
+        "344": 2,
+        "337": 8,
+        "331": 3,
+        "322": 1,
+        "324": 1,
+        "312": 2,
+        "310": 2,
+        "295": 5,
+        "293": 3,
+        "291": 5,
+        "289": 7,
+        "300": 1,
+        "302": 2,
+        "313": 3,
+        "315": 1,
+        "327": 5,
+        "325": 2,
+        "319": 1,
+        "346": 8,
+        "362": 1,
+        "367": 236,
+        "365": 20,
+        "369": 14,
+        "373": 4,
+        "399": 9,
+        "398": 4,
+        "402": 1,
+        "391": 1,
+        "372": 2,
+        "366": 4,
+        "376": 1,
+        "371": 1
+      },
+      "panel_renderpasses": null,
+      "timing": {
+        "latch_hz": 9.705485826735703,
+        "latch_ms": {
+          "p50": 100.31440699999999,
+          "p95": 111.68750075,
+          "p99": 112.25611375999999,
+          "max": 112.83496
+        },
+        "gpu_ms": {
+          "p50": 102.275778,
+          "p95": 105.91448150000001,
+          "p99": 106.53828958,
+          "max": 107.262236
+        },
+        "frames": 623,
+        "confirmed_presents": 623
+      },
+      "panorama_fade": null,
+      "producer_delta": {
+        "dmabuf_commits": 640,
+        "shm_commits": 0,
+        "protocol_errors": 0
+      },
+      "frequency_histogram": {
+        "587000000": 61
+      },
+      "temperature_mC": {
+        "57000": 1,
+        "56200": 12,
+        "55800": 10,
+        "55400": 13,
+        "55000": 13,
+        "54600": 10,
+        "54300": 2
+      },
+      "drm": {
+        "seconds": 64.187568471,
+        "gpu_ms_per_s": {
+          "shell": 997.0253408323721,
+          "files": 2.093038468355412
+        },
+        "gpu_total_ms_per_s": 999.1183793007275
+      },
+      "camera": [],
+      "ordinary_camera_directory_access": null,
+      "camera_process_access": null,
+      "camera_app": null,
+      "mixed_presented_frames": 623,
+      "mixed_gpu_ms": {
+        "p50": 102.275778,
+        "p95": 105.91448150000001,
+        "p99": 106.53828958,
+        "max": 107.262236
+      },
+      "mixed_exit": null,
+      "mixed_reopen": null,
+      "kernel_gpu_faults": {
+        "ring_faults": 0,
+        "hangcheck_recoveries": 0
+      },
+      "protocol_cleanup": true,
+      "physical_display_mode_hz": 89.985354705318,
+      "raw_frames": "mixed-desktop-initial-frames.csv.gz",
+      "note": "Includes the built-in desktop chrome. The harness terminated a workload that could not complete its target client frame count within the collection window."
+    },
+    "mixed-single-window-view-lifetimes": {
+      "device": "MIX A081 / Adreno 650 Turnip",
+      "shell_source": "ece31b2af6df2d267533d42022eaa2adc31b1249",
+      "provider_source": "0394f51e2ed8a715d91521a5c7775a8d062f62f2",
+      "binary": {
+        "shell": "f7fe7eb5663e53f01d1f026442bf0c0864ac9267b6f061009bd871819aaa189e",
+        "runtime": [
+          "3cbd40ec030717dde284a6e5a3970784999efe92c5e3be1eb53941ae2ef24614"
+        ],
+        "provider": "29fac996a4e7c0ae2ecc6dcf8508da252192380b67bb1fda17dfaba42704e2df"
+      },
+      "exit_code": 1,
+      "status": {
+        "natural_completion_timeout": true
+      },
+      "validation": [
+        {
+          "errors": 2,
+          "warnings": 0
+        }
+      ],
+      "provider_validation": {
+        "natural": {
+          "summary": null,
+          "stderr_diagnostics": 0
+        }
+      },
+      "validation_diagnostics": {
+        "openxr_swapchain_image_view": 1,
+        "dmabuf_image_view": 1
+      },
+      "stock_before": {
+        "stock_units": {
+          "qiyu-openkylin-xr": "active",
+          "qiyu-openkylin-xr-tracking": "active",
+          "qiyu-openkylin-xr-boot": "active",
+          "lightdm": "inactive"
+        },
+        "stock_scene_ready": true,
+        "first_head_packet": true,
+        "stock_pose_socket_live": true
+      },
+      "stock_after": {
+        "stock_units": {
+          "qiyu-openkylin-xr": "active",
+          "qiyu-openkylin-xr-tracking": "active",
+          "qiyu-openkylin-xr-boot": "active",
+          "lightdm": "inactive"
+        },
+        "stock_scene_ready": true,
+        "first_head_packet": true,
+        "stock_pose_socket_live": true
+      },
+      "retired": null,
+      "visible_histogram": {
+        "1": 716
+      },
+      "max_surface_pixels": [
+        8793600,
+        8793600
+      ],
+      "optical_draws": {
+        "8": 716
+      },
+      "panel_renderpasses": null,
+      "timing": {
+        "latch_hz": 11.160739998237677,
+        "latch_ms": {
+          "p50": 88.953871,
+          "p95": 99.232153,
+          "p99": 100.32643408,
+          "max": 101.646569
+        },
+        "gpu_ms": {
+          "p50": 89.3476015,
+          "p95": 89.87406,
+          "p99": 90.13155465,
+          "max": 90.441195
+        },
+        "frames": 716,
+        "confirmed_presents": 716
+      },
+      "panorama_fade": null,
+      "producer_delta": {
+        "dmabuf_commits": 640,
+        "shm_commits": 0,
+        "protocol_errors": 0
+      },
+      "frequency_histogram": {
+        "587000000": 61
+      },
+      "temperature_mC": {
+        "58100": 1,
+        "57000": 4,
+        "56600": 10,
+        "56200": 18,
+        "55800": 21,
+        "55400": 7
+      },
+      "drm": {
+        "seconds": 64.148031888,
+        "gpu_ms_per_s": {
+          "shell": 997.4602607717652,
+          "files": 2.0852481372078224
+        },
+        "gpu_total_ms_per_s": 999.5455089089731
+      },
+      "camera": [],
+      "ordinary_camera_directory_access": null,
+      "camera_process_access": null,
+      "camera_app": null,
+      "mixed_presented_frames": 716,
+      "mixed_gpu_ms": {
+        "p50": 89.3476015,
+        "p95": 89.87406,
+        "p99": 90.13155465,
+        "max": 90.441195
+      },
+      "mixed_exit": null,
+      "mixed_reopen": null,
+      "kernel_gpu_faults": {
+        "ring_faults": 0,
+        "hangcheck_recoveries": 0
+      },
+      "protocol_cleanup": true,
+      "physical_display_mode_hz": 89.985354705318,
+      "raw_frames": "mixed-single-window-view-lifetimes-frames.csv.gz",
+      "note": "The candidate differs from shell_source only by logging the retiring image view class. This run uses one Files surface and a stereo projection with depth and alpha."
+    },
+    "qsp1-72-hz-descriptor-diagnostics": {
+      "device": "MIX A081 / Adreno 650 Turnip",
+      "shell_source": "ece31b2af6df2d267533d42022eaa2adc31b1249",
+      "provider_source": "0394f51e2ed8a715d91521a5c7775a8d062f62f2",
+      "binary": {
+        "shell": "4a1828a0ce471615307432ff5d5d72d50274842926f00e2274988004c36e3a67",
+        "runtime": [
+          "3cbd40ec030717dde284a6e5a3970784999efe92c5e3be1eb53941ae2ef24614"
+        ],
+        "provider": "29fac996a4e7c0ae2ecc6dcf8508da252192380b67bb1fda17dfaba42704e2df"
+      },
+      "exit_code": 0,
+      "status": {},
+      "validation": [
+        {
+          "errors": 3,
+          "warnings": 0
+        }
+      ],
+      "provider_validation": {},
+      "validation_diagnostics": {
+        "image_view_unresolved": 3
+      },
+      "stock_before": {
+        "stock_units": {
+          "qiyu-openkylin-xr": "active",
+          "qiyu-openkylin-xr-tracking": "active",
+          "qiyu-openkylin-xr-boot": "active",
+          "lightdm": "inactive"
+        },
+        "stock_scene_ready": true,
+        "first_head_packet": true,
+        "stock_pose_socket_live": true
+      },
+      "stock_after": {
+        "stock_units": {
+          "qiyu-openkylin-xr": "active",
+          "qiyu-openkylin-xr-tracking": "active",
+          "qiyu-openkylin-xr-boot": "active",
+          "lightdm": "inactive"
+        },
+        "stock_scene_ready": true,
+        "first_head_packet": true,
+        "stock_pose_socket_live": true
+      },
+      "retired": {
+        "graphics_processes": [],
+        "active_session_sockets": [],
+        "process_held_candidate_dmabufs": 0,
+        "tracking_pass": true,
+        "process_held_fastrpc_objects": 0,
+        "process_held_fastrpc_bytes": 0,
+        "still_open_cdsp_fds": 0,
+        "global_kernel_reclamation_checked": false
+      },
+      "visible_histogram": {
+        "0": 209,
+        "1": 2669
+      },
+      "max_surface_pixels": [
+        2638080,
+        2638080
+      ],
+      "optical_draws": {
+        "0": 75,
+        "2": 227,
+        "4": 2576
+      },
+      "panel_renderpasses": null,
+      "timing": {
+        "latch_hz": 71.81648082868733,
+        "latch_ms": {
+          "p50": 13.931831,
+          "p95": 15.094952399999999,
+          "p99": 16.210367879999986,
+          "max": 22.134975
+        },
+        "gpu_ms": {
+          "p50": 10.491197,
+          "p95": 12.350364,
+          "p99": 12.417918,
+          "max": 12.496405
+        },
+        "frames": 2878,
+        "confirmed_presents": 2876
+      },
+      "panorama_fade": null,
+      "producer_delta": null,
+      "frequency_histogram": null,
+      "temperature_mC": null,
+      "drm": null,
+      "camera": [
+        {
+          "timing": {
+            "latch_hz": 63.20428128879941,
+            "latch_ms": {
+              "p50": 13.95735,
+              "p95": 15.505507999999999,
+              "p99": 17.93942,
+              "max": 347.219638
+            },
+            "gpu_ms": {
+              "p50": 12.27276,
+              "p95": 12.3863742,
+              "p99": 12.442887,
+              "max": 12.47427
+            },
+            "frames": 177,
+            "confirmed_presents": 177
+          },
+          "fresh_frames": 177,
+          "fresh_present_frames": 177,
+          "panel_period_ms": 13.888888,
+          "max_fresh_age_ms": 142.520794,
+          "active_requests": 1,
+          "requests_after_off": 0,
+          "last_snapshot_unchanged_after_off": true,
+          "expiry": {
+            "held_ms": 421.003876,
+            "stale_frames": 22,
+            "visible_stale_frames": 22,
+            "fresh_after_hold": 23,
+            "first_stale_after_lock_ms": 116.184867
+          }
+        },
+        {
+          "timing": {
+            "latch_hz": 71.20521023883887,
+            "latch_ms": {
+              "p50": 13.98162,
+              "p95": 15.5549698,
+              "p99": 18.22704152,
+              "max": 27.290864
+            },
+            "gpu_ms": {
+              "p50": 12.286327499999999,
+              "p95": 12.39102545,
+              "p99": 12.419058580000002,
+              "max": 12.457708
+            },
+            "frames": 174,
+            "confirmed_presents": 174
+          },
+          "fresh_frames": 174,
+          "fresh_present_frames": 174,
+          "panel_period_ms": 13.888888,
+          "max_fresh_age_ms": 53.552593,
+          "active_requests": 1,
+          "requests_after_off": 0,
+          "last_snapshot_unchanged_after_off": true
+        },
+        {
+          "timing": {
+            "latch_hz": 70.98489193779396,
+            "latch_ms": {
+              "p50": 13.920893,
+              "p95": 16.31703325,
+              "p99": 19.165785249999995,
+              "max": 21.317134
+            },
+            "gpu_ms": {
+              "p50": 12.278072,
+              "p95": 12.4013901,
+              "p99": 12.4409541,
+              "max": 12.460676
+            },
+            "frames": 167,
+            "confirmed_presents": 167
+          },
+          "fresh_frames": 167,
+          "fresh_present_frames": 167,
+          "panel_period_ms": 13.888888,
+          "max_fresh_age_ms": 51.641227,
+          "active_requests": 1,
+          "requests_after_off": 0,
+          "last_snapshot_unchanged_after_off": true
+        },
+        {
+          "timing": {
+            "latch_hz": 71.63248306247672,
+            "latch_ms": {
+              "p50": 13.931804,
+              "p95": 15.895183,
+              "p99": 17.872203849999995,
+              "max": 20.675173
+            },
+            "gpu_ms": {
+              "p50": 12.299739,
+              "p95": 12.4276399,
+              "p99": 12.46698954,
+              "max": 12.496405
+            },
+            "frames": 167,
+            "confirmed_presents": 167
+          },
+          "fresh_frames": 167,
+          "fresh_present_frames": 167,
+          "panel_period_ms": 13.888888,
+          "max_fresh_age_ms": 58.496778,
+          "active_requests": 1,
+          "requests_after_off": 0,
+          "last_snapshot_unchanged_after_off": true
+        },
+        {
+          "timing": {
+            "latch_hz": 71.13924234365477,
+            "latch_ms": {
+              "p50": 13.935423,
+              "p95": 15.7080906,
+              "p99": 19.87104072,
+              "max": 25.304256
+            },
+            "gpu_ms": {
+              "p50": 12.2753375,
+              "p95": 12.39045215,
+              "p99": 12.412270829999999,
+              "max": 12.439687
+            },
+            "frames": 174,
+            "confirmed_presents": 174
+          },
+          "fresh_frames": 174,
+          "fresh_present_frames": 174,
+          "panel_period_ms": 13.888888,
+          "max_fresh_age_ms": 51.237307,
+          "active_requests": 1,
+          "requests_after_off": 0,
+          "last_snapshot_unchanged_after_off": true
+        }
+      ],
+      "ordinary_camera_directory_access": false,
+      "camera_process_access": {
+        "read_proc_mem": false,
+        "readlink_camera_fd": false
+      },
+      "camera_app": {
+        "updates_requested": 60,
+        "dmabuf_commits": 60,
+        "shm_commits": 0
+      },
+      "mixed_presented_frames": 0,
+      "mixed_gpu_ms": null,
+      "mixed_exit": null,
+      "mixed_reopen": null,
+      "kernel_gpu_faults": {
+        "ring_faults": 0,
+        "hangcheck_recoveries": 0
+      },
+      "protocol_cleanup": true,
+      "physical_display_mode_hz": 72.00000060731499,
+      "raw_frames": "qsp1-72-hz-descriptor-diagnostics-frames.csv.gz",
+      "note": "The isolated coordinator returned zero after hardware recovery. The strict Vulkan result is three errors and zero warnings."
+    }
+  }
+}
