@@ -1663,7 +1663,8 @@
         "id": "openkylin-xr-appliance-iso",
         "arch": [
           "amd64",
-          "arm64"
+          "arm64",
+          "riscv64"
         ],
         "hardware_bound": false,
         "tier": "Tier 1",
@@ -1673,20 +1674,22 @@
         "id": "openkylin-xr-companion",
         "arch": [
           "amd64",
-          "arm64"
+          "arm64",
+          "riscv64"
         ],
         "hardware_bound": false,
         "tier": "Tier 1",
         "targets": "Existing openKylin/Linux PC or laptop + Quest 3 WiVRn / DP AR Glasses"
       },
       {
-        "id": "openkylin-xr-arm64-generic",
+        "id": "openkylin-xr-generic-sbc",
         "arch": [
-          "arm64"
+          "arm64",
+          "riscv64"
         ],
         "hardware_bound": false,
         "tier": "Tier 2",
-        "targets": "Generic ARM64 UEFI / microSD SBCs, compute pucks, open handhelds/headsets"
+        "targets": "Generic ARM64 / RISC-V 64 UEFI / microSD SBCs, workstations, compute pucks, open headsets"
       },
       {
         "id": "openkylin-xr-board-overlay",
@@ -1701,17 +1704,43 @@
         "id": "openkylin-xr-dev-qemu",
         "arch": [
           "amd64",
-          "arm64"
+          "arm64",
+          "riscv64"
         ],
         "hardware_bound": false,
         "tier": "Tier 1 Dev",
         "targets": "Headless developer simulator and CI regression"
       }
-    ]
+    ],
+    "target_architectures": [
+      "amd64",
+      "arm64",
+      "riscv64"
+    ],
+    "riscv64_policy": {
+      "form_factor": "RISC-V 64-bit host (PCIe discrete GPU RADV+VAAPI/Vulkan Video or RISC-V SoC GPU+V4L2) + WiVRn HMD",
+      "verification_phase": "late_stage_after_amd64_arm64_convergence",
+      "portability_guardrails": [
+        "Keep core Rust/C spatial stack portable to riscv64gc-unknown-linux-gnu with scalar fallback for SIMD (already verified in xr-app-sdk)",
+        "Avoid x86/arm64-only prebuilt native addons in xr-agent-dsh",
+        "Exclude Qualcomm ARM64 board packages (xr-kernel, xr-hexagonrpc, xr-vendor-assets) from generic riscv64 profiles"
+      ]
+    }
   },
   "concept_visuals": [
     "docs/concepts/lumen-qingkong-cockpit-companion.jpg",
     "docs/concepts/lumen-a2xrui-component-spec.jpg",
     "docs/concepts/lumen-lingtou-passthrough-synapse.jpg"
-  ]
+  ],
+  "dsh_live_model_evaluation": {
+    "target_milestone": "L5.4 / L5.5 (not required during offline L5.2/L5.3 wiring)",
+    "baseline_model": "DeepSeek V4.1 Flash",
+    "credential_policy": "Reuse host-local ~/.dsh/.credentials.yaml (mode 0600) or runtime env DEEPSEEK_API_KEY; never commit or log API keys",
+    "evaluation_dimensions": [
+      "TTFT and first-tool-action P50/P95 latency for choreography, instant settings, and Aether theme switches",
+      "First-pass A2XRUI schema & 5-plugin tool-call conformance rate (vs xr-agxrui-bridge clamp/reject rate)",
+      "Multi-window spatial deixis grounding accuracy across all 6 flagship scenarios + 100% Tier-2 TrustedGateCard enforcement",
+      "Fast/slow model routing decision: evaluate whether DeepSeek V4.1 Flash handles complex dsh-goal / xros-doctor self-healing solo or should escalate complex reasoning tasks on demand"
+    ]
+  }
 }

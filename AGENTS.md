@@ -32,7 +32,7 @@
    - 当发现基础源软件包存在崩溃缺陷、版本滞后（如缺少 `linux-drm-syncobj-v1`、DMA-BUF modifier、Vulkan/OpenXR 扩展、V4L2 零拷贝导出）、携带强绑传统 UKUI 守护进程的侵入式下游魔改补丁或引发帧率毛刺时，**严禁在 XROS 核心代码中堆砌扭曲的兼容绕过逻辑（Workaround）**；允许并鼓励直接选取上游干净源码（Khronos / Freedesktop / Mesa / Wayland / PipeWire / Debian Trixie 等），以清晰补丁栈独立打包并纳入 **XROS 自建软件源（`xros-apt`）**，通过 APT Pinning 优先级强制覆盖基础源缺陷包。
    - 每次独立接管上游包时，须在配方中明确记录：基础源缺陷现象、所选上游精确版本与源码 SHA-256、补丁栈及对宿主 `libc6`/基础 ABI 兼容性的核验结果。
 5. **硬件解耦、可插拔优化与镜像支持矩阵铁律（严禁单设备硬编码与硬件绑定镜像）**：
-   - **MIX / VR700 仅作为研发参考设备，最终 1.0 发行镜像必须脱离特定硬件绑定**。各组件可保留针对性硬件优化（如 Adreno UBWC、SM8250 绑核、A081/VR700 光学网格与 QSP1、Intel QSV / AMD VAAPI / NVENC / V4L2 硬编解），但必须通过运行时能力探测或独立可选板级覆盖包（`xr-board-*`）按需启用，并**确保通用 x86_64 / ARM64 GPU 与标准 UEFI 设备上的完整一等公民表现**。
+   - **MIX / VR700 仅作为研发参考设备，最终 1.0 发行镜像必须脱离特定硬件绑定**。各组件可保留针对性硬件优化（如 Adreno UBWC、SM8250 绑核、A081/VR700 光学网格与 QSP1、Intel QSV / AMD VAAPI / NVENC / V4L2 硬编解），但必须通过运行时能力探测或独立可选板级覆盖包（`xr-board-*`）按需启用，并**确保通用 `amd64` / `arm64` / `riscv64` GPU 与标准 UEFI 设备上的源码可移植性与完整表现**（核心代码严禁无标量回退的 x86/ARM 独占汇编或 SIMD；`riscv64` + WiVRn 纳入目标架构矩阵、后期实机验证）。
    - 上层组件（`hyperspace-wm`、`xr-panel-shell`、`xr-settings`、`xr-agxrui-bridge`、`xr-agent-avatar` 及所有空间应用）**严禁硬编码特定头显型号路径或固定 FOV/分辨率假设**；必须全部通过运行时协商的 `DeviceCapabilityProfile` 动态适配空间构型、输入漫游与天象主题。
    - 最终交付物按 **「镜像形态 × 支持设备矩阵」** 发布：通用空间主机 ISO（`amd64`/`arm64` UEFI）、工作站共生套件 `openkylin-xr-companion`（APT 元包，**WiVRn 首选实机验证目标为 Quest 3**）、通用 ARM64 可启动底包（UEFI/microSD）、参考一体机板级覆盖镜像（通用核心 + `xr-board-{mix,vr700}`）及开发者 QEMU 模拟镜像。
 6. **跨端与异构融合总线（`xr-synapse`）隐私隔离与零拷贝约束**：

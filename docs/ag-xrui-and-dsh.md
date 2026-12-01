@@ -144,3 +144,16 @@
 3. `@openkylin-xr/dsh-plugin-synapse`：**统管「灵犀 · Synapse」五域异构融合总线控制面**——按意图唤醒/冻结本地虚拟安卓（Waydroid）或切换云端虚拟安卓、连接局域网/远程 Windows 与 macOS 桌面（含 RDP 单应用模式与 YUV444 协商）、管理实体手机通知摘要/验证码直填/触控板模式切换，并实现跨设备工作区胶囊一键复原与链路 QoS 自适应；
 4. `@openkylin-xr/dsh-plugin-xros-session`：对接 `xr-settingsd` 与会话控制面，驱动即席设置微件、透视随行切换与自动发现的原生应用 `xr-app-control.v1`（`.ctl`）接口；
 5. `@openkylin-xr/dsh-plugin-xros-doctor`：利用 `dsh-goal` 闭环监控传感器链路、帧耗时毛刺、存储水位与无响应窗口，主动投递一键自愈微件卡。
+
+---
+
+## 6. 真实模型掌控力评测规范（DeepSeek V4.1 Flash 基准与分层路由判定）
+
+L5.2/L5.3 阶段先以离线确定性契约测试完成 `xr-agxrui-bridge` 与壳层接线；**进入 L5.4/L5.5 后必须使用真实模型（首选基准模型：DeepSeek V4.1 Flash）执行端到端掌控力评测**，以实测数据验证 DSH 是否达到真实空间操作系统预期：
+
+1. **凭据与隐私隔离**：严禁将 `DEEPSEEK_API_KEY` 写入任何 Git 仓库、测试脚本或公开日志；评测时仅从本机受保护的 `~/.dsh/.credentials.yaml`（权限 `0600`）或运行态环境变量读取。
+2. **四大实测核心指标**：
+   - **响应时延（TTFT 与工具首动作延迟）**：测量日常桌面编排、即席设置与天象切换从语音/文本输入到发出首条 A2XRUI 指令（如 `GhostVolume` / `THEME_SYNTHESIZE` / `OrbitCard`）的 P50/P95 延迟，核验交互是否跟手；
+   - **A2XRUI Schema 与插件一次合规率**：统计 V4.1 Flash 调用五大 Cordis 插件并生成受控组件树时，一次通过 `xr-agxrui-bridge` 校验的比例、被自动钳位（低对比度/越界距）比例与类型化拒收重试率；
+   - **空间指代消解与权限守恒率**：在多窗口（Linux + 浏览器 + Windows/安卓跨端窗）并发 `AG_XRUI_DEIXIS_FRAME` 下遍历 6 大标志性场景，核验指代准确率与 Tier 2 操作 100% 触发 `TrustedGateCard`（零绕过）；
+   - **快慢分层模型路由判定**：重点测试 V4.1 Flash 在 `dsh-goal` 多步系统排障（`xros-doctor`）与复杂跨端编舞中的稳定性，据此决策是“全链路单用 V4.1 Flash”还是“快路径（编排/天象/设置/OTP）用 V4.1 Flash + 复杂多步自愈按需路由至强推理档位”。

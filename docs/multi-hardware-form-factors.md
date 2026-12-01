@@ -8,7 +8,7 @@ openKylin XR 1.0（Project Lumen）定位为**跨硬件形态的通用空间操�
 
 | 维度 | 形态 A：独立一体机原生直驱<br>（Standalone All-in-One） | 形态 B：独立算力主机 + WiVRn + 头显<br>（Wireless Streaming Host） | 形态 C：主机/笔记本 + USB-C DP AR 眼镜<br>（Tethered Optical AR Glasses） |
 | :--- | :--- | :--- | :--- |
-| **典型硬件组合** | 奇遇 MIX（A081）、VR700、骁龙 XR2+ / RK3588 一体机 | x86_64 / ARM64 台式机、工作站、Mini-PC + Quest 3 / PICO 4 / Vision / Android XR | 轻薄本、掌机、迷你主机 + XREAL / Rokid / VITURE / 雷鸟等 Birdbath 或光波导眼镜 |
+| **典型硬件组合** | 奇遇 MIX（A081）、VR700、骁龙 XR2+ / RK3588 一体机 | `amd64` / `arm64` / `riscv64` 台式机、工作站、Mini-PC + Quest 3 / PICO 4 / Vision / Android XR | 轻薄本、掌机、迷你主机 + XREAL / Rokid / VITURE / 雷鸟等 Birdbath 或光波导眼镜 |
 | **呈现与传输后端** | `vultra-backend-kms-direct`<br>（单遍镜头反畸变光线投射直写双 DSI） | `vultra-backend-wivrn`<br>（免畸变合成 + `DMA-BUF` 零拷贝直喂 VAAPI/NVENC/Vulkan Video 硬编器） | `vultra-backend-ar-dp`<br>（通过 DRM Lease 独占眼镜 DP 口，`90/120 Hz` 针孔/微畸变高刷直出） |
 | **光学混合模式** | `OPAQUE` + 本机相机 `ALPHA_BLEND`（`aether.lingtou` 灵透） | `OPAQUE` + **头显本地全彩透视 `ALPHA_BLEND`**（主机提交透明背景，零隐私相机回传） | **`ADDITIVE` 加法光学混光**（纯黑 `#000000` 即物理全透明，自动启用 **`aether.jingtou` 晶透**） |
 | **典型视场角与清晰度** | 宽视场（`95° ~ 110°` FOV），约 `20 ~ 25 PPD` | 宽视场（`95° ~ 115°` FOV），支持注视点编码保锐度 | **窄视场高锐度（`43° ~ 52°` FOV，高达 `45 ~ 55 PPD` Micro-OLED）** |
@@ -72,18 +72,23 @@ WiVRn 服务端与 XROS 同源于 Monado `xrt` 架构，1.0 对其做一等公�
 ## 4. 脱离硬件绑定、可插拔硬件优化与「镜像形态 × 支持设备矩阵」发布模型
 
 虽然奇遇 MIX（A081）与 VR700 是 1.0 阶段的核心开发与参考验证一体机，但 **openKylin XR 1.0 的最终发行镜像严禁绑定特定芯片或头显硬件**。系统严格分为两层：
-- **通用核心层（`openkylin-xr-core`）**：零板级固件、零特定内核/芯片假设，在通用 `amd64` / `arm64` UEFI 主机与标准 Vulkan/Mesa（Intel、AMD、NVIDIA、Panfrost、llvmpipe）及标准 `DRM_FORMAT_MOD_LINEAR` 路径上保障完整一等公民体验；
+- **通用核心层（`openkylin-xr-core`）**：零板级固件、零特定内核/芯片假设，面向 **`amd64` / `arm64` / `riscv64`** 通用 UEFI 主机与标准 Vulkan/Mesa（Intel、AMD、NVIDIA、Panfrost、llvmpipe）及标准 `DRM_FORMAT_MOD_LINEAR` 路径保障完整体验（核心 Rust 栈强制保持无架构锁死的可移植编译，SIMD 路径须带标量/RVV 回退）；
 - **可插拔硬件优化层（Runtime Capability + `xr-board-*` 覆盖包）**：各组件保留特定硬件加速能力（如 Adreno `QCOM_COMPRESSED` UBWC、SM8250 大/小核 `cpuset`、A081/VR700 光学网格与 `QSP1`、Intel QSV / AMD VAAPI / NVENC / V4L2 硬编解），全部通过运行时 Vulkan/DRM/内核探测或独立板级覆盖包按需启用。
 
 ### 4.1 1.0 最终交付的「镜像形态 × 支持设备矩阵」
 
 | 镜像 / 交付形态 | 目标架构 | 适用设备与连接形态 | 是否绑定特定硬件 | 硬件优化启用方式 | 1.0 支持等级 |
 | :--- | :---: | :--- | :---: | :--- | :---: |
-| **1. 通用空间主机 ISO**<br>(`openkylin-xr-appliance-iso`) | `amd64` / `arm64` (UEFI) | 专用 Mini-PC / 空间算力盒 / 工作站 + WiVRn 头显（Quest 3/PICO）或 USB-C DP AR 眼镜 | **否（完全通用）** | 运行时自动探测 VAAPI / QSV / NVENC / Vulkan Video | **Tier 1 主力发布** |
-| **2. 工作站共生套件**<br>(`openkylin-xr-companion` APT) | `amd64` / `arm64` | 已有 openKylin/Linux PC 或笔记本 + Quest 3 (WiVRn) / DP AR 眼镜 | **否（完全通用）** | 复用宿主内核与 GPU 驱动，零破坏宿主物理屏桌面 | **Tier 1 主力发布** |
-| **3. 通用 ARM64 可启动底包**<br>(`openkylin-xr-arm64-generic.img`) | `arm64` (UEFI / microSD) | 通用 ARM64 SBC、分体算力盒、未来开放头显/掌机（如 Steam Frame microSD） | **否（通用核心 + 按需覆盖）** | 通过 `xr-board-*` 覆盖包按需附加 DTB/固件/光学标定 | **Tier 2 通用基线** |
+| **1. 通用空间主机 ISO**<br>(`openkylin-xr-appliance-iso`) | `amd64` / `arm64` / `riscv64` (UEFI) | 专用 Mini-PC / 空间算力盒 / 工作站 + WiVRn 头显（Quest 3/PICO）或 USB-C DP AR 眼镜 | **否（完全通用）** | 运行时自动探测 VAAPI / QSV / NVENC / Vulkan Video | **Tier 1 主力（`amd64`/`arm64`）**<br>**后期验证（`riscv64` + WiVRn）** |
+| **2. 工作站共生套件**<br>(`openkylin-xr-companion` APT) | `amd64` / `arm64` / `riscv64` | 已有 openKylin/Linux PC、笔记本或 RISC-V 主机 + Quest 3 (WiVRn) / DP AR 眼镜 | **否（完全通用）** | 复用宿主内核与 GPU 驱动（RISC-V 外接 PCIe AMD/Intel 独显走标准 RADV + VAAPI/Vulkan Video，SoC 走通用 LINEAR/V4L2），零破坏宿主桌面 | **Tier 1 主力（`amd64`/`arm64`）**<br>**后期验证（`riscv64` + WiVRn）** |
+| **3. 通用 ARM64 / RISC-V 可启动底包**<br>(`openkylin-xr-{arm64,riscv64}-generic.img`) | `arm64` / `riscv64` (UEFI / microSD) | 通用 ARM64/RISC-V SBC、工作站主板、分体算力盒、未来开放头显（如 Steam Frame microSD） | **否（通用核心 + 按需覆盖）** | 通过 `xr-board-*` 覆盖包按需附加 DTB/固件/光学标定；`riscv64` 严禁拉入高通 ARM64 板级包 | **Tier 2 通用基线**<br>（`riscv64` 后期实机验证） |
 | **4. 参考一体机板级覆盖镜像**<br>(`openkylin-xr-board-{mix,vr700}`) | `arm64` | 奇遇 MIX (A081)、VR700 研发验证机 | **仅覆盖层绑定**（由通用核心 + `xr-board-*` 拼装） | 启用 `xr-kernel`、Adreno UBWC、SM8250 绑核、`QSP1` | **Tier 1 参考验证机** |
-| **5. 开发者模拟镜像**<br>(`openkylin-xr-dev-qemu`) | `amd64` / `arm64` | 无头显宿主桌面开发与自动化 CI 回归 | **否** | Venus / VirGL / llvmpipe 模拟栈 | **Tier 1 开发基线** |
+| **5. 开发者模拟镜像**<br>(`openkylin-xr-dev-qemu`) | `amd64` / `arm64` / `riscv64` | 无头显宿主桌面开发与自动化 CI 回归 | **否** | Venus / VirGL / llvmpipe 模拟栈 | **Tier 1 开发基线** |
+
+> **RISC-V 64 (`riscv64` + WiVRn) 专项约束（架构兼容先行，实机验证后置）**：
+> 1. 所有 1.0 核心 Rust/C 仓库在日常开发中保持对 `riscv64gc-unknown-linux-gnu` 的源码可移植性（如 `xr-app-sdk` SIMD 必须保留通用标量回退、不引入 x86/ARM 独占内联汇编或硬编码预编译二进制）；
+> 2. `xr-agent-dsh` 依赖的 Node.js / npm 插件栈须避免绑定仅提供 x86_64/arm64 预编译 native addon 的三方包；
+> 3. 首选验证形态为 **RISC-V 主机（配 PCIe 独显或带硬件编码器的 RISC-V SoC）+ WiVRn + Quest 3/PICO**，实机联调安排在 `amd64`/`arm64` 主链路收敛后的后期阶段推进。
 
 ### 4.2 双模部署基座（Appliance vs. Companion）
 
