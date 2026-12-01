@@ -824,7 +824,30 @@
           "source_sampling_density": "prototypes/l3-native/optical-sampling-density.json",
           "mesh_accuracy": "prototypes/l3-native/graphics-optics.json",
           "graphics_shell_host": "prototypes/l3-native/graphics-shell-host.json",
-          "mix_physical_layers": "prototypes/l3-native/mix-graphics-layer-sequence.json"
+          "mix_physical_layers": "prototypes/l3-native/mix-graphics-layer-sequence.json",
+          "mix_graphics_90hz": {
+            "board": "MIX A081",
+            "eye_pixels": [
+              1532,
+              1604
+            ],
+            "moves": 100,
+            "distinct_application_frames": 5398,
+            "completed_present_ids": 5399,
+            "latch_p50_p95_p99_ms": [
+              11.119422,
+              11.197073,
+              11.257177
+            ],
+            "gpu_ms_per_s": {
+              "runtime": 159.88903,
+              "shell": 215.22394
+            },
+            "validation": "prototypes/l3-native/mix-graphics-validation.json",
+            "timing": "prototypes/l3-native/per-frame/mix-mb-motion-timing.json",
+            "resources": "prototypes/l3-native/per-frame/mix-mb-motion-resources.json",
+            "stock_display_hz": 72
+          }
         },
         "L3.5": {
           "status": "in_progress",

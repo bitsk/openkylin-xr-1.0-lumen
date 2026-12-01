@@ -142,6 +142,8 @@ VR700 采用同一份 `xr-shell@dd0180f` ARM64 二进制切换投影与单 Quad�
 
 MIX 在 1920×3664 内屏运行最终 ARM64 候选。单投影网格 pass 的中位耗时为 2.844 ms；投影加 Quad 时，每眼合成 pass 的中位数为 3.097 ms，最后双眼网格 pass 为 4.718 ms。主机上的独立 Shell 和 Wayland 回归亦达到双端 validation 0/0，关窗后服务、Shell、窗口服务均恢复初始 FD 数。[MIX 原始分帧](prototypes/l3-native/mix-graphics-layer-sequence.json) · [Shell 生命周期](prototypes/l3-native/graphics-shell-host.json)
 
+MIX 每眼 1532×1604、587 MHz、原生 90 Hz 模式下，60 秒移动同一窗口 100 次，客户内容新增提交为零。5,399 个 present ID 全部完成，锁存 5,398 个不同应用帧，锁存间隔 P50/P95/P99 为 11.119/11.197/11.257 ms。单投影整帧 GPU 中位数 1.769 ms；服务与 Shell 分别使用 159.89、215.22 GPU ms/s，双端 Vulkan 校验 0/0。MIX 原系统 SteamVR 扫描模式为 72 Hz，跨刷新率的两段数据独立归档。[逐帧锁存与提交](prototypes/l3-native/per-frame/mix-mb-motion-timing.json) · [运行时资源](prototypes/l3-native/per-frame/mix-mb-motion-resources.json) · [校验层与退出盘点](prototypes/l3-native/mix-graphics-validation.json)
+
 [原生复现入口](prototypes/l3-native/README.md) · [最终源与产物](prototypes/l3-native/artifacts.json) · [五轮交接及退出盘点](prototypes/l3-native/five-handoffs.json) · [逐帧记录](prototypes/l3-native/per-frame/index.json) · [最终 60 秒](prototypes/l3-native/final-motion.json) · [调度根因](prototypes/l3-native/cadence-diagnosis.json) · [完整性能样本](prototypes/l3-native/native-performance.json) · [姿态来源](prototypes/l3-native/pose-source.json) · [原生实际样本](prototypes/l3-native/pose-sample.json) · [Xwayland 完整闭环](prototypes/l3-native/xwayland-glx.json) · [直启草案](prototypes/l3-native/appliance-draft.json)
 
 ---

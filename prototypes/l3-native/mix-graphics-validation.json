@@ -1,0 +1,81 @@
+{
+  "board": "MIX A081",
+  "runtime": "09ca57607264740d04799f0939741b81f1cf1959",
+  "khronos_layer_loaded": {
+    "service": {
+      "layer": "VK_LAYER_KHRONOS_validation",
+      "actual_mapping": [
+        "current.so"
+      ],
+      "mapped_library_sha256": [
+        "d811086b9fd4977c047ba86abb86c1f7ba43dfa7e7d688274ae8af1bb5e2558d"
+      ],
+      "application": "monado-service"
+    },
+    "shell": {
+      "layer": "VK_LAYER_KHRONOS_validation",
+      "actual_mapping": [
+        "current.so"
+      ],
+      "mapped_library_sha256": [
+        "d811086b9fd4977c047ba86abb86c1f7ba43dfa7e7d688274ae8af1bb5e2558d"
+      ],
+      "application": "xr-shell-final"
+    },
+    "provider": {
+      "layer": "VK_LAYER_KHRONOS_validation",
+      "actual_mapping": [],
+      "mapped_library_sha256": [],
+      "application": "xr-window-server-soak"
+    }
+  },
+  "ordinary_monado_warnings": [
+    "WARN [build_extension_list] Duplicate extension VK_KHR_maintenance1 not added twice",
+    "WARN [transfer_layers_locked] Session is visible but not active.",
+    "WARN [u_linux_try_to_set_realtime_priority_on_thread] Could not raise priority for thread 'Multi Client Module'"
+  ],
+  "service_validation_severity": {
+    "error_lines": 0,
+    "warning_lines": 0,
+    "vuid_lines": 0
+  },
+  "shell_teardown": [
+    "XR_SHELL_CLEANUP=1 FRAMES=16311 EYES=[16311, 16311] VALIDATION_ERRORS=0"
+  ],
+  "after_close_fds": {
+    "runtime": {
+      "total": 33,
+      "snapshot": 0,
+      "dmabuf": 17
+    },
+    "shell": {
+      "total": 11,
+      "snapshot": 0,
+      "dmabuf": 0
+    },
+    "provider": {
+      "total": 19,
+      "snapshot": 0,
+      "dmabuf": 0
+    }
+  },
+  "private_native_owner_returned": {
+    "stock_ready": true,
+    "stock_head_socket": true,
+    "stock_shell": true,
+    "stock_vrcompositor": true,
+    "stock_tracking": true
+  },
+  "shell_summary": {
+    "cleanup": {
+      "exit_requested": true,
+      "resources_destroyed": true,
+      "session_begun": true,
+      "session_ended": true
+    },
+    "error": null,
+    "frames": 16311,
+    "validation_errors": 0,
+    "validation_warnings": 0
+  }
+}
