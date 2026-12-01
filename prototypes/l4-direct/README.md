@@ -47,7 +47,9 @@ qemu-system-aarch64 -M virt,accel=tcg -cpu max -m 3072 -smp 4 -nographic -no-reb
 [实机命令与采集口径](board-verification.md)记录完整 profile、同频预热配方、逐帧 present ID、Khronos 回调与退出后的资源和原会话交还。每个汇总文件均指向本目录的脱敏原始数据。
 
 - [同机黑底移窗 A/B/A](mix-motion-aba.json) 与[完整晴空单窗](mix-m5-motion.json)保留两种可见内容的实际成本。
-- [活动 Files 与四个静态主题区间](mix-f2-ubwc.json)分别统计客户端内容提交、窗口与天空纹理上传、显示帧数。
-- [双窗、Dock 与两个弹窗的 Turnip 追踪](mix-t3-trace.json)和[图像创建清单](mix-image-inventory.json)覆盖渲染通道及分配。局部 12 个候选面的预算、透视/投影图层所有权与透明叠窗的能力范围见[场景来源](scene-inputs.md)。
+- [合流版 Files 与四个静态主题区间](mix-f3-ubwc.json)记录实际呈现、2,426 次客户端内容更新和 2,428 次缓冲释放。独立主题区间分别核对窗口重绘、窗口纹理与天空纹理上传。
+- [147 表面多窗实测](mix-multiscene-comparison.json)按照相同 GPU 频率、温度、可见表面及 draw 数比较着色器。[单通道追踪](mix-t6-trace.json)与[图像创建清单](mix-image-inventory.json)分别核对 GPU 绘制与图像分配。局部 12 个候选面的预算、透视/投影图层所有权与透明叠窗的能力范围见[场景来源](scene-inputs.md)。
 
 对两套桌面使用同一种线性插值算法复算 P50/P95/P99，可运行 `python3 compare-latches.py raw/l3a-latches.jsonl.gz raw/m6-frames.jsonl.gz raw/l3b-latches.jsonl.gz`。原生 Monado 工具自身的上取整分位数仍留在各段原始汇总内。
+
+[连续 30 分钟的全景会话](mix-endurance.json)提供 CRTC、逐帧跟踪、资源释放和原系统交还记录。实际面板附件的[左右眼边缘对比度](mix-final-optical-readback.json)和[平面与柱面的逐像素拾取误差](mix-geometry-readback.json)有各自的测量口径。

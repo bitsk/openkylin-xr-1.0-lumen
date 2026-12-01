@@ -25,5 +25,47 @@
   "first_visible_frame": "DIRECT_FRAME frame_id=2 image=1 predicted_ns=13917812389 period_ns=4333333160 latch_ns=13949212208 pose_flags=19 visible=1 panel_upload_bytes=307200 copy_regions=1 sky_upload_bytes=0 joined_static=0 draws=2 submitted_indices=10 busiest_region=1 transition_ms=4422",
   "guest_init": "qemu-desktop-init",
   "guest_log_sha256": "8cb5e19b0012a59fbd7980875b2417bfb627fec723f29ca745e065a97a481790",
-  "session_sockets_after_exit": 0
+  "session_sockets_after_exit": 0,
+  "cold_start": {
+    "scope": "Same ARM64 full-system entry points, XCB driver, component handshake deadline and SHM client.",
+    "before": {
+      "shell": "45ed8e5123b23f22aa391618a2cb4529b22163b7",
+      "signal": "XR_WAYLAND_ERROR=component handshake timed out",
+      "exit": 4,
+      "log_sha256": "e410a40a8362a94d43f7592406be0f25e8ba190f21da878f3e22725c6df6e371"
+    },
+    "after": {
+      "shell": "e90a29a05bd7aa60ff6690f898628333b873a01b",
+      "elf_sha256": "dbcaab894d7e774c2af54375edb416046effcbd995f282970c03a629346225e4",
+      "exit": 0,
+      "khronos_errors": 0,
+      "khronos_warnings": 0,
+      "snapshots": 1,
+      "releases": 1,
+      "log_sha256": "e660b387fda752893aaf9690a721441ea272c6f6757f6ba4820adab88deb9cb4"
+    },
+    "fix": "Publish the component listening socket after creating Vulkan pipelines and discovering supported formats."
+  },
+  "verified_release": {
+    "shell": "7bfb614baf7a3f24676ab3c6e50ca427d74066dd",
+    "sha256": "f10e22da4f5e41166bc8588975fbcd3236a2bf73efd815a892873fe359a2f435",
+    "isolated_guest": {
+      "exit": 0,
+      "validation": [
+        0,
+        0
+      ],
+      "snapshots": 1,
+      "releases": 1,
+      "cleanup": true,
+      "single_window_frame": "DIRECT_FRAME frame_id=4 image=0 predicted_ns=28461730227 period_ns=13083332810 latch_ns=28425909118 pose_flags=19 visible=1 panel_upload_bytes=391168 copy_regions=7 sky_upload_bytes=0 joined_static=0 draws=2 ordered_draws=0 submitted_indices=10 busiest_region=1 transition_ms=17828",
+      "log_sha256": "212b668819713b24b0ca6a167fdbd3b851a7240259c19646b5f51e4cde312ecc"
+    },
+    "under_concurrent_host_builds": {
+      "exit": 4,
+      "error": "component handshake timed out",
+      "log_sha256": "3985ff1e68f8d652cf90fe87d71524c94efb49283fc21cdb4c26619700829e05",
+      "scope": "TCG guest ran concurrently with two clean cross-package builds and a second ARM64 guest. The component listens after GPU initialization. A frame can still outlast the 5 s IPC deadline under emulation; the controlled isolated run used exactly the same binary and deadlines."
+    }
+  }
 }

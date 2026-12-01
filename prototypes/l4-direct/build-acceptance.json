@@ -33,5 +33,29 @@
     "reproduce": "build-direct-deb with the two source repositories, target sysroot and matching shlibs file in two empty output directories"
   },
   "display_provider": "native-provider.json",
-  "graphics": "host-gpu-checks.json"
+  "graphics": "host-gpu-checks.json",
+  "measured_release": {
+    "xr_shell": "45ed8e5123b23f22aa391618a2cb4529b22163b7",
+    "host_workspace_tests_passed": 39,
+    "qemu_arm64_tests_passed": 39,
+    "physical_elf_sha256": "fd252a8e0d49b30939c764b4f5c2a736ba33636950baf1280c05c707803572f7",
+    "independent_deb_sha256": [
+      "a97e83a49445989db1e9e9a3215d1b8fbdde973eefd69e08f02a469011e3aba1",
+      "a97e83a49445989db1e9e9a3215d1b8fbdde973eefd69e08f02a469011e3aba1"
+    ],
+    "packaged_elf_sha256": "c9e3adb6253ec612c8a4a0211858a96993c3edfa6bc2f96aacf9d8b56767a68f"
+  },
+  "verified_release": {
+    "xr_shell": "7bfb614baf7a3f24676ab3c6e50ca427d74066dd",
+    "host_workspace_tests_passed": 40,
+    "full_system_arm_workspace_tests_passed": 40,
+    "independent_arm64_deb_sha256": [
+      "8ee8dfa50102a0735132331c262ced9b76d073798c0b3b646e523bde4f04253d",
+      "8ee8dfa50102a0735132331c262ced9b76d073798c0b3b646e523bde4f04253d"
+    ],
+    "packaged_elf_sha256": "b348d104de81057479ef6ca48b8ef6b744caa4d3591e97e2b2626b6e6283bf3e",
+    "device_elf_sha256": "f10e22da4f5e41166bc8588975fbcd3236a2bf73efd815a892873fe359a2f435",
+    "device_lifecycle_receipt": "mix-c4-close.json",
+    "qemu_desktop": "qemu-desktop.json"
+  }
 }

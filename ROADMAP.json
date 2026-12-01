@@ -1095,7 +1095,8 @@
         "shell_base": "f436a8e7d610e4bd07092c420f7c38c31003e321",
         "monado_base": "f799514ed27fa5fb079d4382f2281a65d81a5be3",
         "authorization": "L3 佩戴、快转、SteamVR 退场与等热功耗继续独立登记。",
-        "sample_policy": "绿色校正视线选择最近表面及共用 UV，每像素对窗口纹理做一次各向异性 RGB 采样，另测红蓝边缘偏差。"
+        "sample_policy": "绿色校正视线选择最近表面及共用 UV，每像素对窗口纹理做一次各向异性 RGB 采样，另测红蓝边缘偏差。",
+        "performance_xr_shell": "45ed8e5123b23f22aa391618a2cb4529b22163b7"
       },
       "progress": {
         "L4.1": {
@@ -1105,7 +1106,8 @@
           "components": {
             "xr-monado": "e5c256c366a6493064d86974232f70803b97357b",
             "xr-session-manager": "3690ffe3c997aacc3cca831544e36c0cd82ab832",
-            "endurance_candidate_xr_shell": "f8c6be1c4452fcace2bd1049ce2c9ec01c4d20cc"
+            "endurance_candidate_xr_shell": "f8c6be1c4452fcace2bd1049ce2c9ec01c4d20cc",
+            "xr-shell": "7bfb614baf7a3f24676ab3c6e50ca427d74066dd"
           },
           "display": {
             "surface": "VK_KHR_display",
@@ -1137,6 +1139,10 @@
             "mix_kms": [
               0,
               0
+            ],
+            "arm64_qemu_desktop": [
+              0,
+              0
             ]
           },
           "late_latch": "Device poses are queried just before recording the single pass. The head driver bounds forward prediction to two display periods. Actual latch-to-matching-CRTC timestamps are recorded separately from predicted pose time and optical emission.",
@@ -1144,10 +1150,30 @@
           "optical_emission_verified": false,
           "evidence": [
             "prototypes/l4-direct/native-provider.json",
-            "prototypes/l4-direct/mix-image-inventory.json",
-            "prototypes/l4-direct/mix-t3-trace.json",
-            "prototypes/l4-direct/mix-close.json"
-          ]
+            "prototypes/l4-direct/mix-i4-image-inventory.json",
+            "prototypes/l4-direct/mix-t6-trace.json",
+            "prototypes/l4-direct/mix-c4-close.json",
+            "prototypes/l4-direct/mix-final-handoff.json",
+            "prototypes/l4-direct/qemu-desktop.json"
+          ],
+          "continuous_device_scanout": {
+            "seconds": 1800,
+            "completed_tracked_present_ids": 155546,
+            "crtc_sequence_gaps": 0,
+            "kms_timeouts": 0,
+            "unique_submission_hz": 86.4147,
+            "crtc_hz": 89.988,
+            "latch_p99_ms": 21.6802,
+            "scene": "4096x2048 panorama and a static 1600x900 Files window",
+            "evidence": "prototypes/l4-direct/mix-endurance.json"
+          },
+          "scheduler": {
+            "fifo_in_isolated_session": "EPERM",
+            "candidate_phase_promoted": false,
+            "matched_id_latch_to_crtc_p50_ms": 21.995,
+            "scope": "Stable M6 scanout. Absolute emission and visual tearing require optical or wearer acceptance.",
+            "evidence": "prototypes/l4-direct/native-provider.json"
+          }
         },
         "L4.2": {
           "status": "in_progress",
@@ -1158,31 +1184,42 @@
               3.86,
               4.412
             ],
-            "max_measured_pick_error_source_px": 0.018133,
+            "max_measured_pick_error_source_px": 0.018787,
             "wearer_accepted": false
           },
           "visibility": {
             "max_candidates_per_tile": 12,
             "max_grid_cells_per_axis": 64,
             "measured_scene_surfaces": 147,
-            "over_budget_behavior": "Subdivide using calibrated warped bounds. Exact static coplanar rectangular patches can merge. Exceeding the smallest tile limit reports an error."
+            "over_budget_behavior": "Subdivide using calibrated warped bounds. Exact static coplanar rectangular patches can merge. Exceeding the smallest tile limit reports an error.",
+            "real_desktop_unique_hz": 23.1991,
+            "real_desktop_pass_p50_ms": 43.058,
+            "closest_pair_comparison": "prototypes/l4-direct/mix-multiscene-comparison.json"
           },
           "same_frequency_motion_comparison_complete": true,
           "isothermal_system_energy_comparison_complete": false,
           "workloads": {
             "equal_image_90hz": "prototypes/l4-direct/mix-motion-aba.json",
             "full_sky_90hz": "prototypes/l4-direct/mix-m5-motion.json",
-            "active_files_with_sky": "prototypes/l4-direct/mix-f2-ubwc.json",
-            "two_windows_and_shell_chrome": "prototypes/l4-direct/mix-t3-trace.json"
+            "active_files_with_sky": "prototypes/l4-direct/mix-f3-ubwc.json",
+            "two_windows_and_shell_chrome": "prototypes/l4-direct/mix-t6-trace.json",
+            "final_black_motion_repeat": "prototypes/l4-direct/mix-m7-motion.json",
+            "thermal_overlap": "prototypes/l4-direct/mix-final-thermal-overlap.json"
           },
-          "optics": "prototypes/l4-direct/panel-readback.json",
+          "optics": "prototypes/l4-direct/mix-final-optical-readback.json",
           "host_and_guest": "prototypes/l4-direct/host-gpu-checks.json",
           "scene_source_ownership": "prototypes/l4-direct/scene-inputs.md",
           "remaining": [
+            "最终黑底移窗实机复测满足 latch P99 < 11.5 ms",
             "复杂多窗达到实时帧预算",
+            "分别含分数 alpha 的独立前后窗合色与全景遮挡",
             "外部输入功率与严格同温能效",
             "佩戴确认边缘色差、文字闪烁与天象玻璃观感"
-          ]
+          ],
+          "geometry": "prototypes/l4-direct/mix-geometry-readback.json",
+          "final_motion_latch_p99_below_11_5_ms": false,
+          "device_ab_verified": false,
+          "wearer_accepted": false
         },
         "L4.3": {
           "status": "planned",

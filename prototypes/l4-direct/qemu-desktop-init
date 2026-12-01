@@ -38,11 +38,11 @@ ready /run/xr-wayland $w || finish 4
 WAYLAND_DISPLAY=xr-wayland /bin/qemu-static-window >/tmp/client.log 2>&1 &
 cl=$!
 for i in $(seq 1 120); do
- if grep -Eq 'pose_flags=[1-9][0-9]* visible=[1-9]' /tmp/direct.log; then break; fi
+ if grep -Eq 'pose_flags=[1-9][0-9]* visible=1 panel_upload_bytes=[1-9][0-9]* ' /tmp/direct.log; then break; fi
  kill -0 $d 2>/dev/null || break
  sleep 0.25
 done
-if grep -Eq 'pose_flags=[1-9][0-9]* visible=[1-9]' /tmp/direct.log; then echo L4_QEMU_WINDOW_PRESENT=1; else finish 5; fi
+if grep -Eq 'pose_flags=[1-9][0-9]* visible=1 panel_upload_bytes=[1-9][0-9]* ' /tmp/direct.log; then echo L4_QEMU_WINDOW_PRESENT=1; else finish 5; fi
 kill -TERM "$cl" || finish 6
 wait "$cl"; client_rc=$?
 case "$client_rc" in 0|143) ;; *) finish "$client_rc" ;; esac
