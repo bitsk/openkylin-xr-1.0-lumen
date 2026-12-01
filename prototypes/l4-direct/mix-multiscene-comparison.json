@@ -1,0 +1,265 @@
+{
+  "setup": "Stationary two real Wayland windows, spatial Dock launcher and SystemUI keyboard. Both sample the Qingkong procedural sky after the four theme intervals. Every Turnip event group is joined with its physical KMS frame by ID. Temperatures are GPU-top hardware sensor readings sampled every 500 ms. Match actual GPU clock, visible surface count and submitted draw count and discrete temperature reading for both experiments.",
+  "same_freq_surface_temperature": [],
+  "pairwise_common_bins": {
+    "t4-t5": [
+      {
+        "gpu_hz": 587000000,
+        "visible_surfaces": 147,
+        "gpu_top_mC": 52300,
+        "submitted_draws": 296,
+        "t4": {
+          "frames": 5,
+          "render_pass_gpu_ms_p50": 89.66499999999999,
+          "gmem_draws_ms_p50": 88.10525899999999,
+          "binning_ms_p50": 1.482864,
+          "draws": {
+            "296": 5
+          },
+          "ordered_draws": {
+            "null": 5
+          }
+        },
+        "t5": {
+          "frames": 52,
+          "render_pass_gpu_ms_p50": 57.158046999999996,
+          "gmem_draws_ms_p50": 56.363205,
+          "binning_ms_p50": 0.7207555,
+          "draws": {
+            "296": 52
+          },
+          "ordered_draws": {
+            "163": 52
+          }
+        }
+      },
+      {
+        "gpu_hz": 587000000,
+        "visible_surfaces": 147,
+        "gpu_top_mC": 52700,
+        "submitted_draws": 296,
+        "t4": {
+          "frames": 28,
+          "render_pass_gpu_ms_p50": 89.72625,
+          "gmem_draws_ms_p50": 88.1692975,
+          "binning_ms_p50": 1.4833859999999999,
+          "draws": {
+            "296": 28
+          },
+          "ordered_draws": {
+            "null": 28
+          }
+        },
+        "t5": {
+          "frames": 76,
+          "render_pass_gpu_ms_p50": 57.220625,
+          "gmem_draws_ms_p50": 56.4172145,
+          "binning_ms_p50": 0.721016,
+          "draws": {
+            "296": 76
+          },
+          "ordered_draws": {
+            "163": 76
+          }
+        }
+      },
+      {
+        "gpu_hz": 587000000,
+        "visible_surfaces": 147,
+        "gpu_top_mC": 53100,
+        "submitted_draws": 296,
+        "t4": {
+          "frames": 68,
+          "render_pass_gpu_ms_p50": 89.845625,
+          "gmem_draws_ms_p50": 88.28351699999999,
+          "binning_ms_p50": 1.4833595,
+          "draws": {
+            "296": 68
+          },
+          "ordered_draws": {
+            "null": 68
+          }
+        },
+        "t5": {
+          "frames": 52,
+          "render_pass_gpu_ms_p50": 57.245234499999995,
+          "gmem_draws_ms_p50": 56.452291499999994,
+          "binning_ms_p50": 0.7201044999999999,
+          "draws": {
+            "296": 52
+          },
+          "ordered_draws": {
+            "163": 52
+          }
+        }
+      },
+      {
+        "gpu_hz": 587000000,
+        "visible_surfaces": 147,
+        "gpu_top_mC": 53500,
+        "submitted_draws": 296,
+        "t4": {
+          "frames": 60,
+          "render_pass_gpu_ms_p50": 89.951875,
+          "gmem_draws_ms_p50": 88.3902875,
+          "binning_ms_p50": 1.483438,
+          "draws": {
+            "296": 60
+          },
+          "ordered_draws": {
+            "null": 60
+          }
+        },
+        "t5": {
+          "frames": 7,
+          "render_pass_gpu_ms_p50": 57.125468999999995,
+          "gmem_draws_ms_p50": 56.329946,
+          "binning_ms_p50": 0.719166,
+          "draws": {
+            "296": 7
+          },
+          "ordered_draws": {
+            "163": 7
+          }
+        }
+      }
+    ],
+    "t5-t6": [
+      {
+        "gpu_hz": 587000000,
+        "visible_surfaces": 147,
+        "gpu_top_mC": 52300,
+        "submitted_draws": 293,
+        "t5": {
+          "frames": 17,
+          "render_pass_gpu_ms_p50": 56.610886,
+          "gmem_draws_ms_p50": 55.812238,
+          "binning_ms_p50": 0.7168749999999999,
+          "draws": {
+            "293": 17
+          },
+          "ordered_draws": {
+            "163": 17
+          }
+        },
+        "t6": {
+          "frames": 40,
+          "render_pass_gpu_ms_p50": 43.6053905,
+          "gmem_draws_ms_p50": 42.8114565,
+          "binning_ms_p50": 0.715391,
+          "draws": {
+            "293": 40
+          },
+          "ordered_draws": {
+            "163": 40
+          }
+        }
+      },
+      {
+        "gpu_hz": 587000000,
+        "visible_surfaces": 147,
+        "gpu_top_mC": 52700,
+        "submitted_draws": 293,
+        "t5": {
+          "frames": 37,
+          "render_pass_gpu_ms_p50": 56.767343,
+          "gmem_draws_ms_p50": 55.984268,
+          "binning_ms_p50": 0.7141149999999999,
+          "draws": {
+            "293": 37
+          },
+          "ordered_draws": {
+            "163": 37
+          }
+        },
+        "t6": {
+          "frames": 27,
+          "render_pass_gpu_ms_p50": 43.557812999999996,
+          "gmem_draws_ms_p50": 42.773331,
+          "binning_ms_p50": 0.715052,
+          "draws": {
+            "293": 27
+          },
+          "ordered_draws": {
+            "163": 27
+          }
+        }
+      }
+    ]
+  },
+  "t4": {
+    "raw": "raw/t4-steady-turnip.jsonl.gz",
+    "temperature_range_C": [
+      52.300000000000004,
+      53.9
+    ],
+    "frames": 167,
+    "render_pass_gpu_ms_p50": 89.888437,
+    "gmem_draws_ms_p50": 88.324635,
+    "binning_ms_p50": 1.483437,
+    "draws": {
+      "296": 167
+    },
+    "ordered_draws": {
+      "null": 167
+    }
+  },
+  "t5": {
+    "raw": "raw/t5-steady-turnip.jsonl.gz",
+    "temperature_range_C": [
+      52.300000000000004,
+      53.5
+    ],
+    "frames": 263,
+    "render_pass_gpu_ms_p50": 57.065729,
+    "gmem_draws_ms_p50": 56.270731999999995,
+    "binning_ms_p50": 0.719166,
+    "draws": {
+      "296": 187,
+      "293": 76
+    },
+    "ordered_draws": {
+      "163": 262,
+      "162": 1
+    }
+  },
+  "t6": {
+    "raw": "raw/t6-steady-turnip.jsonl.gz",
+    "temperature_range_C": [
+      52.300000000000004,
+      52.7
+    ],
+    "frames": 349,
+    "render_pass_gpu_ms_p50": 43.057967999999995,
+    "gmem_draws_ms_p50": 42.273699,
+    "binning_ms_p50": 0.709843,
+    "draws": {
+      "290": 282,
+      "293": 67
+    },
+    "ordered_draws": {
+      "162": 138,
+      "163": 211
+    }
+  },
+  "candidate_evidence": {
+    "t4": {
+      "path": "full mesh strip plus sparse alpha visibility",
+      "binary_sha256": "eae7aa5f37561361c2d387748935aea728cb00916ba15d2631b0e649679028e0",
+      "record": "mix-t4-trace.json"
+    },
+    "t5": {
+      "path": "packed triangles with certified depth order",
+      "source": "22b48e4c931fa778ecbb6c4e91e95ee8488b4c37",
+      "binary_sha256": "92329f5a3d165871ebee9c8fabd37373b3242316c74cde87fc3c4487ed86fad4",
+      "record": "mix-t5-trace.json"
+    },
+    "t6": {
+      "path": "packed triangles, certified order and per-pixel projected bounds",
+      "source": "5738d06f9d92210581492a322cd6809b1a7da00c",
+      "binary_sha256": "09158998aec984597ac8338955bfee599cb834e9532d0d5512cd20aef3488ffe",
+      "record": "mix-t6-trace.json"
+    }
+  },
+  "interpretation": "All three use the same real window and UI recipe with a live pose. Pairwise samples overlap at the same temperature and submitted draw count. No single bin meets both conditions across all three runs. T6 improves the measured 147-surface scene but its steady 23.20 distinct images per second is below the 90 Hz target."
+}
