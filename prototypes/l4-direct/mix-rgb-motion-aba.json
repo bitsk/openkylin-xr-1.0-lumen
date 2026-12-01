@@ -524,9 +524,120 @@
             "net_battery_w": 0.07715870241969383
           }
         }
+      },
+      "glsf": {
+        "run": "L4 glass active Files",
+        "resource_samples": "raw/glsf-resource-samples.jsonl.gz",
+        "count": 62,
+        "all_top_samples_c": [
+          50.4,
+          50.8,
+          54.3,
+          54.6,
+          55.4,
+          55.8,
+          56.2,
+          56.6,
+          57.0,
+          57.4
+        ],
+        "by_fixed_top_millicelsius": {
+          "55800": {
+            "intervals": 1,
+            "measured_seconds": 1.000209979,
+            "per_role_gpu_ms_per_second": {
+              "direct": 960.9230713344041,
+              "files": 20.61315267081533
+            },
+            "total_gpu_ms_per_second": 981.5362240052194,
+            "net_battery_w": 0.1135106438655
+          },
+          "56200": {
+            "intervals": 3,
+            "measured_seconds": 2.9990927970000003,
+            "per_role_gpu_ms_per_second": {
+              "direct": 965.2567309340243,
+              "files": 20.256593280731348
+            },
+            "total_gpu_ms_per_second": 985.5133242147556,
+            "net_battery_w": 0.08294192111415837
+          },
+          "56600": {
+            "intervals": 6,
+            "measured_seconds": 5.993555267,
+            "per_role_gpu_ms_per_second": {
+              "direct": 969.8339471406097,
+              "files": 20.142477481554522
+            },
+            "total_gpu_ms_per_second": 989.9764246221641,
+            "net_battery_w": 0.06510745274488124
+          },
+          "57000": {
+            "intervals": 7,
+            "measured_seconds": 7.006862149,
+            "per_role_gpu_ms_per_second": {
+              "direct": 965.1215601501624,
+              "files": 20.177420219431237
+            },
+            "total_gpu_ms_per_second": 985.2989803695937,
+            "net_battery_w": 0.057129871353439735
+          }
+        }
+      },
+      "glsm": {
+        "run": "L4 glass motion repeat",
+        "resource_samples": "raw/glsm-resource-samples.jsonl.gz",
+        "count": 60,
+        "all_top_samples_c": [
+          48.4,
+          48.8,
+          49.2,
+          49.6,
+          50.0
+        ],
+        "by_fixed_top_millicelsius": {
+          "48400": {
+            "intervals": 5,
+            "measured_seconds": 4.999952086,
+            "per_role_gpu_ms_per_second": {
+              "direct": 292.39272774103136
+            },
+            "total_gpu_ms_per_second": 292.39272774103136,
+            "net_battery_w": 0.040234522867835534
+          },
+          "48800": {
+            "intervals": 2,
+            "measured_seconds": 2.003316911,
+            "per_role_gpu_ms_per_second": {
+              "direct": 310.15624367182306
+            },
+            "total_gpu_ms_per_second": 310.15624367182306,
+            "net_battery_w": 0.044800800491106726
+          },
+          "49200": {
+            "intervals": 13,
+            "measured_seconds": 12.989696317000002,
+            "per_role_gpu_ms_per_second": {
+              "direct": 294.59147308870826
+            },
+            "total_gpu_ms_per_second": 294.59147308870826,
+            "net_battery_w": 0.03501817449369449
+          },
+          "49600": {
+            "intervals": 6,
+            "measured_seconds": 6.004470897000001,
+            "per_role_gpu_ms_per_second": {
+              "direct": 295.1566338485327
+            },
+            "total_gpu_ms_per_second": 295.1566338485327,
+            "net_battery_w": 0.04514065078364038
+          }
+        }
       }
     },
-    "shared_millicelsius": []
+    "shared_millicelsius": [],
+    "shared_with_later_glass_motion_repeat_millicelsius": [],
+    "later_motion_scope": "Recorded after the final active Files run, outside the bracketed A/B/A."
   },
   "common_latch_reduction": {
     "method": "Adjacent latch differences; linear interpolation at (n - 1) * p/100.",
