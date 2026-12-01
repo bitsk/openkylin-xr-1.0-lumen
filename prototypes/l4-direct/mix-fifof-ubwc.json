@@ -1,0 +1,720 @@
+{
+  "device": "MIX A081, Turnip Adreno 650",
+  "mode": "ubwc",
+  "board_app_layers": [
+    {
+      "errors": 0,
+      "warnings": 0
+    }
+  ],
+  "direct_process_cleanup": {
+    "capture_active": false,
+    "capture_count": 0,
+    "component_count": 0,
+    "focus_applied": true,
+    "focus_epoch": "2",
+    "state_revision": "2815",
+    "stats": {
+      "buffer_releases": 0,
+      "cancellations": 0,
+      "connections": 169,
+      "disconnects": 169,
+      "dmabuf_commits": 2428,
+      "focus_changes": 2,
+      "input_events": 0,
+      "protocol_errors": 0,
+      "scene_transactions": 0,
+      "shm_commits": 0
+    },
+    "window_count": 0,
+    "workspace": 0
+  },
+  "wayland_cleanup": true,
+  "handback": {
+    "stock_units": {
+      "qiyu-openkylin-xr": "active",
+      "qiyu-openkylin-xr-tracking": "active",
+      "qiyu-openkylin-xr-boot": "active",
+      "lightdm": "inactive"
+    },
+    "stock_scene_ready": true,
+    "first_head_packet": true,
+    "stock_pose_socket_live": true
+  },
+  "retired": {
+    "graphics_processes": [],
+    "active_session_sockets": [],
+    "process_held_candidate_dmabufs": 0,
+    "tracking_pass": true,
+    "process_held_fastrpc_objects": 0,
+    "process_held_fastrpc_bytes": 0,
+    "still_open_cdsp_fds": 0,
+    "global_kernel_reclamation_checked": false,
+    "khronos_clean": true
+  },
+  "count": 5173,
+  "duration_s": 62.007086341,
+  "window_size": [
+    1600,
+    900
+  ],
+  "workload_steps": 2426,
+  "client_commits": {
+    "dmabuf_commits": 2426,
+    "shm_commits": 0,
+    "buffer_releases": 0,
+    "protocol_errors": 0
+  },
+  "latch_interval_ms": {
+    "count": 5172,
+    "p50": 11.2414095,
+    "p95": 18.45926445,
+    "p99": 20.968232079999996,
+    "min": 7.888775,
+    "max": 131.684719
+  },
+  "latches_hz": 83.56853863882169,
+  "visible_surface_counts": {
+    "1": 5173
+  },
+  "pose_flags": {
+    "63": 5173
+  },
+  "panel_upload_delta": 0,
+  "copy_regions_delta": 0,
+  "sky_upload_delta": 0,
+  "matched_present_ids_direct_frame_ids": 5173,
+  "crtc_hz": 89.98801352693008,
+  "power": {
+    "mean_battery_net_discharge_w": 0.04112600388475741,
+    "mean_input_w": null,
+    "samples": 63,
+    "window_s": 62.000331594
+  },
+  "per_drm_client_gpu_ms_per_s": [
+    {
+      "client_id": 5185,
+      "device": "3d00000.gpu",
+      "gpu_ms_per_s": 0.0
+    },
+    {
+      "client_id": 5187,
+      "device": "3d00000.gpu",
+      "gpu_ms_per_s": 965.5629236901258
+    },
+    {
+      "client_id": 5188,
+      "device": "3d00000.gpu",
+      "gpu_ms_per_s": 0.0
+    },
+    {
+      "client_id": 5190,
+      "device": "3d00000.gpu",
+      "gpu_ms_per_s": 0.0
+    },
+    {
+      "client_id": 5191,
+      "device": "3d00000.gpu",
+      "gpu_ms_per_s": 20.19048296262396
+    }
+  ],
+  "sum_gpu_ms_per_s": 985.7534066527497,
+  "gpu_frame_ms": {
+    "count": 5173,
+    "p50": 11.390623999999999,
+    "p95": 11.396405,
+    "p99": 11.399322,
+    "min": 11.381561999999999,
+    "max": 121.62645499999999
+  },
+  "gpu_freq_hz_counts": {
+    "587000000": 62
+  },
+  "gpu_temp_c": {
+    "gpu-top-thermal": {
+      "count": 62,
+      "p50": 54.6,
+      "p95": 55.0,
+      "p99": 55.4,
+      "min": 51.2,
+      "max": 55.4
+    },
+    "gpu-bottom-thermal": {
+      "count": 62,
+      "p50": 53.0,
+      "p95": 53.379999999999995,
+      "p99": 53.556000000000004,
+      "min": 50.300000000000004,
+      "max": 53.800000000000004
+    }
+  },
+  "observed_dmabuf_imports": {
+    "count": 2428,
+    "fd_range": [
+      14,
+      27
+    ],
+    "format_mod_plane_counts": [
+      [
+        "0x34325241",
+        "0x500000000000001",
+        1
+      ]
+    ],
+    "all_acquire_release_positive": true
+  },
+  "initial_candidate_fds": {
+    "shell": {
+      "count": 17,
+      "dma_buf": 3
+    },
+    "provider": {
+      "count": 12,
+      "dma_buf": 0
+    }
+  },
+  "closed_candidate_fds": {
+    "shell": {
+      "count": 17,
+      "dma_buf": 3
+    },
+    "provider": {
+      "count": 12,
+      "dma_buf": 0
+    }
+  },
+  "executable_sha256": "8a784c27eb6e55347e0e968048873883339e1b55d0f6d720f018c5bb62c232ae",
+  "direct_library_sha256": "884f1c174419dfac5690d6910f9f40e0ee5d131893cbf9bea88a170816bd91c1",
+  "workload_recipe": {
+    "profile": "MIX stock XR runtime temporarily replaced by private direct shell with original tracking producer",
+    "mode": "ubwc",
+    "driver": "Turnip 3-image KMS FIFO; dual frame slots, Khronos validation",
+    "comparison": "For motion, 90 s moving preheat then 30 s static, then a fresh 60 s 100-move window. For Files, same preparation, then independently request client views and Aether theme changes every 600 ms."
+  },
+  "raw_frame_log": "raw/fifof-frames.jsonl.gz",
+  "raw_crtc_log": "raw/fifof-crtc.jsonl.gz",
+  "raw_gpu_log": "raw/fifof-gpu.jsonl.gz",
+  "resource_window": {
+    "collection_scope": "resources",
+    "cpu": {
+      "bench_s": 0.018117243,
+      "combined_percent_one_core": 0.029221202976359276,
+      "observer_s": 0.0
+    },
+    "frames": null,
+    "gpu": {
+      "clients": [
+        {
+          "client_id": 5185,
+          "device": "3d00000.gpu",
+          "end_ns": 0,
+          "gpu_ms_per_s": 0.0,
+          "start_ns": 0
+        },
+        {
+          "client_id": 5187,
+          "device": "3d00000.gpu",
+          "end_ns": 181906240487,
+          "gpu_ms_per_s": 965.5629236901258,
+          "start_ns": 122040527174
+        },
+        {
+          "client_id": 5188,
+          "device": "3d00000.gpu",
+          "end_ns": 0,
+          "gpu_ms_per_s": 0.0,
+          "start_ns": 0
+        },
+        {
+          "client_id": 5190,
+          "device": "3d00000.gpu",
+          "end_ns": 0,
+          "gpu_ms_per_s": 0.0,
+          "start_ns": 0
+        },
+        {
+          "client_id": 5191,
+          "device": "3d00000.gpu",
+          "end_ns": 1255716141,
+          "gpu_ms_per_s": 20.19048296262396,
+          "start_ns": 3889217
+        }
+      ],
+      "processes": [
+        {
+          "display_only_clients": [
+            [
+              "ae01000.display-controller",
+              5186
+            ]
+          ],
+          "dmabuf_fd_end": 4,
+          "dmabuf_fd_start": 4,
+          "fd_end": 20,
+          "fd_start": 21,
+          "role": "direct"
+        },
+        {
+          "display_only_clients": [],
+          "dmabuf_fd_end": 4,
+          "dmabuf_fd_start": 4,
+          "fd_end": 23,
+          "fd_start": 23,
+          "role": "files"
+        }
+      ],
+      "window_s": 62.000841006
+    },
+    "power": {
+      "mean_battery_net_discharge_w": 0.04112600388475741,
+      "mean_input_w": null,
+      "samples": 63,
+      "window_s": 62.000331594
+    },
+    "requested_s": 62,
+    "schema": "lumen-bench/1"
+  },
+  "static_window_theme_only": {
+    "frames": [
+      {
+        "frame_id": 6296,
+        "image": 1,
+        "predicted_ns": 36428982,
+        "period_ns": 11112963,
+        "latch_ns": 0,
+        "pose_flags": 63,
+        "visible": 1,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0,
+        "sky_upload_bytes": 33554432,
+        "joined_static": 0,
+        "draws": 2,
+        "ordered_draws": 0,
+        "submitted_indices": 81160,
+        "busiest_region": 1,
+        "transition_ms": 606,
+        "surface_px_l": 3517440,
+        "surface_px_r": 3517440,
+        "sky_px_l": 0,
+        "sky_px_r": 0
+      },
+      {
+        "frame_id": 6323,
+        "image": 1,
+        "predicted_ns": 336609603,
+        "period_ns": 11112963,
+        "latch_ns": 321951909,
+        "pose_flags": 63,
+        "visible": 1,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0,
+        "sky_upload_bytes": 33554432,
+        "joined_static": 0,
+        "draws": 2,
+        "ordered_draws": 0,
+        "submitted_indices": 81160,
+        "busiest_region": 1,
+        "transition_ms": 287,
+        "surface_px_l": 3517440,
+        "surface_px_r": 3517440,
+        "sky_px_l": 0,
+        "sky_px_r": 0
+      },
+      {
+        "frame_id": 6354,
+        "image": 2,
+        "predicted_ns": 714403335,
+        "period_ns": 11112963,
+        "latch_ns": 679637388,
+        "pose_flags": 63,
+        "visible": 1,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0,
+        "sky_upload_bytes": 33554432,
+        "joined_static": 0,
+        "draws": 2,
+        "ordered_draws": 0,
+        "submitted_indices": 81160,
+        "busiest_region": 1,
+        "transition_ms": 645,
+        "surface_px_l": 3517440,
+        "surface_px_r": 3517440,
+        "sky_px_l": 0,
+        "sky_px_r": 0
+      },
+      {
+        "frame_id": 6382,
+        "image": 0,
+        "predicted_ns": 1025490752,
+        "period_ns": 11112963,
+        "latch_ns": 999886900,
+        "pose_flags": 63,
+        "visible": 1,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0,
+        "sky_upload_bytes": 33554432,
+        "joined_static": 0,
+        "draws": 2,
+        "ordered_draws": 0,
+        "submitted_indices": 81160,
+        "busiest_region": 1,
+        "transition_ms": 296,
+        "surface_px_l": 3517440,
+        "surface_px_r": 3517440,
+        "sky_px_l": 0,
+        "sky_px_r": 0
+      },
+      {
+        "frame_id": 6413,
+        "image": 1,
+        "predicted_ns": 1381113725,
+        "period_ns": 11112963,
+        "latch_ns": 1359421439,
+        "pose_flags": 63,
+        "visible": 1,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0,
+        "sky_upload_bytes": 33554432,
+        "joined_static": 0,
+        "draws": 2,
+        "ordered_draws": 0,
+        "submitted_indices": 81160,
+        "busiest_region": 1,
+        "transition_ms": 656,
+        "surface_px_l": 3517440,
+        "surface_px_r": 3517440,
+        "sky_px_l": 0,
+        "sky_px_r": 0
+      },
+      {
+        "frame_id": 6419,
+        "image": 1,
+        "predicted_ns": 1558845109,
+        "period_ns": 122242593,
+        "latch_ns": 1646218980,
+        "pose_flags": 63,
+        "visible": 1,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0,
+        "sky_upload_bytes": 33554432,
+        "joined_static": 0,
+        "draws": 2,
+        "ordered_draws": 0,
+        "submitted_indices": 81160,
+        "busiest_region": 1,
+        "transition_ms": 943,
+        "surface_px_l": 3517440,
+        "surface_px_r": 3517440,
+        "sky_px_l": 0,
+        "sky_px_r": 0
+      },
+      {
+        "frame_id": 6422,
+        "image": 1,
+        "predicted_ns": 1925558109,
+        "period_ns": 122242593,
+        "latch_ns": 2011251115,
+        "pose_flags": 63,
+        "visible": 1,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0,
+        "sky_upload_bytes": 33554432,
+        "joined_static": 0,
+        "draws": 2,
+        "ordered_draws": 0,
+        "submitted_indices": 81160,
+        "busiest_region": 1,
+        "transition_ms": 1308,
+        "surface_px_l": 3517440,
+        "surface_px_r": 3517440,
+        "sky_px_l": 0,
+        "sky_px_r": 0
+      },
+      {
+        "frame_id": 6424,
+        "image": 0,
+        "predicted_ns": 2170036109,
+        "period_ns": 122242593,
+        "latch_ns": 2255673826,
+        "pose_flags": 63,
+        "visible": 1,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0,
+        "sky_upload_bytes": 33554432,
+        "joined_static": 0,
+        "draws": 2,
+        "ordered_draws": 0,
+        "submitted_indices": 81160,
+        "busiest_region": 1,
+        "transition_ms": 0,
+        "surface_px_l": 3517440,
+        "surface_px_r": 3517440,
+        "sky_px_l": 0,
+        "sky_px_r": 0
+      },
+      {
+        "frame_id": 6427,
+        "image": 0,
+        "predicted_ns": 2536752109,
+        "period_ns": 122242593,
+        "latch_ns": 2611360302,
+        "pose_flags": 63,
+        "visible": 1,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0,
+        "sky_upload_bytes": 33554432,
+        "joined_static": 0,
+        "draws": 2,
+        "ordered_draws": 0,
+        "submitted_indices": 81160,
+        "busiest_region": 1,
+        "transition_ms": 355,
+        "surface_px_l": 3517440,
+        "surface_px_r": 3517440,
+        "sky_px_l": 0,
+        "sky_px_r": 0
+      }
+    ],
+    "commits": {
+      "dmabuf_commits": 0,
+      "shm_commits": 0
+    },
+    "all_frames": "raw/fifof-theme-frames.csv.gz",
+    "contiguous_frame_count": 132,
+    "commands": [
+      "liuxia",
+      "xingye",
+      "panorama",
+      "qingkong"
+    ],
+    "upload_change_by_counter": {
+      "panel_upload_bytes": 0,
+      "sky_upload_bytes": 0,
+      "copy_regions": 0
+    },
+    "scope": "Each full direct frame between the first and last samples was inspected. The procedural uniform transition takes 600 ms. The panorama uses the display blend."
+  },
+  "mapped_elf": {
+    "shell": "8a784c27eb6e55347e0e968048873883339e1b55d0f6d720f018c5bb62c232ae",
+    "direct_libraries": [
+      "884f1c174419dfac5690d6910f9f40e0ee5d131893cbf9bea88a170816bd91c1"
+    ]
+  },
+  "producer_and_release_evidence": {
+    "capture": "Whole Files lifetime, including initial images, all live view changes and final retirement.",
+    "count": 2428,
+    "raw_fields": [
+      "fourcc",
+      "modifier",
+      "planes",
+      "fd",
+      "acquire",
+      "release"
+    ],
+    "first": {
+      "fd": "18",
+      "fourcc": "0x34325241",
+      "modifier": "0x500000000000001",
+      "planes": "1",
+      "acquire": "1",
+      "release": "1"
+    },
+    "last": {
+      "fd": "16",
+      "fourcc": "0x34325241",
+      "modifier": "0x500000000000001",
+      "planes": "1",
+      "acquire": "607",
+      "release": "607"
+    },
+    "fd_min": 14,
+    "fd_max": 27,
+    "provider": "XR_WAYLAND_SUMMARY snapshots=0 releases=2428",
+    "producer": "XR_FILES_WSI adapter=\"Turnip Adreno (TM) 650\" formats=[Bgra8UnormSrgb, Rgba8UnormSrgb, Bgra8Unorm, Rgba8Unorm] alpha_modes=[Opaque, PreMultiplied]",
+    "raw": "raw/fifof-dmabuf-imports.csv.gz"
+  },
+  "shell_source": "b9e3f4b612218bbd370663744083f4dbf1a02564",
+  "main_cpu": {
+    "cpu_s": 12.295666527000002,
+    "duration_s": 62.007193316000006,
+    "context_switches": 11530,
+    "runqueue_delay_ms": 71.429118
+  },
+  "scan_and_pose": {
+    "scan_events": 5581,
+    "missing_physical_scan_sequence": 0,
+    "latch_intervals_over_one_and_half_periods": 325,
+    "pose_read_interval_ms": {
+      "p50": 11.241176,
+      "p95": 18.459313749999996,
+      "p99": 20.968090449999995,
+      "max": 131.684407
+    },
+    "callback_return_interval_ms": {
+      "p50": 11.2414095,
+      "p95": 18.45926445,
+      "p99": 20.968232079999996,
+      "max": 131.684719
+    },
+    "read_to_return_ms": {
+      "p50": 0.006979,
+      "p95": 0.009113999999999999,
+      "p99": 0.010743559999999985,
+      "max": 0.295043
+    },
+    "read_to_submit_ms": {
+      "p50": 0.584306,
+      "p95": 0.8143509999999999,
+      "p99": 0.9126413199999995,
+      "max": 1.383969
+    },
+    "prep_to_pose_read_ms": {
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.0
+    },
+    "whole_window_main_cpu_one_core_pct": 19.829419571273018,
+    "clock": "CLOCK_MONOTONIC. Raw per-frame times are relative to the beginning of the measured window. CRTC timestamps in the separate scan log are relative to the lumen-bench resource window.",
+    "raw_pose_record": "raw/fifof-pose-timing.jsonl.gz",
+    "latency_percentile_below_11_5_ms": false
+  },
+  "background": "procedural sky and 600 ms Aether changes during active Files",
+  "final_handoff": "mix-final-handoff.json",
+  "transition_pass_cost_by_draws": {
+    "2": {
+      "frames": 5173,
+      "gpu_ms": {
+        "p50": 11.390623999999999,
+        "p95": 11.396405,
+        "p99": 11.399322,
+        "max": 121.62645499999999
+      }
+    }
+  },
+  "frame_cost": {
+    "raw_hardware_queries": "raw/fifof-gpu-queries.csv.gz",
+    "valid_queries_matched_by_frame_id": 5173,
+    "per_frame_observations": [
+      {
+        "surfaces": 1,
+        "draws": 2,
+        "ordered_draws": 0,
+        "indices": 81160,
+        "max_surfaces_in_region": 1,
+        "sky_upload_bytes_total": 33554432,
+        "frames": 5173
+      }
+    ],
+    "application_windows": [
+      {
+        "width": 1600,
+        "height": 900,
+        "curved": false,
+        "size_m": [
+          2.5290322303771973,
+          1.422580599784851
+        ]
+      }
+    ],
+    "pipeline_selection": "While the resident panorama fades, a full optical draw for each eye can sample it. After the fade the flat imported window and surrounding sky are clipped into disjoint per-eye draw regions. See the base geometry, per-frame draw count, dense GPU timestamp and scissor-coverage records."
+  },
+  "window_and_sky_scissors": {
+    "scope": "Conservative per-eye scissor area for the flat window and surrounding sky, indexed by actual KMS frame ID.",
+    "raw": "raw/fifof-scissors.csv.gz",
+    "frames": 5173,
+    "by_eye": {
+      "left": {
+        "whole_view_pixels": 3517440,
+        "partitioned_frames": 5173,
+        "window_coverage_fraction": {
+          "p50": 1.0,
+          "p95": 1.0,
+          "p99": 1.0
+        },
+        "regular_region_frames": 0
+      },
+      "right": {
+        "whole_view_pixels": 3517440,
+        "partitioned_frames": 5173,
+        "window_coverage_fraction": {
+          "p50": 1.0,
+          "p95": 1.0,
+          "p99": 1.0
+        },
+        "regular_region_frames": 0
+      }
+    }
+  },
+  "fifo_candidate_source": "bcfecffa842a912d1df446920c64c39140aee015",
+  "activation_evidence": {
+    "provider": "bcfecffa842a912d1df446920c64c39140aee015",
+    "shell": "b9e3f4b612218bbd370663744083f4dbf1a02564",
+    "frames": 5173,
+    "present_id_joins": 3972,
+    "recent_double_fifo_evidence": 0,
+    "frames_with_additional_wait": 0,
+    "confirmed_id_checked_independently": 0,
+    "confirmed_id_other_depth": 0,
+    "queued_depth_after_active_hold": {},
+    "queued_depth_all": {
+      "0": 3066,
+      "1": 904,
+      "10": 1,
+      "5": 1
+    },
+    "ms": {
+      "wsi_acquire_wait": {
+        "p0_ms": 0.036977,
+        "p50_ms": 0.110881,
+        "p95_ms": 8.657138,
+        "p99_ms": 10.367029,
+        "p100_ms": 55.091378
+      },
+      "gpu_duration": {
+        "p0_ms": 11.381562,
+        "p50_ms": 11.390624,
+        "p95_ms": 11.396405,
+        "p99_ms": 11.399322,
+        "p100_ms": 121.626455
+      },
+      "extra_wait": {
+        "p0_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "p100_ms": 0.0
+      },
+      "real_fence_before_same_scan": {
+        "p0_ms": -1.538468,
+        "p50_ms": 3.906529,
+        "p95_ms": 9.978312,
+        "p99_ms": 10.932878,
+        "p100_ms": 64.510831
+      },
+      "real_latch_before_same_scan": {
+        "p0_ms": 14.57877,
+        "p50_ms": 19.058151,
+        "p95_ms": 29.121572,
+        "p99_ms": 31.097651,
+        "p100_ms": 77.110716
+      },
+      "real_latch_interval": {
+        "p0_ms": 7.888775,
+        "p50_ms": 11.241409,
+        "p95_ms": 18.459264,
+        "p99_ms": 20.968232,
+        "p100_ms": 131.684719
+      }
+    }
+  },
+  "raw_fifo_confirmation": "raw/fifof-fifo-confirmation.csv.gz",
+  "measured_workload": {
+    "classification": "visible-active-ubwc-files",
+    "visible_window_frames": 5173,
+    "pose_flags": 63,
+    "draws_per_frame": 2,
+    "tracked_window_rendered": true,
+    "fifo2_policy_activated": false
+  }
+}

@@ -1,0 +1,396 @@
+{
+  "device": "MIX A081, Turnip Adreno 650",
+  "mode": "motion",
+  "board_app_layers": [
+    {
+      "errors": 0,
+      "warnings": 0
+    }
+  ],
+  "direct_process_cleanup": {
+    "capture_active": false,
+    "capture_count": 0,
+    "component_count": 0,
+    "focus_applied": true,
+    "focus_epoch": "2",
+    "state_revision": "764",
+    "stats": {
+      "buffer_releases": 1,
+      "cancellations": 0,
+      "connections": 259,
+      "disconnects": 259,
+      "focus_changes": 2,
+      "input_events": 0,
+      "protocol_errors": 0,
+      "scene_transactions": 0,
+      "shm_commits": 1
+    },
+    "window_count": 0,
+    "workspace": 0
+  },
+  "wayland_cleanup": true,
+  "handback": {
+    "stock_units": {
+      "qiyu-openkylin-xr": "active",
+      "qiyu-openkylin-xr-tracking": "active",
+      "qiyu-openkylin-xr-boot": "active",
+      "lightdm": "inactive"
+    },
+    "stock_scene_ready": true,
+    "first_head_packet": true,
+    "stock_pose_socket_live": true
+  },
+  "retired": {
+    "graphics_processes": [],
+    "active_session_sockets": [],
+    "process_held_candidate_dmabufs": 0,
+    "tracking_pass": true,
+    "process_held_fastrpc_objects": 0,
+    "process_held_fastrpc_bytes": 0,
+    "still_open_cdsp_fds": 0,
+    "global_kernel_reclamation_checked": false,
+    "khronos_clean": true
+  },
+  "count": 5399,
+  "duration_s": 60.001338832,
+  "window_size": [
+    320,
+    240
+  ],
+  "workload_steps": 100,
+  "client_commits": {
+    "dmabuf_commits": 0,
+    "shm_commits": 0,
+    "buffer_releases": 0,
+    "protocol_errors": 0
+  },
+  "latch_interval_ms": {
+    "count": 5398,
+    "p50": 11.1745625,
+    "p95": 11.28393415,
+    "p99": 11.420718669999998,
+    "min": 9.084417,
+    "max": 13.275801999999999
+  },
+  "latches_hz": 89.98817035984008,
+  "visible_surface_counts": {
+    "0": 5399
+  },
+  "pose_flags": {
+    "27": 5399
+  },
+  "panel_upload_delta": 0,
+  "copy_regions_delta": 0,
+  "sky_upload_delta": 0,
+  "matched_present_ids_direct_frame_ids": 5399,
+  "crtc_hz": 89.9880158387403,
+  "power": {
+    "mean_battery_net_discharge_w": 0.017462892918578082,
+    "mean_input_w": null,
+    "samples": 61,
+    "window_s": 60.000371413
+  },
+  "per_drm_client_gpu_ms_per_s": [
+    {
+      "client_id": 5236,
+      "device": "3d00000.gpu",
+      "gpu_ms_per_s": 0.0
+    },
+    {
+      "client_id": 5238,
+      "device": "3d00000.gpu",
+      "gpu_ms_per_s": 45.86777134109736
+    },
+    {
+      "client_id": 5239,
+      "device": "3d00000.gpu",
+      "gpu_ms_per_s": 0.0
+    }
+  ],
+  "sum_gpu_ms_per_s": 45.86777134109736,
+  "gpu_frame_ms": {
+    "count": 5399,
+    "p50": 0.503124,
+    "p95": 0.503489,
+    "p99": 0.503749,
+    "min": 0.50302,
+    "max": 0.510833
+  },
+  "gpu_freq_hz_counts": {
+    "587000000": 60
+  },
+  "gpu_temp_c": {
+    "gpu-top-thermal": {
+      "count": 60,
+      "p50": 45.7,
+      "p95": 46.519999999999996,
+      "p99": 46.9,
+      "min": 45.300000000000004,
+      "max": 46.9
+    },
+    "gpu-bottom-thermal": {
+      "count": 60,
+      "p50": 46.5,
+      "p95": 47.300000000000004,
+      "p99": 47.300000000000004,
+      "min": 45.7,
+      "max": 47.300000000000004
+    }
+  },
+  "initial_candidate_fds": {
+    "shell": {
+      "count": 17,
+      "dma_buf": 3
+    },
+    "provider": {
+      "count": 12,
+      "dma_buf": 0
+    }
+  },
+  "closed_candidate_fds": {
+    "shell": {
+      "count": 17,
+      "dma_buf": 3
+    },
+    "provider": {
+      "count": 12,
+      "dma_buf": 0
+    }
+  },
+  "executable_sha256": "8a784c27eb6e55347e0e968048873883339e1b55d0f6d720f018c5bb62c232ae",
+  "direct_library_sha256": "884f1c174419dfac5690d6910f9f40e0ee5d131893cbf9bea88a170816bd91c1",
+  "workload_recipe": {
+    "profile": "MIX stock XR runtime temporarily replaced by private direct shell with original tracking producer",
+    "mode": "motion",
+    "driver": "Turnip 3-image KMS FIFO; dual frame slots, Khronos validation",
+    "comparison": "For motion, 90 s moving preheat then 30 s static, then a fresh 60 s 100-move window. For Files, same preparation, then independently request client views and Aether theme changes every 600 ms."
+  },
+  "raw_frame_log": "raw/fifom-frames.jsonl.gz",
+  "raw_crtc_log": "raw/fifom-crtc.jsonl.gz",
+  "raw_gpu_log": "raw/fifom-gpu.jsonl.gz",
+  "resource_window": {
+    "collection_scope": "resources",
+    "cpu": {
+      "bench_s": 0.016211352,
+      "combined_percent_one_core": 0.02701875225542835,
+      "observer_s": 0.0
+    },
+    "frames": null,
+    "gpu": {
+      "clients": [
+        {
+          "client_id": 5236,
+          "device": "3d00000.gpu",
+          "end_ns": 0,
+          "gpu_ms_per_s": 0.0,
+          "start_ns": 0
+        },
+        {
+          "client_id": 5238,
+          "device": "3d00000.gpu",
+          "end_ns": 55896179605,
+          "gpu_ms_per_s": 45.86777134109736,
+          "start_ns": 53144081136
+        },
+        {
+          "client_id": 5239,
+          "device": "3d00000.gpu",
+          "end_ns": 0,
+          "gpu_ms_per_s": 0.0,
+          "start_ns": 0
+        }
+      ],
+      "processes": [
+        {
+          "display_only_clients": [
+            [
+              "ae01000.display-controller",
+              5237
+            ]
+          ],
+          "dmabuf_fd_end": 3,
+          "dmabuf_fd_start": 3,
+          "fd_end": 16,
+          "fd_start": 17,
+          "role": "direct"
+        }
+      ],
+      "window_s": 60.000701768
+    },
+    "power": {
+      "mean_battery_net_discharge_w": 0.017462892918578082,
+      "mean_input_w": null,
+      "samples": 61,
+      "window_s": 60.000371413
+    },
+    "requested_s": 60,
+    "schema": "lumen-bench/1"
+  },
+  "shell_source": "b9e3f4b612218bbd370663744083f4dbf1a02564",
+  "mapped_elf": {
+    "shell": "8a784c27eb6e55347e0e968048873883339e1b55d0f6d720f018c5bb62c232ae",
+    "direct_libraries": [
+      "884f1c174419dfac5690d6910f9f40e0ee5d131893cbf9bea88a170816bd91c1"
+    ]
+  },
+  "main_cpu": {
+    "cpu_s": 11.689925326000001,
+    "duration_s": 60.0011967,
+    "context_switches": 5447,
+    "runqueue_delay_ms": 11.343171
+  },
+  "scan_and_pose": {
+    "scan_events": 5400,
+    "missing_physical_scan_sequence": 0,
+    "latch_intervals_over_one_and_half_periods": 0,
+    "pose_read_interval_ms": {
+      "p50": 11.174614,
+      "p95": 11.28281155,
+      "p99": 11.421711249999996,
+      "max": 13.273145999999999
+    },
+    "callback_return_interval_ms": {
+      "p50": 11.1745625,
+      "p95": 11.28393415,
+      "p99": 11.420718669999998,
+      "max": 13.275801999999999
+    },
+    "read_to_return_ms": {
+      "p50": 0.004532,
+      "p95": 0.008333,
+      "p99": 0.00979102,
+      "max": 0.024374999999999997
+    },
+    "read_to_submit_ms": {
+      "p50": 0.176088,
+      "p95": 0.28789769999999976,
+      "p99": 0.34592907999999994,
+      "max": 0.598576
+    },
+    "prep_to_pose_read_ms": {
+      "p50": 1.3814689999999998,
+      "p95": 1.9689770999999998,
+      "p99": 2.1053311599999995,
+      "max": 2.222486
+    },
+    "whole_window_main_cpu_one_core_pct": 19.482820291815948,
+    "clock": "CLOCK_MONOTONIC. Raw per-frame times are relative to the beginning of the measured window. CRTC timestamps in the separate scan log are relative to the lumen-bench resource window.",
+    "raw_pose_record": "raw/fifom-pose-timing.jsonl.gz",
+    "latency_percentile_below_11_5_ms": true
+  },
+  "background": "clear black, matched to the L3 single-window projection trial",
+  "final_handoff": "mix-final-handoff.json",
+  "frame_cost": {
+    "raw_hardware_queries": "raw/fifom-gpu-queries.csv.gz",
+    "valid_queries_matched_by_frame_id": 5399,
+    "per_frame_observations": [
+      {
+        "surfaces": 0,
+        "draws": 0,
+        "ordered_draws": 0,
+        "indices": 0,
+        "max_surfaces_in_region": 0,
+        "sky_upload_bytes_total": 0,
+        "frames": 5399
+      }
+    ]
+  },
+  "window_and_sky_scissors": {
+    "scope": "Conservative per-eye scissor area for the flat window and surrounding sky, indexed by actual KMS frame ID.",
+    "raw": "raw/fifom-scissors.csv.gz",
+    "frames": 5399,
+    "by_eye": {
+      "left": {
+        "whole_view_pixels": 3517440,
+        "partitioned_frames": 0,
+        "window_coverage_fraction": null,
+        "regular_region_frames": 5399
+      },
+      "right": {
+        "whole_view_pixels": 3517440,
+        "partitioned_frames": 0,
+        "window_coverage_fraction": null,
+        "regular_region_frames": 5399
+      }
+    }
+  },
+  "fifo_candidate_source": "bcfecffa842a912d1df446920c64c39140aee015",
+  "activation_evidence": {
+    "provider": "bcfecffa842a912d1df446920c64c39140aee015",
+    "shell": "b9e3f4b612218bbd370663744083f4dbf1a02564",
+    "frames": 5399,
+    "present_id_joins": 3964,
+    "recent_double_fifo_evidence": 0,
+    "frames_with_additional_wait": 0,
+    "confirmed_id_checked_independently": 0,
+    "confirmed_id_other_depth": 0,
+    "queued_depth_after_active_hold": {},
+    "queued_depth_all": {
+      "1": 3964
+    },
+    "ms": {
+      "wsi_acquire_wait": {
+        "p0_ms": 0.035571,
+        "p50_ms": 0.101039,
+        "p95_ms": 0.139855,
+        "p99_ms": 0.162028,
+        "p100_ms": 0.434206
+      },
+      "gpu_duration": {
+        "p0_ms": 0.50302,
+        "p50_ms": 0.503124,
+        "p95_ms": 0.503489,
+        "p99_ms": 0.503749,
+        "p100_ms": 0.510833
+      },
+      "extra_wait": {
+        "p0_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "p100_ms": 0.0
+      },
+      "real_fence_before_same_scan": {
+        "p0_ms": 9.116045,
+        "p50_ms": 11.909777,
+        "p95_ms": 12.722777,
+        "p99_ms": 12.978239,
+        "p100_ms": 13.357967
+      },
+      "real_latch_before_same_scan": {
+        "p0_ms": 11.684026,
+        "p50_ms": 13.757492,
+        "p95_ms": 14.236275,
+        "p99_ms": 14.433014,
+        "p100_ms": 14.93841
+      },
+      "real_latch_interval": {
+        "p0_ms": 9.084417,
+        "p50_ms": 11.174563,
+        "p95_ms": 11.283934,
+        "p99_ms": 11.420719,
+        "p100_ms": 13.275802
+      }
+    }
+  },
+  "raw_fifo_confirmation": "raw/fifom-fifo-confirmation.csv.gz",
+  "measured_workload": {
+    "moving_window_rendered": false,
+    "accepted_for_motion_performance": false,
+    "classification": "clear-only",
+    "geometry_commands_completed": 100,
+    "mapped_window_at_end": true,
+    "client_redraws_during_motion": {
+      "dmabuf_commits": 0,
+      "shm_commits": 0,
+      "buffer_releases": 0,
+      "protocol_errors": 0
+    },
+    "visible_frames": 0,
+    "frames_with_draws": 0,
+    "pose_flags": 27,
+    "frames": 5399,
+    "before_measurement_frames_with_pose_27_and_visible_window": 10353,
+    "interpretation": "The shell accepted the geometry commands. All measured frames submitted zero draw calls and zero indices. Pose mask 27 also occurred during warmup with a visible window, so it alone does not explain why the measured window was offscreen. Timing and resource counters describe only the clear pass."
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "scope": "A predeclared single F followed by a single M. Both used the same isolated shell and the experimental runtime with real KMS CRTC feedback. Original stock restored at phase boundaries.",
+  "files_then_motion": {
+    "fifof": {
+      "record": "mix-fifof-ubwc.json",
+      "source": "b9e3f4b612218bbd370663744083f4dbf1a02564",
+      "runtime": "bcfecffa842a912d1df446920c64c39140aee015",
+      "p50_ms": 11.2414095,
+      "p95_ms": 18.45926445,
+      "p99_ms": 20.968232079999996,
+      "latches_hz": 83.56853863882169,
+      "gpu_ms_per_s": 985.7534066527497,
+      "gpu_p50_ms": 11.390623999999999,
+      "net_battery_w": 0.04112600388475741,
+      "additional_wait_applied": 0,
+      "pose_holds_while_gpu_exceeds_physical_period": 0,
+      "latches": 5173,
+      "matched_presents": 5173,
+      "top_temperature_C": [
+        51.2,
+        55.4
+      ],
+      "workload": "active visible Files window",
+      "frames_with_visible_windows": 5173,
+      "pose_flags_histogram": {
+        "63": 5173
+      },
+      "same_id_physical_scan_pairs_by_observed_depth": {
+        "0": 3066,
+        "1": 904,
+        "10": 1,
+        "5": 1
+      }
+    },
+    "fifom": {
+      "record": "mix-fifom-motion.json",
+      "source": "b9e3f4b612218bbd370663744083f4dbf1a02564",
+      "runtime": "bcfecffa842a912d1df446920c64c39140aee015",
+      "p50_ms": 11.1745625,
+      "p95_ms": 11.28393415,
+      "p99_ms": 11.420718669999998,
+      "latches_hz": 89.98817035984008,
+      "gpu_ms_per_s": 45.86777134109736,
+      "gpu_p50_ms": 0.503124,
+      "net_battery_w": 0.017462892918578082,
+      "additional_wait_applied": 0,
+      "pose_holds_while_gpu_exceeds_physical_period": 0,
+      "latches": 5399,
+      "matched_presents": 5399,
+      "top_temperature_C": [
+        45.300000000000004,
+        46.9
+      ],
+      "workload": "clear-only after 100 geometry commands",
+      "accepted_for_motion_performance": false,
+      "frames_with_visible_windows": 0,
+      "frames_with_any_draw": 0,
+      "pose_flags_histogram": {
+        "27": 5399
+      },
+      "same_id_physical_scan_pairs_by_observed_depth": {
+        "1": 3964
+      }
+    }
+  },
+  "direct_runtime_previously_accepted": "4f107103ca6baa4df28d85c0bdc3f896bb6ca351",
+  "software_p99_goal_ms": 11.5,
+  "independent_present_phase_source": "The activation evidence is computed by joining actual present intervals to exactly one physical vblank.",
+  "handoff": "mix-final-handoff.json",
+  "decision": {
+    "release_runtime": "4f107103ca6baa4df28d85c0bdc3f896bb6ca351",
+    "candidate_promoted": false,
+    "reason": "No measured frame entered the added FIFO2 wait in either run. F rendered its active window and measured zero added waits. The M interval contains only clear passes. Its GPU cost, cadence and battery rate cannot be credited to rendering a moving window."
+  },
+  "final_stock_handoff": {
+    "candidate_resources": {
+      "candidate_processes": [],
+      "candidate_session_sockets": 0
+    },
+    "private_runtime_removed": true,
+    "candidate_unit_removed": true,
+    "offscreen_metrology_prefix_removed": true,
+    "candidate_mounts": 0,
+    "stock_after": {
+      "stock_units": {
+        "qiyu-openkylin-xr": "active",
+        "qiyu-openkylin-xr-tracking": "active",
+        "qiyu-openkylin-xr-boot": "active",
+        "lightdm": "inactive"
+      },
+      "stock_scene_ready": true,
+      "first_head_packet": true,
+      "stock_pose_socket_live": true,
+      "scene_executable": "xr-shell",
+      "video_device_fd_owners": {
+        "xr-hexagonrpcd": 10
+      },
+      "tracking_observation": "Original producer acknowledged its first head packet and its public pose socket was live. This read-only return check did not sample sustained 6DoF or wearer perception."
+    },
+    "per_session_retirement": "Process-held DMA-BUFs and FastRPC objects, CDSP FDs, private UNIX sockets and userspace ownership are recorded before restarting the stock tracking producer. Global kernel memory reclamation was not instrumented."
+  }
+}
