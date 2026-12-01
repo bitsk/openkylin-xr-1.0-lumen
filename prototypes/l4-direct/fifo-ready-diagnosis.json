@@ -8,7 +8,8 @@
     "experiment_commit": "bcfecffa842a912d1df446920c64c39140aee015",
     "experiment_arm64_elf_sha256": "884f1c174419dfac5690d6910f9f40e0ee5d131893cbf9bea88a170816bd91c1",
     "host_ctest_passed": 27,
-    "host_xcb_lavapipe_assertions": 514
+    "host_xcb_lavapipe_assertions": 514,
+    "isolated_candidate_deb_sha256_twice": "374e1932dd369712f4f49aaa9ef3e459b1fca8e870caf3b6ab05770b49975d66"
   },
   "input": {
     "supplement": "raw/fifo-ready-replay.json.gz",
@@ -183,6 +184,122 @@
       "frames_with_actual_extra_wait": 136,
       "maximum_extra_wait_ns": 1953703,
       "evidence": "Independent CRTC sampling started after warm-up. These pre-window feedback events establish execution only and are excluded from cadence and verified-edge counts."
+    }
+  },
+  "startup_window_transition": {
+    "rgbm": {
+      "first_visible_window_frame": 150,
+      "next_frame": 151,
+      "target_interval_to_next_frame_ns": 22225926,
+      "announced_period_next_frame_ns": 22225926,
+      "measured_first_visible_gpu_ns": 4332291,
+      "source": "same native control log, preceding the independent CRTC measurement"
+    },
+    "glsm": {
+      "first_visible_window_frame": 156,
+      "next_frame": 157,
+      "target_interval_to_next_frame_ns": 11112963,
+      "announced_period_next_frame_ns": 11112963,
+      "measured_first_visible_gpu_ns": 4332031,
+      "source": "same native control log, preceding the independent CRTC measurement"
+    },
+    "optm": {
+      "first_visible_window_frame": 164,
+      "next_frame": 165,
+      "target_interval_to_next_frame_ns": 11115295,
+      "announced_period_next_frame_ns": 11112963,
+      "measured_first_visible_gpu_ns": 4331249,
+      "source": "same native control log, preceding the independent CRTC measurement"
+    },
+    "fifo2": {
+      "first_visible_window_frame": 151,
+      "next_frame": 152,
+      "target_interval_to_next_frame_ns": 22225926,
+      "announced_period_next_frame_ns": 22225926,
+      "measured_first_visible_gpu_ns": 4328593,
+      "source": "same native control log, preceding the independent CRTC measurement"
+    }
+  },
+  "physical_files_then_motion": {
+    "shell": "b9e3f4b612218bbd370663744083f4dbf1a02564",
+    "provider": "bcfecffa842a912d1df446920c64c39140aee015",
+    "gates": "The previously observed sustained two-scan delay was absent during both qualified measurement windows. Neither trial provides a physical two-scan improvement or an energy estimate attributable to the policy. The released provider remains 4f107103ca6baa4df28d85c0bdc3f896bb6ca351.",
+    "workloads": {
+      "fifof": {
+        "benchmark": "mix-fifof-ubwc.json",
+        "wait_feedback": "raw/fifof-observed-pose.json.gz",
+        "feedback_sha256": "0a3477660fa79086a233af33c5ab1c3dbb8c4940115da94dd09958ee0abdde72",
+        "frames": 5173,
+        "recent_fifo2_proof_frames": 0,
+        "extra_wait_frames": 0,
+        "unique_same_id_crtc_matches": 3972,
+        "actual_scan_minus_desired_in_periods": {
+          "0": 3066,
+          "1": 904,
+          "10": 1,
+          "5": 1
+        },
+        "actual_latch_interval_ms": {
+          "p0_ms": 7.888775,
+          "p50_ms": 11.241409,
+          "p95_ms": 18.459264,
+          "p99_ms": 20.968232,
+          "p100_ms": 131.684719
+        },
+        "gpu_duration_ms": {
+          "p0_ms": 11.381562,
+          "p50_ms": 11.390624,
+          "p95_ms": 11.396405,
+          "p99_ms": 11.399322,
+          "p100_ms": 121.626455
+        },
+        "pose_flags": {
+          "63": 5173
+        },
+        "visible_surfaces": {
+          "1": 5173
+        },
+        "draws": {
+          "2": 5173
+        },
+        "scope": "A visible UBWC Files window covered both eye viewports. The compositor executed two draws per frame and no candidate wait. Its coverage differs from optf."
+      },
+      "fifom": {
+        "benchmark": "mix-fifom-motion.json",
+        "wait_feedback": "raw/fifom-observed-pose.json.gz",
+        "feedback_sha256": "664dd0f7598ad944768cc162ce6f427167462dd71af3d025d2a12cc0b16e87c5",
+        "frames": 5399,
+        "recent_fifo2_proof_frames": 0,
+        "extra_wait_frames": 0,
+        "unique_same_id_crtc_matches": 3964,
+        "actual_scan_minus_desired_in_periods": {
+          "1": 3964
+        },
+        "actual_latch_interval_ms": {
+          "p0_ms": 9.084417,
+          "p50_ms": 11.174563,
+          "p95_ms": 11.283934,
+          "p99_ms": 11.420719,
+          "p100_ms": 13.275802
+        },
+        "gpu_duration_ms": {
+          "p0_ms": 0.50302,
+          "p50_ms": 0.503124,
+          "p95_ms": 0.503489,
+          "p99_ms": 0.503749,
+          "p100_ms": 0.510833
+        },
+        "pose_flags": {
+          "27": 5399
+        },
+        "visible_surfaces": {
+          "0": 5399
+        },
+        "draws": {
+          "0": 5399
+        },
+        "scope": "The client received motion operations, but the entire 60 s interval submitted no visible geometry. Flags 27 satisfy the required orientation bits; positional tracking was unavailable. This clear-only pass cannot validate visible window motion, GPU performance or the two-period refinement."
+      }
     }
   }
 }
