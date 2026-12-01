@@ -56,7 +56,7 @@ struct atlas_target {
 };
 
 static int record_atlas(VkDevice device, VkImage image, VkFormat format, uint32_t width, uint32_t height,
-                        VkCommandBuffer cmd, struct atlas_target *target) {
+                        VkCommandBuffer cmd, struct atlas_target *target, int translucent) {
     VkImageViewCreateInfo view = {.sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO,
                                   .image = image, .viewType = VK_IMAGE_VIEW_TYPE_2D, .format = format,
                                   .subresourceRange = {.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT,
@@ -80,7 +80,7 @@ static int record_atlas(VkDevice device, VkImage image, VkFormat format, uint32_
                                   .renderPass = target->pass, .attachmentCount = 1,
                                   .pAttachments = &target->view, .width = width, .height = height, .layers = 1};
     VK(vkCreateFramebuffer(device, &fb, NULL, &target->framebuffer));
-    const VkClearValue gutter = {.color.float32 = {1, 0, 1, 1}};
+    const VkClearValue gutter = {.color.float32 = {1, 0, 1, translucent ? 0.0f : 1.0f}};
     VkRenderPassBeginInfo begin = {.sType = VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO,
                                    .renderPass = target->pass, .framebuffer = target->framebuffer,
                                    .renderArea.extent = {width, height}, .clearValueCount = 1, .pClearValues = &gutter};
@@ -90,7 +90,64 @@ static int record_atlas(VkDevice device, VkImage image, VkFormat format, uint32_
         VkClearRect rect = {.rect = {{r.offset.x, r.offset.y}, {r.extent.width, r.extent.height}}, .layerCount = 1};
         VkClearAttachment fill = {.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT, .clearValue.color.float32 = {0, 0, 0, 1}};
         fill.clearValue.color.float32[i] = 1;
+        if (translucent) {
+            fill.clearValue.color.float32[3] = .65f;
+            rect.rect.offset.x += 6;
+            rect.rect.extent.width -= 12;
+            rect.rect.extent.height -= 20;
+        }
         vkCmdClearAttachments(cmd, 1, &fill, 1, &rect);
+    }
+    vkCmdEndRenderPass(cmd);
+    return 0;
+}
+
+// The upper/lower halves are actual depth attachments at different metric
+// distances. The same source layer crosses the virtual window in depth.
+static int record_depth_atlas(VkDevice device, VkImage image, const XrSwapchainCreateInfo *sc,
+                              VkCommandBuffer cmd, struct atlas_target *target) {
+    VkImageViewCreateInfo view = {
+        .sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO,
+        .image = image, .viewType = VK_IMAGE_VIEW_TYPE_2D, .format = (VkFormat)sc->format,
+        .subresourceRange = {.aspectMask = VK_IMAGE_ASPECT_DEPTH_BIT, .levelCount = 1, .layerCount = 1},
+    };
+    VK(vkCreateImageView(device, &view, NULL, &target->view));
+    VkAttachmentDescription attachment = {
+        .format = view.format, .samples = VK_SAMPLE_COUNT_1_BIT, .loadOp = VK_ATTACHMENT_LOAD_OP_CLEAR,
+        .storeOp = VK_ATTACHMENT_STORE_OP_STORE, .stencilLoadOp = VK_ATTACHMENT_LOAD_OP_DONT_CARE,
+        .stencilStoreOp = VK_ATTACHMENT_STORE_OP_DONT_CARE, .initialLayout = VK_IMAGE_LAYOUT_UNDEFINED,
+        .finalLayout = VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL,
+    };
+    VkAttachmentReference depth = {.attachment = 0, .layout = attachment.finalLayout};
+    VkSubpassDescription subpass = {.pipelineBindPoint = VK_PIPELINE_BIND_POINT_GRAPHICS,
+                                    .pDepthStencilAttachment = &depth};
+    VkRenderPassCreateInfo pass = {.sType = VK_STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO,
+                                    .attachmentCount = 1, .pAttachments = &attachment,
+                                    .subpassCount = 1, .pSubpasses = &subpass};
+    VK(vkCreateRenderPass(device, &pass, NULL, &target->pass));
+    VkFramebufferCreateInfo fb = {
+        .sType = VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO, .renderPass = target->pass,
+        .attachmentCount = 1, .pAttachments = &target->view, .width = sc->width, .height = sc->height,
+        .layers = 1,
+    };
+    VK(vkCreateFramebuffer(device, &fb, NULL, &target->framebuffer));
+    const VkClearValue far = {.depthStencil = {1.0f, 0}};
+    VkRenderPassBeginInfo begin = {
+        .sType = VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO,
+        .renderPass = target->pass, .framebuffer = target->framebuffer,
+        .renderArea.extent = {sc->width, sc->height}, .clearValueCount = 1, .pClearValues = &far,
+    };
+    vkCmdBeginRenderPass(cmd, &begin, VK_SUBPASS_CONTENTS_INLINE);
+    for (unsigned eye = 0; eye < 2; ++eye) {
+        const XrRect2Di r = atlas_rects[eye];
+        VkClearRect part = {.rect = {{r.offset.x, r.offset.y}, {r.extent.width, r.extent.height / 2}},
+                            .layerCount = 1};
+        VkClearAttachment fill = {.aspectMask = VK_IMAGE_ASPECT_DEPTH_BIT,
+                                  .clearValue.depthStencil = {.80f, 0}};
+        vkCmdClearAttachments(cmd, 1, &fill, 1, &part);
+        part.rect.offset.y += (int32_t)part.rect.extent.height;
+        fill.clearValue.depthStencil.depth = .965f;
+        vkCmdClearAttachments(cmd, 1, &fill, 1, &part);
     }
     vkCmdEndRenderPass(cmd);
     return 0;
@@ -98,15 +155,16 @@ static int record_atlas(VkDevice device, VkImage image, VkFormat format, uint32_
 
 int main(int argc, char **argv) {
     const int layers_test = argc == 2 && strcmp(argv[1], "--layer-sequence") == 0;
-    if (argc != 1 && !layers_test) {
-        fprintf(stderr, "Usage: %s [--layer-sequence]\n", argv[0]);
+    const int depth_test = argc == 2 && strcmp(argv[1], "--depth-alpha") == 0;
+    if (argc != 1 && !layers_test && !depth_test) {
+        fprintf(stderr, "Usage: %s [--layer-sequence|--depth-alpha]\n", argv[0]);
         return 1;
     }
-    const char *ext[] = {"XR_KHR_vulkan_enable2"};
+    const char *ext[] = {"XR_KHR_vulkan_enable2", XR_KHR_COMPOSITION_LAYER_DEPTH_EXTENSION_NAME};
     XrInstanceCreateInfo info = {.type = XR_TYPE_INSTANCE_CREATE_INFO,
                                  .applicationInfo = {.applicationName = "OpenXR session validation",
                                                      .apiVersion = XR_MAKE_VERSION(1, 0, 0)},
-                                 .enabledExtensionCount = 1,
+                                 .enabledExtensionCount = depth_test ? 2 : 1,
                                  .enabledExtensionNames = ext};
     XrInstance x;
     XR(xrCreateInstance(&info, &x));
@@ -239,6 +297,15 @@ int main(int argc, char **argv) {
                                 .faceCount = 1,
                                 .arraySize = 1,
                                 .mipCount = 1};
+    if (depth_test) {
+        uint32_t i = 0;
+        while (i < nformat && formats[i] != VK_FORMAT_D32_SFLOAT)
+            ++i;
+        if (i == nformat) {
+            fputs("No D32_SFLOAT projection depth swapchain format\n", stderr);
+            return 1;
+        }
+    }
     free(formats);
     XrSwapchain chain;
     phase = "xrCreateSwapchain static color";
@@ -258,6 +325,27 @@ int main(int argc, char **argv) {
     XrSwapchainImageWaitInfo wi = {.type = XR_TYPE_SWAPCHAIN_IMAGE_WAIT_INFO,
                                    .timeout = XR_INFINITE_DURATION};
     XR(xrWaitSwapchainImage(chain, &wi));
+    XrSwapchain depth_chain = XR_NULL_HANDLE;
+    XrSwapchainCreateInfo depth_sc = sc;
+    VkImage depth_image = VK_NULL_HANDLE;
+    if (depth_test) {
+        depth_sc.format = VK_FORMAT_D32_SFLOAT;
+        depth_sc.usageFlags = XR_SWAPCHAIN_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT | XR_SWAPCHAIN_USAGE_SAMPLED_BIT;
+        XR(xrCreateSwapchain(session, &depth_sc, &depth_chain));
+        uint32_t depth_count, depth_index;
+        XR(xrEnumerateSwapchainImages(depth_chain, 0, &depth_count, NULL));
+        XrSwapchainImageVulkanKHR *desc = calloc(depth_count, sizeof(*desc));
+        if (!desc)
+            return 1;
+        for (unsigned i = 0; i < depth_count; ++i)
+            desc[i].type = XR_TYPE_SWAPCHAIN_IMAGE_VULKAN_KHR;
+        XR(xrEnumerateSwapchainImages(depth_chain, depth_count, &depth_count,
+                                    (XrSwapchainImageBaseHeader *)desc));
+        XR(xrAcquireSwapchainImage(depth_chain, &acquire, &depth_index));
+        XR(xrWaitSwapchainImage(depth_chain, &wi));
+        depth_image = desc[depth_index].image;
+        free(desc);
+    }
     VkCommandPoolCreateInfo pci = {.sType = VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO,
                                    .queueFamilyIndex = family};
     VkCommandPool pool;
@@ -271,8 +359,10 @@ int main(int argc, char **argv) {
     VkCommandBufferBeginInfo bi = {.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
     VK(vkBeginCommandBuffer(cmd, &bi));
     struct atlas_target atlas = {0};
-    if (layers_test) {
-        if (record_atlas(vd, images[image_index].image, (VkFormat)sc.format, sc.width, sc.height, cmd, &atlas))
+    struct atlas_target depth_target = {0};
+    if (layers_test || depth_test) {
+        if (record_atlas(vd, images[image_index].image, (VkFormat)sc.format,
+                         sc.width, sc.height, cmd, &atlas, depth_test))
             return 1;
     } else {
         VkImageMemoryBarrier bar = {.sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER,
@@ -298,6 +388,8 @@ int main(int argc, char **argv) {
         vkCmdPipelineBarrier(cmd, VK_PIPELINE_STAGE_TRANSFER_BIT,
                              VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, 0, 0, NULL, 0, NULL, 1, &bar);
     }
+    if (depth_test && record_depth_atlas(vd, depth_image, &depth_sc, cmd, &depth_target))
+        return 1;
     VK(vkEndCommandBuffer(cmd));
     VkQueue queue;
     vkGetDeviceQueue(vd, family, 0, &queue);
@@ -308,7 +400,12 @@ int main(int argc, char **argv) {
         .sType = VK_STRUCTURE_TYPE_SUBMIT_INFO, .commandBufferCount = 1, .pCommandBuffers = &cmd};
     VK(vkQueueSubmit(queue, 1, &sub, fence));
     VK(vkWaitForFences(vd, 1, &fence, VK_TRUE, UINT64_MAX));
-    if (layers_test) {
+    if (depth_test) {
+        vkDestroyFramebuffer(vd, depth_target.framebuffer, NULL);
+        vkDestroyRenderPass(vd, depth_target.pass, NULL);
+        vkDestroyImageView(vd, depth_target.view, NULL);
+    }
+    if (layers_test || depth_test) {
         vkDestroyFramebuffer(vd, atlas.framebuffer, NULL);
         vkDestroyRenderPass(vd, atlas.pass, NULL);
         vkDestroyImageView(vd, atlas.view, NULL);
@@ -332,7 +429,21 @@ int main(int argc, char **argv) {
                                    .size = {.width = 0.60f, .height = 0.45f}};
     const XrCompositionLayerBaseHeader *layers[] = {(const XrCompositionLayerBaseHeader *)&proj,
                                                     (const XrCompositionLayerBaseHeader *)&quad};
-    if (layers_test) {
+    XrCompositionLayerDepthInfoKHR depth[2];
+    if (depth_test) {
+        XR(xrReleaseSwapchainImage(depth_chain, &ri));
+        proj.layerFlags = XR_COMPOSITION_LAYER_BLEND_TEXTURE_SOURCE_ALPHA_BIT |
+                          XR_COMPOSITION_LAYER_UNPREMULTIPLIED_ALPHA_BIT;
+        for (unsigned eye = 0; eye < 2; ++eye) {
+            depth[eye] = (XrCompositionLayerDepthInfoKHR){
+                .type = XR_TYPE_COMPOSITION_LAYER_DEPTH_INFO_KHR,
+                .subImage = {.swapchain = depth_chain, .imageRect = atlas_rects[eye]},
+                .minDepth = 0.0f, .maxDepth = 1.0f, .nearZ = .2f, .farZ = 8.0f,
+            };
+            eyes[eye].next = &depth[eye];
+        }
+    }
+    if (layers_test || depth_test) {
         eyes[0].subImage.imageRect = atlas_rects[0];
         eyes[1].subImage.imageRect = atlas_rects[1];
     }
@@ -426,6 +537,8 @@ int main(int argc, char **argv) {
     XR(xrEndSession(session));
     VK(vkDeviceWaitIdle(vd));
     phase = "xrDestroySwapchain";
+    if (depth_test)
+        XR(xrDestroySwapchain(depth_chain));
     XR(xrDestroySwapchain(chain));
     XR(xrDestroySpace(view));
 
@@ -437,7 +550,7 @@ int main(int argc, char **argv) {
     vkDestroyInstance(vi, NULL);
     XR(xrDestroyInstance(x));
     printf("validation_errors=%u validation_warnings=%u workload=%s\n", errors, warnings,
-           layers_test ? "layer_sequence" : "stereo_projection");
+           layers_test ? "layer_sequence" : (depth_test ? "stereo_depth_alpha" : "stereo_projection"));
     if (layers_test && (layer_frames[0] != 400 || layer_frames[1] != 400 || layer_frames[2] != 400))
         return 2;
     return (errors || warnings || sent != 1200) ? 2 : 0;
