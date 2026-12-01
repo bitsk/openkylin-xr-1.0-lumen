@@ -35,3 +35,11 @@ python3 "$L4_PROTOTYPE/chart.py" chromatic a081-0.exact
 `a081-optics-samples` 是 xr-monado 的现有测试程序。`ubwc` 明确要求导出、导入和采样 Qualcomm 压缩图像。llvmpipe 测量使用 `local`，对应一张同字节的普通 Vulkan 图像。图卡、两张完整实机面板原始读回和分析结果分别位于 `chart.rgba.gz`、`mix-two-pass.rgba.gz`、`mix-direct.rgba.gz` 和 `panel-readback.json`。平面特化路径分别以同目录的 `plane.vert`、`plane.frag` 编译为 `raycast.vert.spv`、`raycast.frag.spv`，使用相同命令读回。实机原图在 `mix-plane.rgba.gz`，两眼中心条纹对比度为 0.9061 / 0.8973，边缘宽度为 1.5296 / 1.4957 面板像素。
 
 使用设备数据运行时需要将已验证的 Turnip ICD 和 Khronos layer 加入测试进程环境。每个程序均检查验证回调及 GPU fence，并以失败状态报告错误。
+
+## 同位置面板像素
+
+左眼的三组区域分别取自中心终端文字、边缘终端文字与中心 1 px 线对。两排各用同一物理面板坐标裁取，旋转后最近邻放大两倍，未锐化。经过镜片的红蓝色差由校正坐标偏差和实际佩戴另行评估。
+
+![MIX 双遍与单遍原始面板像素的相同位置裁片](mix-optical-crops.png)
+
+使用 `python3 panel-crops.py mix-optical-crops.png` 从本目录的两次实机读回重建。

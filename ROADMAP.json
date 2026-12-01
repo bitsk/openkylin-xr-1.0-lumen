@@ -1096,6 +1096,106 @@
         "monado_base": "f799514ed27fa5fb079d4382f2281a65d81a5be3",
         "authorization": "L3 佩戴、快转、SteamVR 退场与等热功耗继续独立登记。",
         "sample_policy": "绿色校正视线选择最近表面及共用 UV，每像素对窗口纹理做一次各向异性 RGB 采样，另测红蓝边缘偏差。"
+      },
+      "progress": {
+        "L4.1": {
+          "status": "in_progress",
+          "native_isolated_verified": true,
+          "device": "MIX A081 / Adreno 650",
+          "components": {
+            "xr-monado": "e5c256c366a6493064d86974232f70803b97357b",
+            "xr-session-manager": "3690ffe3c997aacc3cca831544e36c0cd82ab832",
+            "endurance_candidate_xr_shell": "f8c6be1c4452fcace2bd1049ce2c9ec01c4d20cc"
+          },
+          "display": {
+            "surface": "VK_KHR_display",
+            "size": [
+              1920,
+              3664
+            ],
+            "format": "B8G8R8A8_SRGB",
+            "attachment": "UBWC COLOR_ATTACHMENT",
+            "swapchain_images": 3,
+            "in_flight_slots": 2,
+            "per_slot_submission_and_presentation_fences": true,
+            "stereo_intermediate_allocations": 0,
+            "stereo_intermediate_renderings": 0
+          },
+          "validation": {
+            "intel_offscreen": [
+              0,
+              0
+            ],
+            "llvmpipe_xcb": [
+              0,
+              0
+            ],
+            "arm64_qemu_offscreen": [
+              0,
+              0
+            ],
+            "mix_kms": [
+              0,
+              0
+            ]
+          },
+          "late_latch": "Device poses are queried just before recording the single pass. The head driver bounds forward prediction to two display periods. Actual latch-to-matching-CRTC timestamps are recorded separately from predicted pose time and optical emission.",
+          "wearer_accepted": false,
+          "optical_emission_verified": false,
+          "evidence": [
+            "prototypes/l4-direct/native-provider.json",
+            "prototypes/l4-direct/mix-image-inventory.json",
+            "prototypes/l4-direct/mix-t3-trace.json",
+            "prototypes/l4-direct/mix-close.json"
+          ]
+        },
+        "L4.2": {
+          "status": "in_progress",
+          "scope": "Single-pass graphics, original calibrated mesh, common green UV, bounded optical tiles, three analytic skies and equirectangular panorama.",
+          "common_uv": {
+            "source_image_reads_per_fragment_max": 1,
+            "red_blue_edge_max_reference_eye_px": [
+              3.86,
+              4.412
+            ],
+            "max_measured_pick_error_source_px": 0.018133,
+            "wearer_accepted": false
+          },
+          "visibility": {
+            "max_candidates_per_tile": 12,
+            "max_grid_cells_per_axis": 64,
+            "measured_scene_surfaces": 147,
+            "over_budget_behavior": "Subdivide using calibrated warped bounds. Exact static coplanar rectangular patches can merge. Exceeding the smallest tile limit reports an error."
+          },
+          "same_frequency_motion_comparison_complete": true,
+          "isothermal_system_energy_comparison_complete": false,
+          "workloads": {
+            "equal_image_90hz": "prototypes/l4-direct/mix-motion-aba.json",
+            "full_sky_90hz": "prototypes/l4-direct/mix-m5-motion.json",
+            "active_files_with_sky": "prototypes/l4-direct/mix-f2-ubwc.json",
+            "two_windows_and_shell_chrome": "prototypes/l4-direct/mix-t3-trace.json"
+          },
+          "optics": "prototypes/l4-direct/panel-readback.json",
+          "host_and_guest": "prototypes/l4-direct/host-gpu-checks.json",
+          "scene_source_ownership": "prototypes/l4-direct/scene-inputs.md",
+          "remaining": [
+            "复杂多窗达到实时帧预算",
+            "外部输入功率与严格同温能效",
+            "佩戴确认边缘色差、文字闪烁与天象玻璃观感"
+          ]
+        },
+        "L4.3": {
+          "status": "planned",
+          "ready_for_isolated_development": true,
+          "device_gate_open": true,
+          "required": "Timestamped camera calibration, stereo projection swapchains, depth/alpha ordering, lifetime and simultaneous native client acceptance."
+        },
+        "L4.5": {
+          "status": "planned",
+          "ready_for_isolated_development": true,
+          "device_gate_open": true,
+          "required": "Actual encoder and remote receiver, or DRM lease, DP optics and HID input on the target device."
+        }
       }
     },
     {

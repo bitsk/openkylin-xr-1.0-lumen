@@ -157,5 +157,106 @@
       "errors": 0,
       "warnings": 0
     }
+  },
+  "aether_single_scattering": {
+    "comparison": "Optical mesh interpolation of single-scattered radiance versus per-fragment spherical air-mass, Rayleigh and aerosol evaluation at panel resolution.",
+    "modes": [
+      {
+        "preset": "qingkong",
+        "unit": "8-bit sRGB code values",
+        "eyes": [
+          {
+            "pixels": 3517440,
+            "mean_absolute_rgb": 0.0016277936984473557,
+            "p99_absolute_rgb": 0.0,
+            "maximum_absolute_rgb": 117,
+            "pixels_differing_by_more_than_one": 2
+          },
+          {
+            "pixels": 3517440,
+            "mean_absolute_rgb": 0.00210077025715672,
+            "p99_absolute_rgb": 0.0,
+            "maximum_absolute_rgb": 108,
+            "pixels_differing_by_more_than_one": 16
+          }
+        ],
+        "validation": {
+          "reference": [
+            "gpu=llvmpipe (LLVM 21.1.8, 256 bits)",
+            "panel_gpu_ns=253974362",
+            "validation_errors=0 validation_warnings=0"
+          ],
+          "projective": [
+            "gpu=llvmpipe (LLVM 21.1.8, 256 bits)",
+            "panel_gpu_ns=91822962",
+            "validation_errors=0 validation_warnings=0"
+          ]
+        }
+      },
+      {
+        "preset": "liuxia",
+        "unit": "8-bit sRGB code values",
+        "eyes": [
+          {
+            "pixels": 3517440,
+            "mean_absolute_rgb": 0.0017751546579330422,
+            "p99_absolute_rgb": 0.0,
+            "maximum_absolute_rgb": 76,
+            "pixels_differing_by_more_than_one": 2
+          },
+          {
+            "pixels": 3517440,
+            "mean_absolute_rgb": 0.002248036450752062,
+            "p99_absolute_rgb": 0.0,
+            "maximum_absolute_rgb": 80,
+            "pixels_differing_by_more_than_one": 16
+          }
+        ],
+        "validation": {
+          "reference": [
+            "gpu=llvmpipe (LLVM 21.1.8, 256 bits)",
+            "panel_gpu_ns=260847010",
+            "validation_errors=0 validation_warnings=0"
+          ],
+          "projective": [
+            "gpu=llvmpipe (LLVM 21.1.8, 256 bits)",
+            "panel_gpu_ns=96475875",
+            "validation_errors=0 validation_warnings=0"
+          ]
+        }
+      },
+      {
+        "preset": "xingye",
+        "unit": "8-bit sRGB code values",
+        "eyes": [
+          {
+            "pixels": 3517440,
+            "mean_absolute_rgb": 0.0008841657569141194,
+            "p99_absolute_rgb": 0.0,
+            "maximum_absolute_rgb": 95,
+            "pixels_differing_by_more_than_one": 2
+          },
+          {
+            "pixels": 3517440,
+            "mean_absolute_rgb": 0.0013629230349344978,
+            "p99_absolute_rgb": 0.0,
+            "maximum_absolute_rgb": 94,
+            "pixels_differing_by_more_than_one": 16
+          }
+        ],
+        "validation": {
+          "reference": [
+            "gpu=llvmpipe (LLVM 21.1.8, 256 bits)",
+            "panel_gpu_ns=258024759",
+            "validation_errors=0 validation_warnings=0"
+          ],
+          "projective": [
+            "gpu=llvmpipe (LLVM 21.1.8, 256 bits)",
+            "panel_gpu_ns=97353744",
+            "validation_errors=0 validation_warnings=0"
+          ]
+        }
+      }
+    ]
   }
 }
