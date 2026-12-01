@@ -1,7 +1,7 @@
 {
   "schema": "lumen.direct-provider-evidence.v1",
   "sources": {
-    "xr_monado": "e5c256c366a6493064d86974232f70803b97357b",
+    "xr_monado": "4f107103ca6baa4df28d85c0bdc3f896bb6ca351",
     "implementation": "dd43558953080b58f5164b844deba0660681a47d",
     "native_base": "f799514ed27fa5fb079d4382f2281a65d81a5be3",
     "branch": "lumen/l4-direct-kms"
@@ -12,18 +12,18 @@
     "host_ctest": {
       "passed": 27,
       "failed": 0,
-      "log": "l4-direct/host-suite-final.log"
+      "log": "l4-scan-phase/k3-ctest-host.log"
     },
     "qemu_aarch64_ctest": {
       "passed": 26,
       "failed": 0,
       "scope": "non-display unit cases using the locked target libraries",
-      "log": "l4-direct/arm-tests-suite3.log"
+      "log": "l4-scan-phase/k3-arm-tests.log"
     },
-    "arm_library_sha256": "94244f3930ea8f6527382aaa8ca0ec3d4690a3b7ca9dd59e013c141f5d1927b7",
+    "arm_library_sha256": "faf738393473e8e12608f4d9a1c3a54826c23ac7fec6aaf7052b3024021b2c93",
     "deb": {
       "filename": "xr-monado-direct_25.0.0+xr32~lumen1_arm64.deb",
-      "sha256": "1698fca7107296998af550147c6ba1a1a02f82d2ed3aff4fbecf774327e23218",
+      "sha256": "17559fba251ef8888a870413093edb35a1525aa572cc10c3fc66ef227a8c2562",
       "component": "VultraDirect",
       "payload": [
         "usr/include/xrt/vultra_direct.h",
@@ -31,7 +31,10 @@
         "usr/share/doc/xr-monado-direct/"
       ],
       "depends": "libc6 (>= 2.43), libgcc-s1, libstdc++6, libvulkan1 (>= 1.4.341.0)",
-      "runtime_manifest_entries": 0
+      "runtime_manifest_entries": 0,
+      "packaging_tool": "build-monado-direct-deb",
+      "matching_package_sha256_clean_stages": 3,
+      "local_artifact": "l4-scan-phase/artifacts/deb-stage/repo-tool/xr-monado-direct_25.0.0+xr32~lumen1_arm64.deb"
     }
   },
   "host_lifecycle": {
@@ -718,5 +721,23 @@
     "public_reproduce": "python3 check-present-phase.py raw/*-phase.json.gz",
     "public_scope": "Same-ID timestamps and completion brackets as received from Vulkan, kernel CRTC event times and FIRST_PIXEL_OUT observation times. The monotonic times are relative to the first kernel event of each segment."
   },
-  "log_path_base": "LUMEN_BUILD_ROOT"
+  "log_path_base": "LUMEN_BUILD_ROOT",
+  "pre_scan_phase_provider": {
+    "source": "e5c256c366a6493064d86974232f70803b97357b",
+    "arm_library_sha256": "94244f3930ea8f6527382aaa8ca0ec3d4690a3b7ca9dd59e013c141f5d1927b7",
+    "deb_sha256": "1698fca7107296998af550147c6ba1a1a02f82d2ed3aff4fbecf774327e23218",
+    "host_ctest_log": "l4-direct/host-suite-final.log",
+    "qemu_ctest_log": "l4-direct/arm-tests-suite3.log",
+    "scope": "Original L4 provider used for the M6/M7, F2/F3 and long1 records. Each earlier low-latency experiment identifies its own library."
+  },
+  "scan_phase_qualification": {
+    "timing": "mix-scan-phase-diagnosis.json",
+    "matched_single_window": "mix-m8-motion.json",
+    "active_files": "mix-f4-ubwc.json",
+    "five_buffer_lifecycles": "mix-k3c2-close.json",
+    "busy_measured_scene": "mix-k3t-trace.json",
+    "host_gpu_lifecycle_log": "l4-scan-phase/k3-needgpu.log",
+    "host_gpu_lifecycle_assertions": 514,
+    "retirement_scope": "Application-held display, DMA-BUF, FastRPC, CDSP and session resources are checked after stopping the candidate. F4 required one restart of the stock selector after retirement; its restored scene and head packet are archived."
+  }
 }
