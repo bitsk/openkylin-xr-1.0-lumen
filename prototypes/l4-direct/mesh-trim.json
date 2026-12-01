@@ -37,5 +37,83 @@
       "errors": 0,
       "warnings": 0
     }
+  },
+  "clear_background_window_scissor": {
+    "renderer": "f8c6be1c4452fcace2bd1049ce2c9ec01c4d20cc",
+    "fixture": "d18dc9c3f4a4ee68fa142e6f58bd2fba45d78dc1",
+    "source": "production plane.vert and plane.frag; production surface_scissor; 1920 by 3664 black-cleared sRGB stereo target",
+    "method": "Render the high contrast chart twice for each pose with a full or computed scissor. Compare every RGBA byte and count nonblack pixels independently for each eye. Near crossing places corners on both sides of the plane through the eyes.",
+    "six_draw_validation": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "readbacks": [
+      {
+        "pose": "center",
+        "scissor": [
+          [
+            720,
+            458,
+            480,
+            916
+          ],
+          [
+            720,
+            2290,
+            480,
+            916
+          ]
+        ],
+        "nonblack_pixels": [
+          374378,
+          374369
+        ],
+        "sha256": "82199b27abe1ad1dccc9039e94c569da1beb2aa73abb27d988efc47e7b72a4a0"
+      },
+      {
+        "pose": "left-edge",
+        "scissor": [
+          [
+            840,
+            0,
+            600,
+            458
+          ],
+          [
+            840,
+            1832,
+            600,
+            344
+          ]
+        ],
+        "nonblack_pixels": [
+          121963,
+          101684
+        ],
+        "sha256": "b8ff09a125b4059171559029c6257b2b94a0795b7d844e9aaf8a7fb764eef79e"
+      },
+      {
+        "pose": "near-crossing",
+        "scissor": [
+          [
+            0,
+            0,
+            1920,
+            1832
+          ],
+          [
+            0,
+            1832,
+            1920,
+            1832
+          ]
+        ],
+        "nonblack_pixels": [
+          2142846,
+          1444458
+        ],
+        "sha256": "3bacead8a3a54f92518a1f0ed97728ec39d742e5a7005a00fdc0143f615538e8"
+      }
+    ]
   }
 }

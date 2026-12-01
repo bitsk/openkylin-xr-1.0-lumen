@@ -72,21 +72,23 @@ struct DirectBlock {
 int main(int argc, char **argv) try {
     if (argc < 7 || argc > 9)
         throw runtime_error(
-            "usage: panel-readback two-pass|direct|direct-trim|direct-tiles|underlay|transparent-ui shader-dir mesh-prefix source.rgba panel.rgba local|ubwc [direct_curve_m [aether-uniform.bin]]");
+            "usage: panel-readback two-pass|direct|direct-trim|direct-tiles|direct-scissor|underlay|transparent-ui shader-dir mesh-prefix source.rgba panel.rgba local|ubwc [direct_curve_m [aether-uniform.bin]]");
     std::string domain = argv[6];
     if (domain != "ubwc" && domain != "local")
         throw runtime_error("unknown input memory domain");
     const bool ubwc = domain == "ubwc";
     const std::string mode = argv[1];
     const bool trimmed = mode == "direct-trim";
-    const bool tiled = mode == "direct-tiles";
+    const bool fixture = mode == "direct-scissor";
+    const bool tiled = mode == "direct-tiles" || fixture;
+    if (fixture && argc != 9) throw runtime_error("direct-scissor also requires shape and draw-list files");
     const bool overlay = mode == "transparent-ui";
     const bool underlay = mode == "underlay";
     if (mode != "two-pass" && mode != "direct" && !underlay && !overlay && !trimmed && !tiled)
         throw runtime_error("unknown mode");
     bool direct = mode != "two-pass";
     if (!direct && argc >= 8) throw runtime_error("curve applies to direct geometry only");
-    const float curve = argc >= 8 ? stof(argv[7]) : 0.f;
+    const float curve = argc >= 8 && !fixture ? stof(argv[7]) : 0.f;
     const path shaders = argv[2];
     const string prefix = argv[3];
     ApplicationInfo ai("lumen-panel-readback", 1, "", 1, VK_API_VERSION_1_2);
@@ -194,8 +196,8 @@ int main(int argc, char **argv) try {
         vector<uint32_t> ranges{0, eye_count, eye_count, eye_count};
         vector<uint32_t> draws;
         if (tiled) {
-            draws = load((prefix + ".draws").c_str());
-            if (draws.empty() || draws.size() % 7)
+            draws = load(fixture ? argv[8] : (prefix + ".draws").c_str());
+            if ((!fixture && draws.empty()) || draws.size() % 7)
                 throw runtime_error("expected complete stereo tile commands");
             for (size_t k = 0; k < draws.size(); k += 7) {
                 if (draws[k] > 1 || draws[k+3] == 0 || draws[k+4] == 0 ||
@@ -475,7 +477,7 @@ int main(int argc, char **argv) try {
             auto pipe = createPipeline(*pl, RenderKind::Direct);
             auto ds = setFor(*dl);
             DirectBlock block{};
-            if (argc == 9) {
+            if (argc == 9 && !fixture) {
                 const auto bytes = load(argv[8]);
                 if (bytes.size() * sizeof(uint32_t) != offsetof(DirectBlock, settings))
                     throw runtime_error("Aether uniform extent differs from shader layout");
@@ -484,6 +486,15 @@ int main(int argc, char **argv) try {
             block.settings = {1, 0, 0, 0};
             block.shapes[0] = {{0, 0, -1, curve},     {1, 0, 0, 1.8f}, {0, -1, 0, 1.0125f},
                                {1600, 900, 0, 0}, {0, 0, 0, 0},    {1, 1, 1, 1}};
+            if (fixture) {
+                auto shape = load(argv[7]);
+                if (shape.size() != 12) throw runtime_error("expected three optical geometry vectors");
+                for (unsigned axis=0;axis<4;++axis) {
+                    block.shapes[0].centre[axis]=std::bit_cast<float>(shape[axis]);
+                    block.shapes[0].right[axis]=std::bit_cast<float>(shape[4+axis]);
+                    block.shapes[0].down[axis]=std::bit_cast<float>(shape[8+axis]);
+                }
+            }
             if (underlay || overlay) {
                 block.shapes[0].centre = {-.8f, 0, -1, 0};
                 block.shapes[0].right[3] = 2.4f;

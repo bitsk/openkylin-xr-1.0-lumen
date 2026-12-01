@@ -35,3 +35,32 @@ for backdrop in normal bright; do
     cmp "$out/full-$backdrop.rgba" "$out/tiles-$backdrop.rgba"
     sha256sum "$out/trim-$backdrop.rgba"
 done
+mkdir -p "$out/plane"
+for stage in vert frag; do
+    "$GLSLANG_VALIDATOR" -V --target-env vulkan1.1 -o "$out/plane/raycast.$stage.spv" "$source/vultra-backend-direct/shaders/plane.$stage"
+done
+for pose in center left-edge near-crossing; do
+    for selection in full cropped; do
+        "$out/panel-readback" direct-scissor "$out/plane" "$out/tiles" "$out/chart.rgba" "$out/$pose-$selection.rgba" local "$out/tiles-$pose.shape" "$out/tiles-$pose-$selection.draws"
+    done
+    cmp "$out/$pose-full.rgba" "$out/$pose-cropped.rgba"
+done
+python3 - "$out" <<'SCISSOR_CHECK'
+import hashlib, json, sys
+from pathlib import Path
+import numpy as np
+out=Path(sys.argv[1])
+for pose in ('center','left-edge','near-crossing'):
+    path=out/(pose+'-cropped.rgba')
+    image=np.memmap(path,mode='r',dtype=np.uint8,shape=(2,1832,1920,4))
+    lit=[int(np.count_nonzero(np.any(a[:,:,:3],axis=2))) for a in image]
+    assert all(lit)
+    draws=np.fromfile(out/('tiles-'+pose+'-cropped.draws'),dtype='<u4').reshape((-1,7))
+    assert draws[:,0].tolist()==[0,1]
+    area=draws[:,3].astype(int)*draws[:,4].astype(int)
+    if pose=='near-crossing':
+        assert np.all(area==1920*1832)
+    else:
+        assert np.all(area<1920*1832)
+    print(json.dumps(dict(pose=pose,scissor=draws[:,1:5].tolist(),nonblack_pixels=lit,sha256=hashlib.sha256(image).hexdigest())))
+SCISSOR_CHECK
