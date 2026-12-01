@@ -1,0 +1,2229 @@
+{
+  "device": "MIX (A081), Adreno 650, Turnip",
+  "runtime_source": "4f107103ca6baa4df28d85c0bdc3f896bb6ca351",
+  "each_session_restores_stock": true,
+  "software_latch_quantiles": "linear interpolation of sorted monotonic late-latch intervals",
+  "measurements": {
+    "p2fa2": {
+      "binary": {
+        "shell": "4d4793f1d18c9f99428cf3632167badd960a3b50bb5bd5e08094033d2efdc7fd",
+        "runtime": [
+          "38eb81af075f53b03bee7a0f377056aa56266f0125348735cfe048947dbe6008"
+        ],
+        "provider": "29fac996a4e7c0ae2ecc6dcf8508da252192380b67bb1fda17dfaba42704e2df"
+      },
+      "stock": {
+        "stock_units": {
+          "qiyu-openkylin-xr": "active",
+          "qiyu-openkylin-xr-tracking": "active",
+          "qiyu-openkylin-xr-boot": "active",
+          "lightdm": "inactive"
+        },
+        "stock_scene_ready": true,
+        "first_head_packet": true,
+        "stock_pose_socket_live": true
+      },
+      "retired": {
+        "graphics_processes": [],
+        "active_session_sockets": [],
+        "process_held_candidate_dmabufs": 0,
+        "tracking_pass": true,
+        "process_held_fastrpc_objects": 0,
+        "process_held_fastrpc_bytes": 0,
+        "still_open_cdsp_fds": 0,
+        "global_kernel_reclamation_checked": false
+      },
+      "return_code": 0,
+      "validation": [
+        {
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "workload_seconds": 62.000118181,
+      "source_changes": {
+        "dmabuf_commits": 2426,
+        "shm_commits": 0,
+        "protocol_errors": 0
+      },
+      "controlled_changes": 2426,
+      "frames": 5141,
+      "matched_presents": 5141,
+      "measured_pose_flags": {
+        "27": 5141
+      },
+      "full_eye_scissors": 5141,
+      "latch_hz": 83.14569956142344,
+      "latch_ms": {
+        "p50": 11.262088,
+        "p95": 18.758454,
+        "p99": 21.21841665999998,
+        "max": 177.941221
+      },
+      "gpu_ms": {
+        "p50": 11.444583,
+        "p95": 11.47026,
+        "p99": 11.475186800000001,
+        "max": 176.327651
+      },
+      "sum_gpu_ms_s": 990.5176789813813,
+      "power": {
+        "mean_battery_net_discharge_w": 0.06491450618664937,
+        "mean_input_w": null,
+        "samples": 63,
+        "window_s": 62.000464852
+      },
+      "frequency_hz": {
+        "587000000": 62
+      },
+      "gpu_top_C": {
+        "p50": 63.6,
+        "p95": 64.7,
+        "p99": 65.1,
+        "max": 65.1
+      },
+      "import_export": {
+        "imports": [
+          {
+            "fourcc": "0x34325241",
+            "modifier": "0x500000000000001",
+            "planes": 1,
+            "positive_fd": true,
+            "count": 2429
+          }
+        ],
+        "releases": 2429
+      },
+      "uploads": [
+        0,
+        0,
+        0
+      ],
+      "freq_and_thermal": [
+        [
+          0.0,
+          587000000,
+          53.9
+        ],
+        [
+          1.187,
+          587000000,
+          54.3
+        ],
+        [
+          2.017,
+          587000000,
+          62.8
+        ],
+        [
+          3.0,
+          587000000,
+          63.6
+        ],
+        [
+          4.002,
+          587000000,
+          64.0
+        ],
+        [
+          5.0,
+          587000000,
+          64.0
+        ],
+        [
+          6.0,
+          587000000,
+          64.3
+        ],
+        [
+          7.0,
+          587000000,
+          64.7
+        ],
+        [
+          8.001,
+          587000000,
+          64.3
+        ],
+        [
+          9.0,
+          587000000,
+          64.3
+        ],
+        [
+          10.0,
+          587000000,
+          64.7
+        ],
+        [
+          11.0,
+          587000000,
+          64.7
+        ],
+        [
+          12.002,
+          587000000,
+          65.1
+        ],
+        [
+          13.0,
+          587000000,
+          64.7
+        ],
+        [
+          14.0,
+          587000000,
+          64.3
+        ],
+        [
+          15.0,
+          587000000,
+          65.1
+        ],
+        [
+          16.0,
+          587000000,
+          64.7
+        ],
+        [
+          17.0,
+          587000000,
+          64.7
+        ],
+        [
+          18.0,
+          587000000,
+          64.7
+        ],
+        [
+          19.0,
+          587000000,
+          64.7
+        ],
+        [
+          20.0,
+          587000000,
+          64.3
+        ],
+        [
+          21.0,
+          587000000,
+          64.3
+        ],
+        [
+          22.0,
+          587000000,
+          64.3
+        ],
+        [
+          23.001,
+          587000000,
+          63.6
+        ],
+        [
+          24.0,
+          587000000,
+          64.7
+        ],
+        [
+          25.0,
+          587000000,
+          63.2
+        ],
+        [
+          26.0,
+          587000000,
+          64.3
+        ],
+        [
+          27.0,
+          587000000,
+          64.3
+        ],
+        [
+          28.0,
+          587000000,
+          64.3
+        ],
+        [
+          29.0,
+          587000000,
+          64.0
+        ],
+        [
+          30.0,
+          587000000,
+          63.6
+        ],
+        [
+          31.0,
+          587000000,
+          64.0
+        ],
+        [
+          32.001,
+          587000000,
+          64.3
+        ],
+        [
+          33.0,
+          587000000,
+          64.0
+        ],
+        [
+          34.0,
+          587000000,
+          63.6
+        ],
+        [
+          35.0,
+          587000000,
+          63.6
+        ],
+        [
+          36.0,
+          587000000,
+          63.6
+        ],
+        [
+          37.0,
+          587000000,
+          63.6
+        ],
+        [
+          38.0,
+          587000000,
+          63.2
+        ],
+        [
+          39.001,
+          587000000,
+          63.6
+        ],
+        [
+          40.0,
+          587000000,
+          63.6
+        ],
+        [
+          41.0,
+          587000000,
+          63.6
+        ],
+        [
+          42.0,
+          587000000,
+          63.2
+        ],
+        [
+          43.0,
+          587000000,
+          63.2
+        ],
+        [
+          44.0,
+          587000000,
+          62.8
+        ],
+        [
+          45.0,
+          587000000,
+          63.6
+        ],
+        [
+          46.0,
+          587000000,
+          62.8
+        ],
+        [
+          47.0,
+          587000000,
+          62.8
+        ],
+        [
+          48.0,
+          587000000,
+          63.2
+        ],
+        [
+          49.0,
+          587000000,
+          63.2
+        ],
+        [
+          50.0,
+          587000000,
+          62.4
+        ],
+        [
+          51.0,
+          587000000,
+          62.8
+        ],
+        [
+          52.0,
+          587000000,
+          63.2
+        ],
+        [
+          53.0,
+          587000000,
+          62.4
+        ],
+        [
+          54.0,
+          587000000,
+          62.4
+        ],
+        [
+          55.0,
+          587000000,
+          62.4
+        ],
+        [
+          56.0,
+          587000000,
+          62.4
+        ],
+        [
+          57.0,
+          587000000,
+          62.4
+        ],
+        [
+          58.0,
+          587000000,
+          62.0
+        ],
+        [
+          59.0,
+          587000000,
+          62.4
+        ],
+        [
+          60.0,
+          587000000,
+          62.0
+        ],
+        [
+          61.001,
+          587000000,
+          62.0
+        ]
+      ],
+      "pose_tracking_flags_63_all": false,
+      "first_gpu_ms": [
+        174.7007,
+        173.3092,
+        176.3277,
+        140.8729,
+        173.7844,
+        11.4751,
+        11.459,
+        11.4602,
+        11.4607,
+        11.4701,
+        11.4559,
+        11.4527,
+        11.4641,
+        11.4659
+      ],
+      "server_protocol_cleanup": true,
+      "source": "b9e3f4b612218bbd370663744083f4dbf1a02564",
+      "kind": "baseline-full-eye-files",
+      "component_counts": [],
+      "dimensions_and_scene_pose": [
+        {
+          "width": 1600,
+          "height": 900,
+          "position_m": [
+            -0.05702200531959534,
+            0.03255699947476387,
+            -0.6114839315414429
+          ],
+          "rotation_degrees": [
+            -0.14383608102798462,
+            -0.07715535163879395,
+            0.0
+          ],
+          "size_m": [
+            2.5290322303771973,
+            1.422580599784851
+          ],
+          "mapped": true
+        }
+      ],
+      "draws_histogram": {
+        "2": 5141
+      },
+      "visible_histogram": {
+        "1": 5141
+      },
+      "raw_direct_queries": "raw/p2fa2-frames.csv.gz",
+      "crtc": {
+        "mode": {
+          "width": 1920,
+          "height": 3664,
+          "clock_khz": 948437,
+          "htotal": 2144,
+          "vtotal": 4916,
+          "timestamp_monotonic": 1
+        },
+        "event_count": 5580,
+        "unique_events_in_matching_present_interval": 4771,
+        "raw": "raw/p2fa2-crtc.csv.gz"
+      },
+      "per_process_drm": {
+        "xr-shell-direct": {
+          "delta_engine_ns": 60166843487,
+          "gpu_ms_s": 970.3870783302175,
+          "open_fds_at_meter_start_and_end": [
+            20,
+            20
+          ],
+          "dma_buf_fds_at_meter_start_and_end": [
+            4,
+            4
+          ]
+        },
+        "xr-files": {
+          "delta_engine_ns": 1248156252,
+          "gpu_ms_s": 20.130600651163835,
+          "open_fds_at_meter_start_and_end": [
+            23,
+            23
+          ],
+          "dma_buf_fds_at_meter_start_and_end": [
+            4,
+            4
+          ]
+        }
+      },
+      "producer_theme_commands": [
+        {
+          "at_ms": 2.947,
+          "theme": "liuxia"
+        }
+      ],
+      "theme_command_count": 104,
+      "active_window_teardown_fd_snapshots": {
+        "before_clients": {
+          "shell": {
+            "count": 16,
+            "dma_buf": 3
+          },
+          "provider": {
+            "count": 12,
+            "dma_buf": 0
+          }
+        },
+        "after_windows_closed": {
+          "shell": {
+            "count": 17,
+            "dma_buf": 3
+          },
+          "provider": {
+            "count": 12,
+            "dma_buf": 0
+          }
+        }
+      }
+    },
+    "p2fb0": {
+      "binary": {
+        "shell": "a9d4ea38ebe8897f8c83f0341cacde230e901a554ae86234b74747f028a5d9d8",
+        "runtime": [
+          "38eb81af075f53b03bee7a0f377056aa56266f0125348735cfe048947dbe6008"
+        ],
+        "provider": "29fac996a4e7c0ae2ecc6dcf8508da252192380b67bb1fda17dfaba42704e2df"
+      },
+      "stock": {
+        "stock_units": {
+          "qiyu-openkylin-xr": "active",
+          "qiyu-openkylin-xr-tracking": "active",
+          "qiyu-openkylin-xr-boot": "active",
+          "lightdm": "inactive"
+        },
+        "stock_scene_ready": true,
+        "first_head_packet": true,
+        "stock_pose_socket_live": true
+      },
+      "retired": {
+        "graphics_processes": [],
+        "active_session_sockets": [],
+        "process_held_candidate_dmabufs": 0,
+        "tracking_pass": true,
+        "process_held_fastrpc_objects": 0,
+        "process_held_fastrpc_bytes": 0,
+        "still_open_cdsp_fds": 0,
+        "global_kernel_reclamation_checked": false
+      },
+      "return_code": 0,
+      "validation": [
+        {
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "workload_seconds": 62.000092715,
+      "source_changes": {
+        "dmabuf_commits": 2426,
+        "shm_commits": 0,
+        "protocol_errors": 0
+      },
+      "controlled_changes": 2426,
+      "frames": 5163,
+      "matched_presents": 5163,
+      "measured_pose_flags": {
+        "27": 5163
+      },
+      "full_eye_scissors": 5163,
+      "latch_hz": 83.28889832959104,
+      "latch_ms": {
+        "p50": 11.2842005,
+        "p95": 19.28657225,
+        "p99": 21.74020562,
+        "max": 33.424201
+      },
+      "gpu_ms": {
+        "p50": 11.548958,
+        "p95": 11.577135,
+        "p99": 11.5846818,
+        "max": 23.685936
+      },
+      "sum_gpu_ms_s": 988.5029370267137,
+      "power": {
+        "mean_battery_net_discharge_w": 0.0706904127424898,
+        "mean_input_w": null,
+        "samples": 63,
+        "window_s": 62.000219476
+      },
+      "frequency_hz": {
+        "587000000": 62
+      },
+      "gpu_top_C": {
+        "p50": 64.3,
+        "p95": 65.5,
+        "p99": 65.656,
+        "max": 65.9
+      },
+      "import_export": {
+        "imports": [
+          {
+            "fourcc": "0x34325241",
+            "modifier": "0x500000000000001",
+            "planes": 1,
+            "positive_fd": true,
+            "count": 2428
+          }
+        ],
+        "releases": 2428
+      },
+      "uploads": [
+        0,
+        0,
+        0
+      ],
+      "freq_and_thermal": [
+        [
+          0.0,
+          587000000,
+          65.9
+        ],
+        [
+          1.001,
+          587000000,
+          65.1
+        ],
+        [
+          2.001,
+          587000000,
+          65.1
+        ],
+        [
+          3.001,
+          587000000,
+          65.5
+        ],
+        [
+          4.0,
+          587000000,
+          64.7
+        ],
+        [
+          5.0,
+          587000000,
+          65.1
+        ],
+        [
+          6.0,
+          587000000,
+          65.5
+        ],
+        [
+          7.001,
+          587000000,
+          65.5
+        ],
+        [
+          8.001,
+          587000000,
+          65.1
+        ],
+        [
+          9.0,
+          587000000,
+          65.5
+        ],
+        [
+          10.0,
+          587000000,
+          65.5
+        ],
+        [
+          11.0,
+          587000000,
+          65.5
+        ],
+        [
+          12.0,
+          587000000,
+          65.1
+        ],
+        [
+          13.0,
+          587000000,
+          65.1
+        ],
+        [
+          14.0,
+          587000000,
+          65.1
+        ],
+        [
+          15.0,
+          587000000,
+          65.1
+        ],
+        [
+          16.0,
+          587000000,
+          65.5
+        ],
+        [
+          17.0,
+          587000000,
+          65.1
+        ],
+        [
+          18.001,
+          587000000,
+          65.5
+        ],
+        [
+          19.0,
+          587000000,
+          65.1
+        ],
+        [
+          20.0,
+          587000000,
+          65.1
+        ],
+        [
+          21.0,
+          587000000,
+          65.1
+        ],
+        [
+          22.0,
+          587000000,
+          65.5
+        ],
+        [
+          23.001,
+          587000000,
+          65.1
+        ],
+        [
+          24.001,
+          587000000,
+          64.3
+        ],
+        [
+          25.0,
+          587000000,
+          64.7
+        ],
+        [
+          26.0,
+          587000000,
+          65.1
+        ],
+        [
+          27.0,
+          587000000,
+          64.3
+        ],
+        [
+          28.0,
+          587000000,
+          64.3
+        ],
+        [
+          29.0,
+          587000000,
+          64.7
+        ],
+        [
+          30.002,
+          587000000,
+          64.3
+        ],
+        [
+          31.0,
+          587000000,
+          64.7
+        ],
+        [
+          32.0,
+          587000000,
+          64.7
+        ],
+        [
+          33.0,
+          587000000,
+          64.7
+        ],
+        [
+          34.0,
+          587000000,
+          64.3
+        ],
+        [
+          35.0,
+          587000000,
+          64.3
+        ],
+        [
+          36.0,
+          587000000,
+          64.0
+        ],
+        [
+          37.001,
+          587000000,
+          64.0
+        ],
+        [
+          38.0,
+          587000000,
+          64.0
+        ],
+        [
+          39.0,
+          587000000,
+          64.0
+        ],
+        [
+          40.0,
+          587000000,
+          64.3
+        ],
+        [
+          41.0,
+          587000000,
+          64.3
+        ],
+        [
+          42.0,
+          587000000,
+          64.3
+        ],
+        [
+          43.0,
+          587000000,
+          63.6
+        ],
+        [
+          44.0,
+          587000000,
+          63.6
+        ],
+        [
+          45.0,
+          587000000,
+          63.6
+        ],
+        [
+          46.0,
+          587000000,
+          63.2
+        ],
+        [
+          47.0,
+          587000000,
+          63.6
+        ],
+        [
+          48.0,
+          587000000,
+          63.6
+        ],
+        [
+          49.0,
+          587000000,
+          63.6
+        ],
+        [
+          50.0,
+          587000000,
+          62.8
+        ],
+        [
+          51.0,
+          587000000,
+          63.2
+        ],
+        [
+          52.0,
+          587000000,
+          63.2
+        ],
+        [
+          53.0,
+          587000000,
+          62.8
+        ],
+        [
+          54.0,
+          587000000,
+          62.8
+        ],
+        [
+          55.0,
+          587000000,
+          62.4
+        ],
+        [
+          56.0,
+          587000000,
+          62.8
+        ],
+        [
+          57.0,
+          587000000,
+          62.4
+        ],
+        [
+          58.0,
+          587000000,
+          62.8
+        ],
+        [
+          59.0,
+          587000000,
+          62.8
+        ],
+        [
+          60.001,
+          587000000,
+          62.0
+        ],
+        [
+          61.0,
+          587000000,
+          62.8
+        ]
+      ],
+      "pose_tracking_flags_63_all": false,
+      "first_gpu_ms": [
+        23.6621,
+        23.6603,
+        23.1214,
+        23.6729,
+        23.1258,
+        23.6662,
+        23.1322,
+        23.6727,
+        23.1264,
+        23.6662,
+        23.1252,
+        23.6669,
+        23.1226,
+        23.662
+      ],
+      "server_protocol_cleanup": true,
+      "source": "0f4faf573e4cfc76464ed15701aa22529497bbc8",
+      "kind": "diagnostic-optical-mismatch",
+      "component_counts": [],
+      "dimensions_and_scene_pose": [
+        {
+          "width": 1600,
+          "height": 900,
+          "position_m": [
+            -0.05702419579029083,
+            0.03260757401585579,
+            -0.6114864349365234
+          ],
+          "rotation_degrees": [
+            -0.14444392919540405,
+            -0.0962480753660202,
+            0.0
+          ],
+          "size_m": [
+            2.5290322303771973,
+            1.422580599784851
+          ],
+          "mapped": true
+        }
+      ],
+      "draws_histogram": {
+        "2": 5163
+      },
+      "visible_histogram": {
+        "1": 5163
+      },
+      "raw_direct_queries": "raw/p2fb0-frames.csv.gz",
+      "crtc": {
+        "mode": {
+          "width": 1920,
+          "height": 3664,
+          "clock_khz": 948437,
+          "htotal": 2144,
+          "vtotal": 4916,
+          "timestamp_monotonic": 1
+        },
+        "event_count": 5580,
+        "unique_events_in_matching_present_interval": 4743,
+        "raw": "raw/p2fb0-crtc.csv.gz"
+      },
+      "per_process_drm": {
+        "xr-shell-direct": {
+          "delta_engine_ns": 60036196094,
+          "gpu_ms_s": 968.3132803226177,
+          "open_fds_at_meter_start_and_end": [
+            20,
+            20
+          ],
+          "dma_buf_fds_at_meter_start_and_end": [
+            4,
+            4
+          ]
+        },
+        "xr-files": {
+          "delta_engine_ns": 1251774827,
+          "gpu_ms_s": 20.189656704095967,
+          "open_fds_at_meter_start_and_end": [
+            23,
+            23
+          ],
+          "dma_buf_fds_at_meter_start_and_end": [
+            4,
+            4
+          ]
+        }
+      },
+      "producer_theme_commands": [
+        {
+          "at_ms": 4.366,
+          "theme": "liuxia"
+        }
+      ],
+      "theme_command_count": 104,
+      "active_window_teardown_fd_snapshots": {
+        "before_clients": {
+          "shell": {
+            "count": 16,
+            "dma_buf": 3
+          },
+          "provider": {
+            "count": 12,
+            "dma_buf": 0
+          }
+        },
+        "after_windows_closed": {
+          "shell": {
+            "count": 17,
+            "dma_buf": 3
+          },
+          "provider": {
+            "count": 12,
+            "dma_buf": 0
+          }
+        }
+      }
+    },
+    "p2fb1": {
+      "binary": {
+        "shell": "6222ab3f365f7a45a7e102351c7e216c01e4ec7de682819a187e166f5e493d1e",
+        "runtime": [
+          "38eb81af075f53b03bee7a0f377056aa56266f0125348735cfe048947dbe6008"
+        ],
+        "provider": "29fac996a4e7c0ae2ecc6dcf8508da252192380b67bb1fda17dfaba42704e2df"
+      },
+      "stock": {
+        "stock_units": {
+          "qiyu-openkylin-xr": "active",
+          "qiyu-openkylin-xr-tracking": "active",
+          "qiyu-openkylin-xr-boot": "active",
+          "lightdm": "inactive"
+        },
+        "stock_scene_ready": true,
+        "first_head_packet": true,
+        "stock_pose_socket_live": true
+      },
+      "retired": {
+        "graphics_processes": [],
+        "active_session_sockets": [],
+        "process_held_candidate_dmabufs": 0,
+        "tracking_pass": true,
+        "process_held_fastrpc_objects": 0,
+        "process_held_fastrpc_bytes": 0,
+        "still_open_cdsp_fds": 0,
+        "global_kernel_reclamation_checked": false
+      },
+      "return_code": 0,
+      "validation": [
+        {
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "workload_seconds": 62.000103001,
+      "source_changes": {
+        "dmabuf_commits": 2426,
+        "shm_commits": 0,
+        "protocol_errors": 0
+      },
+      "controlled_changes": 2426,
+      "frames": 5203,
+      "matched_presents": 5203,
+      "measured_pose_flags": {
+        "27": 5203
+      },
+      "full_eye_scissors": 5203,
+      "latch_hz": 83.9357065516727,
+      "latch_ms": {
+        "p50": 11.261658,
+        "p95": 19.176539449999996,
+        "p99": 21.497625799999994,
+        "max": 34.246965
+      },
+      "gpu_ms": {
+        "p50": 11.455728,
+        "p95": 11.483593,
+        "p99": 11.488958,
+        "max": 24.312551
+      },
+      "sum_gpu_ms_s": 988.1607712127367,
+      "power": {
+        "mean_battery_net_discharge_w": 0.06796617173754563,
+        "mean_input_w": null,
+        "samples": 63,
+        "window_s": 62.000763552
+      },
+      "frequency_hz": {
+        "587000000": 62
+      },
+      "gpu_top_C": {
+        "p50": 65.1,
+        "p95": 66.3,
+        "p99": 66.973,
+        "max": 67.4
+      },
+      "import_export": {
+        "imports": [
+          {
+            "fourcc": "0x34325241",
+            "modifier": "0x500000000000001",
+            "planes": 1,
+            "positive_fd": true,
+            "count": 2428
+          }
+        ],
+        "releases": 2428
+      },
+      "uploads": [
+        0,
+        0,
+        0
+      ],
+      "freq_and_thermal": [
+        [
+          0.0,
+          587000000,
+          67.4
+        ],
+        [
+          1.0,
+          587000000,
+          65.9
+        ],
+        [
+          2.001,
+          587000000,
+          65.9
+        ],
+        [
+          3.0,
+          587000000,
+          65.9
+        ],
+        [
+          4.0,
+          587000000,
+          65.5
+        ],
+        [
+          5.0,
+          587000000,
+          65.5
+        ],
+        [
+          6.0,
+          587000000,
+          66.3
+        ],
+        [
+          7.001,
+          587000000,
+          65.9
+        ],
+        [
+          8.0,
+          587000000,
+          65.9
+        ],
+        [
+          9.0,
+          587000000,
+          65.9
+        ],
+        [
+          10.002,
+          587000000,
+          65.9
+        ],
+        [
+          11.0,
+          587000000,
+          66.3
+        ],
+        [
+          12.0,
+          587000000,
+          66.3
+        ],
+        [
+          13.0,
+          587000000,
+          66.3
+        ],
+        [
+          14.0,
+          587000000,
+          65.1
+        ],
+        [
+          15.0,
+          587000000,
+          66.7
+        ],
+        [
+          16.0,
+          587000000,
+          66.3
+        ],
+        [
+          17.0,
+          587000000,
+          66.3
+        ],
+        [
+          18.0,
+          587000000,
+          65.9
+        ],
+        [
+          19.0,
+          587000000,
+          66.3
+        ],
+        [
+          20.0,
+          587000000,
+          65.9
+        ],
+        [
+          21.0,
+          587000000,
+          65.1
+        ],
+        [
+          22.001,
+          587000000,
+          65.5
+        ],
+        [
+          23.0,
+          587000000,
+          65.9
+        ],
+        [
+          24.0,
+          587000000,
+          65.9
+        ],
+        [
+          25.0,
+          587000000,
+          65.5
+        ],
+        [
+          26.002,
+          587000000,
+          65.5
+        ],
+        [
+          27.0,
+          587000000,
+          65.9
+        ],
+        [
+          28.001,
+          587000000,
+          65.5
+        ],
+        [
+          29.0,
+          587000000,
+          64.7
+        ],
+        [
+          30.0,
+          587000000,
+          65.1
+        ],
+        [
+          31.0,
+          587000000,
+          65.1
+        ],
+        [
+          32.0,
+          587000000,
+          65.1
+        ],
+        [
+          33.0,
+          587000000,
+          65.5
+        ],
+        [
+          34.001,
+          587000000,
+          65.5
+        ],
+        [
+          35.0,
+          587000000,
+          65.1
+        ],
+        [
+          36.0,
+          587000000,
+          64.7
+        ],
+        [
+          37.0,
+          587000000,
+          64.3
+        ],
+        [
+          38.0,
+          587000000,
+          64.7
+        ],
+        [
+          39.001,
+          587000000,
+          64.3
+        ],
+        [
+          40.0,
+          587000000,
+          64.7
+        ],
+        [
+          41.0,
+          587000000,
+          64.3
+        ],
+        [
+          42.002,
+          587000000,
+          64.3
+        ],
+        [
+          43.0,
+          587000000,
+          64.7
+        ],
+        [
+          44.0,
+          587000000,
+          64.0
+        ],
+        [
+          45.0,
+          587000000,
+          64.3
+        ],
+        [
+          46.0,
+          587000000,
+          64.3
+        ],
+        [
+          47.0,
+          587000000,
+          64.3
+        ],
+        [
+          48.0,
+          587000000,
+          64.0
+        ],
+        [
+          49.0,
+          587000000,
+          64.0
+        ],
+        [
+          50.0,
+          587000000,
+          64.0
+        ],
+        [
+          51.0,
+          587000000,
+          63.6
+        ],
+        [
+          52.001,
+          587000000,
+          64.0
+        ],
+        [
+          53.0,
+          587000000,
+          64.0
+        ],
+        [
+          54.002,
+          587000000,
+          63.6
+        ],
+        [
+          55.0,
+          587000000,
+          63.6
+        ],
+        [
+          56.0,
+          587000000,
+          63.6
+        ],
+        [
+          57.0,
+          587000000,
+          63.2
+        ],
+        [
+          58.0,
+          587000000,
+          62.8
+        ],
+        [
+          59.0,
+          587000000,
+          63.6
+        ],
+        [
+          60.0,
+          587000000,
+          63.2
+        ],
+        [
+          61.0,
+          587000000,
+          63.2
+        ]
+      ],
+      "pose_tracking_flags_63_all": false,
+      "first_gpu_ms": [
+        24.2852,
+        24.2515,
+        21.3724,
+        24.2735,
+        21.4185,
+        24.2606,
+        21.3868,
+        24.3118,
+        21.3957,
+        24.2895,
+        21.396,
+        24.2619,
+        21.3869,
+        21.3862
+      ],
+      "server_protocol_cleanup": true,
+      "source": "2008fbd3afad5a4db78a2ab54baad03a22b37df6",
+      "kind": "strict-panorama-full-eye-files",
+      "component_counts": [
+        {
+          "endpoint": "surface_provider",
+          "node_count": 0,
+          "scene_revision": "0"
+        }
+      ],
+      "dimensions_and_scene_pose": [
+        {
+          "width": 1600,
+          "height": 900,
+          "position_m": [
+            -0.05712385103106499,
+            0.03255864232778549,
+            -0.6114736795425415
+          ],
+          "rotation_degrees": [
+            -0.13452379405498505,
+            -0.2579166889190674,
+            0.0
+          ],
+          "size_m": [
+            2.5290322303771973,
+            1.422580599784851
+          ],
+          "mapped": true
+        }
+      ],
+      "draws_histogram": {
+        "2": 5203
+      },
+      "visible_histogram": {
+        "1": 5203
+      },
+      "raw_direct_queries": "raw/p2fb1-frames.csv.gz",
+      "crtc": {
+        "mode": {
+          "width": 1920,
+          "height": 3664,
+          "clock_khz": 948437,
+          "htotal": 2144,
+          "vtotal": 4916,
+          "timestamp_monotonic": 1
+        },
+        "event_count": 5581,
+        "unique_events_in_matching_present_interval": 4827,
+        "raw": "raw/p2fb1-crtc.csv.gz"
+      },
+      "per_process_drm": {
+        "xr-shell-direct": {
+          "delta_engine_ns": 60019469484,
+          "gpu_ms_s": 968.0025894865214,
+          "open_fds_at_meter_start_and_end": [
+            20,
+            20
+          ],
+          "dma_buf_fds_at_meter_start_and_end": [
+            4,
+            4
+          ]
+        },
+        "xr-files": {
+          "delta_engine_ns": 1249876174,
+          "gpu_ms_s": 20.158181726215307,
+          "open_fds_at_meter_start_and_end": [
+            23,
+            23
+          ],
+          "dma_buf_fds_at_meter_start_and_end": [
+            4,
+            4
+          ]
+        }
+      },
+      "producer_theme_commands": [
+        {
+          "at_ms": 10.607,
+          "theme": "liuxia"
+        }
+      ],
+      "theme_command_count": 104,
+      "active_window_teardown_fd_snapshots": {
+        "before_clients": {
+          "shell": {
+            "count": 16,
+            "dma_buf": 3
+          },
+          "provider": {
+            "count": 12,
+            "dma_buf": 0
+          }
+        },
+        "after_windows_closed": {
+          "shell": {
+            "count": 17,
+            "dma_buf": 3
+          },
+          "provider": {
+            "count": 12,
+            "dma_buf": 0
+          }
+        }
+      }
+    },
+    "p2ia": {
+      "binary": {
+        "shell": "4d4793f1d18c9f99428cf3632167badd960a3b50bb5bd5e08094033d2efdc7fd",
+        "runtime": [
+          "38eb81af075f53b03bee7a0f377056aa56266f0125348735cfe048947dbe6008"
+        ],
+        "provider": "29fac996a4e7c0ae2ecc6dcf8508da252192380b67bb1fda17dfaba42704e2df"
+      },
+      "stock": {
+        "stock_units": {
+          "qiyu-openkylin-xr": "active",
+          "qiyu-openkylin-xr-tracking": "active",
+          "qiyu-openkylin-xr-boot": "active",
+          "lightdm": "inactive"
+        },
+        "stock_scene_ready": true,
+        "first_head_packet": true,
+        "stock_pose_socket_live": true
+      },
+      "retired": {
+        "graphics_processes": [],
+        "active_session_sockets": [],
+        "process_held_candidate_dmabufs": 0,
+        "tracking_pass": true,
+        "process_held_fastrpc_objects": 0,
+        "process_held_fastrpc_bytes": 0,
+        "still_open_cdsp_fds": 0,
+        "global_kernel_reclamation_checked": false
+      },
+      "return_code": 0,
+      "validation": [
+        {
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "workload_seconds": 12.001070831,
+      "source_changes": {
+        "dmabuf_commits": 0,
+        "shm_commits": 0,
+        "protocol_errors": 0
+      },
+      "controlled_changes": 0,
+      "frames": 51,
+      "matched_presents": 51,
+      "measured_pose_flags": {
+        "27": 51
+      },
+      "full_eye_scissors": 0,
+      "latch_hz": 4.293359519709997,
+      "latch_ms": {
+        "p50": 233.308809,
+        "p95": 244.60869495,
+        "p99": 245.32362711,
+        "max": 245.751623
+      },
+      "gpu_ms": {
+        "p50": 233.12364,
+        "p95": 239.65225900000002,
+        "p99": 241.86228549999998,
+        "max": 242.864473
+      },
+      "sum_gpu_ms_s": 1015.4371178496389,
+      "power": {
+        "mean_battery_net_discharge_w": 0.01613796507833842,
+        "mean_input_w": null,
+        "samples": 13,
+        "window_s": 12.000648651
+      },
+      "frequency_hz": {
+        "587000000": 12
+      },
+      "gpu_top_C": {
+        "p50": 52.3,
+        "p95": 53.06,
+        "p99": 53.412,
+        "max": 53.5
+      },
+      "import_export": {
+        "imports": [],
+        "releases": 2
+      },
+      "uploads": [
+        0,
+        0,
+        0
+      ],
+      "freq_and_thermal": [
+        [
+          0.0,
+          587000000,
+          53.5
+        ],
+        [
+          1.01,
+          587000000,
+          52.7
+        ],
+        [
+          2.007,
+          587000000,
+          52.7
+        ],
+        [
+          3.011,
+          587000000,
+          52.7
+        ],
+        [
+          4.005,
+          587000000,
+          52.7
+        ],
+        [
+          5.01,
+          587000000,
+          52.3
+        ],
+        [
+          6.008,
+          587000000,
+          52.3
+        ],
+        [
+          7.004,
+          587000000,
+          51.9
+        ],
+        [
+          8.009,
+          587000000,
+          52.3
+        ],
+        [
+          9.011,
+          587000000,
+          51.9
+        ],
+        [
+          10.008,
+          587000000,
+          52.3
+        ],
+        [
+          11.009,
+          587000000,
+          51.9
+        ]
+      ],
+      "pose_tracking_flags_63_all": false,
+      "first_gpu_ms": [
+        224.0738,
+        225.3511,
+        228.8954,
+        229.9483,
+        227.544,
+        230.4534,
+        230.3555,
+        234.3976,
+        230.0455,
+        231.8109,
+        232.2323,
+        228.8764,
+        227.6306,
+        225.0193
+      ],
+      "server_protocol_cleanup": true,
+      "source": "b9e3f4b612218bbd370663744083f4dbf1a02564",
+      "kind": "baseline-two-windows-launcher-and-keyboard",
+      "component_counts": [
+        {
+          "endpoint": "surface_provider",
+          "node_count": 0,
+          "scene_revision": "0"
+        },
+        {
+          "endpoint": "dock",
+          "node_count": 50,
+          "scene_revision": "2"
+        },
+        {
+          "endpoint": "system_ui",
+          "node_count": 81,
+          "scene_revision": "2"
+        }
+      ],
+      "dimensions_and_scene_pose": [
+        {
+          "width": 320,
+          "height": 240,
+          "position_m": [
+            -0.05702200531959534,
+            0.03255699947476387,
+            -1.7314839363098145
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size_m": [
+            1.590000033378601,
+            1.1924999952316284
+          ],
+          "mapped": true
+        },
+        {
+          "width": 320,
+          "height": 240,
+          "position_m": [
+            -0.057258956134319305,
+            -0.019798267632722855,
+            -1.93079137802124
+          ],
+          "rotation_degrees": [
+            1.5,
+            0.007020851597189903,
+            0.0
+          ],
+          "size_m": [
+            1.590000033378601,
+            1.1924999952316284
+          ],
+          "mapped": true
+        }
+      ],
+      "draws_histogram": {
+        "290": 5,
+        "293": 5,
+        "296": 1,
+        "299": 2,
+        "302": 4,
+        "305": 7,
+        "308": 7,
+        "311": 1,
+        "281": 1,
+        "314": 4,
+        "284": 2,
+        "317": 1,
+        "287": 11
+      },
+      "visible_histogram": {
+        "141": 2,
+        "142": 9,
+        "145": 5,
+        "146": 14,
+        "147": 21
+      },
+      "turnip": {
+        "matched_frames": 51,
+        "pass_count_per_frame": {
+          "1": 51
+        },
+        "attachments": [
+          {
+            "size": [
+              1920,
+              3664
+            ],
+            "ubwc": "y",
+            "attachments": 1,
+            "count": 51
+          }
+        ],
+        "raw": "raw/p2ia-turnip.csv.gz"
+      },
+      "raw_direct_queries": "raw/p2ia-frames.csv.gz",
+      "crtc": {
+        "mode": {
+          "width": 1920,
+          "height": 3664,
+          "clock_khz": 948437,
+          "htotal": 2144,
+          "vtotal": 4916,
+          "timestamp_monotonic": 1
+        },
+        "event_count": 1081,
+        "unique_events_in_matching_present_interval": 0,
+        "raw": "raw/p2ia-crtc.csv.gz"
+      },
+      "per_process_drm": {
+        "xr-shell-direct": {
+          "delta_engine_ns": 12187336382,
+          "gpu_ms_s": 1015.4371178496389,
+          "open_fds_at_meter_start_and_end": [
+            19,
+            19
+          ],
+          "dma_buf_fds_at_meter_start_and_end": [
+            3,
+            3
+          ]
+        }
+      },
+      "producer_theme_commands": [],
+      "theme_command_count": 0,
+      "active_window_teardown_fd_snapshots": {
+        "before_clients": {
+          "shell": {
+            "count": 17,
+            "dma_buf": 3
+          },
+          "provider": {
+            "count": 12,
+            "dma_buf": 0
+          }
+        },
+        "after_windows_closed": {
+          "shell": {
+            "count": 18,
+            "dma_buf": 3
+          },
+          "provider": {
+            "count": 12,
+            "dma_buf": 0
+          }
+        }
+      }
+    },
+    "p2ib1": {
+      "binary": {
+        "shell": "98eabf2ae8501c5d5e4d4d3acabf82d0fbf0f019a8e233d22c0d5d362122fead",
+        "runtime": [
+          "38eb81af075f53b03bee7a0f377056aa56266f0125348735cfe048947dbe6008"
+        ],
+        "provider": "29fac996a4e7c0ae2ecc6dcf8508da252192380b67bb1fda17dfaba42704e2df"
+      },
+      "stock": {
+        "stock_units": {
+          "qiyu-openkylin-xr": "active",
+          "qiyu-openkylin-xr-tracking": "active",
+          "qiyu-openkylin-xr-boot": "active",
+          "lightdm": "inactive"
+        },
+        "stock_scene_ready": true,
+        "first_head_packet": true,
+        "stock_pose_socket_live": true
+      },
+      "retired": {
+        "graphics_processes": [],
+        "active_session_sockets": [],
+        "process_held_candidate_dmabufs": 0,
+        "tracking_pass": true,
+        "process_held_fastrpc_objects": 0,
+        "process_held_fastrpc_bytes": 0,
+        "still_open_cdsp_fds": 0,
+        "global_kernel_reclamation_checked": false
+      },
+      "return_code": 0,
+      "validation": [
+        {
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "workload_seconds": 12.005296423,
+      "source_changes": {
+        "dmabuf_commits": 0,
+        "shm_commits": 0,
+        "protocol_errors": 0
+      },
+      "controlled_changes": 0,
+      "frames": 165,
+      "matched_presents": 165,
+      "measured_pose_flags": {
+        "27": 165
+      },
+      "full_eye_scissors": 0,
+      "latch_hz": 13.740545442461558,
+      "latch_ms": {
+        "p50": 67.398109,
+        "p95": 88.86767809999999,
+        "p99": 89.55310926,
+        "max": 89.63516
+      },
+      "gpu_ms": {
+        "p50": 71.05781,
+        "p95": 86.5830186,
+        "p99": 87.24772056,
+        "max": 87.970206
+      },
+      "sum_gpu_ms_s": 998.2246390371109,
+      "power": {
+        "mean_battery_net_discharge_w": 0.020356005105810898,
+        "mean_input_w": null,
+        "samples": 13,
+        "window_s": 12.000451572
+      },
+      "frequency_hz": {
+        "587000000": 12
+      },
+      "gpu_top_C": {
+        "p50": 54.099999999999994,
+        "p95": 54.614999999999995,
+        "p99": 54.923,
+        "max": 55.0
+      },
+      "import_export": {
+        "imports": [],
+        "releases": 2
+      },
+      "uploads": [
+        0,
+        0,
+        0
+      ],
+      "freq_and_thermal": [
+        [
+          0.0,
+          587000000,
+          55.0
+        ],
+        [
+          1.009,
+          587000000,
+          54.3
+        ],
+        [
+          2.003,
+          587000000,
+          54.3
+        ],
+        [
+          3.002,
+          587000000,
+          54.3
+        ],
+        [
+          4.007,
+          587000000,
+          53.9
+        ],
+        [
+          5.002,
+          587000000,
+          53.9
+        ],
+        [
+          6.012,
+          587000000,
+          53.9
+        ],
+        [
+          7.001,
+          587000000,
+          54.3
+        ],
+        [
+          8.012,
+          587000000,
+          53.9
+        ],
+        [
+          9.012,
+          587000000,
+          54.3
+        ],
+        [
+          10.01,
+          587000000,
+          53.5
+        ],
+        [
+          11.008,
+          587000000,
+          53.5
+        ]
+      ],
+      "pose_tracking_flags_63_all": false,
+      "first_gpu_ms": [
+        68.3404,
+        67.5294,
+        69.6781,
+        68.1146,
+        68.2193,
+        68.1486,
+        68.0273,
+        67.0779,
+        67.6918,
+        68.1235,
+        67.3131,
+        68.5084,
+        68.6219,
+        67.6274
+      ],
+      "server_protocol_cleanup": true,
+      "source": "37a1728c93f17f86d8822338d3ebc60009df5bd9",
+      "kind": "ui-batches-and-strict-panorama",
+      "component_counts": [
+        {
+          "endpoint": "surface_provider",
+          "node_count": 0,
+          "scene_revision": "0"
+        },
+        {
+          "endpoint": "system_ui",
+          "node_count": 81,
+          "scene_revision": "3"
+        },
+        {
+          "endpoint": "dock",
+          "node_count": 50,
+          "scene_revision": "2"
+        }
+      ],
+      "dimensions_and_scene_pose": [
+        {
+          "width": 320,
+          "height": 240,
+          "position_m": [
+            -0.05639096722006798,
+            0.032748762518167496,
+            -1.7315243482589722
+          ],
+          "rotation_degrees": [
+            0.0,
+            -0.01813782937824726,
+            0.0
+          ],
+          "size_m": [
+            1.590000033378601,
+            1.1924999952316284
+          ],
+          "mapped": true
+        },
+        {
+          "width": 320,
+          "height": 240,
+          "position_m": [
+            -0.05723532661795616,
+            -0.01978125423192978,
+            -1.9307940006256104
+          ],
+          "rotation_degrees": [
+            1.5,
+            0.006531365681439638,
+            0.0
+          ],
+          "size_m": [
+            1.590000033378601,
+            1.1924999952316284
+          ],
+          "mapped": true
+        }
+      ],
+      "draws_histogram": {
+        "194": 36,
+        "197": 51,
+        "200": 10,
+        "203": 12,
+        "206": 21,
+        "209": 12,
+        "212": 13,
+        "188": 1,
+        "191": 9
+      },
+      "visible_histogram": {
+        "27": 165
+      },
+      "turnip": {
+        "matched_frames": 165,
+        "pass_count_per_frame": {
+          "1": 165
+        },
+        "attachments": [
+          {
+            "size": [
+              1920,
+              3664
+            ],
+            "ubwc": "y",
+            "attachments": 1,
+            "count": 165
+          }
+        ],
+        "raw": "raw/p2ib1-turnip.csv.gz"
+      },
+      "raw_direct_queries": "raw/p2ib1-frames.csv.gz",
+      "crtc": {
+        "mode": {
+          "width": 1920,
+          "height": 3664,
+          "clock_khz": 948437,
+          "htotal": 2144,
+          "vtotal": 4916,
+          "timestamp_monotonic": 1
+        },
+        "event_count": 1081,
+        "unique_events_in_matching_present_interval": 0,
+        "raw": "raw/p2ib1-crtc.csv.gz"
+      },
+      "per_process_drm": {
+        "xr-shell-direct": {
+          "delta_engine_ns": 11980372033,
+          "gpu_ms_s": 998.2246390371109,
+          "open_fds_at_meter_start_and_end": [
+            19,
+            19
+          ],
+          "dma_buf_fds_at_meter_start_and_end": [
+            3,
+            3
+          ]
+        }
+      },
+      "producer_theme_commands": [],
+      "theme_command_count": 0,
+      "active_window_teardown_fd_snapshots": {
+        "before_clients": {
+          "shell": {
+            "count": 17,
+            "dma_buf": 3
+          },
+          "provider": {
+            "count": 12,
+            "dma_buf": 0
+          }
+        },
+        "after_windows_closed": {
+          "shell": {
+            "count": 18,
+            "dma_buf": 3
+          },
+          "provider": {
+            "count": 12,
+            "dma_buf": 0
+          }
+        }
+      }
+    }
+  },
+  "scope": "Live validation and confirmed KMS presentation are reported for each measured frame. Pose mask 27 supports tracked orientation; the position-tracked bit remained clear. Calibrated 6DoF, wearer acceptance and power at the external supply have independent gates. Geometric inputs list the actual world poses at each acquisition; the desk was stationary between tests.",
+  "trial_notes": {
+    "smoke_6dof": "A separate 75 s initial wait for all six relation flags expired. All sampled frames in the active windows of the graphics A/B runs retained tracked orientation and lack the position-tracked bit.",
+    "files_first_mapping": "The first mapping transiently reported 800x600. The first trial ended there before benchmarks. Subsequent runs requested and confirmed the 1600x900 configure before measure.",
+    "all_eyes": "The full_eye_scissors counter requires one visible surface and both per-eye scissor rectangles equal to the full 1920x1832 viewport. Pixel coverage within the scissor still uses the calibrated ray and analytic window boundary.",
+    "panorama": "The output charges the first frames of the 600 ms transition to the measurement window, within the 62 s active client run. All active Files geometry was near the viewer, and both eyes covered the full 1920x1832 viewport.",
+    "ui": "Benchmarked two independent mapped windows plus the real 50-node launcher and 81-node system UI after showing its keyboard. Per-eye visibility and counts after batching vary with pose. The full panel render pass was measured without a screenshot layer.",
+    "pose_stage_and_raster": "Stationary head orientation and world projection can differ slightly at each new hardware acquisition; actual per-frame scissor counts and frame timestamps are retained.",
+    "raw_clock": "Each frame and CRTC event timestamp is relative to the original measurement start on CLOCK_MONOTONIC. Each present is joined to its actual present ID. A sequence offset is supplied when exactly one measured CRTC event lies in the matching present-completion interval with samples available on both sides."
+  }
+}
