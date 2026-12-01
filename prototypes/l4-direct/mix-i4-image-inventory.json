@@ -1,0 +1,67 @@
+{
+  "scene": "Two real static Wayland windows, Dock launcher, System UI keyboard and panorama, using the same scene recipe as I3 and T2. The actual mapped binary matches F3 and M7.",
+  "raw": "raw/i4-image-inventory.jsonl.gz",
+  "direct_sha256": "fd252a8e0d49b30939c764b4f5c2a736ba33636950baf1280c05c707803572f7",
+  "api": "All application calls to vkCreateImage and vkCreateSwapchainKHR through Vulkan instance/device dispatch for the full lifetime of the direct process.",
+  "instance_count": 1,
+  "device_count": 1,
+  "swapchains": [
+    {
+      "call": "swapchain",
+      "result": 0,
+      "width": 1920,
+      "height": 3664,
+      "layers": 1,
+      "min_images": 3,
+      "usage": 16,
+      "format": 50
+    }
+  ],
+  "application_image_count": 163,
+  "image_usage_counts": {
+    "7": 147,
+    "4": 16
+  },
+  "application_allocated_color_attachment_image_count": 0,
+  "undistorted_eye_image_allocations": 0,
+  "host_two_pass_positive_control": [
+    "IMAGE_AUDIT image result=0 width=1600 height=900 depth=1 layers=1 mips=1 usage=6 format=43",
+    "IMAGE_AUDIT image result=0 width=1920 height=3664 depth=1 layers=1 mips=1 usage=17 format=43",
+    "IMAGE_AUDIT image result=0 width=1532 height=1604 depth=1 layers=1 mips=1 usage=20 format=43",
+    "IMAGE_AUDIT image result=0 width=1532 height=1604 depth=1 layers=1 mips=1 usage=20 format=43"
+  ],
+  "validation": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "retired": {
+    "graphics_processes": [],
+    "active_session_sockets": [],
+    "process_held_candidate_dmabufs": 0,
+    "tracking_pass": true,
+    "process_held_fastrpc_objects": 0,
+    "process_held_fastrpc_bytes": 0,
+    "still_open_cdsp_fds": 0,
+    "global_kernel_reclamation_checked": false,
+    "khronos_clean": true
+  },
+  "stock_restored": {
+    "stock_units": {
+      "qiyu-openkylin-xr": "active",
+      "qiyu-openkylin-xr-tracking": "active",
+      "qiyu-openkylin-xr-boot": "active",
+      "lightdm": "inactive"
+    },
+    "stock_scene_ready": true,
+    "first_head_packet": true,
+    "stock_pose_socket_live": true
+  },
+  "mapped_elf": {
+    "shell": "fd252a8e0d49b30939c764b4f5c2a736ba33636950baf1280c05c707803572f7",
+    "direct_libraries": [
+      "94244f3930ea8f6527382aaa8ca0ec3d4690a3b7ca9dd59e013c141f5d1927b7"
+    ]
+  },
+  "audit_layer_arm64_sha256": "a9d04a206376f2e2fea0bd048c5b2251545ce074d2fac94c94da5558f1674463",
+  "shell_source": "45ed8e5123b23f22aa391618a2cb4529b22163b7"
+}

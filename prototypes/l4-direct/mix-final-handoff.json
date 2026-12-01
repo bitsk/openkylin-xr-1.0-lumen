@@ -1,0 +1,22 @@
+{
+  "candidate_resources": {
+    "candidate_processes": [],
+    "candidate_session_sockets": 0
+  },
+  "private_runtime_removed": true,
+  "candidate_unit_removed": true,
+  "offscreen_metrology_prefix_removed": true,
+  "candidate_mounts": 0,
+  "stock_after": {
+    "stock_units": {
+      "qiyu-openkylin-xr": "active",
+      "qiyu-openkylin-xr-tracking": "active",
+      "qiyu-openkylin-xr-boot": "active",
+      "lightdm": "inactive"
+    },
+    "stock_scene_ready": true,
+    "first_head_packet": true,
+    "stock_pose_socket_live": true
+  },
+  "per_session_retirement": "Process-held DMA-BUFs and FastRPC objects, CDSP FDs, private UNIX sockets and userspace ownership are recorded before restarting the stock tracking producer. Global kernel memory reclamation was not instrumented."
+}
