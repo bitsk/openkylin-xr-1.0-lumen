@@ -53,7 +53,7 @@ using Vec = std::array<float, 4>;
 using namespace std::filesystem;
 constexpr uint32_t W = 1920, H = 1832, SW = 1600, SH = 900, EW = 1532, EH = 1604;
 constexpr float TX = .0609f / .0578449f, TY = .068f / .0578449f;
-enum class RenderKind { Spatial, Mesh, Direct };
+enum class RenderKind { Spatial, Mesh, Direct, Sky };
 struct SpatialItem {
     Vec centre, right, down, uv, logical, extra, tint, controls;
 };
@@ -96,16 +96,18 @@ Vec projection_bounds(const DirectShape &shape, float eye_x) {
 int main(int argc, char **argv) try {
     if (argc < 7 || argc > 9)
         throw runtime_error(
-            "usage: panel-readback two-pass|direct|direct-trim|direct-tiles|direct-scissor|underlay|transparent-ui|depth-stack shader-dir mesh-prefix source.rgba panel.rgba local|ubwc [direct_curve_m [aether-uniform.bin]]");
+            "usage: panel-readback two-pass|direct|direct-trim|direct-tiles|direct-scissor|window-sky|underlay|transparent-ui|depth-stack shader-dir mesh-prefix source.rgba panel.rgba local|ubwc [direct_curve_m [aether-uniform.bin]]");
     std::string domain = argv[6];
     if (domain != "ubwc" && domain != "local")
         throw runtime_error("unknown input memory domain");
     const bool ubwc = domain == "ubwc";
     const std::string mode = argv[1];
     const bool trimmed = mode == "direct-trim";
-    const bool fixture = mode == "direct-scissor";
+    const bool skytiles = mode == "window-sky";
+    const unsigned draw_words = skytiles ? 8 : 7;
+    const bool fixture = mode == "direct-scissor" || skytiles;
     const bool tiled = mode == "direct-tiles" || fixture;
-    if (fixture && argc != 9) throw runtime_error("direct-scissor also requires shape and draw-list files");
+    if (fixture && argc != 9) throw runtime_error("optical fixture requires shape and draw-list files");
     const bool overlay = mode == "transparent-ui";
     const bool underlay = mode == "underlay";
     const bool stack = mode == "depth-stack";
@@ -234,9 +236,9 @@ int main(int argc, char **argv) try {
         vector<uint32_t> draws;
         if (tiled) {
             draws = load(fixture ? argv[8] : (prefix + ".draws").c_str());
-            if ((!fixture && draws.empty()) || draws.size() % 7)
+            if ((!fixture && draws.empty()) || draws.size() % draw_words)
                 throw runtime_error("expected complete stereo tile commands");
-            for (size_t k = 0; k < draws.size(); k += 7) {
+            for (size_t k = 0; k < draws.size(); k += draw_words) {
                 if (draws[k] > 1 || draws[k+3] == 0 || draws[k+4] == 0 ||
                     uint64_t(draws[k+1]) + draws[k+3] > W || draws[k+2] < draws[k]*H ||
                     uint64_t(draws[k+2]) + draws[k+4] > (draws[k]+1)*H ||
@@ -335,7 +337,7 @@ int main(int argc, char **argv) try {
             c.setScissor(0, Rect2D({0, int32_t(y)}, {w, h}));
         };
         auto createPipeline = [&](PipelineLayout layout, RenderKind kind) {
-            const auto name =
+            const auto name = kind == RenderKind::Sky ? "sky" :
                 kind == RenderKind::Spatial ? "spatial" : (kind == RenderKind::Mesh ? "mesh" : "raycast");
             auto codeV = load((shaders / (string(name) + ".vert.spv")).c_str()),
                  codeF = load((shaders / (string(name) + ".frag.spv")).c_str());
@@ -407,13 +409,14 @@ int main(int argc, char **argv) try {
             out.open(argv[5], std::ios::binary);
             out.write(static_cast<const char *>(resultbuf.map), W * H * 8);
         };
-        auto drawEyeMesh = [&](unsigned eye) {
+        auto drawEyeMesh = [&](unsigned eye, Pipeline window = {}, Pipeline sky = {}) {
             viewport(eye * H, W, H);
             c.bindVertexBuffers(0, *vb.buf, DeviceSize(0));
             c.bindIndexBuffer(*ib.buf, 0, IndexType::eUint32);
             if (tiled) {
-                for (size_t k = 0; k < draws.size(); k += 7) {
+                for (size_t k = 0; k < draws.size(); k += draw_words) {
                     if (draws[k] != eye) continue;
+                    if (skytiles) c.bindPipeline(PipelineBindPoint::eGraphics, draws[k+7] ? window : sky);
                     c.setScissor(0, Rect2D({int32_t(draws[k+1]), int32_t(draws[k+2])}, {draws[k+3], draws[k+4]}));
                     c.drawIndexed(draws[k+6], 1, draws[k+5], 0, 0);
                 }
@@ -520,6 +523,8 @@ int main(int argc, char **argv) try {
             PushConstantRange push(both, 0, 64);
             auto pl = dev->createPipelineLayoutUnique(PipelineLayoutCreateInfo({}, *dl, push));
             auto pipe = createPipeline(*pl, RenderKind::Direct);
+            UniquePipeline skyPipe;
+            if (skytiles) skyPipe = createPipeline(*pl, RenderKind::Sky);
             std::array<DescriptorSet,2> sets={setFor(*dl),setFor(*dl)};
             DirectBlock block{};
             if (argc == 9 && !fixture && !layers) {
@@ -533,7 +538,8 @@ int main(int argc, char **argv) try {
                                {1600, 900, 0, 0}, {0, 0, 0, 0},    {1, 1, 1, 1}};
             if (fixture) {
                 auto shape = load(argv[7]);
-                if (shape.size() != 12) throw runtime_error("expected three optical geometry vectors");
+                if (shape.size() != (skytiles ? 40 : 12)) throw runtime_error("wrong geometry or theme extent");
+                if (skytiles) std::memcpy(&block, shape.data() + 12, offsetof(DirectBlock, settings));
                 for (unsigned axis=0;axis<4;++axis) {
                     block.shapes[0].centre[axis]=std::bit_cast<float>(shape[axis]);
                     block.shapes[0].right[axis]=std::bit_cast<float>(shape[4+axis]);
@@ -612,7 +618,7 @@ int main(int argc, char **argv) try {
                 c.bindDescriptorSets(PipelineBindPoint::eGraphics,*pl,0,sets[eye],{});
                 Vec pose[4] = {{0, 0, 0, 1}, {offsets[eye], 0, 0, 0}, {-TX, TX, TY, -TY}, {0, 1, -1, 0}};
                 c.pushConstants(*pl, both, 0, sizeof(pose), pose);
-                drawEyeMesh(eye);
+                drawEyeMesh(eye, *pipe, *skyPipe);
             }
             finishPanel();
             if(measure_counts) {

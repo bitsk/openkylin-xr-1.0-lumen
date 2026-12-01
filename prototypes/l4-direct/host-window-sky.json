@@ -1,0 +1,97 @@
+{
+  "source": "b9e3f4b612218bbd370663744083f4dbf1a02564",
+  "device": "llvmpipe (LLVM 21.1.8, 256 bits)\npanel_gpu_ns=189012050\nvalidation_errors=0 validation_warnings=0",
+  "eye_extent": [
+    1920,
+    1832
+  ],
+  "scope": "RGBF window geometry on the calibrated MIX mesh. Identity head rotation, eye heights 0 m and 1.4 m are specified test poses. The third case crosses the eye plane. Realized chart pixel coverage counts differences against the same sky without the window.",
+  "validation_errors": 0,
+  "validation_warnings": 0,
+  "cases": [
+    {
+      "case": "files",
+      "eyes": [
+        {
+          "rgba_sha256": "8fa492c239118c442725aa8d363942921859a62948fa989f23f1b7c681b1aba8",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 619363,
+          "window_scissor_pixels": 1758720
+        },
+        {
+          "rgba_sha256": "dfa539bffe1bfac55b0133c15e26735e180488baee4254c90daafd1fc8ef77a4",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 616131,
+          "window_scissor_pixels": 1758720
+        }
+      ],
+      "draws": {
+        "full": 2,
+        "tiles": 8
+      },
+      "indices": {
+        "full": 81160,
+        "tiles": 85132
+      }
+    },
+    {
+      "case": "files-eye-height",
+      "eyes": [
+        {
+          "rgba_sha256": "22611a1ce3b39def1bae931a55ba4975623aa4f27f8c20745cc31f0a1916ab14",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 1135407,
+          "window_scissor_pixels": 2638080
+        },
+        {
+          "rgba_sha256": "0a65b8fc218a0f0baece1242b55c62a8c185959f69c4b3134e531c3978a91cea",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 1120537,
+          "window_scissor_pixels": 2638080
+        }
+      ],
+      "draws": {
+        "full": 2,
+        "tiles": 20
+      },
+      "indices": {
+        "full": 81160,
+        "tiles": 88668
+      }
+    },
+    {
+      "case": "near",
+      "eyes": [
+        {
+          "rgba_sha256": "909923adee995568ef88008fa596185f2670d7864ddc0d7fddc9536ca84ff3a3",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 2171100,
+          "window_scissor_pixels": 3517440
+        },
+        {
+          "rgba_sha256": "fd3c1d44f86a3473547f0f585381fff13a0714d3ff3815d46db63f96083f4e85",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 1483944,
+          "window_scissor_pixels": 3517440
+        }
+      ],
+      "draws": {
+        "full": 2,
+        "tiles": 2
+      },
+      "indices": {
+        "full": 81160,
+        "tiles": 81160
+      }
+    }
+  ],
+  "status": "isolated candidate; hardware cadence and throughput are separate",
+  "candidate_arm64_sha256": "8a784c27eb6e55347e0e968048873883339e1b55d0f6d720f018c5bb62c232ae",
+  "reproduce": "python3 check-single-window-sky.py \"$XR_SHELL\" \"$LUMEN_BUILD_ROOT/l3-meshuv-optics/final/a081-0\" \"$LUMEN_BUILD_ROOT/l4-files-regions\"",
+  "qemu": [
+    "L4_QEMU_WINDOW_PRESENT=1",
+    "L4_QEMU_DIRECT_EXIT=0",
+    "DIRECT_VALIDATION errors=0 warnings=0",
+    "XR_WAYLAND_SUMMARY snapshots=1 releases=1"
+  ]
+}
