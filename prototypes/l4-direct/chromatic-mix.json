@@ -1,0 +1,79 @@
+{
+  "method": "exact RGB polynomial versus green UV on physical panel pixel centers",
+  "units": "equivalent 1532x1604 source eye texels, not physical panel pixels",
+  "regions": "Chebyshev radius from source UV center; center <0.2, edge >=0.8; all RGB in [0,1]",
+  "eyes": {
+    "left": {
+      "center": {
+        "common_visible_panel_pixels": 267264,
+        "channels": {
+          "red": {
+            "p50_px": 0.4326358176446609,
+            "p95_px": 0.6544431127593756,
+            "p99_px": 0.720217319837515,
+            "max_px": 0.7761517439379706
+          },
+          "blue": {
+            "p50_px": 0.49446869243273783,
+            "p95_px": 0.7479160622185801,
+            "p99_px": 0.8230736709962266,
+            "max_px": 0.8871052473716505
+          }
+        }
+      },
+      "edge": {
+        "common_visible_panel_pixels": 568528,
+        "channels": {
+          "red": {
+            "p50_px": 2.691942502656254,
+            "p95_px": 3.407482934576793,
+            "p99_px": 3.647451793024683,
+            "max_px": 3.8601466545517695
+          },
+          "blue": {
+            "p50_px": 3.0764824455574002,
+            "p95_px": 3.8942588757534566,
+            "p99_px": 4.1684881579638215,
+            "max_px": 4.4116267490097
+          }
+        }
+      }
+    },
+    "right": {
+      "center": {
+        "common_visible_panel_pixels": 267264,
+        "channels": {
+          "red": {
+            "p50_px": 0.4326358176446609,
+            "p95_px": 0.6544431127593756,
+            "p99_px": 0.720217319837515,
+            "max_px": 0.7761517439379706
+          },
+          "blue": {
+            "p50_px": 0.49446869243273783,
+            "p95_px": 0.7479160622185801,
+            "p99_px": 0.8230736709962266,
+            "max_px": 0.8871052473716505
+          }
+        }
+      },
+      "edge": {
+        "common_visible_panel_pixels": 568528,
+        "channels": {
+          "red": {
+            "p50_px": 2.691942502656254,
+            "p95_px": 3.407482934576793,
+            "p99_px": 3.647451793024683,
+            "max_px": 3.8601466545517695
+          },
+          "blue": {
+            "p50_px": 3.0764824455574002,
+            "p95_px": 3.8942588757534566,
+            "p99_px": 4.1684881579638215,
+            "max_px": 4.4116267490097
+          }
+        }
+      }
+    }
+  }
+}

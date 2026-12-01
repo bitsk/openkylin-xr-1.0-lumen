@@ -1,0 +1,300 @@
+{
+  "scope": "Static headless Vulkan panel readback of production shader binaries; no WSI, optical lens, pose receiver, panel presentation or power measurement.",
+  "device": "Qiyu MIX A081, Turnip Adreno 650",
+  "chart": {
+    "source_pixels": [
+      1600,
+      900
+    ],
+    "terminal_fixture_pillow": "12.1.0",
+    "format": "R8G8B8A8_SRGB",
+    "source_mips": 1,
+    "anisotropy": 2,
+    "world_center_m": [
+      0,
+      0,
+      -1
+    ],
+    "dimensions_m": [
+      1.8,
+      1.0125
+    ]
+  },
+  "panel_pixels": [
+    1920,
+    3664
+  ],
+  "source_mesh_cells_per_axis": 164,
+  "intermediate_eye_pixels_l3": [
+    1532,
+    1604
+  ],
+  "measurement": {
+    "bars": "5th and 95th percentiles of linear luminance over alternating one-source-texel stripes; Michelson=(p95-p05)/(p95+p05)",
+    "edge": "1:8 slanted binary edge, linear-luma ESF at 0.25 source-pixel intervals; normalized 10\u201390 width mapped to panel pixels using the local polynomial Jacobian",
+    "locations": "chart center and \u00b1640 source texels, individually per eye",
+    "chromatic": "Only the second stage of the L3 pipeline samples R/G/B at distinct optical coordinates. L4 single-source sample uses green. Red/blue optical residual is quantified separately."
+  },
+  "inputs_sha256": {
+    "chart.rgba": "878f5f7e13e73c94258a0c7d9a68eb60739548b45092520b5281f2680642acb3",
+    "mesh.vert.spv": "1648414962a8cb2e4cbaa6accbec98fcbd35415c4b651a81ef425958e7ea62c4",
+    "mesh.frag.spv": "bdbcd8f5a2038e6d7f40fe523b45278fdcceb29315d1cdd715333b8d55f4a861",
+    "spatial.vert.spv": "aff37a3e044e4155bc8eac29d4351c4091fc22fc83f0e22a3542e61617b45628",
+    "spatial.frag.spv": "7f63bc3a1b88728280838e4736e62a4c0ab97aeececfed963edde291a5e821e7",
+    "raycast.vert.spv": "9af178cc0973e89100a2eb995391f5367309fd0bf376338aca2e41626f5d99f0",
+    "raycast.frag.spv": "91b3e9ab77cff30190eb57d7bdbebf8a3f5b7066c37252ce79832569a70fb4b1",
+    "a081-0.exact": "2fc521ba64d6aa06984b8fd66a96d6e59142d9a439f883a764f4e87e8ae5434f",
+    "a081-0.vertices": "f22b9bb27b049b3864a6f8e20f4c35dcbade30d6e5fe39b64a1f3eb915805645",
+    "a081-0.indices": "a1ef9f21c68053482f3de629cbf13f27971b317be07a74c746069ed82ee19396"
+  },
+  "runs": {
+    "host-l3": {
+      "readback_sha256": "1fb2119c6f0963e19e11716e85fbaf6b84141b297f8aa5f873fb715ae7f8b7fb",
+      "eye_measurements": {
+        "left": {
+          "left": {
+            "bars_p05": 0.27906337037843476,
+            "bars_p95": 0.7161314261874332,
+            "bars_michelson_p05_p95": 0.4391783973521516,
+            "edge_10_90_panel_pixels": 2.796786504117294,
+            "bars_panel_pixels": 9459,
+            "edge_panel_pixels": 3029
+          },
+          "center": {
+            "bars_p05": 0.20310566862422905,
+            "bars_p95": 0.8237877224799945,
+            "bars_michelson_p05_p95": 0.6044269631420482,
+            "edge_10_90_panel_pixels": 2.213704669682017,
+            "bars_panel_pixels": 17466,
+            "edge_panel_pixels": 5634
+          },
+          "right": {
+            "bars_p05": 0.26081638112741984,
+            "bars_p95": 0.7305079543501636,
+            "bars_michelson_p05_p95": 0.47380212147870227,
+            "edge_10_90_panel_pixels": 2.5972695626704696,
+            "bars_panel_pixels": 8406,
+            "edge_panel_pixels": 2692
+          }
+        },
+        "right": {
+          "left": {
+            "bars_p05": 0.26756330045722715,
+            "bars_p95": 0.7375310874724744,
+            "bars_michelson_p05_p95": 0.46758572394707054,
+            "edge_10_90_panel_pixels": 2.6583691880609153,
+            "bars_panel_pixels": 8405,
+            "edge_panel_pixels": 2692
+          },
+          "center": {
+            "bars_p05": 0.1772861668550336,
+            "bars_p95": 0.7939771914201312,
+            "bars_michelson_p05_p95": 0.6349369811090776,
+            "edge_10_90_panel_pixels": 2.2032993867999013,
+            "bars_panel_pixels": 17466,
+            "edge_panel_pixels": 5635
+          },
+          "right": {
+            "bars_p05": 0.28289538571213446,
+            "bars_p95": 0.7204411997656162,
+            "bars_michelson_p05_p95": 0.43609075995682844,
+            "edge_10_90_panel_pixels": 2.8313266453005053,
+            "bars_panel_pixels": 9459,
+            "edge_panel_pixels": 3024
+          }
+        }
+      },
+      "input_domain": "locally uploaded sampled image",
+      "validation": {
+        "errors": 0,
+        "warnings": 0
+      }
+    },
+    "host-l4": {
+      "readback_sha256": "887b74ea0e01200c3c95309937aa70ae2873fa30505dfb8a1a2bf8e89860ed0d",
+      "eye_measurements": {
+        "left": {
+          "left": {
+            "bars_p05": 0.04970656598412723,
+            "bars_p95": 0.9473065367331998,
+            "bars_michelson_p05_p95": 0.9002890416411707,
+            "edge_10_90_panel_pixels": 0.879430269829875,
+            "bars_panel_pixels": 9459,
+            "edge_panel_pixels": 3029
+          },
+          "center": {
+            "bars_p05": 0.04817182422688942,
+            "bars_p95": 0.9473065367331998,
+            "bars_michelson_p05_p95": 0.903218741630044,
+            "edge_10_90_panel_pixels": 1.5308925469392531,
+            "bars_panel_pixels": 17466,
+            "edge_panel_pixels": 5634
+          },
+          "right": {
+            "bars_p05": 0.05009728908160623,
+            "bars_p95": 0.9473065367331998,
+            "bars_michelson_p05_p95": 0.8995446221781224,
+            "edge_10_90_panel_pixels": 0.9427269114142922,
+            "bars_panel_pixels": 8406,
+            "edge_panel_pixels": 2692
+          }
+        },
+        "right": {
+          "left": {
+            "bars_p05": 0.05126945837404324,
+            "bars_p95": 0.9473065367331998,
+            "bars_michelson_p05_p95": 0.897314859108871,
+            "edge_10_90_panel_pixels": 0.9006263246193043,
+            "bars_panel_pixels": 8405,
+            "edge_panel_pixels": 2692
+          },
+          "center": {
+            "bars_p05": 0.05126945837404324,
+            "bars_p95": 0.9473065367331998,
+            "bars_michelson_p05_p95": 0.897314859108871,
+            "edge_10_90_panel_pixels": 1.4967924239303412,
+            "bars_panel_pixels": 17466,
+            "edge_panel_pixels": 5635
+          },
+          "right": {
+            "bars_p05": 0.04970656598412723,
+            "bars_p95": 0.9473065367331998,
+            "bars_michelson_p05_p95": 0.9002890416411707,
+            "edge_10_90_panel_pixels": 1.0135003209770244,
+            "bars_panel_pixels": 9459,
+            "edge_panel_pixels": 3024
+          }
+        }
+      },
+      "input_domain": "locally uploaded sampled image",
+      "validation": {
+        "errors": 0,
+        "warnings": 0
+      }
+    },
+    "mix-two-pass": {
+      "readback_sha256": "773fc5e8f2e93f4c48ff0eefacdfbe7180d97bd57ad97c4cd66df7abbed9365e",
+      "eye_measurements": {
+        "left": {
+          "left": {
+            "bars_p05": 0.2800313609528024,
+            "bars_p95": 0.7181333663407184,
+            "bars_michelson_p05_p95": 0.43890752038073927,
+            "edge_10_90_panel_pixels": 2.801775660975834,
+            "bars_panel_pixels": 9459,
+            "edge_panel_pixels": 3029
+          },
+          "center": {
+            "bars_p05": 0.20341967013440482,
+            "bars_p95": 0.8271394195987762,
+            "bars_michelson_p05_p95": 0.6052246355188199,
+            "edge_10_90_panel_pixels": 2.2037289043059953,
+            "bars_panel_pixels": 17466,
+            "edge_panel_pixels": 5634
+          },
+          "right": {
+            "bars_p05": 0.261656441361605,
+            "bars_p95": 0.7343943016352643,
+            "bars_michelson_p05_p95": 0.4746122259306876,
+            "edge_10_90_panel_pixels": 2.592059693164836,
+            "bars_panel_pixels": 8406,
+            "edge_panel_pixels": 2692
+          }
+        },
+        "right": {
+          "left": {
+            "bars_p05": 0.2675979133759339,
+            "bars_p95": 0.7405972587145939,
+            "bars_michelson_p05_p95": 0.4691545431207327,
+            "edge_10_90_panel_pixels": 2.6540537771147945,
+            "bars_panel_pixels": 8405,
+            "edge_panel_pixels": 2692
+          },
+          "center": {
+            "bars_p05": 0.17752586710166995,
+            "bars_p95": 0.800208039500404,
+            "bars_michelson_p05_p95": 0.6368626148629192,
+            "edge_10_90_panel_pixels": 2.1972910116808113,
+            "bars_panel_pixels": 17466,
+            "edge_panel_pixels": 5635
+          },
+          "right": {
+            "bars_p05": 0.28287597505420037,
+            "bars_p95": 0.7230203496647076,
+            "bars_michelson_p05_p95": 0.4375643530992153,
+            "edge_10_90_panel_pixels": 2.832458509532167,
+            "bars_panel_pixels": 9459,
+            "edge_panel_pixels": 3024
+          }
+        }
+      },
+      "input_domain": "single-plane QCOM_COMPRESSED DMA-BUF, exported and imported via a different VkImage",
+      "validation": {
+        "errors": 0,
+        "warnings": 0
+      }
+    },
+    "mix-direct": {
+      "readback_sha256": "3b64416ff72090fb34b514aa4738f75e54a4323e30b4896233f764f04a378eba",
+      "eye_measurements": {
+        "left": {
+          "left": {
+            "bars_p05": 0.09305896284668747,
+            "bars_p95": 0.9046611743911496,
+            "bars_michelson_p05_p95": 0.8134567813689341,
+            "edge_10_90_panel_pixels": 0.8997859899061801,
+            "bars_panel_pixels": 9459,
+            "edge_panel_pixels": 3029
+          },
+          "center": {
+            "bars_p05": 0.046665086336880095,
+            "bars_p95": 0.9473065367331998,
+            "bars_michelson_p05_p95": 0.9061037855532623,
+            "edge_10_90_panel_pixels": 1.529607748306941,
+            "bars_panel_pixels": 17466,
+            "edge_panel_pixels": 5634
+          },
+          "right": {
+            "bars_p05": 0.13563332965520566,
+            "bars_p95": 0.8631572134541023,
+            "bars_michelson_p05_p95": 0.7284048580737074,
+            "edge_10_90_panel_pixels": 0.9924444868357397,
+            "bars_panel_pixels": 8406,
+            "edge_panel_pixels": 2692
+          }
+        },
+        "right": {
+          "left": {
+            "bars_p05": 0.13563332965520566,
+            "bars_p95": 0.8631572134541023,
+            "bars_michelson_p05_p95": 0.7284048580737074,
+            "edge_10_90_panel_pixels": 0.9533951327952365,
+            "bars_panel_pixels": 8405,
+            "edge_panel_pixels": 2692
+          },
+          "center": {
+            "bars_p05": 0.05126945837404324,
+            "bars_p95": 0.9473065367331998,
+            "bars_michelson_p05_p95": 0.897314859108871,
+            "edge_10_90_panel_pixels": 1.4956699697771454,
+            "bars_panel_pixels": 17466,
+            "edge_panel_pixels": 5635
+          },
+          "right": {
+            "bars_p05": 0.09305896284668747,
+            "bars_p95": 0.9046611743911496,
+            "bars_michelson_p05_p95": 0.8134567813689341,
+            "edge_10_90_panel_pixels": 1.0271385606697359,
+            "bars_panel_pixels": 9459,
+            "edge_panel_pixels": 3024
+          }
+        }
+      },
+      "input_domain": "single-plane QCOM_COMPRESSED DMA-BUF, exported and imported via a different VkImage",
+      "validation": {
+        "errors": 0,
+        "warnings": 0
+      }
+    }
+  }
+}
