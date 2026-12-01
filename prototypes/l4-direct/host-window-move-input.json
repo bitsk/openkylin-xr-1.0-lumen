@@ -1,0 +1,519 @@
+{
+  "source": "b9e3f4b612218bbd370663744083f4dbf1a02564",
+  "capture": "Production xr-shell-direct --target xcb --single-window --validation, xr-window-server and a real qemu-static-window SHM client. Simulated tracked HMD. xr-shellctl sent each WindowIntent move with the live surface_id, generation and requested_position_m; GetSnapshot returned the captured frame. elapsed_ns includes two subsequent DIRECT_FRAME log entries. Scissor counters describe those following frames; the calibrated image oracle independently uses the captured frame with fixed eye origins.",
+  "validation_errors": 0,
+  "validation_warnings": 0,
+  "samples": [
+    {
+      "requested_position_m": [
+        -3.5,
+        0.45,
+        -1.7
+      ],
+      "position_m": [
+        -0.5802460312843323,
+        1.4433585405349731,
+        -2.2097482681274414
+      ],
+      "rotation_degrees": [
+        4.665626525878906,
+        14.249581336975098,
+        0.0
+      ],
+      "size_m": [
+        1.590000033378601,
+        1.1924999952316284
+      ],
+      "logical": [
+        320,
+        240
+      ],
+      "elapsed_ns": 118531562,
+      "scissor": {
+        "draws": 14,
+        "submitted_indices": 64,
+        "surface_px_l": 172800,
+        "surface_px_r": 172800,
+        "sky_px_l": 288000,
+        "sky_px_r": 288000
+      }
+    },
+    {
+      "requested_position_m": [
+        -2.5,
+        0.45,
+        -1.7
+      ],
+      "position_m": [
+        -2.4523885250091553,
+        0.7334747910499573,
+        -2.1894729137420654
+      ],
+      "rotation_degrees": [
+        15.379976272583008,
+        48.10569381713867,
+        0.0
+      ],
+      "size_m": [
+        1.590000033378601,
+        1.1924999952316284
+      ],
+      "logical": [
+        320,
+        240
+      ],
+      "elapsed_ns": 104983957,
+      "scissor": {
+        "draws": 14,
+        "submitted_indices": 70,
+        "surface_px_l": 57600,
+        "surface_px_r": 57600,
+        "sky_px_l": 403200,
+        "sky_px_r": 403200
+      }
+    },
+    {
+      "requested_position_m": [
+        -1.75,
+        0.45,
+        -1.7
+      ],
+      "position_m": [
+        -2.3436858654022217,
+        0.5147614479064941,
+        -1.853760838508606
+      ],
+      "rotation_degrees": [
+        20.665088653564453,
+        51.60307693481445,
+        0.0
+      ],
+      "size_m": [
+        1.590000033378601,
+        1.1924999952316284
+      ],
+      "logical": [
+        320,
+        240
+      ],
+      "elapsed_ns": 102198102,
+      "scissor": {
+        "draws": 14,
+        "submitted_indices": 70,
+        "surface_px_l": 57600,
+        "surface_px_r": 57600,
+        "sky_px_l": 403200,
+        "sky_px_r": 403200
+      }
+    },
+    {
+      "requested_position_m": [
+        -1.1,
+        0.45,
+        -1.7
+      ],
+      "position_m": [
+        -1.7864484786987305,
+        0.4444981813430786,
+        -1.77277672290802
+      ],
+      "rotation_degrees": [
+        25.478849411010746,
+        45.25670623779297,
+        0.0
+      ],
+      "size_m": [
+        1.590000033378601,
+        1.1924999952316284
+      ],
+      "logical": [
+        320,
+        240
+      ],
+      "elapsed_ns": 101197689,
+      "scissor": {
+        "draws": 8,
+        "submitted_indices": 40,
+        "surface_px_l": 115200,
+        "surface_px_r": 115200,
+        "sky_px_l": 345600,
+        "sky_px_r": 345600
+      }
+    },
+    {
+      "requested_position_m": [
+        -0.55,
+        0.45,
+        -1.7
+      ],
+      "position_m": [
+        -1.1890629529953003,
+        0.4237024784088135,
+        -1.7549552917480469
+      ],
+      "rotation_degrees": [
+        29.941511154174805,
+        34.3161735534668,
+        0.0
+      ],
+      "size_m": [
+        1.590000033378601,
+        1.1924999952316284
+      ],
+      "logical": [
+        320,
+        240
+      ],
+      "elapsed_ns": 100430212,
+      "scissor": {
+        "draws": 8,
+        "submitted_indices": 40,
+        "surface_px_l": 115200,
+        "surface_px_r": 115200,
+        "sky_px_l": 345600,
+        "sky_px_r": 345600
+      }
+    },
+    {
+      "requested_position_m": [
+        0.0,
+        0.45,
+        -1.7
+      ],
+      "position_m": [
+        -0.6230839490890503,
+        0.4182560443878174,
+        -1.7500232458114624
+      ],
+      "rotation_degrees": [
+        33.462158203125,
+        20.03191375732422,
+        0.0
+      ],
+      "size_m": [
+        1.590000033378601,
+        1.1924999952316284
+      ],
+      "logical": [
+        320,
+        240
+      ],
+      "elapsed_ns": 100047306,
+      "scissor": {
+        "draws": 14,
+        "submitted_indices": 58,
+        "surface_px_l": 172800,
+        "surface_px_r": 172800,
+        "sky_px_l": 288000,
+        "sky_px_r": 288000
+      }
+    },
+    {
+      "requested_position_m": [
+        0.55,
+        0.45,
+        -1.7
+      ],
+      "position_m": [
+        -0.08082718402147293,
+        0.4172424077987671,
+        -1.7479455471038818
+      ],
+      "rotation_degrees": [
+        35.148353576660156,
+        3.3255295753479004,
+        0.0
+      ],
+      "size_m": [
+        1.590000033378601,
+        1.1924999952316284
+      ],
+      "logical": [
+        320,
+        240
+      ],
+      "elapsed_ns": 101097473,
+      "scissor": {
+        "draws": 11,
+        "submitted_indices": 55,
+        "surface_px_l": 172800,
+        "surface_px_r": 230400,
+        "sky_px_l": 288000,
+        "sky_px_r": 230400
+      }
+    },
+    {
+      "requested_position_m": [
+        1.1,
+        0.45,
+        -1.7
+      ],
+      "position_m": [
+        0.4570847153663635,
+        0.4168510437011719,
+        -1.7474606037139893
+      ],
+      "rotation_degrees": [
+        34.40338897705078,
+        -13.855632781982422,
+        0.0
+      ],
+      "size_m": [
+        1.590000033378601,
+        1.1924999952316284
+      ],
+      "logical": [
+        320,
+        240
+      ],
+      "elapsed_ns": 100050435,
+      "scissor": {
+        "draws": 14,
+        "submitted_indices": 70,
+        "surface_px_l": 172800,
+        "surface_px_r": 172800,
+        "sky_px_l": 288000,
+        "sky_px_r": 288000
+      }
+    },
+    {
+      "requested_position_m": [
+        1.75,
+        0.45,
+        -1.7
+      ],
+      "position_m": [
+        1.0201048851013184,
+        0.4131031036376953,
+        -1.752482295036316
+      ],
+      "rotation_degrees": [
+        31.525856018066406,
+        -29.442310333251953,
+        0.0
+      ],
+      "size_m": [
+        1.590000033378601,
+        1.1924999952316284
+      ],
+      "logical": [
+        320,
+        240
+      ],
+      "elapsed_ns": 99242254,
+      "scissor": {
+        "draws": 8,
+        "submitted_indices": 40,
+        "surface_px_l": 115200,
+        "surface_px_r": 115200,
+        "sky_px_l": 345600,
+        "sky_px_r": 345600
+      }
+    },
+    {
+      "requested_position_m": [
+        2.5,
+        0.45,
+        -1.7
+      ],
+      "position_m": [
+        1.650503635406494,
+        0.4074200391769409,
+        -1.7605259418487549
+      ],
+      "rotation_degrees": [
+        27.374597549438477,
+        -42.53524017333984,
+        0.0
+      ],
+      "size_m": [
+        1.590000033378601,
+        1.1924999952316284
+      ],
+      "logical": [
+        320,
+        240
+      ],
+      "elapsed_ns": 99726463,
+      "scissor": {
+        "draws": 14,
+        "submitted_indices": 58,
+        "surface_px_l": 57600,
+        "surface_px_r": 57600,
+        "sky_px_l": 403200,
+        "sky_px_r": 403200
+      }
+    },
+    {
+      "requested_position_m": [
+        3.5,
+        0.45,
+        -1.7
+      ],
+      "position_m": [
+        2.41575026512146,
+        0.3983027935028076,
+        -1.7736223936080933
+      ],
+      "rotation_degrees": [
+        22.72685813903809,
+        -53.266902923583984,
+        0.0
+      ],
+      "size_m": [
+        1.590000033378601,
+        1.1924999952316284
+      ],
+      "logical": [
+        320,
+        240
+      ],
+      "elapsed_ns": 99707214,
+      "scissor": {
+        "draws": 2,
+        "submitted_indices": 10,
+        "surface_px_l": 0,
+        "surface_px_r": 0,
+        "sky_px_l": 460800,
+        "sky_px_r": 460800
+      }
+    },
+    {
+      "requested_position_m": [
+        1.1,
+        0.45,
+        -1.7
+      ],
+      "position_m": [
+        2.666062116622925,
+        0.35117530822753906,
+        -1.8413752317428589
+      ],
+      "rotation_degrees": [
+        21.832406997680664,
+        -54.937477111816406,
+        0.0
+      ],
+      "size_m": [
+        1.590000033378601,
+        1.1924999952316284
+      ],
+      "logical": [
+        320,
+        240
+      ],
+      "elapsed_ns": 100226910,
+      "scissor": {
+        "draws": 14,
+        "submitted_indices": 58,
+        "surface_px_l": 57600,
+        "surface_px_r": 57600,
+        "sky_px_l": 403200,
+        "sky_px_r": 403200
+      }
+    },
+    {
+      "requested_position_m": [
+        0.0,
+        0.45,
+        -1.7
+      ],
+      "position_m": [
+        1.2896478176116943,
+        0.3171883821487427,
+        -1.8906763792037964
+      ],
+      "rotation_degrees": [
+        30.100988388061523,
+        -33.354732513427734,
+        0.0
+      ],
+      "size_m": [
+        1.590000033378601,
+        1.1924999952316284
+      ],
+      "logical": [
+        320,
+        240
+      ],
+      "elapsed_ns": 100842601,
+      "scissor": {
+        "draws": 11,
+        "submitted_indices": 55,
+        "surface_px_l": 115200,
+        "surface_px_r": 172800,
+        "sky_px_l": 345600,
+        "sky_px_r": 288000
+      }
+    },
+    {
+      "requested_position_m": [
+        -1.1,
+        0.45,
+        -1.7
+      ],
+      "position_m": [
+        0.15330186486244202,
+        0.3234140872955322,
+        -1.882484436035156
+      ],
+      "rotation_degrees": [
+        34.57013702392578,
+        -3.224512815475464,
+        0.0
+      ],
+      "size_m": [
+        1.590000033378601,
+        1.1924999952316284
+      ],
+      "logical": [
+        320,
+        240
+      ],
+      "elapsed_ns": 99303787,
+      "scissor": {
+        "draws": 14,
+        "submitted_indices": 58,
+        "surface_px_l": 172800,
+        "surface_px_r": 172800,
+        "sky_px_l": 288000,
+        "sky_px_r": 288000
+      }
+    },
+    {
+      "requested_position_m": [
+        -3.5,
+        0.45,
+        -1.7
+      ],
+      "position_m": [
+        -1.0928092002868652,
+        0.2468118667602539,
+        -1.99492871761322
+      ],
+      "rotation_degrees": [
+        30.771249771118164,
+        29.780057907104492,
+        0.0
+      ],
+      "size_m": [
+        1.590000033378601,
+        1.1924999952316284
+      ],
+      "logical": [
+        320,
+        240
+      ],
+      "elapsed_ns": 100590662,
+      "scissor": {
+        "draws": 8,
+        "submitted_indices": 40,
+        "surface_px_l": 115200,
+        "surface_px_r": 115200,
+        "sky_px_l": 345600,
+        "sky_px_r": 345600
+      }
+    }
+  ],
+  "input": "WindowIntent payload with intent=move, position_m=requested_position_m, surface_id and window_server_generation from GetSnapshot"
+}

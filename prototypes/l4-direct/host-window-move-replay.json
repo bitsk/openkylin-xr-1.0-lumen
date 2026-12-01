@@ -1,0 +1,424 @@
+{
+  "example_source": "1d3f0cc6da4c46f8b55aa3c7fec9962f0aa7af71",
+  "renderer_source": "b9e3f4b612218bbd370663744083f4dbf1a02564",
+  "arm64_candidate_sha256": "8a784c27eb6e55347e0e968048873883339e1b55d0f6d720f018c5bb62c232ae",
+  "host_device": "llvmpipe (LLVM 21.1.8, 256 bits)\npanel_gpu_ns=203605565\nvalidation_errors=0 validation_warnings=0",
+  "eye_extent": [
+    1920,
+    1832
+  ],
+  "validation_errors": 0,
+  "validation_warnings": 0,
+  "recorded_window_inputs": "host-window-move-input.json",
+  "reproduce": "python3 check-single-window-sky.py \"$XR_SHELL\" \"$LUMEN_BUILD_ROOT/l3-meshuv-optics/final/a081-0\" \"$LUMEN_BUILD_ROOT/l4-files-regions\" --moves host-window-move-input.json",
+  "cases": [
+    {
+      "case": "move-00",
+      "eyes": [
+        {
+          "rgba_sha256": "04d55236aba82b3fe7b0aaaf639bf445b6fb3fb31b5c92b6636dfda54eab9f87",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 274778,
+          "changed_channels_at_lens_boundary": 0,
+          "window_scissor_pixels": 1319040
+        },
+        {
+          "rgba_sha256": "b47530e80dccaa910ebfbe56c48a0d84b56f55369a99a10948e9497039e8f92b",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 271504,
+          "changed_channels_at_lens_boundary": 0,
+          "window_scissor_pixels": 1319040
+        }
+      ],
+      "draws": {
+        "full": 2,
+        "tiles": 14
+      },
+      "indices": {
+        "full": 81160,
+        "tiles": 86902
+      }
+    },
+    {
+      "case": "move-01",
+      "eyes": [
+        {
+          "rgba_sha256": "276405013484ba12d22197360d312f13838a1215b01b3571410e9cd8d2488611",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 81453,
+          "changed_channels_at_lens_boundary": 1143,
+          "window_scissor_pixels": 439680
+        },
+        {
+          "rgba_sha256": "8f8de8f2f1c5df2a7016d893f031c580f6313ab56dd4975ca07305344627bb19",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 74483,
+          "changed_channels_at_lens_boundary": 1129,
+          "window_scissor_pixels": 439680
+        }
+      ],
+      "draws": {
+        "full": 2,
+        "tiles": 14
+      },
+      "indices": {
+        "full": 81160,
+        "tiles": 86900
+      }
+    },
+    {
+      "case": "move-02",
+      "eyes": [
+        {
+          "rgba_sha256": "1f7a79b6c5127728a87bc81dac41fae12fea0a1b7c96e0cdb33dd81f17604a50",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 73787,
+          "changed_channels_at_lens_boundary": 1119,
+          "window_scissor_pixels": 659520
+        },
+        {
+          "rgba_sha256": "75af49225ec74698b8353b1b1e4f04ecda3f4f8d65256aaa3bb4c98dd7fe9fd6",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 65822,
+          "changed_channels_at_lens_boundary": 1102,
+          "window_scissor_pixels": 659520
+        }
+      ],
+      "draws": {
+        "full": 2,
+        "tiles": 20
+      },
+      "indices": {
+        "full": 81160,
+        "tiles": 88670
+      }
+    },
+    {
+      "case": "move-03",
+      "eyes": [
+        {
+          "rgba_sha256": "c384979645bd9755d546c34c4a2a55bb1a060fe0e6806ab71ea85c4cb539a370",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 166266,
+          "changed_channels_at_lens_boundary": 1244,
+          "window_scissor_pixels": 879360
+        },
+        {
+          "rgba_sha256": "e409550b489a23fcb977c8dc74b290d0a25e499de9115b1bbdddd5821cbb3c31",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 152973,
+          "changed_channels_at_lens_boundary": 1217,
+          "window_scissor_pixels": 879360
+        }
+      ],
+      "draws": {
+        "full": 2,
+        "tiles": 20
+      },
+      "indices": {
+        "full": 81160,
+        "tiles": 88670
+      }
+    },
+    {
+      "case": "move-04",
+      "eyes": [
+        {
+          "rgba_sha256": "c2db9f14c78384bf56c84b3ea2052ba93ca7f257fe261b459503500853bd0f94",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 329809,
+          "changed_channels_at_lens_boundary": 1346,
+          "window_scissor_pixels": 1319040
+        },
+        {
+          "rgba_sha256": "f36a1a6f4aa36772673702b5048ba698ebbc4a3f2d4739e7ed3341f5b77a622b",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 310178,
+          "changed_channels_at_lens_boundary": 1326,
+          "window_scissor_pixels": 1319040
+        }
+      ],
+      "draws": {
+        "full": 2,
+        "tiles": 14
+      },
+      "indices": {
+        "full": 81160,
+        "tiles": 86902
+      }
+    },
+    {
+      "case": "move-05",
+      "eyes": [
+        {
+          "rgba_sha256": "ef73ff8529f0b81ac9782a483757f260099d00ec26cf2fffca6b337e4634a51c",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 501155,
+          "changed_channels_at_lens_boundary": 0,
+          "window_scissor_pixels": 1978560
+        },
+        {
+          "rgba_sha256": "97db1f01288f64a996bab2831d02be9782cf4430ba971d253b84d5a6ba2f432e",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 488092,
+          "changed_channels_at_lens_boundary": 149,
+          "window_scissor_pixels": 1978560
+        }
+      ],
+      "draws": {
+        "full": 2,
+        "tiles": 26
+      },
+      "indices": {
+        "full": 81160,
+        "tiles": 90438
+      }
+    },
+    {
+      "case": "move-06",
+      "eyes": [
+        {
+          "rgba_sha256": "496f71b2205957162825e57a7c04eac48fc9133a2bb7d11c18f3ea3ab90b078d",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 551257,
+          "changed_channels_at_lens_boundary": 0,
+          "window_scissor_pixels": 2198400
+        },
+        {
+          "rgba_sha256": "b61da077f43218d5ec4d0da7d62be24c967b16df5e86657a8ce4da48d0fc9486",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 549468,
+          "changed_channels_at_lens_boundary": 0,
+          "window_scissor_pixels": 2198400
+        }
+      ],
+      "draws": {
+        "full": 2,
+        "tiles": 32
+      },
+      "indices": {
+        "full": 81160,
+        "tiles": 92206
+      }
+    },
+    {
+      "case": "move-07",
+      "eyes": [
+        {
+          "rgba_sha256": "dca68cfe0a72c0b0c40c07f012f1782aa7d1556e622dd782f17b08f5797da505",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 515293,
+          "changed_channels_at_lens_boundary": 0,
+          "window_scissor_pixels": 1978560
+        },
+        {
+          "rgba_sha256": "4850bb97f5c607c59c11f22b70aff015900952c2953b61f9aeda143c6f36888d",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 525107,
+          "changed_channels_at_lens_boundary": 0,
+          "window_scissor_pixels": 1978560
+        }
+      ],
+      "draws": {
+        "full": 2,
+        "tiles": 26
+      },
+      "indices": {
+        "full": 81160,
+        "tiles": 90436
+      }
+    },
+    {
+      "case": "move-08",
+      "eyes": [
+        {
+          "rgba_sha256": "78b94cf275b6b329a12f4d7ca78b71b812482e0274f4d7bf70b26ef4f699cdd5",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 366484,
+          "changed_channels_at_lens_boundary": 1324,
+          "window_scissor_pixels": 1319040
+        },
+        {
+          "rgba_sha256": "6b462a96477436a769be1b1a67a0a737a70da4f9d5859073d75e98c91562721c",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 387712,
+          "changed_channels_at_lens_boundary": 1340,
+          "window_scissor_pixels": 1319040
+        }
+      ],
+      "draws": {
+        "full": 2,
+        "tiles": 14
+      },
+      "indices": {
+        "full": 81160,
+        "tiles": 86898
+      }
+    },
+    {
+      "case": "move-09",
+      "eyes": [
+        {
+          "rgba_sha256": "f1090f3fa13e184536990d0faa6362e6d44c8b73311e401d274035857a06e692",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 184217,
+          "changed_channels_at_lens_boundary": 1242,
+          "window_scissor_pixels": 1319040
+        },
+        {
+          "rgba_sha256": "7634c929f7e80de0dc13fcc0d23867a59f30411cfb3dd75a0281363851a44d6e",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 199155,
+          "changed_channels_at_lens_boundary": 1261,
+          "window_scissor_pixels": 1319040
+        }
+      ],
+      "draws": {
+        "full": 2,
+        "tiles": 14
+      },
+      "indices": {
+        "full": 81160,
+        "tiles": 86898
+      }
+    },
+    {
+      "case": "move-10",
+      "eyes": [
+        {
+          "rgba_sha256": "d620cbaa575ba3a5f97815b07e5a706b569f7d33210443011d7ddd92ec7bd63f",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 51447,
+          "changed_channels_at_lens_boundary": 1053,
+          "window_scissor_pixels": 659520
+        },
+        {
+          "rgba_sha256": "9e4fad9b7131047b794af50ab99a0a0f73e791802b5b2d4c7324e4c0b8eab321",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 58976,
+          "changed_channels_at_lens_boundary": 1070,
+          "window_scissor_pixels": 659520
+        }
+      ],
+      "draws": {
+        "full": 2,
+        "tiles": 20
+      },
+      "indices": {
+        "full": 81160,
+        "tiles": 88668
+      }
+    },
+    {
+      "case": "move-11",
+      "eyes": [
+        {
+          "rgba_sha256": "d857f063bc1f3b8279573a04c4f9102b9ece512425034ef11774417b3d132967",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 30607,
+          "changed_channels_at_lens_boundary": 971,
+          "window_scissor_pixels": 659520
+        },
+        {
+          "rgba_sha256": "8a35b19313dc688a98a90ac14b9ba9833fa9f50caac75815460cbdb2a2eabd55",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 36548,
+          "changed_channels_at_lens_boundary": 990,
+          "window_scissor_pixels": 659520
+        }
+      ],
+      "draws": {
+        "full": 2,
+        "tiles": 20
+      },
+      "indices": {
+        "full": 81160,
+        "tiles": 88668
+      }
+    },
+    {
+      "case": "move-12",
+      "eyes": [
+        {
+          "rgba_sha256": "f6092422b3d935c21e0849edb8935f96d4bd410f0f7b4c6c1bcf752ea3536bb5",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 291495,
+          "changed_channels_at_lens_boundary": 1272,
+          "window_scissor_pixels": 1319040
+        },
+        {
+          "rgba_sha256": "df3a6da6347e495be9648ff7f548d7567021ef268d4e0abc215c80abcdb738fe",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 309721,
+          "changed_channels_at_lens_boundary": 1293,
+          "window_scissor_pixels": 1319040
+        }
+      ],
+      "draws": {
+        "full": 2,
+        "tiles": 14
+      },
+      "indices": {
+        "full": 81160,
+        "tiles": 86898
+      }
+    },
+    {
+      "case": "move-13",
+      "eyes": [
+        {
+          "rgba_sha256": "f859a34b1f7d8c69d70f3a21d8a2114eca1859bdddac2586dfc13e67e51723b9",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 514945,
+          "changed_channels_at_lens_boundary": 0,
+          "window_scissor_pixels": 1319040
+        },
+        {
+          "rgba_sha256": "cabb90d6f8377938848bd003dc8680068f9cfe38144f05bfd3d15d3362f19e29",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 517894,
+          "changed_channels_at_lens_boundary": 0,
+          "window_scissor_pixels": 1758720
+        }
+      ],
+      "draws": {
+        "full": 2,
+        "tiles": 32
+      },
+      "indices": {
+        "full": 81160,
+        "tiles": 92206
+      }
+    },
+    {
+      "case": "move-14",
+      "eyes": [
+        {
+          "rgba_sha256": "3c99250a3ffb21570ad8925760d31807afb395e6b3d8ecba31b1b168f26b7b69",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 371998,
+          "changed_channels_at_lens_boundary": 1038,
+          "window_scissor_pixels": 879360
+        },
+        {
+          "rgba_sha256": "959f914a0eb9407ca0e690f0f42939eba82a31301643c5f3eaa044493bd1f56a",
+          "different_rgba_bytes": 0,
+          "chart_changed_pixel_count": 353560,
+          "changed_channels_at_lens_boundary": 1285,
+          "window_scissor_pixels": 879360
+        }
+      ],
+      "draws": {
+        "full": 2,
+        "tiles": 20
+      },
+      "indices": {
+        "full": 81160,
+        "tiles": 88670
+      }
+    }
+  ],
+  "archive": "raw/moving-window-panels.tar.gz",
+  "archive_sha256": "f5e1cabd4cda9484ae2e3ca3b6804e4b528c8b3731b60bc418f51192c93dd9cc",
+  "frames_touching_any_optical_channel_boundary": 11
+}
