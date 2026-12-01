@@ -42,7 +42,8 @@ struct Config {
     window_seconds: u32,
     gpu_pids: Vec<u32>,
     observer_pid: i32,
-    measured_charger: PathBuf,
+    #[serde(deserialize_with = "Option::<PathBuf>::deserialize")]
+    measured_charger: Option<PathBuf>,
     batteries: Vec<PathBuf>,
     history_log: PathBuf,
 }
@@ -62,12 +63,10 @@ impl Config {
                 "resource-only mode requires observer_pid=0 and an empty history_log".into(),
             );
         }
-        if read(self.measured_charger.join("type"))?.trim() == "Battery"
-            || read(self.measured_charger.join("status"))?
-                .trim()
-                .is_empty()
-        {
-            return Err("input supply must be a measuring charger with status".into());
+        if let Some(supply) = &self.measured_charger {
+            if read(supply.join("type"))?.trim() == "Battery" {
+                return Err("input meter refers to a battery".into());
+            }
         }
         for (i, b) in self.batteries.iter().enumerate() {
             if read(b.join("type"))?.trim() != "Battery" {
@@ -82,7 +81,7 @@ impl Config {
         }
         Ok(())
     }
-    fn power(&self) -> Result<[f64; 2]> {
+    fn power(&self) -> Result<(Option<f64>, f64)> {
         let watts = |p: &Path| -> Result<f64> {
             let uv = attr(p, "voltage_now")?;
             if uv <= 0 {
@@ -90,19 +89,24 @@ impl Config {
             }
             Ok(uv as f64 * attr(p, "current_now")? as f64 / 1e12)
         };
-        let input = match attr(&self.measured_charger, "online")? {
-            0 => 0.0,
-            1 => watts(&self.measured_charger)?,
-            _ => return Err("invalid charger online state".into()),
+        let input = if let Some(meter) = &self.measured_charger {
+            let value = match attr(meter, "online")? {
+                0 => 0.0,
+                1 => watts(meter)?,
+                _ => return Err("invalid charger online state".into()),
+            };
+            if value < 0.0 {
+                return Err("negative input power on the selected charger".into());
+            }
+            Some(value)
+        } else {
+            None
         };
-        if input < 0.0 {
-            return Err("negative input power on the selected charger".into());
-        }
         let mut drain = 0.0;
         for b in &self.batteries {
             drain -= watts(b)?;
         }
-        Ok([input, drain])
+        Ok((input, drain))
     }
 }
 
@@ -162,16 +166,18 @@ fn capture(cfg: Config, resources_only: bool) -> Result<serde_json::Value> {
     let begin = Instant::now();
     let mut previous = cfg.power()?;
     let mut sampled = begin;
-    let mut energy = [0.0; 2];
+    let mut input_joules = 0.0;
+    let mut battery_joules = 0.0;
     for second in 1..=cfg.window_seconds {
         let deadline = begin + Duration::from_secs(u64::from(second));
         thread::sleep(deadline.saturating_duration_since(Instant::now()));
         let power = cfg.power()?;
         let now = Instant::now();
         let dt = (now - sampled).as_secs_f64();
-        for i in 0..2 {
-            energy[i] += (previous[i] + power[i]) * 0.5 * dt;
+        if let (Some(before), Some(after)) = (previous.0, power.0) {
+            input_joules += (before + after) * 0.5 * dt;
         }
+        battery_joules += (previous.1 + power.1) * 0.5 * dt;
         sampled = now;
         previous = power;
     }
@@ -206,7 +212,7 @@ fn capture(cfg: Config, resources_only: bool) -> Result<serde_json::Value> {
     let power_s = (sampled - begin).as_secs_f64();
     Ok(
         json!({"schema":"lumen-bench/1","requested_s":cfg.window_seconds,"start_mono_s":start,"end_mono_s":end,
-        "gpu":gpu,"power":{"samples":u64::from(cfg.window_seconds)+1,"window_s":power_s,"mean_input_w":energy[0]/power_s,"mean_battery_net_discharge_w":energy[1]/power_s},
+        "gpu":gpu,"power":{"samples":u64::from(cfg.window_seconds)+1,"window_s":power_s,"mean_input_w":cfg.measured_charger.as_ref().map(|_| input_joules/power_s),"mean_battery_net_discharge_w":battery_joules/power_s},
         "frames":frame_stats,"collection_scope":if resources_only {"resources"} else {"resources_and_openvr_frames"},"cpu":{"bench_s":active,"observer_s":observer_cpu,"combined_percent_one_core":cpu_pct}}),
     )
 }
@@ -232,4 +238,41 @@ fn main() -> Result<()> {
         serde_json::to_string_pretty(&capture(config, resources_only)?)?
     );
     Ok(())
+}
+
+#[cfg(test)]
+mod power_tests {
+    use super::*;
+
+    #[test]
+    fn battery_measurement_is_independent_of_an_explicit_external_meter() {
+        let dir = std::env::temp_dir().join(format!("lumen-power-window-{}", std::process::id()));
+        let battery = dir.join("battery");
+        let meter = dir.join("input");
+        fs::create_dir_all(&battery).unwrap();
+        fs::create_dir(&meter).unwrap();
+        fs::write(battery.join("type"), "Battery").unwrap();
+        fs::write(battery.join("voltage_now"), "4000000").unwrap();
+        fs::write(battery.join("current_now"), "-500000").unwrap();
+        let mut config = json!({"window_seconds":1,"gpu_pids":[1],"observer_pid":0,
+                                "batteries":[battery],"history_log":""});
+        assert!(Config::deserialize(&config).is_err());
+
+        config["measured_charger"] = serde_json::Value::Null;
+        let battery_only: Config = Config::deserialize(&config).unwrap();
+        battery_only.check(true).unwrap();
+        assert_eq!(battery_only.power().unwrap(), (None, 2.0));
+
+        config["measured_charger"] = json!(meter);
+        let both = Config::deserialize(&config).unwrap();
+        fs::write(meter.join("type"), "USB").unwrap();
+        fs::write(meter.join("online"), "1").unwrap();
+        fs::write(meter.join("voltage_now"), "0").unwrap();
+        both.check(true).unwrap();
+        assert!(both.power().is_err());
+        fs::write(meter.join("voltage_now"), "5000000").unwrap();
+        fs::write(meter.join("current_now"), "400000").unwrap();
+        assert_eq!(both.power().unwrap(), (Some(2.0), 2.0));
+        fs::remove_dir_all(dir).unwrap();
+    }
 }
