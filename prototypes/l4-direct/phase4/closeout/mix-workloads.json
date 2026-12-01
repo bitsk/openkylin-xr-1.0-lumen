@@ -1,0 +1,673 @@
+{
+  "device": "MIX / Adreno 650 / Turnip",
+  "branches": {
+    "xr-shell/lumen/l4-multidraw": "da77ecc67bbe21c72547a2fd1554c1e860942360",
+    "xr-monado/lumen/l4-multidraw": "3a042e74c279f848957685b7e8d18153efd0b04e",
+    "xr-files/lumen/l2-app-dmabuf": "6c59a1597bf8a81e910d0e16bab4b639d03753d2"
+  },
+  "files_sha256": "6e42eedcdda9f78c12cc7632bb971d9f362225c6544e50fd563b02ff5731cae3",
+  "workloads": {
+    "openxr-files": {
+      "timing": {
+        "latch_hz": 68.71953549949286,
+        "latch_ms": {
+          "p50": 11.391718,
+          "p95": 22.7921747,
+          "p99": 23.568004039999998,
+          "max": 25.930364
+        },
+        "gpu_ms": {
+          "p50": 14.4722125,
+          "p95": 15.301470250000001,
+          "p99": 15.373582599999999,
+          "max": 15.397082
+        },
+        "frames": 4256,
+        "confirmed_presents": 4256
+      },
+      "overwrite_panel": {
+        "1": 4256
+      },
+      "drm": {
+        "seconds": 61.928075412,
+        "gpu_ms_per_s": {
+          "shell": 995.5714673486066,
+          "files": 2.100725610064596
+        },
+        "gpu_total_ms_per_s": 997.6721929586712
+      },
+      "producer_delta": {
+        "dmabuf_commits": 619,
+        "shm_commits": 0,
+        "protocol_errors": 0
+      },
+      "panorama_fade": null,
+      "frequency_histogram": {
+        "587000000": 59
+      },
+      "optical_draws": {
+        "2": 4256
+      },
+      "validation": [
+        {
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "kernel_gpu_faults": {
+        "faults": []
+      },
+      "protocol_cleanup": true,
+      "binary": {
+        "shell": "f4f4ab1636db9f2e55f916addec35c5ca5dda9dcc38bccefe19e09b96cc91beb",
+        "runtime": [
+          "325d3acd588efe015e890b689cc6220f6d573d14ef38581d122e83092788d0e5"
+        ],
+        "provider": "29fac996a4e7c0ae2ecc6dcf8508da252192380b67bb1fda17dfaba42704e2df"
+      },
+      "candidate_exit": {
+        "graphics_processes": [],
+        "active_session_sockets": [],
+        "process_held_candidate_dmabufs": 0,
+        "tracking_pass": true,
+        "process_held_fastrpc_objects": 0,
+        "process_held_fastrpc_bytes": 0,
+        "still_open_cdsp_fds": 0,
+        "global_kernel_reclamation_checked": false,
+        "validation": [
+          {
+            "errors": 0,
+            "warnings": 0
+          }
+        ]
+      },
+      "frames_csv": "openxr-files-frames.csv.gz",
+      "mixed_presented_frames": 4249,
+      "mixed_gpu_ms": {
+        "p50": 14.473332,
+        "p95": 15.301561600000001,
+        "p99": 15.37359716,
+        "max": 15.397082
+      },
+      "client_validation": {
+        "natural": {
+          "summary": [
+            0,
+            0
+          ],
+          "stderr_diagnostics": 0
+        },
+        "signal": {
+          "summary": null,
+          "stderr_diagnostics": 0
+        }
+      },
+      "exit_modes": [
+        {
+          "kind": "natural",
+          "code": 0,
+          "submitted_layers_observed": 4260
+        },
+        {
+          "kind": "signal",
+          "code": -9,
+          "submitted_layers_observed": 11
+        }
+      ],
+      "reopen": {
+        "wayland_window_remapped": true,
+        "wayland_frame_received": true
+      }
+    },
+    "fullscreen-files": {
+      "timing": {
+        "latch_hz": 77.6773642971787,
+        "latch_ms": {
+          "p50": 11.234331000000001,
+          "p95": 22.39450515,
+          "p99": 23.128397,
+          "max": 24.09637
+        },
+        "gpu_ms": {
+          "p50": 12.719062,
+          "p95": 12.81427,
+          "p99": 12.842061020000001,
+          "max": 19.094687
+        },
+        "frames": 4815,
+        "confirmed_presents": 4815
+      },
+      "overwrite_panel": {
+        "1": 4815
+      },
+      "drm": {
+        "seconds": 62.020970668,
+        "gpu_ms_per_s": {
+          "shell": 974.3619170117178,
+          "files": 20.181076699042933
+        },
+        "gpu_total_ms_per_s": 994.5429937107608
+      },
+      "producer_delta": {
+        "dmabuf_commits": 2426,
+        "shm_commits": 0,
+        "protocol_errors": 0
+      },
+      "panorama_fade": {
+        "frames": 6,
+        "gpu_ms": [
+          16.744478,
+          16.834374,
+          17.596145,
+          19.094687,
+          19.071249,
+          17.586041
+        ],
+        "panel_bytes": 0,
+        "sky_bytes": 0
+      },
+      "frequency_histogram": {
+        "587000000": 62
+      },
+      "optical_draws": {
+        "4": 2348,
+        "2": 2420,
+        "3": 47
+      },
+      "validation": [
+        {
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "kernel_gpu_faults": {
+        "faults": []
+      },
+      "protocol_cleanup": true,
+      "binary": {
+        "shell": "f4f4ab1636db9f2e55f916addec35c5ca5dda9dcc38bccefe19e09b96cc91beb",
+        "runtime": [
+          "325d3acd588efe015e890b689cc6220f6d573d14ef38581d122e83092788d0e5"
+        ],
+        "provider": "29fac996a4e7c0ae2ecc6dcf8508da252192380b67bb1fda17dfaba42704e2df"
+      },
+      "candidate_exit": {
+        "graphics_processes": [],
+        "active_session_sockets": [],
+        "process_held_candidate_dmabufs": 0,
+        "tracking_pass": true,
+        "process_held_fastrpc_objects": 0,
+        "process_held_fastrpc_bytes": 0,
+        "still_open_cdsp_fds": 0,
+        "global_kernel_reclamation_checked": false,
+        "validation": [
+          {
+            "errors": 0,
+            "warnings": 0
+          }
+        ]
+      },
+      "frames_csv": "fullscreen-files-frames.csv.gz"
+    },
+    "qsp1-72": {
+      "timing": {
+        "latch_hz": 69.83884213553436,
+        "latch_ms": {
+          "p50": 13.944622,
+          "p95": 15.85623,
+          "p99": 27.41648300000001,
+          "max": 30.524684
+        },
+        "gpu_ms": {
+          "p50": 9.429973,
+          "p95": 15.043051199999999,
+          "p99": 15.127265099999999,
+          "max": 15.269062
+        },
+        "frames": 2772,
+        "confirmed_presents": 2770
+      },
+      "overwrite_panel": {
+        "0": 129,
+        "1": 2643
+      },
+      "drm": null,
+      "producer_delta": null,
+      "panorama_fade": null,
+      "frequency_histogram": {
+        "587000000": 60
+      },
+      "optical_draws": {
+        "0": 49,
+        "2": 1088,
+        "4": 1635
+      },
+      "validation": [
+        {
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "kernel_gpu_faults": {
+        "faults": []
+      },
+      "protocol_cleanup": true,
+      "binary": {
+        "shell": "f4f4ab1636db9f2e55f916addec35c5ca5dda9dcc38bccefe19e09b96cc91beb",
+        "runtime": [
+          "325d3acd588efe015e890b689cc6220f6d573d14ef38581d122e83092788d0e5"
+        ],
+        "provider": "29fac996a4e7c0ae2ecc6dcf8508da252192380b67bb1fda17dfaba42704e2df"
+      },
+      "candidate_exit": {
+        "graphics_processes": [],
+        "active_session_sockets": [],
+        "process_held_candidate_dmabufs": 0,
+        "tracking_pass": true,
+        "process_held_fastrpc_objects": 0,
+        "process_held_fastrpc_bytes": 0,
+        "still_open_cdsp_fds": 0,
+        "global_kernel_reclamation_checked": false,
+        "validation": [
+          {
+            "errors": 0,
+            "warnings": 0
+          }
+        ]
+      },
+      "frames_csv": "qsp1-72-frames.csv.gz",
+      "cycles": [
+        {
+          "timing": {
+            "latch_hz": 58.47558390272331,
+            "latch_ms": {
+              "p50": 14.013682,
+              "p95": 27.0069902,
+              "p99": 29.26815822,
+              "max": 348.779348
+            },
+            "gpu_ms": {
+              "p50": 14.7408845,
+              "p95": 15.1155539,
+              "p99": 15.17228851,
+              "max": 15.21276
+            },
+            "frames": 164,
+            "confirmed_presents": 164
+          },
+          "adjacent_fresh_latch_p99_ms": 29.010723019999993,
+          "fresh_adjacent_samples": 162,
+          "oldest_displayed_age_ms": 146.58792,
+          "source_released": true,
+          "writes_after_close": 0,
+          "blocked_after_ms": 116.51323,
+          "recovered_after_ms": 30.812331
+        },
+        {
+          "timing": {
+            "latch_hz": 65.85730568004057,
+            "latch_ms": {
+              "p50": 13.9414455,
+              "p95": 27.38193985,
+              "p99": 28.640310699999997,
+              "max": 29.385395
+            },
+            "gpu_ms": {
+              "p50": 14.770051,
+              "p95": 15.138072,
+              "p99": 15.2058532,
+              "max": 15.237291
+            },
+            "frames": 161,
+            "confirmed_presents": 161
+          },
+          "adjacent_fresh_latch_p99_ms": 28.640310699999997,
+          "fresh_adjacent_samples": 160,
+          "oldest_displayed_age_ms": 64.351686,
+          "source_released": true,
+          "writes_after_close": 0
+        },
+        {
+          "timing": {
+            "latch_hz": 65.9720326552634,
+            "latch_ms": {
+              "p50": 14.076024499999999,
+              "p95": 26.84812785,
+              "p99": 27.77270427,
+              "max": 28.178871
+            },
+            "gpu_ms": {
+              "p50": 14.739635,
+              "p95": 15.1300513,
+              "p99": 15.18406132,
+              "max": 15.227603
+            },
+            "frames": 155,
+            "confirmed_presents": 155
+          },
+          "adjacent_fresh_latch_p99_ms": 27.77270427,
+          "fresh_adjacent_samples": 154,
+          "oldest_displayed_age_ms": 64.15403,
+          "source_released": true,
+          "writes_after_close": 0
+        },
+        {
+          "timing": {
+            "latch_hz": 66.03197348337747,
+            "latch_ms": {
+              "p50": 13.9651685,
+              "p95": 26.75680525,
+              "p99": 28.826549269999997,
+              "max": 29.021553
+            },
+            "gpu_ms": {
+              "p50": 14.698593,
+              "p95": 15.0732539,
+              "p99": 15.137659320000001,
+              "max": 15.269062
+            },
+            "frames": 155,
+            "confirmed_presents": 155
+          },
+          "adjacent_fresh_latch_p99_ms": 28.826549269999997,
+          "fresh_adjacent_samples": 154,
+          "oldest_displayed_age_ms": 64.194776,
+          "source_released": true,
+          "writes_after_close": 0
+        },
+        {
+          "timing": {
+            "latch_hz": 66.397209487053,
+            "latch_ms": {
+              "p50": 14.1183925,
+              "p95": 26.0120394,
+              "p99": 27.82382869,
+              "max": 27.942107
+            },
+            "gpu_ms": {
+              "p50": 14.602968,
+              "p95": 14.9567804,
+              "p99": 15.02547818,
+              "max": 15.054426
+            },
+            "frames": 155,
+            "confirmed_presents": 155
+          },
+          "adjacent_fresh_latch_p99_ms": 27.82382869,
+          "fresh_adjacent_samples": 154,
+          "oldest_displayed_age_ms": 60.886272,
+          "source_released": true,
+          "writes_after_close": 0
+        }
+      ],
+      "ordinary_raw_directory_access": false,
+      "camera_process_access": {
+        "read_proc_mem": false,
+        "readlink_camera_fd": false
+      },
+      "camera_file_activity": {
+        "updates_requested": 60,
+        "dmabuf_commits": 60,
+        "shm_commits": 0
+      }
+    },
+    "qsp1-90": {
+      "timing": {
+        "latch_hz": 80.47520575740623,
+        "latch_ms": {
+          "p50": 11.1717135,
+          "p95": 22.3998672,
+          "p99": 23.999059989999996,
+          "max": 854.864516
+        },
+        "gpu_ms": {
+          "p50": 9.423072,
+          "p95": 15.016363799999999,
+          "p99": 15.11952412,
+          "max": 15.249739
+        },
+        "frames": 3253,
+        "confirmed_presents": 3250
+      },
+      "overwrite_panel": {
+        "0": 114,
+        "1": 3139
+      },
+      "drm": null,
+      "producer_delta": null,
+      "panorama_fade": null,
+      "frequency_histogram": {
+        "587000000": 60
+      },
+      "optical_draws": {
+        "0": 14,
+        "2": 1179,
+        "4": 2060
+      },
+      "validation": [
+        {
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "kernel_gpu_faults": {
+        "faults": []
+      },
+      "protocol_cleanup": true,
+      "binary": {
+        "shell": "f4f4ab1636db9f2e55f916addec35c5ca5dda9dcc38bccefe19e09b96cc91beb",
+        "runtime": [
+          "325d3acd588efe015e890b689cc6220f6d573d14ef38581d122e83092788d0e5"
+        ],
+        "provider": "29fac996a4e7c0ae2ecc6dcf8508da252192380b67bb1fda17dfaba42704e2df"
+      },
+      "candidate_exit": {
+        "graphics_processes": [],
+        "active_session_sockets": [],
+        "process_held_candidate_dmabufs": 0,
+        "tracking_pass": true,
+        "process_held_fastrpc_objects": 0,
+        "process_held_fastrpc_bytes": 0,
+        "still_open_cdsp_fds": 0,
+        "global_kernel_reclamation_checked": false,
+        "validation": [
+          {
+            "errors": 0,
+            "warnings": 0
+          }
+        ]
+      },
+      "frames_csv": "qsp1-90-frames.csv.gz",
+      "cycles": [
+        {
+          "timing": {
+            "latch_hz": 59.30132634521682,
+            "latch_ms": {
+              "p50": 11.5871695,
+              "p95": 23.7977929,
+              "p99": 25.128867480000007,
+              "max": 342.328212
+            },
+            "gpu_ms": {
+              "p50": 14.738124,
+              "p95": 15.1262492,
+              "p99": 15.1968864,
+              "max": 15.249739
+            },
+            "frames": 165,
+            "confirmed_presents": 165
+          },
+          "adjacent_fresh_latch_p99_ms": 24.4496626,
+          "fresh_adjacent_samples": 163,
+          "oldest_displayed_age_ms": 143.99778,
+          "source_released": true,
+          "writes_after_close": 0,
+          "blocked_after_ms": 122.86903,
+          "recovered_after_ms": 33.531103
+        },
+        {
+          "timing": {
+            "latch_hz": 66.66611054957887,
+            "latch_ms": {
+              "p50": 11.991714,
+              "p95": 23.352145399999998,
+              "p99": 23.93323028,
+              "max": 24.508152
+            },
+            "gpu_ms": {
+              "p50": 14.7531505,
+              "p95": 15.1192021,
+              "p99": 15.15605061,
+              "max": 15.177707
+            },
+            "frames": 158,
+            "confirmed_presents": 158
+          },
+          "adjacent_fresh_latch_p99_ms": 23.93323028,
+          "fresh_adjacent_samples": 157,
+          "oldest_displayed_age_ms": 56.428913,
+          "source_released": true,
+          "writes_after_close": 0
+        },
+        {
+          "timing": {
+            "latch_hz": 66.85062352703596,
+            "latch_ms": {
+              "p50": 11.835495,
+              "p95": 23.513521,
+              "p99": 24.5913185,
+              "max": 25.759051
+            },
+            "gpu_ms": {
+              "p50": 14.762655,
+              "p95": 15.115041,
+              "p99": 15.18190988,
+              "max": 15.248072
+            },
+            "frames": 157,
+            "confirmed_presents": 157
+          },
+          "adjacent_fresh_latch_p99_ms": 24.5913185,
+          "fresh_adjacent_samples": 156,
+          "oldest_displayed_age_ms": 58.410396,
+          "source_released": true,
+          "writes_after_close": 0
+        },
+        {
+          "timing": {
+            "latch_hz": 66.86080641861821,
+            "latch_ms": {
+              "p50": 11.6465955,
+              "p95": 23.97508275,
+              "p99": 24.825298599999996,
+              "max": 26.225599
+            },
+            "gpu_ms": {
+              "p50": 14.682187,
+              "p95": 15.0417594,
+              "p99": 15.115422,
+              "max": 15.127187
+            },
+            "frames": 157,
+            "confirmed_presents": 157
+          },
+          "adjacent_fresh_latch_p99_ms": 24.825298599999996,
+          "fresh_adjacent_samples": 156,
+          "oldest_displayed_age_ms": 56.764528,
+          "source_released": true,
+          "writes_after_close": 0
+        },
+        {
+          "timing": {
+            "latch_hz": 67.5872827453666,
+            "latch_ms": {
+              "p50": 11.829011,
+              "p95": 23.9725016,
+              "p99": 24.62140252,
+              "max": 24.945899
+            },
+            "gpu_ms": {
+              "p50": 14.6046085,
+              "p95": 14.9635772,
+              "p99": 15.013747449999999,
+              "max": 15.069895
+            },
+            "frames": 158,
+            "confirmed_presents": 158
+          },
+          "adjacent_fresh_latch_p99_ms": 24.62140252,
+          "fresh_adjacent_samples": 157,
+          "oldest_displayed_age_ms": 55.197104,
+          "source_released": true,
+          "writes_after_close": 0
+        }
+      ],
+      "ordinary_raw_directory_access": false,
+      "camera_process_access": {
+        "read_proc_mem": false,
+        "readlink_camera_fd": false
+      },
+      "camera_file_activity": {
+        "updates_requested": 60,
+        "dmabuf_commits": 60,
+        "shm_commits": 0
+      }
+    }
+  },
+  "files_restart": {
+    "cycles": [
+      {
+        "signal": "term",
+        "exit": 0,
+        "socket_after": false,
+        "mapped_with_real_frame": true,
+        "control_replied": true
+      },
+      {
+        "signal": "kill",
+        "exit": -9,
+        "socket_after": true,
+        "mapped_with_real_frame": true,
+        "control_replied": true
+      },
+      {
+        "signal": "term",
+        "exit": 0,
+        "socket_after": false,
+        "mapped_with_real_frame": true,
+        "control_replied": true
+      }
+    ],
+    "retired": {
+      "graphics_processes": [],
+      "active_session_sockets": [],
+      "process_held_candidate_dmabufs": 0,
+      "tracking_pass": true,
+      "process_held_fastrpc_objects": 0,
+      "process_held_fastrpc_bytes": 0,
+      "still_open_cdsp_fds": 0,
+      "global_kernel_reclamation_checked": false,
+      "validation": [
+        {
+          "errors": 0,
+          "warnings": 0
+        }
+      ]
+    }
+  },
+  "first_candidate_experiment": {
+    "fullscreen-files": {
+      "latch_hz": 73.70785228800548,
+      "gpu_ms_p50": 13.270155
+    },
+    "openxr-files": {
+      "latch_hz": 67.70121959880655,
+      "gpu_ms_p50": 14.658176
+    }
+  },
+  "geometry": {
+    "native_panel_indices_per_eye": 54448,
+    "trimmed_aperture_indices_per_eye": 40580,
+    "full_panel_with_merged_black_cells_indices_per_eye": 41168
+  }
+}

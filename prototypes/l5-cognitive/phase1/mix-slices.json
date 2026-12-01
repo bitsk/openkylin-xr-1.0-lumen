@@ -1,0 +1,162 @@
+{
+  "device": "MIX / cgroup v2",
+  "slice_source": "c3d2354412916be70bcf5c94586b12a3457cc7e3",
+  "loaded": {
+    "shell": "f4f4ab1636db9f2e55f916addec35c5ca5dda9dcc38bccefe19e09b96cc91beb",
+    "runtime": [
+      "325d3acd588efe015e890b689cc6220f6d573d14ef38581d122e83092788d0e5"
+    ],
+    "provider": "29fac996a4e7c0ae2ecc6dcf8508da252192380b67bb1fda17dfaba42704e2df"
+  },
+  "nominal_hz": 72,
+  "logical_cpus": {
+    "cognitive": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "realtime": [
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "observed_capacities": [
+    284,
+    284,
+    284,
+    284,
+    871,
+    871,
+    871,
+    1024
+  ],
+  "worker": {
+    "access_errno": {
+      "calibration": 13,
+      "raw_camera": 13
+    },
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "effective": {
+    "cpuset.cpus.effective": "0-3",
+    "cpu.max": "150000 100000",
+    "memory.high": "402653184",
+    "pids.max": "64"
+  },
+  "rt_groups": {
+    "shell": "/xr.slice/xr-realtime.slice/lumen-l4-session.service",
+    "wayland": "/xr.slice/xr-realtime.slice/lumen-l4-session.service",
+    "tracking": "/xr.slice/xr-realtime.slice/lumen-l4-tracker.service"
+  },
+  "load_seconds": 12.000274568,
+  "busy_processes": 4,
+  "cpu_accounting_delta": {
+    "usage_usec": 17998413,
+    "user_usec": 17868563,
+    "system_usec": 129850,
+    "nice_usec": 0,
+    "nr_periods": 120,
+    "nr_throttled": 120,
+    "throttled_usec": 29745219,
+    "nr_bursts": 0,
+    "burst_usec": 0
+  },
+  "quota_percent_observed": 149.98334328111684,
+  "kills": [
+    {
+      "cgroup_empty": true,
+      "runtime_directory_removed": true
+    },
+    {
+      "cgroup_empty": true,
+      "runtime_directory_removed": true
+    },
+    {
+      "cgroup_empty": true,
+      "runtime_directory_removed": true
+    },
+    {
+      "cgroup_empty": true,
+      "runtime_directory_removed": true
+    },
+    {
+      "cgroup_empty": true,
+      "runtime_directory_removed": true
+    },
+    {
+      "cgroup_empty": true,
+      "runtime_directory_removed": true
+    }
+  ],
+  "retired": {
+    "graphics_processes": [],
+    "active_session_sockets": [],
+    "process_held_candidate_dmabufs": 0,
+    "tracking_pass": true,
+    "process_held_fastrpc_objects": 0,
+    "process_held_fastrpc_bytes": 0,
+    "still_open_cdsp_fds": 0,
+    "global_kernel_reclamation_checked": false,
+    "validation": [
+      {
+        "errors": 0,
+        "warnings": 0
+      }
+    ]
+  },
+  "segments": {
+    "baseline": {
+      "frames": 720,
+      "confirmed_present_ids": 720,
+      "latch_hz": 72.00430991481024,
+      "latch_ms": {
+        "p50": 13.930662,
+        "p95": 14.038514,
+        "p99": 14.182440400000003
+      },
+      "intervals_over_1_5_refresh_periods": 0
+    },
+    "saturated": {
+      "frames": 865,
+      "confirmed_present_ids": 865,
+      "latch_hz": 72.00490178769287,
+      "latch_ms": {
+        "p50": 13.934621,
+        "p95": 14.03988305,
+        "p99": 14.08389636
+      },
+      "intervals_over_1_5_refresh_periods": 0
+    },
+    "repeated_kill": {
+      "frames": 147,
+      "confirmed_present_ids": 147,
+      "latch_hz": 72.00701853396048,
+      "latch_ms": {
+        "p50": 13.9370425,
+        "p95": 14.02530775,
+        "p99": 14.1620592
+      },
+      "intervals_over_1_5_refresh_periods": 0
+    },
+    "recovered": {
+      "frames": 432,
+      "confirmed_present_ids": 432,
+      "latch_hz": 71.99680848270981,
+      "latch_ms": {
+        "p50": 13.934569,
+        "p95": 14.0285505,
+        "p99": 14.1254645
+      },
+      "intervals_over_1_5_refresh_periods": 0
+    }
+  },
+  "real_widget_reclamation_verified": false
+}

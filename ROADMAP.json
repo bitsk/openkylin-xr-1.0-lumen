@@ -1181,8 +1181,9 @@
         "status": "in_progress",
         "l5_ready": false,
         "branches": {
-          "xr-shell/lumen/l4-multidraw": "3ace2ba84462b9a747b91133946931bc7280acfc",
-          "xr-monado/lumen/l4-multidraw": "a40afec737d822ca1dd6ab379e57e95648145dd4"
+          "xr-shell/lumen/l4-multidraw": "e16dce55fbe5222a958953b1d52cd45c46b3d259",
+          "xr-monado/lumen/l4-multidraw": "3a042e74c279f848957685b7e8d18153efd0b04e",
+          "xr-files/lumen/l2-app-dmabuf": "6c59a1597bf8a81e910d0e16bab4b639d03753d2"
         },
         "device": "MIX A081 / Turnip / 587 MHz",
         "gates": {
@@ -1202,7 +1203,11 @@
           "ar24_files_has_certified_opaque_core": false,
           "physical_gpu_limit_established": false,
           "wearer_accepted": false,
-          "files_restart_same_session_after_sigterm": false
+          "files_restart_same_session_after_sigterm": true,
+          "color_only_complete_panel_overwrite_verified": true,
+          "qsp1_camera_window_fusion_verified": true,
+          "qsp1_disjoint_partition_turnip_single_pass_verified": true,
+          "qsp1_disjoint_partition_stereo_readback_identical": true
         },
         "evidence": {
           "guide": "prototypes/l4-direct/phase4/README.md",
@@ -1213,8 +1218,14 @@
           "handoff": "prototypes/l4-direct/phase4/mix-final-handoff.json",
           "storage_and_isolation": "prototypes/l4-direct/phase4/storage-and-isolation.json",
           "build_and_rejected_probe": "prototypes/l4-direct/phase4/build-and-experiments.json",
-          "five_files_window_cycles": "prototypes/l4-direct/phase4/mix-fd-cycles.json"
-        }
+          "five_files_window_cycles": "prototypes/l4-direct/phase4/mix-fd-cycles.json",
+          "closeout": "prototypes/l4-direct/phase4/closeout/README.md",
+          "final_partition": "prototypes/l4-direct/phase4/closeout/partition-mix-workloads.json"
+        },
+        "continued_l4_l6_optimization": [
+          "desktop_27_below_14_ms",
+          "ar24_files_has_certified_opaque_core"
+        ]
       },
       "progress": {
         "L4.1": {
@@ -1473,7 +1484,23 @@
         "L5.4",
         "L5.5",
         "L5.6"
-      ]
+      ],
+      "phase_1": {
+        "admission": "pending_l4_realtime_verification",
+        "branches": {
+          "xr-session-manager/lumen/l5-slices": "c3d2354412916be70bcf5c94586b12a3457cc7e3",
+          "openkylin-xr-1.0-lumen/lumen/l5-agxrui-bridge": "5fb692c3bac72be5d7e903829b89c9a322bb7f2c"
+        },
+        "evidence": "prototypes/l5-cognitive/phase1/README.md",
+        "mix_cgroup_quota_pressure_and_denied_private_paths_verified": true,
+        "mix_kill_retired_cgroup_and_runtime_directory": true,
+        "real_widget_owner_disconnect_reclamation_verified": false,
+        "typed_compiler_1000_cases_host_and_qemu_arm64_user_verified": true,
+        "shell_semantic_subscription_and_idle_wakeups_verified": false,
+        "physical_single_use_snapshot_approval_verified": false,
+        "production_theme_portal_atomic_undo_verified": false,
+        "trusted_physical_tier2_gate_verified": false
+      }
     },
     {
       "id": "L6",

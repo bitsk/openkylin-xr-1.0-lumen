@@ -256,6 +256,12 @@ MIX 587 MHz 最终候选使用同一 1920×3664 UBWC 图形 Pass 和瞬态 D16 �
 
 QSP1 两档各通过五次开关、过期熔断与恢复，关闭后快照停止，普通应用访问被拒。四段无故障注入的 72 Hz 区间为 70.88–71.50 Hz，latch P99 为 17.31–20.07 ms。90 Hz 区间为 77.20–83.91 Hz，P99 为 22.73–23.91 ms。五次 Files 正常关窗后 FD 均回到基线。直接对 Files 发送 SIGTERM 再以同一控制端点启动，第二个实例报告 ECONNREFUSED，已单独登记。上述实时预算仍开放，L5 保持计划状态。MIX 交还已复核原系统首包头姿。[Phase 4 复现和门禁](prototypes/l4-direct/phase4/README.md) · [设备交还](prototypes/l4-direct/phase4/mix-final-handoff.json)
 
+#### 单颜色附件与同会话重启
+
+MIX 587 MHz 的 611 个全视口 Files 追踪帧全部使用单颜色附件、零加载的单一 UBWC Pass。draw IB 与实际 draw 的差从 1.506 降至 0.002 ms，整帧 GPU P50 从 13.02 降至 12.72 ms。OpenXR 与 Files 的 61.93 秒混排确认 4,249 个混合帧，GPU P50 14.47 ms，仍超过 72 Hz 预算。四组窗口光学和四个全景权重的逐眼最大误差均为 1 码，文字图卡逐字节相同。Files 的 TERM 正常退出、同端点重启与 KILL 后回收陈旧 socket 均已在 MIX 验证。27 面桌面和 AR24 不透明区域证明转入 L4/L6 持续优化。[实机数据与逐帧记录](prototypes/l4-direct/phase4/closeout/README.md)
+
+同 Pass 分区的最终版本在 QSP1 + Files 的 72 / 90 Hz 模式分别达到 71.20–71.76 / 85.30–88.29 Hz。72 Hz 的相邻新鲜帧 latch P99 为 16.79–21.62 ms。943/943 个追踪帧均为一个颜色 Pass，窗内和窗外合计 draw 中位数分别 9.537、0.874 ms，MIX 和宿主的合成测试图与全眼融合逐字节一致。最终 OpenXR 混排确认 4,287 个混合帧，GPU P50 14.35 ms。两项实时门禁继续开放，MIX 原 XR 已恢复并验证首包头姿。[最终分区实测](prototypes/l4-direct/phase4/closeout/partition-mix-workloads.json) · [设备交还](prototypes/l4-direct/phase4/closeout/mix-handoff.json)
+
 | 任务 ID | 归属目录 / 仓库 (`lumen/*`) | 具体实施内容 | 约束与非目标 | 验收门禁（`wearer_accepted`） |
 | :--- | :--- | :--- | :--- | :--- |
 | **L4.1** | `xr-shell` + `xr-monado` (`lumen/l4-direct-kms`) | 基于 Monado `xrt_device` / `service-lib` 实现 `Vultra-Direct` KMS 直显引擎：直管头显双 DSI 面板原子提交（Atomic KMS），建立硬件 VBlank 锁相环与 `SCHED_FIFO` 合成线程；在距发光前 `2.5~3.0 ms` 直接从 800 Hz 姿态环执行 **Late Latching**，并按实测面板滚动扫描参数插值起止姿态。 | 未取得面板发光脉宽光电实测证据前，不盲写低余晖 DCS 寄存器。 | 连续运行 30 分钟无撕裂、无 KMS flip 超时；应用渲染帧率波动时，晚期锁存依然保持头动平滑补偿。 |
@@ -269,6 +275,8 @@ QSP1 两档各通过五次开关、过期熔断与恢复，关闭后快照停止
 ## L5：`AG-XRUI` 空间编译器与 DSH 智能体原生桌面闭环
 
 **阶段目标**：在零拷贝保留场景底座之上，接入基于 `@deepseek-ai/dsh` 的认知控制面与 `AG-XRUI` 协议，实现高审美、零帧率抖动、具备硬件级安全边界的智能空间操作系统。
+
+L5 保持计划状态。已独立验证快慢平面和编译器候选。MIX 认知平面打满 150% CPU 配额及重复强杀期间，直显分别确认 865/865、147/147 帧，标定和原始相机目录均拒绝访问。七类 AG-XRUI 消息通过主机与 ARM64 QEMU 用户态回归；1,000 个确定性对抗用例中 900 个获拒，100 个低对比度主题经校正后达标。真实微件回收、可信订阅与单次视觉授权、主题与布局一起撤销、Portal 和物理确认仍待闭环。[L5 独立验证及源分支](prototypes/l5-cognitive/phase1/README.md)
 
 | 任务 ID | 归属目录 / 仓库 (`lumen/*`) | 具体实施内容 | 约束与非目标 | 验收门禁（`wearer_accepted`） |
 | :--- | :--- | :--- | :--- | :--- |

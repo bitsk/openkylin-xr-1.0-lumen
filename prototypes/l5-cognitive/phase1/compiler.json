@@ -1,0 +1,25 @@
+{
+  "source": "5fb692c3bac72be5d7e903829b89c9a322bb7f2c",
+  "arm64_elf_sha256": "6909b34646ba5c38a7cb71bf6411faef66a93674f08e795629231e5a3a8e9ffe",
+  "host_locked_offline": true,
+  "qemu_arm64_user_mode_locked_offline": true,
+  "cases": {
+    "deterministic_total": 1000,
+    "rejected_invalid_messages_or_constraints": 900,
+    "low_contrast_corrected_and_independently_checked": 100
+  },
+  "field_of_view_tests_deg": [
+    38,
+    44,
+    59,
+    60,
+    100
+  ],
+  "quiet_scene_repeated_inputs": 100,
+  "events_for_unchanged_context_after_initial": 0,
+  "continuous_pointer_deadband_px": 4,
+  "continuous_range_deadband_m": 0.02,
+  "end_to_end_idle_wakeups_verified": false,
+  "trusted_capture_channel_verified": false,
+  "actual_desktop_transactions_verified": false
+}

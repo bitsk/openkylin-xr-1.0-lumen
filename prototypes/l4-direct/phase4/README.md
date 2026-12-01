@@ -1,5 +1,7 @@
 # Phase 4 单遍直显验收
 
+单颜色附件、QSP1 融合和 Files 重启的后续实测见[轻量收口](closeout/README.md)。下表保留 D16 基线。
+
 MIX 的最终性能轮、Turnip 追踪轮共用 `xr-shell` 的 `3ace2ba84462b9a747b91133946931bc7280acfc` 与 `xr-monado` 的 `a40afec737d822ca1dd6ab379e57e95648145dd4`。两个组件的分支均为 `lumen/l4-multidraw`。KMS 全屏目标为 1920×3664。每个场景在独立会话运行，实测频点为 587 MHz。工作负载 JSON 登记加载的 ELF、频率、可用的 GPU 温度样本、生产者更新、CRTC、呈现及退场。逐帧 CSV 使用相对锁存时间，`presented` 来自呈现确认，`gpu_ns` 来自 GPU 时间戳。物理 CRTC 持续扫描同一画面时也会递增。[工作负载](mix-workloads.json) · [构建、ELF 与对照试验](build-and-experiments.json)
 
 | MIX 工作负载 | Phase 3 同场景 | Phase 4 | 目标 |

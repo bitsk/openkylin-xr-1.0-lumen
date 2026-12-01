@@ -1,0 +1,113 @@
+--- a/panel-readback.cpp
++++ b/panel-readback.cpp
+@@ -68,5 +68,5 @@
+ struct DirectBlock {
+     Vec sky[3], glass, foreground, accent, optics, settings;
+     DirectShape shapes[12];
+-    Vec projected_bounds[12], projections[14];
++    Vec projected_bounds[12], projections[14], camera[7];
+ };
+@@ -124,7 +124,8 @@
+     const bool projection = mode == "projection-chart";
+     const bool chart = projection || mode == "multidraw-chart";
+     const bool dual = core || chart || mode == "multidraw";
+-    const bool layers = dual || mode == "layers";
++    const bool split = mode == "partition";
++    const bool layers = split || dual || mode == "layers";
+     if (layers && argc != 9) throw runtime_error("layers requires a Scene block and sample-count output");
+     const bool measure_counts = layers && std::string_view(argv[8]) != "-";
+     if (mode != "two-pass" && mode != "direct" && !underlay && !overlay && !trimmed && !tiled && !stack && !layers)
+@@ -246,7 +247,7 @@
+         const auto resultbuf = buffer(W * H * 8, BufferUsageFlagBits::eTransferDst);
+         const auto vertices = load((prefix + ".vertices").c_str()),
+                    indices = load((prefix + ".indices").c_str());
+-        constexpr uint32_t eye_count = 164 * (2 * 165 + 2);
++        const uint32_t eye_count = indices.size()/2;
+         vector<uint32_t> ranges{0, eye_count, eye_count, eye_count};
+         vector<uint32_t> draws;
+         if (tiled) {
+@@ -542,7 +543,7 @@
+                            AccessFlagBits::eShaderRead, PipelineStageFlagBits::eColorAttachmentOutput,
+                            PipelineStageFlagBits::eFragmentShader);
+                 auto tex = descriptor(*eyeSampler, *eyes[eye]->view);
+-                std::array<WriteDescriptorSet, 2> wr = {
++                std::array<WriteDescriptorSet, 3> wr = {
+                     WriteDescriptorSet(msets[eye], 0, 0, 1, DescriptorType::eCombinedImageSampler, &tex),
+                     WriteDescriptorSet(msets[eye], 1, 0, 1, DescriptorType::eUniformBuffer, nullptr, &uview)};
+                 dev->updateDescriptorSets(wr, {});
+@@ -560,9 +561,9 @@
+             std::array<DescriptorSetLayoutBinding,3> bindings = {
+                 DescriptorSetLayoutBinding(0, DescriptorType::eUniformBuffer, 1, both),
+                 DescriptorSetLayoutBinding(1, DescriptorType::eCombinedImageSampler, 13, frag),
+-                DescriptorSetLayoutBinding(2, DescriptorType::eStorageBuffer,1,frag)};
+-            auto dl = dev->createDescriptorSetLayoutUnique(DescriptorSetLayoutCreateInfo({}, measure_counts ? 3u : 2u, bindings.data()));
+-            PushConstantRange push(both, 0, dual ? 80 : 64);
++                DescriptorSetLayoutBinding(3, DescriptorType::eCombinedImageSampler,1,frag)};
++            auto dl = dev->createDescriptorSetLayoutUnique(DescriptorSetLayoutCreateInfo({}, 3u, bindings.data()));
++            PushConstantRange push(both, 0, 80);
+             auto pl = dev->createPipelineLayoutUnique(PipelineLayoutCreateInfo({}, *dl, push));
+             auto pipe = createPipeline(*pl, RenderKind::Direct);
+             UniquePipeline core_pipe;
+@@ -570,7 +571,7 @@
+             UniquePipeline glassPipe;
+             if (dual && !chart) glassPipe = createPipeline(*pl, RenderKind::Glass);
+             UniquePipeline skyPipe;
+-            if (skytiles) skyPipe = createPipeline(*pl, RenderKind::Sky);
++            if (split) skyPipe = createPipeline(*pl, RenderKind::Sky);
+             std::array<DescriptorSet,2> sets={setFor(*dl),setFor(*dl)};
+             DirectBlock block{};
+             if (argc == 9 && !fixture && !layers) {
+@@ -628,7 +629,7 @@
+             HostBuffer counters;
+             if(layers) {
+                 auto bytes=load(argv[7]);
+-                if(bytes.size()*4!=offsetof(DirectBlock,projections)) throw runtime_error("fixture Scene block size differs");
++                if(bytes.size()*4!=sizeof(block)) throw runtime_error("fixture Scene block size differs");
+                 std::memcpy(&block,bytes.data(),bytes.size()*4);
+                 if (projection) {
+                     block.projections[0]={0,0,0,1};
+@@ -655,11 +656,13 @@
+                 for(int i=0;i<int(block.settings[0]);++i)
+                     block.projected_bounds[i]=projection_bounds(block.shapes[i],offsets[eye]);
+                 if(projection) block.projections[2]={-.9f-offsets[eye],.9f-offsets[eye],.50625f,-.50625f};
++                block.camera[5][2] = float(eye);
+                 std::memcpy(static_cast<char*>(u.map)+eye*stride,&block,sizeof(block));
+                 DescriptorBufferInfo buf(*u.buf,eye*stride,sizeof(block));
+-                std::array<WriteDescriptorSet, 2> wr = {
++                std::array<WriteDescriptorSet, 3> wr = {
+                     WriteDescriptorSet(sets[eye], 0, 0, 1, DescriptorType::eUniformBuffer, nullptr, &buf),
+-                    WriteDescriptorSet(sets[eye], 1, 0, 13, DescriptorType::eCombinedImageSampler, desc.data())};
++                    WriteDescriptorSet(sets[eye], 1, 0, 13, DescriptorType::eCombinedImageSampler, desc.data()),
++                    WriteDescriptorSet(sets[eye], 3, 0, 1, DescriptorType::eCombinedImageSampler, &desc[1])};
+                 dev->updateDescriptorSets(wr, {});
+                 if (dual) {
+                     for (int i=0;i<int(block.settings[0]);++i) {
+@@ -713,7 +716,27 @@
+                             drawEyeMesh(eye);
+                         }
+                     }
+-                } else drawEyeMesh(eye, *pipe, *skyPipe);
++                } else {
++                    viewport(eye * H, W, H);
++                    c.bindVertexBuffers(0, *vb.buf, DeviceSize(0));
++                    c.bindIndexBuffer(*ib.buf, 0, IndexType::eUint32);
++                    const std::array<int, 4> params{0, -1, 0, 0};
++                    c.pushConstants(*pl, both, 64, 16, params.data());
++                    const auto draw = [&](Pipeline pipeline, int x, int y, unsigned width, unsigned height) {
++                        c.bindPipeline(PipelineBindPoint::eGraphics, pipeline);
++                        c.setScissor(0, Rect2D({x, int(eye * H) + y}, {width, height}));
++                        c.drawIndexed(ranges[2 * eye + 1], 1, ranges[2 * eye], 0, 0);
++                    };
++                    if (split) {
++                        draw(*pipe, 480, 456, 960, 916);
++                        draw(*skyPipe, 0, 0, 480, H);
++                        draw(*skyPipe, 1440, 0, W - 1440, H);
++                        draw(*skyPipe, 480, 0, 960, 456);
++                        draw(*skyPipe, 480, 1372, 960, H - 1372);
++                    } else {
++                        draw(*pipe, 0, 0, W, H);
++                    }
++                }
+             }
+             finishPanel();
+             if(measure_counts) {
