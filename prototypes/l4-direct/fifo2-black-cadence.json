@@ -1,0 +1,87 @@
+{
+  "phase_black_short_pass": true,
+  "duration_s": 12.010105811,
+  "window_operations": 20,
+  "frame_count": 1081,
+  "matching_present_ids": 1081,
+  "crtc_event_count": 1081,
+  "crtc_missing_sequence": 0,
+  "latch_skips_over_one_and_half_periods": 0,
+  "actual_latch_hz": 89.99219217241622,
+  "crtc_hz": 89.98801364907496,
+  "latch_ms": {
+    "p50": 11.1665165,
+    "p95": 11.2897291,
+    "p99": 11.40578533
+  },
+  "predicted_interval_ms": {
+    "p50": 11.112962999999999,
+    "p95": 11.112962999999999,
+    "p99": 11.153937829999998
+  },
+  "late_budget_ms": {
+    "p50": 20.597327,
+    "p95": 21.433217,
+    "p99": 21.8558188
+  },
+  "gpu_time_ms": {
+    "p50": 3.261249,
+    "p95": 3.5829679999999997,
+    "p99": 3.5842907999999998
+  },
+  "gpu_frequency_hz": {
+    "587000000": 13
+  },
+  "client_commits": {
+    "shm_commits": 0,
+    "protocol_errors": 0
+  },
+  "pose_counts": {
+    "63": 1081
+  },
+  "validation": [
+    {
+      "errors": 0,
+      "warnings": 0
+    }
+  ],
+  "mapped_shell_library": {
+    "shell": "46500327f6d8b151a76ce7b36913ac49914eb130fc828163a12b98db98f8c52c",
+    "direct_libraries": [
+      "884f1c174419dfac5690d6910f9f40e0ee5d131893cbf9bea88a170816bd91c1"
+    ]
+  },
+  "retired": {
+    "graphics_processes": [],
+    "active_session_sockets": [],
+    "process_held_candidate_dmabufs": 0,
+    "tracking_pass": true,
+    "process_held_fastrpc_objects": 0,
+    "process_held_fastrpc_bytes": 0,
+    "still_open_cdsp_fds": 0,
+    "global_kernel_reclamation_checked": false,
+    "khronos_clean": true
+  },
+  "stock": {
+    "stock_units": {
+      "qiyu-openkylin-xr": "active",
+      "qiyu-openkylin-xr-tracking": "active",
+      "qiyu-openkylin-xr-boot": "active",
+      "lightdm": "inactive"
+    },
+    "stock_scene_ready": true,
+    "first_head_packet": true,
+    "stock_pose_socket_live": true
+  },
+  "raw": [
+    "raw/fifo2-cadence.jsonl.gz",
+    "raw/fifo2-crtc.jsonl.gz",
+    "raw/fifo2-thread-clocks.jsonl.gz"
+  ],
+  "confirmed_extra_hold_frames": 0,
+  "confirmed_edge_ids": 0,
+  "raw_confirmed_waits": "raw/fifo2-confirmed-waits.jsonl.gz",
+  "source": "bcfecffa842a912d1df446920c64c39140aee015",
+  "experiment_pair": "761e78604a6f7a953f801c977514cec546300bc4",
+  "decision": "The compositor did not observe a qualifying two-scan FIFO during this run; the new pose hold was never applied. The previously accepted library remains the production runtime."
+}
