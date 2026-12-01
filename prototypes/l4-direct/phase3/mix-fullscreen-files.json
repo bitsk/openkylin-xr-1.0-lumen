@@ -155,5 +155,100 @@
     "full_viewport_90_hz": false,
     "first_six_panorama_frames_below_10_ms": false,
     "theme_transition_zero_uploads": true
+  },
+  "same_round_reference": {
+    "shell_source": "f21f19f92fdb46c7cb831928edefe7f86a03852c",
+    "provider_source": "11d1db871775b5302f94051d3e74f4695a7c8647",
+    "binary": {
+      "shell": "f386ce2616ed43a6822b2db6218916debdc99f7527f4330fadf6379b8acdf67c",
+      "runtime": [
+        "b0d2bb8e196f7f9353f6acc043bc7654ae8e0f84ad46061ffaa114ef0079a6b4"
+      ],
+      "provider": "29fac996a4e7c0ae2ecc6dcf8508da252192380b67bb1fda17dfaba42704e2df"
+    },
+    "timing": {
+      "latch_hz": 83.76088155583527,
+      "latch_ms": {
+        "p50": 11.266539,
+        "p95": 18.972663500000003,
+        "p99": 21.570558900000012,
+        "max": 33.659204
+      },
+      "gpu_ms": {
+        "p50": 11.473098,
+        "p95": 11.485051,
+        "p99": 11.488645,
+        "max": 24.420155
+      },
+      "frames": 5192,
+      "confirmed_presents": 5192
+    },
+    "panorama_fade": {
+      "frames": 6,
+      "gpu_ms": [
+        24.340207,
+        21.39802,
+        24.350155,
+        21.395103,
+        24.334218,
+        21.408489
+      ],
+      "panel_bytes": 0,
+      "sky_bytes": 0
+    },
+    "producer_delta": {
+      "dmabuf_commits": 2426,
+      "shm_commits": 0,
+      "protocol_errors": 0
+    },
+    "frequency_histogram": {
+      "587000000": 62
+    },
+    "temperature_mC": {
+      "67400": 1,
+      "65500": 28,
+      "64700": 3,
+      "65100": 16,
+      "64300": 1,
+      "65900": 11,
+      "66300": 2
+    },
+    "drm": {
+      "seconds": 62.018652922,
+      "gpu_ms_per_s": {
+        "shell": 968.0010271668441,
+        "files": 20.1706691464794
+      },
+      "gpu_total_ms_per_s": 988.1716963133235
+    },
+    "validation": [
+      {
+        "errors": 0,
+        "warnings": 0
+      }
+    ],
+    "retired": {
+      "graphics_processes": [],
+      "active_session_sockets": [],
+      "process_held_candidate_dmabufs": 0,
+      "tracking_pass": true,
+      "process_held_fastrpc_objects": 0,
+      "process_held_fastrpc_bytes": 0,
+      "still_open_cdsp_fds": 0,
+      "global_kernel_reclamation_checked": false,
+      "validation": [
+        {
+          "errors": 0,
+          "warnings": 0
+        }
+      ]
+    },
+    "kernel_gpu_faults": {
+      "ring_faults": 0,
+      "hangcheck_recoveries": 0
+    },
+    "physical_display_mode_hz": 89.985354705318,
+    "raw_frames": "fullscreen-files-phase2-reference-frames.csv.gz",
+    "duration_seconds": 62.018652922
   }
 }
