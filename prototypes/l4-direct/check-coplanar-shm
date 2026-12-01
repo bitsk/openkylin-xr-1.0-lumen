@@ -1,0 +1,56 @@
+#!/bin/sh
+set -eu
+if [ "$#" != 3 ]; then
+    echo "usage: check-coplanar-shm static-window-cargo-project xr-shell-direct output-directory" >&2
+    exit 2
+fi
+: "${LUMEN_BUILD_ROOT:?set the persistent build directory}"
+root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+base=$(realpath "$1")
+shell=$(realpath "$2")
+out=$(realpath -m "$3")
+project="$LUMEN_BUILD_ROOT/l4-coplanar-shm-client"
+mkdir -p "$project/src"
+(cd "$base" && printf '%s  src/main.rs\n' '0a683bf8abe3677f5bc6018ec642adc26314955974281d055bef6f306904d60f' | sha256sum -c -)
+cp "$base/Cargo.toml" "$base/Cargo.lock" "$project/"
+cp "$base/src/main.rs" "$project/src/"
+(cd "$project" && patch -s -p1 < "$root/coplanar-client.patch")
+export CARGO_HOME="$LUMEN_BUILD_ROOT/cargo-home" CARGO_TARGET_DIR="$project/target" RUSTFLAGS='-D warnings'
+cargo build --locked --offline --manifest-path "$project/Cargo.toml"
+python3 "$root/host-multiscene.py" --shell "$shell" --output "$out" --coplanar-client "$CARGO_TARGET_DIR/debug/qemu-static-window"
+python3 - "$out" <<'PIXELS'
+from pathlib import Path
+import json
+import struct
+import sys
+import numpy as np
+
+def image(file):
+    data = file.read_bytes()
+    hdr = struct.unpack_from('>25I',data)
+    size,ver,fmt,depth,width,height,_,order = hdr[:8]
+    bpp,stride,visual,red,green,blue,_,_,colors = hdr[11:20]
+    assert (ver,fmt,depth,width,height,order,bpp,visual,red,green,blue)==(7,2,24,1600,1200,0,32,4,0xff0000,0xff00,0xff)
+    raw = np.frombuffer(data,dtype='u1',offset=size+12*colors).reshape(height,stride)
+    return raw[:,:width*4].reshape(height,width,4)[:720,:1280,:3]
+
+def solid_count(rgb,colour):
+    hit = np.all(rgb==colour,axis=2)
+    summed = np.pad(hit.astype(np.int32).cumsum(0).cumsum(1),((1,0),(1,0)))
+    blocks = summed[16:,16:]-summed[:-16,16:]-summed[16:,:-16]+summed[:-16,:-16]
+    assert np.any(blocks==16*16), f'No solid 16x16 patch with BGR {colour}'
+    return int(hit.sum())
+
+out=Path(sys.argv[1])
+# Standard window chrome composites the Qingkong glass over the blue underlay in linear light.
+glass_bgr = [248,240,232]
+linear = lambda v: ((v/255+.055)/1.055)**2.4
+encode = lambda v: round(255*(1.055*v**(1/2.4)-.055))
+through = [encode(.68*linear(c)+.32*b) for c,b in zip(glass_bgr,[1,0,0])]
+rows=[]
+for eye,(overlapped,back) in enumerate(zip(np.hsplit(image(out/'pair.xwd'),2),np.hsplit(image(out/'back.xwd'),2))):
+    rows.append(dict(eye=eye,restored_blue_through_glass=solid_count(overlapped,through),
+                     opaque_red_foreground=solid_count(overlapped,[0,0,255]),pure_blue_underlay=solid_count(back,[255,0,0])))
+(out/'coplanar-pixels.json').write_text(json.dumps(rows,indent=2)+'\n')
+print(json.dumps(rows))
+PIXELS

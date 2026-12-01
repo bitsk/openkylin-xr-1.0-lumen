@@ -1,0 +1,102 @@
+{
+  "source": "Two independent 320x240 ARGB8888 wl_shm clients and explicit WindowIntent layout. Red foreground has an 80x60 transparent centre. Blue background covers the complete frame. Standard Qingkong glass uses 0.68 alpha; the expected visible blue under glass is BGR bytes [250,202,195]. A second capture after disconnecting the front client checks that the unscreened source is blue.",
+  "backend": "Host llvmpipe, simulated stereo head, XCB. Snapshots verify exact equality of the two frames independently for each run.",
+  "previous": {
+    "commit": "e90a29a05bd7aa60ff6690f898628333b873a01b",
+    "common_frame": {
+      "position_m": [
+        0.0,
+        1.5499999523162842,
+        -1.5
+      ],
+      "rotation_degrees": [
+        3.3006224632263184,
+        1.5932766199111938,
+        0.0
+      ],
+      "size_m": [
+        1.590000033378601,
+        1.1924999952316284
+      ],
+      "width": 320,
+      "height": 240,
+      "curved": false
+    },
+    "exact_revealed_pixels_per_eye": [
+      0,
+      0
+    ],
+    "protocol": {
+      "buffer_releases": 2,
+      "cancellations": 0,
+      "connections": 12,
+      "disconnects": 11,
+      "focus_changes": 3,
+      "input_events": 0,
+      "protocol_errors": 0,
+      "scene_transactions": 0,
+      "shm_commits": 2
+    },
+    "validation": {
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "revised": {
+    "commit": "7bfb614baf7a3f24676ab3c6e50ca427d74066dd",
+    "common_frame": {
+      "position_m": [
+        0.0,
+        1.5499999523162842,
+        -1.5
+      ],
+      "rotation_degrees": [
+        3.2913365364074707,
+        1.598664402961731,
+        0.0
+      ],
+      "size_m": [
+        1.590000033378601,
+        1.1924999952316284
+      ],
+      "width": 320,
+      "height": 240,
+      "curved": false
+    },
+    "exact_revealed_pixels_per_eye": [
+      4780,
+      4763
+    ],
+    "protocol": {
+      "buffer_releases": 2,
+      "cancellations": 0,
+      "connections": 12,
+      "disconnects": 11,
+      "focus_changes": 3,
+      "input_events": 0,
+      "protocol_errors": 0,
+      "scene_transactions": 0,
+      "shm_commits": 2
+    },
+    "validation": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "images": [
+      {
+        "eye": 0,
+        "restored_blue_through_glass": 4780,
+        "opaque_red_foreground": 101443,
+        "pure_blue_underlay": 108477
+      },
+      {
+        "eye": 1,
+        "restored_blue_through_glass": 4763,
+        "opaque_red_foreground": 101225,
+        "pure_blue_underlay": 108199
+      }
+    ]
+  },
+  "assertion": "A solid 16x16 square of the analytically expected colour must exist in each eye for the red foreground, blue underlay and blue underlay seen through the transparent front. The previous binary fails on the transparent front.",
+  "reproduce": "check-coplanar-shm STATIC_WINDOW_CARGO_PROJECT XR_SHELL_DIRECT NEW_OUTPUT_DIRECTORY. The project uses the locked wayland-client 0.31.15 simple_window.rs example used by the L1/L3 static-window probe. Configure the same host-multiscene.py XCB runtime, PATH and llvmpipe validation layer."
+}
