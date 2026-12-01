@@ -1,0 +1,338 @@
+{
+  "device": {
+    "name": "MIX A081",
+    "gpu": "Adreno 650 Turnip",
+    "independent_vulkan_capability": {
+      "dualSrcBlend": true,
+      "maxFragmentDualSrcAttachments": 1
+    }
+  },
+  "note": "The smoke timing window includes process startup and the client mapping transition. Only the complex desktop row measures a fixed workload.",
+  "measurements": {
+    "feature-request-missing": {
+      "device": "MIX A081 / Adreno 650 Turnip",
+      "shell_source": "213583827587c4769d9985210fb892352d4722ed",
+      "provider_source": "81ddb2c3b513a79cc52fcbd1f37c298d95442846",
+      "binary": null,
+      "exit_code": 1,
+      "status": {
+        "failure": "Vulkan dual-source feature was not requested at compositor device creation",
+        "display_start_failed": true
+      },
+      "validation": [
+        {
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "stock_before": {
+        "stock_units": {
+          "qiyu-openkylin-xr": "active",
+          "qiyu-openkylin-xr-tracking": "active",
+          "qiyu-openkylin-xr-boot": "active",
+          "lightdm": "inactive"
+        },
+        "stock_scene_ready": true,
+        "first_head_packet": true,
+        "stock_pose_socket_live": true
+      },
+      "stock_after": {
+        "stock_units": {
+          "qiyu-openkylin-xr": "active",
+          "qiyu-openkylin-xr-tracking": "active",
+          "qiyu-openkylin-xr-boot": "active",
+          "lightdm": "inactive"
+        },
+        "stock_scene_ready": true,
+        "first_head_packet": true,
+        "stock_pose_socket_live": true
+      },
+      "retired": null,
+      "visible_histogram": {},
+      "max_surface_pixels": [
+        0,
+        0
+      ],
+      "optical_draws": {},
+      "panel_renderpasses": null,
+      "timing": {
+        "latch_hz": null,
+        "latch_ms": null,
+        "gpu_ms": null,
+        "frames": 0,
+        "confirmed_presents": 0
+      },
+      "producer_delta": null,
+      "frequency_histogram": null,
+      "temperature_mC": null,
+      "drm": null,
+      "kernel_gpu_faults": null,
+      "protocol_cleanup": false
+    },
+    "single-window-smoke": {
+      "device": "MIX A081 / Adreno 650 Turnip",
+      "shell_source": "213583827587c4769d9985210fb892352d4722ed",
+      "provider_source": "0394f51e2ed8a715d91521a5c7775a8d062f62f2",
+      "binary": {
+        "shell": "bb89c752a59fc273c8c8506628214c7f297721489499968cf6a033ec685cd93a",
+        "runtime": [
+          "3cbd40ec030717dde284a6e5a3970784999efe92c5e3be1eb53941ae2ef24614"
+        ],
+        "provider": "29fac996a4e7c0ae2ecc6dcf8508da252192380b67bb1fda17dfaba42704e2df"
+      },
+      "exit_code": 0,
+      "status": {},
+      "validation": [
+        {
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "stock_before": {
+        "stock_units": {
+          "qiyu-openkylin-xr": "active",
+          "qiyu-openkylin-xr-tracking": "active",
+          "qiyu-openkylin-xr-boot": "active",
+          "lightdm": "inactive"
+        },
+        "stock_scene_ready": true,
+        "first_head_packet": true,
+        "stock_pose_socket_live": true
+      },
+      "stock_after": {
+        "stock_units": {
+          "qiyu-openkylin-xr": "active",
+          "qiyu-openkylin-xr-tracking": "active",
+          "qiyu-openkylin-xr-boot": "active",
+          "lightdm": "inactive"
+        },
+        "stock_scene_ready": true,
+        "first_head_packet": true,
+        "stock_pose_socket_live": true
+      },
+      "retired": {
+        "graphics_processes": [],
+        "active_session_sockets": [],
+        "process_held_candidate_dmabufs": 0,
+        "tracking_pass": true,
+        "process_held_fastrpc_objects": 0,
+        "process_held_fastrpc_bytes": 0,
+        "still_open_cdsp_fds": 0,
+        "global_kernel_reclamation_checked": false
+      },
+      "visible_histogram": {
+        "0": 265,
+        "1": 269
+      },
+      "max_surface_pixels": [
+        1100160,
+        1100160
+      ],
+      "optical_draws": {
+        "0": 265,
+        "16": 182,
+        "14": 87
+      },
+      "panel_renderpasses": {
+        "frames_by_pass_count": {
+          "1": 534
+        },
+        "formats": [
+          {
+            "width": 1920,
+            "height": 3664,
+            "ubwc": "y",
+            "attachment_count": 1,
+            "frames": 534
+          }
+        ]
+      },
+      "timing": {
+        "latch_hz": 78.48980133540483,
+        "latch_ms": {
+          "p50": 11.137618,
+          "p95": 12.1828708,
+          "p99": 15.950627839999962,
+          "max": 829.825039
+        },
+        "gpu_ms": {
+          "p50": 5.990259999999999,
+          "p95": 8.319308999999999,
+          "p99": 8.414654429999999,
+          "max": 8.49302
+        },
+        "frames": 534,
+        "confirmed_presents": 532
+      },
+      "producer_delta": null,
+      "frequency_histogram": null,
+      "temperature_mC": null,
+      "drm": null,
+      "kernel_gpu_faults": {
+        "faults": []
+      },
+      "protocol_cleanup": true,
+      "raw_frames": "single-window-smoke-frames.csv.gz"
+    },
+    "complex-desktop-initial": {
+      "device": "MIX A081 / Adreno 650 Turnip",
+      "shell_source": "213583827587c4769d9985210fb892352d4722ed",
+      "provider_source": "0394f51e2ed8a715d91521a5c7775a8d062f62f2",
+      "binary": {
+        "shell": "bb89c752a59fc273c8c8506628214c7f297721489499968cf6a033ec685cd93a",
+        "runtime": [
+          "3cbd40ec030717dde284a6e5a3970784999efe92c5e3be1eb53941ae2ef24614"
+        ],
+        "provider": "29fac996a4e7c0ae2ecc6dcf8508da252192380b67bb1fda17dfaba42704e2df"
+      },
+      "exit_code": 0,
+      "status": {},
+      "validation": [
+        {
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "stock_before": {
+        "stock_units": {
+          "qiyu-openkylin-xr": "active",
+          "qiyu-openkylin-xr-tracking": "active",
+          "qiyu-openkylin-xr-boot": "active",
+          "lightdm": "inactive"
+        },
+        "stock_scene_ready": true,
+        "first_head_packet": true,
+        "stock_pose_socket_live": true
+      },
+      "stock_after": {
+        "stock_units": {
+          "qiyu-openkylin-xr": "active",
+          "qiyu-openkylin-xr-tracking": "active",
+          "qiyu-openkylin-xr-boot": "active",
+          "lightdm": "inactive"
+        },
+        "stock_scene_ready": true,
+        "first_head_packet": true,
+        "stock_pose_socket_live": true
+      },
+      "retired": {
+        "graphics_processes": [],
+        "active_session_sockets": [],
+        "process_held_candidate_dmabufs": 0,
+        "tracking_pass": true,
+        "process_held_fastrpc_objects": 0,
+        "process_held_fastrpc_bytes": 0,
+        "still_open_cdsp_fds": 0,
+        "global_kernel_reclamation_checked": false
+      },
+      "visible_histogram": {
+        "27": 99
+      },
+      "max_surface_pixels": [
+        7664280,
+        7650000
+      ],
+      "optical_draws": {
+        "952": 4,
+        "923": 2,
+        "928": 1,
+        "936": 1,
+        "935": 1,
+        "934": 2,
+        "933": 3,
+        "945": 4,
+        "959": 4,
+        "961": 1,
+        "960": 2,
+        "940": 4,
+        "970": 1,
+        "946": 4,
+        "931": 1,
+        "918": 1,
+        "919": 1,
+        "906": 1,
+        "913": 1,
+        "902": 1,
+        "955": 4,
+        "954": 3,
+        "965": 7,
+        "973": 7,
+        "987": 4,
+        "962": 1,
+        "964": 6,
+        "951": 5,
+        "963": 2,
+        "932": 3,
+        "986": 1,
+        "984": 1,
+        "929": 2,
+        "942": 2,
+        "978": 1,
+        "985": 1,
+        "975": 2,
+        "989": 1,
+        "988": 2,
+        "966": 1,
+        "976": 3
+      },
+      "panel_renderpasses": {
+        "frames_by_pass_count": {
+          "1": 99
+        },
+        "formats": [
+          {
+            "width": 1920,
+            "height": 3664,
+            "ubwc": "y",
+            "attachment_count": 1,
+            "frames": 99
+          }
+        ]
+      },
+      "timing": {
+        "latch_hz": 8.280886347397816,
+        "latch_ms": {
+          "p50": 122.071942,
+          "p95": 125.08965914999995,
+          "p99": 133.75406701,
+          "max": 134.222933
+        },
+        "gpu_ms": {
+          "p50": 121.397861,
+          "p95": 125.2008661,
+          "p99": 125.84721268,
+          "max": 125.863955
+        },
+        "frames": 99,
+        "confirmed_presents": 99
+      },
+      "producer_delta": {
+        "dmabuf_commits": 0,
+        "shm_commits": 0,
+        "protocol_errors": 0
+      },
+      "frequency_histogram": {
+        "587000000": 12
+      },
+      "temperature_mC": {
+        "54600": 1,
+        "54300": 4,
+        "53900": 6,
+        "53100": 1
+      },
+      "drm": {
+        "seconds": 12.199744071,
+        "gpu_ms_per_s": {
+          "shell": 1019.7746792552367
+        },
+        "gpu_total_ms_per_s": 1019.7746792552367
+      },
+      "kernel_gpu_faults": {
+        "faults": []
+      },
+      "protocol_cleanup": true,
+      "physical_display_mode_hz": 89.985354705318,
+      "raw_frames": "complex-desktop-initial-frames.csv.gz"
+    }
+  }
+}
