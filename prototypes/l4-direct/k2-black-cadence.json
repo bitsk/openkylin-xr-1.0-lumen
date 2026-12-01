@@ -1,0 +1,336 @@
+{
+  "phase_black_short_pass": false,
+  "duration_s": 12.009941421,
+  "window_operations": 20,
+  "frame_count": 1080,
+  "matching_present_ids": 1080,
+  "crtc_event_count": 1081,
+  "crtc_missing_sequence": 0,
+  "latch_skips_over_one_and_half_periods": 0,
+  "actual_latch_hz": 89.98072221818329,
+  "crtc_hz": 89.98821446102356,
+  "latch_ms": {
+    "p50": 11.15532,
+    "p95": 11.351288399999998,
+    "p99": 11.51465518
+  },
+  "predicted_interval_ms": {
+    "p50": 11.112962999999999,
+    "p95": 11.112962999999999,
+    "p99": 11.152640539999998
+  },
+  "late_budget_ms": {
+    "p50": 18.781934999999997,
+    "p95": 19.6047788,
+    "p99": 19.9414848
+  },
+  "gpu_time_ms": {
+    "p50": 1.480937,
+    "p95": 1.5830199999999999,
+    "p99": 1.6517713400000005
+  },
+  "gpu_frequency_hz": {
+    "587000000": 13
+  },
+  "client_commits": {
+    "shm_commits": 0,
+    "protocol_errors": 0
+  },
+  "pose_counts": {
+    "63": 1080
+  },
+  "validation": [
+    {
+      "errors": 0,
+      "warnings": 0
+    }
+  ],
+  "mapped_shell_library": {
+    "shell": "fd252a8e0d49b30939c764b4f5c2a736ba33636950baf1280c05c707803572f7",
+    "direct_libraries": [
+      "f149d0f921e5195a54965b2eaca1f8aff5979c2a367ba050b5b6a9c64c6c0729"
+    ]
+  },
+  "retired": {
+    "graphics_processes": [],
+    "active_session_sockets": [],
+    "process_held_candidate_dmabufs": 0,
+    "tracking_pass": true,
+    "process_held_fastrpc_objects": 0,
+    "process_held_fastrpc_bytes": 0,
+    "still_open_cdsp_fds": 0,
+    "global_kernel_reclamation_checked": false,
+    "khronos_clean": true
+  },
+  "stock": {
+    "stock_units": {
+      "qiyu-openkylin-xr": "active",
+      "qiyu-openkylin-xr-tracking": "active",
+      "qiyu-openkylin-xr-boot": "active",
+      "lightdm": "inactive"
+    },
+    "stock_scene_ready": true,
+    "first_head_packet": true,
+    "stock_pose_socket_live": true
+  },
+  "raw": [
+    "raw/k2-cadence.jsonl.gz",
+    "raw/k2-crtc.jsonl.gz",
+    "raw/k2-thread-clocks.jsonl.gz"
+  ],
+  "wake_timing": {
+    "per_frame": "raw/k2-wake-timing.jsonl.gz",
+    "frame_count": 1080,
+    "tracefs": {
+      "clock": "mono",
+      "collected": true,
+      "scheduler_trace_available": true,
+      "private_instance_removed": true,
+      "file": "raw/k2-sched-events.jsonl.gz",
+      "recorded_events": 61182,
+      "timer_tracepoints": {
+        "hrtimer_start": "enabled",
+        "hrtimer_expire_entry": "enabled",
+        "cpu_idle": "enabled"
+      },
+      "main_thread_timers": "raw/k2-main-hrtimers.jsonl.gz",
+      "cpu_idle_events": "raw/k2-cpu-idle.jsonl.gz",
+      "cpu_idle_count": 278681,
+      "timer_arm_expiry_pairs": 1806,
+      "ring_stats": {
+        "cpu0": {
+          "entries": 76347,
+          "overrun": 0,
+          "commit overrun": 0,
+          "dropped events": 0
+        },
+        "cpu1": {
+          "entries": 43820,
+          "overrun": 0,
+          "commit overrun": 0,
+          "dropped events": 0
+        },
+        "cpu2": {
+          "entries": 45012,
+          "overrun": 0,
+          "commit overrun": 0,
+          "dropped events": 0
+        },
+        "cpu3": {
+          "entries": 45447,
+          "overrun": 0,
+          "commit overrun": 0,
+          "dropped events": 0
+        },
+        "cpu4": {
+          "entries": 42532,
+          "overrun": 0,
+          "commit overrun": 0,
+          "dropped events": 0
+        },
+        "cpu5": {
+          "entries": 40735,
+          "overrun": 0,
+          "commit overrun": 0,
+          "dropped events": 0
+        },
+        "cpu6": {
+          "entries": 41326,
+          "overrun": 0,
+          "commit overrun": 0,
+          "dropped events": 0
+        },
+        "cpu7": {
+          "entries": 40474,
+          "overrun": 0,
+          "commit overrun": 0,
+          "dropped events": 0
+        }
+      },
+      "main_tid": 413032,
+      "idle_state_last_reported_at_soft_deadline_on_expiry_cpu": {
+        "all_frames": {
+          "running": 70,
+          "1": 593,
+          "0": 417
+        },
+        "frames_delivery_at_least_0_5ms_late": {
+          "1": 107,
+          "running": 1
+        },
+        "scope": "State on the CPU that actually delivered the timer. Firmware residence or a causal wake latency cannot be inferred from tracepoint boundaries alone."
+      },
+      "all_cpu_buffers_have_no_dropped_records": true
+    },
+    "requested_interval_ms": {
+      "p01": 10.44880818,
+      "p50": 11.160489,
+      "p95": 11.268819899999999,
+      "p99": 11.31323928,
+      "max": 11.372874999999999
+    },
+    "actual_interval_ms": {
+      "p01": 10.402848239999999,
+      "p50": 11.160893,
+      "p95": 11.27992,
+      "p99": 11.3767312,
+      "max": 12.314710999999999
+    },
+    "before_wait_interval_ms": {
+      "p01": 9.7867039,
+      "p50": 11.14006,
+      "p95": 11.717432399999998,
+      "p99": 12.42509002,
+      "max": 13.541701999999999
+    },
+    "window_budget_before_desired_present_ms": {
+      "p01": 3.26226461,
+      "p50": 3.8952314999999995,
+      "p95": 4.8229584,
+      "p99": 5.100090300000001,
+      "max": 5.779928
+    },
+    "requested_wait_ms": {
+      "p01": 8.43827647,
+      "p50": 10.330625,
+      "p95": 10.6250853,
+      "p99": 10.68857364,
+      "max": 10.726066
+    },
+    "actual_wake_minus_requested_ms": {
+      "p01": 5.0110000000000006e-05,
+      "p50": 8.4e-05,
+      "p95": 0.000154,
+      "p99": 0.19708452000000215,
+      "max": 1.1023749999999999
+    },
+    "actual_wake_to_latch_ms": {
+      "p01": 0.12105724,
+      "p50": 0.1779115,
+      "p95": 0.41083049999999993,
+      "p99": 0.47836709,
+      "max": 0.633209
+    },
+    "actual_latch_interval_ms": {
+      "p01": 10.3859683,
+      "p50": 11.15532,
+      "p95": 11.351288399999998,
+      "p99": 11.51465518,
+      "max": 12.595794999999999
+    },
+    "fuzzy_early_or_late_entry_count": 0,
+    "matched_last_wakeup_switch_count": 1080,
+    "events_with_multiple_wakeup_switch_pairs": 0,
+    "kernel_runnable_to_main_scheduled_ms": {
+      "p01": 0.001,
+      "p50": 0.004,
+      "p95": 0.015,
+      "p99": 0.04463000000000011,
+      "max": 0.306
+    },
+    "kernel_runnable_minus_requested_ms": {
+      "p01": -2.1024537199999997,
+      "p50": -1.674434,
+      "p95": -0.43585230000000164,
+      "p99": 0.18866874000000183,
+      "max": 1.0852389999999998
+    },
+    "kernel_switch_to_user_wake_ms": {
+      "p01": 0.005092579999999999,
+      "p50": 1.6671049999999998,
+      "p95": 2.0771823999999994,
+      "p99": 2.1006791099999997,
+      "max": 2.1029869999999997
+    },
+    "source": "All ns fields use CLOCK_MONOTONIC and are paired using the direct ID. Software scheduler tracing uses a private kernel instance filtered to the live process threads. A frame pairs wakeup and next switch only when both are between entering and returning from the actual wait.",
+    "active_wait_elapsed_ms": {
+      "p01": 0.0004874500000000001,
+      "p50": 1.662213,
+      "p95": 2.0715595499999995,
+      "p99": 2.0971233899999997,
+      "max": 2.1007659999999997
+    },
+    "advance_margin_ms": {
+      "p01": 0.416562,
+      "p50": 1.9612779999999999,
+      "p95": 2.1580969999999997,
+      "p99": 2.1580969999999997,
+      "max": 2.1580969999999997
+    },
+    "kernel_hrtimer_paired_frames": 1080,
+    "kernel_timer_slack_range_ms": {
+      "p01": 0.049999999999999996,
+      "p50": 0.049999999999999996,
+      "p95": 0.049999999999999996,
+      "p99": 0.049999999999999996,
+      "max": 0.049999999999999996
+    },
+    "soft_expiry_to_kernel_expire_ms": {
+      "p01": 0.033970969999999996,
+      "p50": 0.14331549999999998,
+      "p95": 1.1640928499999994,
+      "p99": 1.7475511400000017,
+      "max": 2.131304
+    },
+    "coarse_timer_hard_expiry_to_tracepoint_ms": {
+      "p50": 0.0933155,
+      "p95": 1.1140928499999994,
+      "p99": 1.6975511400000016,
+      "max": 2.081304
+    }
+  },
+  "scope": "Bounded adaptive active-wait candidate in the isolated 12-second black-background moving-window trial.",
+  "cost": {
+    "short_run_threads": {
+      "k1": {
+        "wall_s": 11.990384394000001,
+        "render_thread_cpu_s": 1.376100423,
+        "one_core_percent": 11.47669981029634,
+        "cpu_ms_per_frame": 1.2741670583333333,
+        "runqueue_delay_ms": 2.038286,
+        "context_switches": 1083,
+        "frames": 1080
+      },
+      "kd": {
+        "wall_s": 11.997363445000001,
+        "render_thread_cpu_s": 1.414210978,
+        "one_core_percent": 11.78768138919209,
+        "cpu_ms_per_frame": 1.3094546092592594,
+        "runqueue_delay_ms": 1.865572,
+        "context_switches": 1088,
+        "frames": 1080
+      },
+      "k2": {
+        "wall_s": 11.995433501,
+        "render_thread_cpu_s": 2.7707788630000003,
+        "one_core_percent": 23.098613841417354,
+        "cpu_ms_per_frame": 2.5655359842592595,
+        "runqueue_delay_ms": 2.475456,
+        "context_switches": 1107,
+        "frames": 1080
+      }
+    },
+    "render_cpu_delta_ms_per_frame_vs_kd": 1.2560813750000002,
+    "power_window": {
+      "mean_battery_net_discharge_w": 0.01880276003203169,
+      "mean_input_w": null,
+      "samples": 13,
+      "window_s": 12.000304698
+    },
+    "drm_gpu_ms_per_s": 135.45374695573386,
+    "main_timer_slack_observations": {
+      "50000": 13
+    },
+    "gpu_top_C": [
+      50.0,
+      51.2
+    ],
+    "battery_current_uA_range": [
+      -7812,
+      -2929
+    ],
+    "scope": "Whole-process DRM counters and net battery power are sampled only during the workload. No external input meter or matched short-run KD power measurement is available. K2 additionally enables timer and CPU-idle tracepoints."
+  },
+  "result": "The prespecified P99 limit is strictly below 11.5 ms. This short trial did not meet it. The 60 s motion and Files/lifecycle workloads were not started; the device returned to its original session.",
+  "final_handoff": "mix-final-handoff.json"
+}
