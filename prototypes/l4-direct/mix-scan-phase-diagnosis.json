@@ -110,5 +110,154 @@
     "direct_link": "ARM64 resolves nanosleep@GLIBC_2.17; os_precise_sleeper_nanosleep calls a relative nanosleep on Linux. The wait granularity and kernel interrupt delivery behind scheduler wakeup were not separately instrumented for KD.",
     "experimental_source": "e20150a98d8e468940b0ba071d75c5416740244b",
     "arm64_sha256": "08d4b20e3122bc41f6d7625d7c50cd3d1408ea7d1cd627662f32fc4d25fdcbcd"
+  },
+  "k2_bounded_timer_wait": {
+    "commit": "48b35d07a6c1c29d4098309d44956cb136c937ce",
+    "elf_sha256": "f149d0f921e5195a54965b2eaca1f8aff5979c2a367ba050b5b6a9c64c6c0729",
+    "measured_direct_frames": "k2-black-cadence.json",
+    "per_frame_kernel_deadlines": "raw/k2-wake-timing.jsonl.gz",
+    "actual_latch_p99_ms": 11.514655,
+    "gated_latch_intervals": 1079,
+    "intervals_over_11_5_ms": 12,
+    "cpu_budget_fraction_of_one_core": {
+      "kd": 0.11788,
+      "k2": 0.23099
+    },
+    "measured_wall_time_in_final_wait_ms_per_second": 138.07,
+    "thread_timer_slack_ns": 50000,
+    "soft_to_hard_ns": 50000,
+    "timers_matched": 1080,
+    "deadline_observation": "For 105 timers, the kernel callback was more than 0.5 ms after the hard expiry. The same CPU entered idle state 1 before the hard deadline and exited after it for all 105. The median/95th/99th percentile idle exit times were 1.124/1.888/2.052 ms after the hard deadline, followed 0.009/0.017/0.026 ms later by the timer callback trace. The underlying interrupt or firmware mechanism was not measured.",
+    "power_scope": "The 13 short-window battery samples were near zero net flow; the earlier KD capture did not measure battery current. An equal-load energy delta cannot be calculated from these two runs.",
+    "realism": "Absolute monotonic coarse wait, then run the render thread until the real deadline, bounded by one fifth of one physical refresh. This model increases CPU time on the actual thread.",
+    "promoted": false
+  },
+  "k3_split_resource_and_pose_deadlines": {
+    "commit": "4f107103ca6baa4df28d85c0bdc3f896bb6ca351",
+    "branch": "lumen/l4-scan-phase",
+    "parent": "48b35d07a6c1c29d4098309d44956cb136c937ce",
+    "arm64_sha256": "faf738393473e8e12608f4d9a1c3a54826c23ac7fec6aaf7052b3024021b2c93",
+    "deb_sha256": "17559fba251ef8888a870413093edb35a1525aa572cc10c3fc66ef227a8c2562",
+    "rebuild": "Run build-monado-direct-deb with the locked worktree, the configured ARM64 build tree, target shlibs mapping, an output directory and target library directories. Three fresh packaging directories yielded identical packages. The payload contains the public header, provider library, changelog and copyright.",
+    "test_evidence": {
+      "host_tests": 27,
+      "qemu_aarch64_tests": 26,
+      "host_lifecycle_iterations": 5,
+      "host_lifecycle_assertions": 514
+    },
+    "timing": "Retire the previous slot, acquire the display image, and let the shell prepare scene resources before taking the current pose. The compositor waits up to one fifth of a physical refresh at the actual pose callback, before opening the graphics render pass. The last frame's measured preparation work is excluded from the remaining work budget. Frames with at least one refresh of required work sample as soon as the resources are ready.",
+    "matched_short_run": {
+      "source": "k3-black-cadence.json",
+      "actual_latch_p99_ms": 11.32506818,
+      "drm_gpu_ms_per_s": 134.5708,
+      "additional_main_cpu_ms_per_frame_vs_kd": 1.1641669,
+      "net_power_scope": "The battery net current over the 13 measured samples ranged from -5859 to -488 microamps. External input power was not metered."
+    },
+    "present_observations": {
+      "method": "check-present-phase.py accepts the compressed per-run samples below. A unique kernel CRTC edge inside a completion interval narrower than one physical refresh is joined to the same present ID. These timings refer to scanout events. Panel optical emission was not measured.",
+      "k3": {
+        "source": "k3-black-cadence.json",
+        "frames": 1080,
+        "gpu_execute_ms": [
+          1.47526,
+          1.5825,
+          1.64635
+        ],
+        "pose_ready_to_native_read_ms": [
+          1.42496,
+          2.05062,
+          2.14793
+        ],
+        "wait_wall_ms_per_s": 121.648,
+        "native_read_to_rust_latch_ms": [
+          0.0037,
+          0.00771,
+          0.00901
+        ],
+        "lead_at_least_one_refresh_count": 0,
+        "heavy_request_total_wait_ns": 0,
+        "raw": "raw/k3-phase.json.gz",
+        "unique_same_id_joins": 734,
+        "latch_to_crtc_ms_p50_p95_p99": [
+          14.8834,
+          15.4657,
+          15.6923
+        ],
+        "gpu_complete_to_crtc_ms_p50_p95_p99": [
+          11.8825,
+          12.6806,
+          12.9604
+        ]
+      },
+      "m8": {
+        "source": "mix-m8-motion.json",
+        "frames": 5399,
+        "gpu_execute_ms": [
+          1.47609,
+          1.58234,
+          1.58338
+        ],
+        "pose_ready_to_native_read_ms": [
+          1.41699,
+          2.03075,
+          2.1391
+        ],
+        "wait_wall_ms_per_s": 116.792,
+        "native_read_to_rust_latch_ms": [
+          0.0037,
+          0.00771,
+          0.00911
+        ],
+        "lead_at_least_one_refresh_count": 0,
+        "heavy_request_total_wait_ns": 0,
+        "raw": "raw/m8-phase.json.gz",
+        "unique_same_id_joins": 3749,
+        "latch_to_crtc_ms_p50_p95_p99": [
+          14.8434,
+          15.4711,
+          15.7494
+        ],
+        "gpu_complete_to_crtc_ms_p50_p95_p99": [
+          11.8954,
+          12.683,
+          13.0281
+        ]
+      },
+      "f4": {
+        "source": "mix-f4-ubwc.json",
+        "frames": 5579,
+        "gpu_execute_ms": [
+          4.15328,
+          4.15547,
+          4.15787
+        ],
+        "pose_ready_to_native_read_ms": [
+          1.49751,
+          2.02366,
+          2.17438
+        ],
+        "wait_wall_ms_per_s": 124.8075,
+        "native_read_to_rust_latch_ms": [
+          0.00354,
+          0.00766,
+          0.00887
+        ],
+        "lead_at_least_one_refresh_count": 60,
+        "heavy_request_total_wait_ns": 0,
+        "raw": "raw/f4-phase.json.gz",
+        "unique_same_id_joins": 5202,
+        "latch_to_crtc_ms_p50_p95_p99": [
+          17.1834,
+          17.9262,
+          19.0262
+        ],
+        "gpu_complete_to_crtc_ms_p50_p95_p99": [
+          11.9269,
+          12.6785,
+          13.0312
+        ]
+      }
+    },
+    "package_command": "./build-monado-direct-deb \"$MONADO_TREE\" \"$MONADO_ARM_BUILD\" \"$TARGET_SHLIBS\" \"$OUTPUT_DIR\" \"$TARGET_LIBRARY_DIR\" \"$VULKAN_LIBRARY_DIR\""
   }
 }
