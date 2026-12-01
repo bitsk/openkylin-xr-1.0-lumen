@@ -527,6 +527,280 @@
           }
         ]
       }
+    },
+    "turnip": {
+      "gpu": "gpu=Turnip Adreno (TM) 650",
+      "cases": [
+        "opaque",
+        "glass",
+        "two",
+        "three",
+        "threshold",
+        "cumulative",
+        "four",
+        "crossing",
+        "chromatic-edge",
+        "stripe",
+        "wayland-wire",
+        "coplanar",
+        "wayland-hole",
+        "native-linear"
+      ],
+      "production_and_instrumented_frames": 28,
+      "matching_complete_rgba_frames": 14,
+      "oracle_channel_pixels": 17657762,
+      "maximum_srgb_code_error": 1,
+      "sample_order_mismatches": 0,
+      "color_errors_above_one_code": 0,
+      "wayland_wire_red_over_blue_eyes": [
+        [
+          188,
+          0,
+          187,
+          255
+        ],
+        [
+          188,
+          0,
+          187,
+          255
+        ]
+      ],
+      "r_window0_g_window1_b_sky_or_permutation_per_eye": [
+        1617,
+        1722
+      ],
+      "independent_full_three_source_witnesses_per_eye": [
+        91,
+        95
+      ],
+      "validation": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "raw_colours_and_sampling_words": "raw/rgb-alpha-turnip.tar.gz",
+      "archive_sha256": "df7cca830276760d8600a029feecae0acbab5e6671d6d0acf8e60daf43381649",
+      "captured_mesh_varying_private_bytes_sha256": "c59fb4851b4de059e5595a8fc36ef156c3e05ee0508d2cdf1cd62ac789a1b6d3",
+      "mtf": {
+        "l3": [
+          {
+            "eye": 0,
+            "raw_eye_rgba_sha256": "97b74d7a527003e7bdff7125d7a67808e5f9efd422a7cb9897117c86d114dd20",
+            "regions": {
+              "left": {
+                "mtf50_G_cycles_per_panel_pixel": 0.3446948079986953,
+                "one_px_bars_G_michelson": 0.6253577553357035,
+                "edge10_90_G_panel_px": 1.449921473220459,
+                "R_minus_G_and_B_minus_G_edge50_source_texels": [
+                  -0.10709241061005859,
+                  0.03332708844938714
+                ]
+              },
+              "center": {
+                "mtf50_G_cycles_per_panel_pixel": 0.21966531351993349,
+                "one_px_bars_G_michelson": 0.6179470168377449,
+                "edge10_90_G_panel_px": 2.1991755098282177,
+                "R_minus_G_and_B_minus_G_edge50_source_texels": [
+                  -0.0067160721772575455,
+                  0.010193150595489586
+                ]
+              },
+              "right": {
+                "mtf50_G_cycles_per_panel_pixel": 0.3648915252921413,
+                "one_px_bars_G_michelson": 0.6322202265636392,
+                "edge10_90_G_panel_px": 1.2705972948886517,
+                "R_minus_G_and_B_minus_G_edge50_source_texels": [
+                  -0.1866050900324825,
+                  -0.0034437735108511225
+                ]
+              }
+            }
+          },
+          {
+            "eye": 1,
+            "raw_eye_rgba_sha256": "2f0aa7523413f5498f0c1f631086263f04cf698d85790cd570a0bc138750f226",
+            "regions": {
+              "left": {
+                "mtf50_G_cycles_per_panel_pixel": 0.3716588754813508,
+                "one_px_bars_G_michelson": 0.6174225580842799,
+                "edge10_90_G_panel_px": 1.2451335691035625,
+                "R_minus_G_and_B_minus_G_edge50_source_texels": [
+                  0.19966822049889943,
+                  0.00299659070411204
+                ]
+              },
+              "center": {
+                "mtf50_G_cycles_per_panel_pixel": 0.21777060882395471,
+                "one_px_bars_G_michelson": 0.6495456571520015,
+                "edge10_90_G_panel_px": 2.1915241919973876,
+                "R_minus_G_and_B_minus_G_edge50_source_texels": [
+                  0.011266818186653857,
+                  0.022523923928339865
+                ]
+              },
+              "right": {
+                "mtf50_G_cycles_per_panel_pixel": 0.3411524824514946,
+                "one_px_bars_G_michelson": 0.619895602822781,
+                "edge10_90_G_panel_px": 1.4726469757704752,
+                "R_minus_G_and_B_minus_G_edge50_source_texels": [
+                  0.028551863551405418,
+                  -0.016499695833637223
+                ]
+              }
+            }
+          }
+        ],
+        "generic": [
+          {
+            "eye": 0,
+            "raw_eye_rgba_sha256": "21cc6fa710ba14c291d1fdbce5498451ed8270e5eac8d575904b1908ebcfd77a",
+            "regions": {
+              "left": {
+                "mtf50_G_cycles_per_panel_pixel": 0.5644190116558119,
+                "one_px_bars_G_michelson": 0.8134567813689341,
+                "edge10_90_G_panel_px": 0.8997859758074905,
+                "R_minus_G_and_B_minus_G_edge50_source_texels": [
+                  -0.0984851289755081,
+                  0.01520270829724224
+                ]
+              },
+              "center": {
+                "mtf50_G_cycles_per_panel_pixel": 0.32422497511769444,
+                "one_px_bars_G_michelson": 0.9061037855532623,
+                "edge10_90_G_panel_px": 1.529607596801254,
+                "R_minus_G_and_B_minus_G_edge50_source_texels": [
+                  -0.0025232211540233557,
+                  0.01325393481529509
+                ]
+              },
+              "right": {
+                "mtf50_G_cycles_per_panel_pixel": 0.513581017626624,
+                "one_px_bars_G_michelson": 0.7284048580737074,
+                "edge10_90_G_panel_px": 0.9924446258001768,
+                "R_minus_G_and_B_minus_G_edge50_source_texels": [
+                  -0.1639430227400934,
+                  -0.0002831274052775279
+                ]
+              }
+            }
+          },
+          {
+            "eye": 1,
+            "raw_eye_rgba_sha256": "5b5645ce364df7e644be77e7c327591d948543dd0970ecbe4b63da2caed07ee5",
+            "regions": {
+              "left": {
+                "mtf50_G_cycles_per_panel_pixel": 0.5281659358314112,
+                "one_px_bars_G_michelson": 0.7284048580737074,
+                "edge10_90_G_panel_px": 0.9533949879472566,
+                "R_minus_G_and_B_minus_G_edge50_source_texels": [
+                  0.20856232110541123,
+                  0.008856563409765345
+                ]
+              },
+              "center": {
+                "mtf50_G_cycles_per_panel_pixel": 0.3254907889210874,
+                "one_px_bars_G_michelson": 0.897314859108871,
+                "edge10_90_G_panel_px": 1.4956700690286067,
+                "R_minus_G_and_B_minus_G_edge50_source_texels": [
+                  0.0116525476299046,
+                  0.018599160752348395
+                ]
+              },
+              "right": {
+                "mtf50_G_cycles_per_panel_pixel": 0.5138805701886063,
+                "one_px_bars_G_michelson": 0.8134567813689341,
+                "edge10_90_G_panel_px": 1.0271382650282812,
+                "R_minus_G_and_B_minus_G_edge50_source_texels": [
+                  0.03166077874938421,
+                  -0.01280958181420637
+                ]
+              }
+            }
+          }
+        ],
+        "plane": [
+          {
+            "eye": 0,
+            "raw_eye_rgba_sha256": "bcc672ea740c303be90d3a2338175b0096377f9141a19a222b4fad30e645fdd4",
+            "regions": {
+              "left": {
+                "mtf50_G_cycles_per_panel_pixel": 0.5645244644581179,
+                "one_px_bars_G_michelson": 0.8134567813689341,
+                "edge10_90_G_panel_px": 0.899985161585667,
+                "R_minus_G_and_B_minus_G_edge50_source_texels": [
+                  -0.0984851289755081,
+                  0.01520270829724224
+                ]
+              },
+              "center": {
+                "mtf50_G_cycles_per_panel_pixel": 0.32422497511769444,
+                "one_px_bars_G_michelson": 0.9061037855532623,
+                "edge10_90_G_panel_px": 1.529607596801254,
+                "R_minus_G_and_B_minus_G_edge50_source_texels": [
+                  -0.0025232211540232863,
+                  0.013253934815295118
+                ]
+              },
+              "right": {
+                "mtf50_G_cycles_per_panel_pixel": 0.5135368164917743,
+                "one_px_bars_G_michelson": 0.7284048580737074,
+                "edge10_90_G_panel_px": 0.9924446258001768,
+                "R_minus_G_and_B_minus_G_edge50_source_texels": [
+                  -0.16440634899101,
+                  -0.00037932715183011667
+                ]
+              }
+            }
+          },
+          {
+            "eye": 1,
+            "raw_eye_rgba_sha256": "a7d8ab02c29223e0cabc37ae61a972b3ba965e109b35dbea4f7bdbff6c447759",
+            "regions": {
+              "left": {
+                "mtf50_G_cycles_per_panel_pixel": 0.5281659358314112,
+                "one_px_bars_G_michelson": 0.7284048580737074,
+                "edge10_90_G_panel_px": 0.9533949879472566,
+                "R_minus_G_and_B_minus_G_edge50_source_texels": [
+                  0.2086231966166688,
+                  0.008856563409765345
+                ]
+              },
+              "center": {
+                "mtf50_G_cycles_per_panel_pixel": 0.3254907889210874,
+                "one_px_bars_G_michelson": 0.897314859108871,
+                "edge10_90_G_panel_px": 1.4956700690286067,
+                "R_minus_G_and_B_minus_G_edge50_source_texels": [
+                  0.011837766899673571,
+                  0.018739660236438818
+                ]
+              },
+              "right": {
+                "mtf50_G_cycles_per_panel_pixel": 0.5140535457447467,
+                "one_px_bars_G_michelson": 0.8134567813689341,
+                "edge10_90_G_panel_px": 1.0269770649191903,
+                "R_minus_G_and_B_minus_G_edge50_source_texels": [
+                  0.03155507618330822,
+                  -0.013046422891796777
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "tool_bundle_sha256": "cd5e167a8f92f58c78116d992107763b41b85e8014cb231eff9188f944df24cd",
+      "arm_probe_sha256": "9af735e7bc938b94e73dc354c9bd119686137dd90666923bdeb2419edf193628",
+      "first_attempt": {
+        "vkCreateInstance": "VK_ERROR_LAYER_NOT_PRESENT",
+        "rendered_frames": 0,
+        "stock_scene_and_pose_restored": true
+      },
+      "rerun": {
+        "same_source_and_tool_bytes": true,
+        "icd": "Turnip Adreno 650",
+        "validation_layer": "VK_LAYER_KHRONOS_validation",
+        "allocation": "three independent QCOM_COMPRESSED producer FDs imported in each alpha capture. Windows 0, 2 use UNORM, window 3 uses sRGB; window 1 uses a CPU-staged shared memory source. The independent panorama also uses staged memory.",
+        "stock_scene_and_pose_restored": true
+      }
     }
   },
   "specialized_plane_commit": "7038c8beca15152f254bcbaf1331314bbace7107",
