@@ -7,3 +7,5 @@
 3. 等待游戏结束、原生桌面再次就绪，保存左右眼提交、游戏进程退出码、`shutdown.json`、跟踪所有者和原 Gamescope PID 已消失的观测。把上述操作连续执行五轮。收集运行时与客户端各自的 validation 计数与退出日志。
 4. 执行 `python3 gamescope-wait.py verify "$EXPECTED_SHA256" "$OUT/live.ndjson" "$OUT/waits.ndjson"`。程序按 PID 1 的 invocation ID 配对活体 ELF 与退出记录并保存原始 signal/退出码。报告中的 `live_fds` 是图形服务存活时的快照。关闭 Files 后 FD 能否回到基线，以及候选退出后 FD 是否释放，需要分别核对第 2、3 步的记录。
 5. 停止候选、移除它的临时 unit drop-in，在同一台设备恢复原 XR 桌面，复核原服务、双眼就绪与头追。私有运行目录和传输监听在证据取回后清理。
+
+MIX 试验按运行者分别留存 Gamescope 的 `gamescope-stdout.log`、SteamVR 的 `server-stdout.log` 与其轮替、`vrcompositor.txt`、`vrserver.txt` 和 PID 1 的主进程退出状态。跨流可能重复的 Vulkan 消息保留各自的来源与文件摘要。修复版候选在 MIX 单元内使用只读挂载的 pixman 0.46.4，库的 SHA-256 和退出次序见[实机回执](../mix-gamescope-handoff.json)。

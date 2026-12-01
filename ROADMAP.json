@@ -662,7 +662,7 @@
         },
         "L3.4": {
           "status": "in_progress",
-          "verified": "MIX A081 ran the Adreno 650 direct-display graphics backend on its 1920x3664 panel. Window motion on the initial graphics release reached 89.97 distinct Shell frames/s with 5399 completed present IDs. The subsequent release compressed all 800 tested eye scratch passes and all 1204 output passes, with both Vulkan endpoints clean. Full-size projection plus Quad consumed 6.825/6.938/7.001 ms of GPU time (P50/P95/P99). The original VR700 compute trials are retained independently.",
+          "verified": "The final f799514e graphics release on MIX compresses both output and per-eye scratch. Full-size projection plus Quad consumed 6.825/6.938/7.001 ms of GPU time (P50/P95/P99). At matched resolution, the 90 Hz native leg latched 5397 distinct Shell frames in 60 s and all 5399 present IDs completed. Physical 72 Hz SteamVR/native/SteamVR consumed 435.687/295.983/436.526 GPU ms/s. At default resolution active Files supplied 2426 DMA-BUF content commits in 62 s, with 59.77 distinct Shell frames/s and 89.98 compositor frames/s. The runtime and Shell both loaded the validation layer and reported zero errors and warnings in the native runs.",
           "pending": "Matched GPU temperatures and whole-system watts for the physical A/B/A. VR700 graphics measurements, default-resolution application cadence, and optical wearer observations remain open.",
           "resources": "prototypes/l3-native/native-performance.json",
           "service_metrics": "prototypes/l3-native/native-compositor-metrics.json",
@@ -982,6 +982,22 @@
             "unique_shell_hz": 59.773988,
             "compositor_hz": 89.983561,
             "active_window_s": 62
+          },
+          "mix_final_90hz_motion": {
+            "timing": "prototypes/l3-native/per-frame/mix-s9-motion-timing.json",
+            "resources": "prototypes/l3-native/per-frame/mix-s9-motion-resources.json",
+            "source": "f799514ed27fa5fb079d4382f2281a65d81a5be3",
+            "unique_shell_hz": 89.949681,
+            "latch_p50_p95_p99_ms": [
+              11.1233,
+              11.2115,
+              11.2697
+            ],
+            "completed_present_ids": 5399,
+            "native_shell_service_validation_errors_warnings": [
+              0,
+              0
+            ]
           }
         },
         "L3.5": {
@@ -1048,7 +1064,11 @@
       "device_ab_verified": false,
       "wearer_accepted": false,
       "wearer_status": "Deferred by the user; automatic acceptance continued. Do not treat telemetry as optical acceptance.",
-      "final_device_state": "prototypes/l3-native/r32-handoff.json"
+      "final_device_state": "prototypes/l3-native/r32-handoff.json",
+      "final_device_states": {
+        "vr700_last_verified": "prototypes/l3-native/r32-handoff.json",
+        "mix_this_release": "prototypes/l3-native/mix-final-hardware-return.json"
+      }
     },
     {
       "id": "L4",

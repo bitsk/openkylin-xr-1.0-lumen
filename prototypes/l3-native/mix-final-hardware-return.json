@@ -1,0 +1,46 @@
+{
+  "device": "MIX A081",
+  "owner_receipt": {
+    "states": {
+      "qiyu-openkylin-xr.service": "active",
+      "qiyu-openkylin-xr-tracking.service": "active",
+      "qiyu-openkylin-xr-boot.service": "active",
+      "lightdm.service": "inactive"
+    },
+    "current_shell_ready": true,
+    "tracking_socket_live": true,
+    "producer_saw_first_packet": true,
+    "candidate_executables": 0,
+    "original_controller_socket": true,
+    "gpu_policy_unchanged": true,
+    "gpu_policy": {
+      "min_freq": "305000000",
+      "max_freq": "587000000",
+      "governor": "performance"
+    },
+    "candidate_systemd_units": [],
+    "stock_graphics_owner": true,
+    "stock_gamescope_executable_matches_original_selection": true,
+    "stock_gamescope_sha256": "7777e31795b7f22483aae8948501e1d07851c67450ab84756700e21035474440",
+    "stock_pixman_sha256": "c5d10639be2ec8ab8d25b6cfdcea5ec322b4bcdf8dfb9491d05348ae881e5d58",
+    "stock_pixman_original_hash_matches": true,
+    "stock_pixman_package": "0.42.2-ok1.1",
+    "candidate_dropins_remaining": [],
+    "candidate_transfer_listener_created": false
+  },
+  "staging_receipt": {
+    "staging_tree_removed": true,
+    "candidate_processes": 0,
+    "trial_units": 0,
+    "stock_ready_and_tracking": true
+  },
+  "runtime_selection": "trial manifest only, in private unit environment",
+  "private_transfer": "workstation SSH to pre-existing stock service, no new server listener",
+  "archives_digest_index": "mix-raw-archive-digests.json",
+  "vr700": "VR700 was visible as Qualcomm KONA-MTP. No openKylin management connection was available for this run.",
+  "wearer_accepted": false,
+  "verified_private_archive_count": 20,
+  "archive_sha256_index_sha256": "1e49b64450b7143a18ca959535fba47b6616330995587fa6d1e872239a214946",
+  "private_archives_verified": 20,
+  "public_archive_index_sha256": "a247fdfc8ac696daf813ae7580f19a6b67a8034bab01dbec6e90301757528a09"
+}
