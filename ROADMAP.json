@@ -930,7 +930,27 @@
             ],
             "host_arm": "prototypes/l3-native/graphics-release-host-arm.json"
           },
-          "vr700_early_compute_measurements": "VR700 direct-display target runs one fused compute distortion/timewarp dispatch. Default eye resolution measured 6.958 ms median; matched SteamVR extent measured 7.547 ms. No separate clear, copy or intermediate dispatch in these windows. A two-slot renderer and feedback pacer use completed GPU work, direct-display vblank, FIFO present IDs and per-image fences. VR700 independent CRTC median is 11.112 ms. The first two-slot default motion workload reached 78.30 compositor submissions/s and 64.38 application frames/s. Default active Files reached 49.69 compositor submissions/s and 41.21 application frames/s. Subsequent cold starts exclude the 4.48-second warm idle. The 1,200-frame minimal stereo client ran at 89.81/89.88 Hz with two/three images. Same-resolution A/B/A motion measured 487.507/763.198/489.325 GPU ms/s and 2.815/3.055/3.141 W net discharge. The native leg observed all 5,226 present IDs and latched 5,046 distinct application frames. The Steam legs recorded 5,396 and 5,405 OpenVR frames."
+          "vr700_early_compute_measurements": "VR700 direct-display target runs one fused compute distortion/timewarp dispatch. Default eye resolution measured 6.958 ms median; matched SteamVR extent measured 7.547 ms. No separate clear, copy or intermediate dispatch in these windows. A two-slot renderer and feedback pacer use completed GPU work, direct-display vblank, FIFO present IDs and per-image fences. VR700 independent CRTC median is 11.112 ms. The first two-slot default motion workload reached 78.30 compositor submissions/s and 64.38 application frames/s. Default active Files reached 49.69 compositor submissions/s and 41.21 application frames/s. Subsequent cold starts exclude the 4.48-second warm idle. The 1,200-frame minimal stereo client ran at 89.81/89.88 Hz with two/three images. Same-resolution A/B/A motion measured 487.507/763.198/489.325 GPU ms/s and 2.815/3.055/3.141 W net discharge. The native leg observed all 5,226 present IDs and latched 5,046 distinct application frames. The Steam legs recorded 5,396 and 5,405 OpenVR frames.",
+          "mix_final_72hz_motion_aba": {
+            "source": "f799514ed27fa5fb079d4382f2281a65d81a5be3",
+            "evidence": "prototypes/l3-native/mix-final-motion-aba.json",
+            "gpu_ms_per_s": [
+              435.6873,
+              295.9826,
+              436.5262
+            ],
+            "net_battery_w": [
+              0.255211,
+              0.024952,
+              0.248348
+            ],
+            "gpu_reduction_percent": 32.1307,
+            "native_latches": 4320,
+            "native_unique_app_frames": 4319,
+            "all_candidate_present_ids_complete": true,
+            "whole_system_w_measured": false,
+            "equal_thermal_state": false
+          }
         },
         "L3.5": {
           "status": "in_progress",

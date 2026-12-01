@@ -152,6 +152,8 @@ MIX 的 Turnip 跟踪记录了 1,206 次最终面板绘制，全部启用 UBWC�
 
 图形模式的每眼中间图像现只申请 sRGB 颜色附件、采样和窗口预览确实需要的 transfer-source 用途。最终分支 `f799514e` 在 MIX 的 800 次中间绘制和 1,204 次面板绘制均启用 UBWC，Turnip 继续选择 sysmem。投影加 Quad 的整帧 GPU P50/P95/P99 从 10.989/11.256/11.329 降到 6.825/6.938/7.001 ms。400 个系统帧全部在 90 Hz 的 GPU 预算内，400 次应用提交中实际锁存了 399 个不同帧，双端校验 0/0。单投影 P99 为 2.899 ms。[同一图集逐帧对照](prototypes/l3-native/mix-graphics-scratch.json) · [候选产物与主机逐眼核验](prototypes/l3-native/scratch-host.json)
 
+最后按正式发布 ELF 再做 MIX 72 Hz、每眼 1532×1604、587 MHz 的三段独立复测。SteamVR / 正式原生 / SteamVR 的 GPU 为 435.687 / 295.983 / 436.526 ms/s，原生较两侧均值低 32.13%。各段均移动窗口 100 次、零次 SHM 重绘。原生 4,320 个 present ID 全部完成，不同应用帧 4,319 个，锁存间隔 P50/P95/P99 为 13.894/13.977/14.056 ms。电池净放电为 0.255/0.025/0.248 W。各段 GPU 顶部温度分别为 53.5–55.4、49.2–50.8 和 53.9–55.0 °C，外部输入瓦数缺测。[正式版 A/B/A 与分段原始包](prototypes/l3-native/mix-final-motion-aba.json)
+
 [原生复现入口](prototypes/l3-native/README.md) · [最终源与产物](prototypes/l3-native/artifacts.json) · [五轮交接及退出盘点](prototypes/l3-native/five-handoffs.json) · [逐帧记录](prototypes/l3-native/per-frame/index.json) · [最终 60 秒](prototypes/l3-native/final-motion.json) · [调度根因](prototypes/l3-native/cadence-diagnosis.json) · [完整性能样本](prototypes/l3-native/native-performance.json) · [姿态来源](prototypes/l3-native/pose-source.json) · [原生实际样本](prototypes/l3-native/pose-sample.json) · [Xwayland 完整闭环](prototypes/l3-native/xwayland-glx.json) · [直启草案](prototypes/l3-native/appliance-draft.json)
 
 ---

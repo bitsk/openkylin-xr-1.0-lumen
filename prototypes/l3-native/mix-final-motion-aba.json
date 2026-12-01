@@ -1,0 +1,185 @@
+{
+  "common_gpu_top_temperature_C": null,
+  "board": "MIX A081",
+  "gpu": "Turnip Adreno 650",
+  "target_pixels": [
+    1920,
+    3664
+  ],
+  "runtime_source": "f799514ed27fa5fb079d4382f2281a65d81a5be3",
+  "bench_elf_sha256": "097476cf2fbdbb2a65e8ad49319738713298161ec7d6ed1c38a40796045bf06a",
+  "bench_source": "cd11f9f18c6563b2912cf3a77e8e631009b227b7",
+  "bench_source_note": "The executable deployed before the final test-only addition was used for all arms. The release rebuilt with the additional test source has SHA-256 593e8b151fee2ba2e34089277db78290d6436195c22c2efa18f1c450ed255fb8.",
+  "recipe": "90 s warmup with 150 moves, 30 s settling, 60 s measurement of 100 window moves at 0.6 s spacing. Eye extent, GPU clock and kernel CRTC refresh verified per arm. Scripts used identical static 320x240 client content.",
+  "matched_72hz_order": [
+    "sa1",
+    "sb",
+    "sa2"
+  ],
+  "legs": [
+    {
+      "id": "sa1",
+      "runtime": "SteamVR",
+      "eye_pixels": [
+        1532,
+        1604
+      ],
+      "window_s": 60.00031884700002,
+      "operations": 100,
+      "content_delta": {
+        "shm_commits": 0,
+        "dmabuf_commits": null,
+        "protocol_errors": 0,
+        "buffer_releases": 0
+      },
+      "scan_hz": 72.00198651476941,
+      "crtc_events": 4320,
+      "cadence": {
+        "openvr_timing_records": 4321,
+        "openvr_system_interval_ms": {
+          "p50_ms": 13.88797017551724,
+          "p95_ms": 13.926666600468707,
+          "p99_ms": 14.053906738240585
+        },
+        "reported_drops": 0,
+        "distinct_application_frames": null
+      },
+      "gpu_ms_per_s": {
+        "gamescope": 0.0,
+        "shell": 171.0782702540557,
+        "vrcompositor": 264.60901745242006
+      },
+      "total_gpu_ms_per_s": 435.6872877064758,
+      "net_battery_discharge_w": 0.2552109379494782,
+      "external_input_w": null,
+      "gpu_top_range_C": [
+        53.5,
+        55.4
+      ],
+      "validation": {
+        "scope": "Shell with stock SteamVR",
+        "errors": 21,
+        "warnings": 0
+      },
+      "resources": "per-frame/mix-sa1-motion-resources.json",
+      "raw": "mix-sa1.tgz",
+      "raw_sha256": "5a3ec165196d646b6aef96d10969e6a6a1c5c3f565e55446110b77e35bb4420f"
+    },
+    {
+      "id": "sb",
+      "runtime": "native graphics",
+      "eye_pixels": [
+        1532,
+        1604
+      ],
+      "window_s": 60.000218535002205,
+      "operations": 100,
+      "content_delta": {
+        "shm_commits": 0,
+        "dmabuf_commits": 0,
+        "buffer_releases": 0,
+        "protocol_errors": 0
+      },
+      "scan_hz": 72.00204100322962,
+      "crtc_events": 4320,
+      "cadence": {
+        "latched_frames": 4320,
+        "distinct_application_frames": 4319,
+        "distinct_application_hz": 71.983071,
+        "latch_interval_ns": {
+          "p50_ns": 13893978,
+          "p95_ns": 13976631,
+          "p99_ns": 14055536
+        },
+        "completed_present_ids": 4320,
+        "compositor_hz": 71.999738,
+        "graphics_gpu_ns": {
+          "count": 4320,
+          "p50_ns": 1769791,
+          "p95_ns": 1775208,
+          "p99_ns": 1780677
+        },
+        "frame_timing": "per-frame/mix-sb-motion-timing.json"
+      },
+      "gpu_ms_per_s": {
+        "runtime": 127.95572419944163,
+        "shell": 168.02687225774113
+      },
+      "total_gpu_ms_per_s": 295.98259645718275,
+      "net_battery_discharge_w": 0.024952378521258145,
+      "external_input_w": null,
+      "gpu_top_range_C": [
+        49.2,
+        50.8
+      ],
+      "validation": {
+        "service": {
+          "error_or_vuid_lines": 0,
+          "warning_lines": 0
+        },
+        "shell": {
+          "errors": 0,
+          "warnings": 0
+        }
+      },
+      "resources": "per-frame/mix-sb-motion-resources.json",
+      "raw": "mix-sb.tgz",
+      "raw_sha256": "53d516aec1532ec4e3a51ea70782ab569941f15d3a39258eee1fbdfbf05cfd4c"
+    },
+    {
+      "id": "sa2",
+      "runtime": "SteamVR",
+      "eye_pixels": [
+        1532,
+        1604
+      ],
+      "window_s": 60.00020095000218,
+      "operations": 100,
+      "content_delta": {
+        "shm_commits": 0,
+        "dmabuf_commits": null,
+        "protocol_errors": 0,
+        "buffer_releases": 0
+      },
+      "scan_hz": 72.00207778184654,
+      "crtc_events": 4320,
+      "cadence": {
+        "openvr_timing_records": 4326,
+        "openvr_system_interval_ms": {
+          "p50_ms": 13.888124999368756,
+          "p95_ms": 13.926981214439138,
+          "p99_ms": 14.051978389034048
+        },
+        "reported_drops": 0,
+        "distinct_application_frames": null
+      },
+      "gpu_ms_per_s": {
+        "gamescope": 0.0,
+        "shell": 171.11249399158064,
+        "vrcompositor": 265.4136567331119
+      },
+      "total_gpu_ms_per_s": 436.52615072469257,
+      "net_battery_discharge_w": 0.2483477337100022,
+      "external_input_w": null,
+      "gpu_top_range_C": [
+        53.9,
+        55.0
+      ],
+      "validation": {
+        "scope": "Shell with stock SteamVR",
+        "errors": 21,
+        "warnings": 0
+      },
+      "resources": "per-frame/mix-sa2-motion-resources.json",
+      "raw": "mix-sa2.tgz",
+      "raw_sha256": "abd83d96d402a2d4278823108b0b9ad8bcd6fd19edfdbf2c0fec073f0456a7fb"
+    }
+  ],
+  "matched_gpu_reduction_vs_bracketing_mean_percent": 32.13069567248119,
+  "thermal_trace": "per-frame/mix-final-move-thermal.ndjson.gz",
+  "power_scope": "Signed net discharge at the battery. External input was unmetered. Across-arm whole-system watts and their difference are unknown.",
+  "thermal_scope": "Temperature ranges refer to the complete timed windows. Identical preconditioning and clock do not by themselves establish thermal equivalence.",
+  "frame_scope": "SteamVR exposes OpenVR timing indices and CRTC refreshes. Unique latched application IDs are available for native Monado. Protocol window moves redistribute existing pixels.",
+  "private_raw_root": "$LUMEN_BUILD_ROOT/l3-gfx-board/raw",
+  "wearer_accepted": false
+}

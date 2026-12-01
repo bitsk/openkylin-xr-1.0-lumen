@@ -175,7 +175,13 @@ raw="$LUMEN_BUILD_ROOT/l3-gfx-board/raw"
 python3 resource-window.py "$raw/mix-ma2.tgz" motion ./per-frame --steam
 python3 resource-window.py "$raw/mix-m72.tgz" motion ./per-frame
 python3 resource-window.py "$raw/mix-ma3.tgz" motion ./per-frame --steam
+
+python3 resource-window.py "$raw/mix-sa1.tgz" motion ./per-frame --steam
+python3 resource-window.py "$raw/mix-sb.tgz" motion ./per-frame
+python3 resource-window.py "$raw/mix-sa2.tgz" motion ./per-frame --steam
 ```
+
+第二组命令使用正式压缩中间附件的发布版。两次 Steam 基线的代号为 `sa1`、`sa2`，同 72 Hz 的原生段为 `sb`。[运行时精确源码与完整对照](mix-final-motion-aba.json)
 
 ## 30 秒头姿采集
 
