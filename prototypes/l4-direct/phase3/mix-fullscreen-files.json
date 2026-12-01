@@ -1,0 +1,159 @@
+{
+  "device": "MIX A081 / Adreno 650 Turnip",
+  "shell_source": "60199b986e2f6e107590cd7dffb125554bdfb335",
+  "provider_source": "0394f51e2ed8a715d91521a5c7775a8d062f62f2",
+  "binary": {
+    "shell": "fe38898518bba0c289bd787d0f24a6f462822cac641cb8031497e121c026b26f",
+    "runtime": [
+      "3cbd40ec030717dde284a6e5a3970784999efe92c5e3be1eb53941ae2ef24614"
+    ],
+    "provider": "29fac996a4e7c0ae2ecc6dcf8508da252192380b67bb1fda17dfaba42704e2df"
+  },
+  "exit_code": 0,
+  "status": {},
+  "validation": [
+    {
+      "errors": 0,
+      "warnings": 0
+    }
+  ],
+  "provider_validation": {},
+  "validation_diagnostics": {},
+  "stock_before": {
+    "stock_units": {
+      "qiyu-openkylin-xr": "active",
+      "qiyu-openkylin-xr-tracking": "active",
+      "qiyu-openkylin-xr-boot": "active",
+      "lightdm": "inactive"
+    },
+    "stock_scene_ready": true,
+    "first_head_packet": true,
+    "stock_pose_socket_live": true
+  },
+  "stock_after": {
+    "stock_units": {
+      "qiyu-openkylin-xr": "active",
+      "qiyu-openkylin-xr-tracking": "active",
+      "qiyu-openkylin-xr-boot": "active",
+      "lightdm": "inactive"
+    },
+    "stock_scene_ready": true,
+    "first_head_packet": true,
+    "stock_pose_socket_live": true
+  },
+  "retired": {
+    "graphics_processes": [],
+    "active_session_sockets": [],
+    "process_held_candidate_dmabufs": 0,
+    "tracking_pass": true,
+    "process_held_fastrpc_objects": 0,
+    "process_held_fastrpc_bytes": 0,
+    "still_open_cdsp_fds": 0,
+    "global_kernel_reclamation_checked": false,
+    "validation": [
+      {
+        "errors": 0,
+        "warnings": 0
+      }
+    ]
+  },
+  "visible_histogram": {
+    "1": 4778
+  },
+  "max_surface_pixels": [
+    3517440,
+    3517440
+  ],
+  "optical_draws": {
+    "4": 4778
+  },
+  "panel_renderpasses": null,
+  "timing": {
+    "latch_hz": 77.06596104202431,
+    "latch_ms": {
+      "p50": 11.230708,
+      "p95": 22.3797314,
+      "p99": 23.087378479999995,
+      "max": 24.145429
+    },
+    "gpu_ms": {
+      "p50": 12.61664,
+      "p95": 12.660275599999999,
+      "p99": 12.69713729,
+      "max": 15.783645
+    },
+    "frames": 4778,
+    "confirmed_presents": 4778
+  },
+  "panorama_fade": {
+    "frames": 6,
+    "gpu_ms": [
+      15.713124,
+      15.761874,
+      15.747968,
+      15.739114,
+      15.779426,
+      15.748124
+    ],
+    "panel_bytes": 0,
+    "sky_bytes": 0
+  },
+  "producer_delta": {
+    "dmabuf_commits": 2426,
+    "shm_commits": 0,
+    "protocol_errors": 0
+  },
+  "frequency_histogram": {
+    "587000000": 62
+  },
+  "temperature_mC": {
+    "63600": 5,
+    "63200": 1,
+    "64300": 20,
+    "64000": 6,
+    "64700": 24,
+    "65100": 6
+  },
+  "drm": {
+    "seconds": 62.016626738,
+    "gpu_ms_per_s": {
+      "shell": 975.9124995412775,
+      "files": 20.16495086524485
+    },
+    "gpu_total_ms_per_s": 996.0774504065223
+  },
+  "camera": [],
+  "ordinary_camera_directory_access": null,
+  "camera_process_access": null,
+  "camera_app": null,
+  "mixed_presented_frames": 0,
+  "mixed_gpu_ms": null,
+  "mixed_exit": null,
+  "mixed_reopen": null,
+  "kernel_gpu_faults": {
+    "ring_faults": 0,
+    "hangcheck_recoveries": 0
+  },
+  "protocol_cleanup": true,
+  "physical_display_mode_hz": 89.985354705318,
+  "raw_frames": "fullscreen-files-frames.csv.gz",
+  "workload": "1600 by 900 real Files window covering the two eye viewports. 2426 workbench and treemap updates over 62 seconds. The first command switches from panorama to Liuxia, followed by 600 ms theme alternation.",
+  "update_count": 2426,
+  "source_resolution_px": [
+    1600,
+    900
+  ],
+  "previous_generation": {
+    "same_device": true,
+    "same_frequency_hz": 587000000,
+    "steady_latch_hz": 83.94,
+    "gpu_p50_ms": 11.456,
+    "drm_gpu_ms_s": 988.16,
+    "initial_panorama_fade_max_ms": 24.29
+  },
+  "gates": {
+    "full_viewport_90_hz": false,
+    "first_six_panorama_frames_below_10_ms": false,
+    "theme_transition_zero_uploads": true
+  }
+}
