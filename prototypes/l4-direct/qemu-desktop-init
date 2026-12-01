@@ -1,0 +1,58 @@
+#!/bin/busybox sh
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+/bin/busybox --install -s /bin
+mkdir -p /dev/shm /tmp/.X11-unix
+chmod 1777 /tmp /dev/shm /tmp/.X11-unix
+mount -t tmpfs tmpfs /dev/shm
+chown 0:0 /run
+chmod 700 /run
+export PATH=/bin:/usr/bin XDG_RUNTIME_DIR=/run LD_LIBRARY_PATH=/lib
+export VK_DRIVER_FILES=/usr/share/vulkan/icd.d/lvp_icd.json VK_LAYER_VALIDATE_SYNC=1 LP_NUM_THREADS=3
+export SIMULATED_ENABLE=1
+finish() {
+ echo "L4_QEMU_DIRECT_EXIT=$1"
+ for log in weston xwayland direct provider; do if [ -f /tmp/$log.log ]; then tail -14 /tmp/$log.log; fi; done
+ poweroff -f
+}
+ready() {
+ for i in $(seq 1 150); do [ ! -S "$1" ] || return 0; kill -0 "$2" 2>/dev/null || return 1; sleep 0.2; done
+ return 1
+}
+touch /tmp/weston.ini
+/usr/bin/weston --backend=headless --renderer=noop --shell=kiosk --socket=wayland-0 --width=800 --height=600 --config=/tmp/weston.ini >/tmp/weston.log 2>&1 &
+wpid=$!
+ready /run/wayland-0 $wpid || finish 1
+export WAYLAND_DISPLAY=wayland-0
+/usr/bin/Xwayland :2 -ac -nolisten tcp -shm -geometry 800x600 >/tmp/xwayland.log 2>&1 &
+xpid=$!
+ready /tmp/.X11-unix/X2 $xpid || finish 2
+export DISPLAY=:2
+/bin/xr-shell-direct --target xcb --desktop-socket /run/direct.sock --validation --frames 90 --single-window >/tmp/direct.log 2>&1 &
+d=$!
+ready /run/direct.sock $d || finish 3
+/bin/xr-window-server --socket-name xr-wayland --shell-socket /run/direct.sock >/tmp/provider.log 2>&1 &
+w=$!
+ready /run/xr-wayland $w || finish 4
+WAYLAND_DISPLAY=xr-wayland /bin/qemu-static-window >/tmp/client.log 2>&1 &
+cl=$!
+for i in $(seq 1 120); do
+ if grep -Eq 'pose_flags=[1-9][0-9]* visible=[1-9]' /tmp/direct.log; then break; fi
+ kill -0 $d 2>/dev/null || break
+ sleep 0.25
+done
+if grep -Eq 'pose_flags=[1-9][0-9]* visible=[1-9]' /tmp/direct.log; then echo L4_QEMU_WINDOW_PRESENT=1; else finish 5; fi
+kill -TERM "$cl" || finish 6
+wait "$cl"; client_rc=$?
+case "$client_rc" in 0|143) ;; *) finish "$client_rc" ;; esac
+kill -TERM "$w" || finish 7
+wait "$w" || finish 8
+kill -TERM "$d" || finish 9
+wait "$d" || finish 10
+grep -q "DIRECT_VALIDATION errors=0 warnings=0" /tmp/direct.log || finish 11
+grep -q "XR_WAYLAND_SUMMARY snapshots=1 releases=1" /tmp/provider.log || finish 12
+grep -q "XR_WAYLAND_CLEANUP=1" /tmp/provider.log || finish 13
+[ ! -S /run/direct.sock ] && [ ! -S /run/xr-wayland ] || finish 14
+kill -TERM "$xpid" "$wpid" || finish 15
+finish 0

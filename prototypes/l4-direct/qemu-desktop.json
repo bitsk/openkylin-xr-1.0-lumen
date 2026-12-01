@@ -1,0 +1,29 @@
+{
+  "scope": "Full-system AArch64 QEMU, isolated headless Weston and Xwayland, Mesa llvmpipe, simulated tracking. No physical display scanout.",
+  "shell": "c0982b789d9161031ab7b7c5d8f3b3a69784f804",
+  "shell_sha256": "0347d7c82bc2403b57e81dce8064951691bc26d8547b3f365ec2afb5656fc6db",
+  "monado": "e5c256c366a6493064d86974232f70803b97357b",
+  "monado_build_options": [
+    "XRT_HAVE_XCB=ON",
+    "XRT_BUILD_DRIVER_SIMULATED=ON"
+  ],
+  "direct_library_sha256": "781a0fe0d30b813265bc53063141e0cdfa832e217f747326c7116510adcccd8d",
+  "graphics_session": [
+    "headless Weston",
+    "rootful Xwayland with TCP disabled",
+    "xr-shell-direct --target xcb",
+    "xr-window-server",
+    "static Wayland SHM window"
+  ],
+  "single_process_direct_exit": 0,
+  "khronos_errors": 0,
+  "khronos_warnings": 0,
+  "snapshot_count": 1,
+  "client_release_count": 1,
+  "wayland_cleanup": true,
+  "mapped_window_rendered_with_valid_simulated_pose": true,
+  "first_visible_frame": "DIRECT_FRAME frame_id=2 image=1 predicted_ns=13917812389 period_ns=4333333160 latch_ns=13949212208 pose_flags=19 visible=1 panel_upload_bytes=307200 copy_regions=1 sky_upload_bytes=0 joined_static=0 draws=2 submitted_indices=10 busiest_region=1 transition_ms=4422",
+  "guest_init": "qemu-desktop-init",
+  "guest_log_sha256": "8cb5e19b0012a59fbd7980875b2417bfb627fec723f29ca745e065a97a481790",
+  "session_sockets_after_exit": 0
+}

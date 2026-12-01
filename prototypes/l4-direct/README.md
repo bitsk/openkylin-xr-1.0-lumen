@@ -33,6 +33,15 @@ python3 check-qemu-optics.py "$ARM_KERNEL" "$ARM_GRAPHICS_ROOT" "$ARM_READBACK" 
 
 QEMU 全系统使用同批 ARM64 llvmpipe 和验证层。校准网格从对应 Monado 版本导出，shader 目录包含 L3 spatial/mesh 与 L4 raycast 两组 SPIR-V。实机导入的 DMA-BUF 由生产者提供单一 mip 层。SHM 与全景图有独立的 mip 链。片元使用实际 UV 梯度；远距运动文字的闪烁仍需佩戴验收。
 
+ARM64 全系统也实际启动了单进程桌面。QEMU 的显示库启用 `XRT_HAVE_XCB=ON` 和 `XRT_BUILD_DRIVER_SIMULATED=ON`，真实 KMS 包保留板机配置。将 [guest init](qemu-desktop-init) 安装为图形 initramfs 的 `init`，其中包含 ARM64 的 Weston、Xwayland、xkbcomp/XKB 数据、llvmpipe、Khronos 层、直显 ELF 与配套库、Wayland 服务和静态窗口。该测试用模拟姿态渲染了映射窗口，关闭后回收一份缓冲。[全系统桌面验证](qemu-desktop.json)
+
+```sh
+(cd "$GUEST_ROOT" && find . -print0 | cpio --null --quiet -o -H newc | gzip -1) > "$LUMEN_BUILD_ROOT/l4-direct/desktop-initrd.gz"
+qemu-system-aarch64 -M virt,accel=tcg -cpu max -m 3072 -smp 4 -nographic -no-reboot \
+  -kernel "$ARM_KERNEL" -initrd "$LUMEN_BUILD_ROOT/l4-direct/desktop-initrd.gz" \
+  -append 'console=ttyAMA0 rdinit=/init loglevel=3 panic=-1'
+```
+
 ## 实机数据
 
 [实机命令与采集口径](board-verification.md)记录完整 profile、同频预热配方、逐帧 present ID、Khronos 回调与退出后的资源和原会话交还。每个汇总文件均指向本目录的脱敏原始数据。
