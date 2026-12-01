@@ -76,3 +76,7 @@ git -C ../xr-shell worktree add -b lumen/l1-scene-core "$work/xr-shell" "$base"
 局部 SHM 验证使用相同 Wayland 客户端与投影配置，并启用已有的 `XR_UI_PROFILE=1`。首帧 320 × 240 的图集完成初始化后，客户端在已释放的 ARGB 缓冲中分别改写矩形 `[4,6,3,2]` 和 `[50,70,5,2]`，按相同坐标调用两次 `wl_surface.damage` 后提交。下一次 release 后重新附着同一缓冲，空 damage 提交。核对三次客户端 release、两份服务端快照、局部 staging 64 字节，以及移窗前后的提交计数。初版的两条焦点拒绝与修复后的两条在途输入取消分别归档。修复后协议错误为零。[早期记录](qemu/shm-damage-arm64.log) · [生产紧凑协议](qemu/packed-shm-arm64.log)。
 
 VR700 的两轮投影与单 Quad、原生 Files 零拷贝与影院硬解另附实机记录。[VR700 实机复现与采样](lumen-bench/baselines/vr700-convergence/README.md)。
+
+## L4 直显复验
+
+MIX 的生产路径、锁定 ARM64 分包、宿主及 QEMU 双眼回读、单通道追踪、逐帧资源记录与 L3/L4 同机对照见 [Vultra-Direct](l4-direct/README.md)。

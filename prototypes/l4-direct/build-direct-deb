@@ -1,0 +1,52 @@
+#!/bin/bash
+# Build the direct desktop alone in an offline, path-stable cross-build namespace.
+set -euo pipefail
+if [[ $# != 5 ]]; then
+    echo "usage: build-direct-deb xr-shell xr-spatial-kit target-sysroot target-shlibs output-directory" >&2
+    exit 2
+fi
+: "${LUMEN_BUILD_ROOT:?set the persistent build directory}"
+shell_repo=$(realpath "$1")
+spatial_repo=$(realpath "$2")
+sysroot=$(realpath "$3")
+shlibs=$(realpath "$4")
+mkdir -p "$5"
+out=$(realpath "$5")
+tmp=$(mktemp -d "$out/source.XXXXXXXX")
+trap 'rm -rf -- "$tmp"' EXIT
+mkdir -p "$tmp/xr-shell" "$tmp/xr-spatial-kit" "$out/target"
+git -C "$shell_repo" archive HEAD | tar -xf - -C "$tmp/xr-shell"
+git -C "$spatial_repo" archive HEAD | tar -xf - -C "$tmp/xr-spatial-kit"
+toolchain=$(dirname "$(dirname "$(rustup which rustc)")")
+epoch=$(git -C "$shell_repo" show -s --format=%ct HEAD)
+bwrap --die-with-parent --unshare-net --clearenv \
+    --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
+    --ro-bind /etc /etc --proc /proc --dev /dev --tmpfs /tmp \
+    --ro-bind "$toolchain" /rust --ro-bind "$sysroot" /sysroot --ro-bind "$shlibs" /target.shlibs \
+    --ro-bind "$LUMEN_BUILD_ROOT/host/bin/glslangValidator" /tools/glslangValidator \
+    --bind "$LUMEN_BUILD_ROOT/cargo-home" /cargo --bind "$tmp" /build --bind "$out/target" /target \
+    --chdir /build/xr-shell --setenv PATH /rust/bin:/usr/bin:/bin --setenv LC_ALL C.UTF-8 \
+    --setenv SOURCE_DATE_EPOCH "$epoch" --setenv GLSLANG_VALIDATOR /tools/glslangValidator \
+    --setenv CARGO_HOME /cargo --setenv XR_CARGO_TARGET_DIR /target \
+    --setenv RUSTFLAGS '-D warnings' --setenv XR_CARGO_TARGET aarch64-unknown-linux-gnu \
+    --setenv CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER aarch64-linux-gnu-gcc \
+    --setenv DEB_HOST_ARCH arm64 --setenv DEB_HOST_GNU_TYPE aarch64-linux-gnu \
+    --setenv DEB_HOST_MULTIARCH aarch64-linux-gnu --setenv DEB_RULES_REQUIRES_ROOT no \
+    /bin/bash -ec '
+        debian/rules override_dh_auto_build
+        p=xr-shell-direct
+        dh_install -p"$p"
+        dh_installdocs -p"$p"
+        dh_installchangelogs -p"$p"
+        dh_compress -p"$p"
+        dh_installdeb -p"$p"
+        mkdir -p "debian/$p/DEBIAN"
+        aarch64-linux-gnu-strip --strip-unneeded "debian/$p/usr/bin/$p"
+        cp /target.shlibs debian/shlibs.local
+        dpkg-shlibdeps -l/sysroot/usr/lib/aarch64-linux-gnu -T"debian/$p.substvars" "debian/$p/usr/bin/$p"
+        dh_gencontrol -p"$p" -- -DArchitecture=arm64
+        dh_md5sums -p"$p"
+        dh_builddeb -p"$p" --destdir=/build
+    '
+install -m644 "$tmp"/xr-shell-direct_*_arm64.deb "$out/"
+sha256sum "$out"/xr-shell-direct_*_arm64.deb

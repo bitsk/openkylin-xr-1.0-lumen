@@ -1,0 +1,42 @@
+# MIX 上的 Vultra-Direct
+
+`xr-session desktop` 的隔离 profile 使用 `xr-direct-desktop.v1` 启动 `xr-shell-direct` 和 `xr-window-server`。直显进程从进程内 Monado 驱动获得双眼视图，把 WM 的场景直接写入三图 FIFO 的 sRGB 显示附件。两组渲染资源分别由提交围栏回收，显示图像由 presentation fence 单独回收。可在 profile 的直显进程参数中使用 `--fifo-priority N`，日志记录内核是否授予该线程实时优先级。
+
+## 构建与复验
+
+使用与 L1/L2 相同的离线 Cargo 源缓存。并行开发的各分支在持久磁盘上使用独立 target，避免同名工作区混用构建产物。下列命令中的 `SHELL_TREE` 是 L4 xr-shell 工作树，其相邻 `xr-spatial-kit` 来自 L1 的锁定版本。
+
+```sh
+export CARGO_HOME="$LUMEN_BUILD_ROOT/cargo-home"
+export CARGO_TARGET_DIR="$LUMEN_BUILD_ROOT/l4-direct/target"
+export GLSLANG_VALIDATOR="$LUMEN_BUILD_ROOT/host/bin/glslangValidator"
+export RUSTFLAGS="-D warnings"
+export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=aarch64-linux-gnu-gcc
+cargo test --manifest-path "$SHELL_TREE/Cargo.toml" --workspace --offline --locked
+cargo build --manifest-path "$SHELL_TREE/Cargo.toml" --workspace --release --offline --locked --target aarch64-unknown-linux-gnu
+```
+
+`build-direct-deb` 将指定提交与配套 sysroot 带入断网构建命名空间。两次使用独立空 target 目录生成的 ARM64 包、包依赖和 ARM64 全系统测试结果见[构建验收](build-acceptance.json)。独立的 `xr-monado-direct` 由 Monado 的 `VultraDirect` 分包提供。[原生显示与围栏验证](native-provider.json)
+
+```sh
+./build-direct-deb "$SHELL_TREE" "$SPATIAL_KIT_TREE" "$TARGET_SYSROOT" "$TARGET_SHLIBS" "$LUMEN_BUILD_ROOT/l4-package-first"
+./build-direct-deb "$SHELL_TREE" "$SPATIAL_KIT_TREE" "$TARGET_SYSROOT" "$TARGET_SHLIBS" "$LUMEN_BUILD_ROOT/l4-package-second"
+```
+
+同一张终端和细线图用于两条硬件路径。图像、测量脚本和 MTF 定义见[光学复测说明](optical-readback.md)。`check-panel-geometry` 将 Intel 与 llvmpipe 的真实 Vulkan 回读逐像素对照 WM 拾取。核对的是共同绿色光线的 UV。独立的红蓝误差按参考眼图像素计。[宿主与 ARM64 回读](host-gpu-checks.json) · [共用 UV 的色差](chromatic-mix.json)
+
+```sh
+./check-panel-geometry "$SHELL_TREE" "$CALIBRATED_MESH_PREFIX"
+python3 check-plane-sampling.py "$SHELL_TREE" "$CALIBRATED_MESH_PREFIX"
+python3 check-qemu-optics.py "$ARM_KERNEL" "$ARM_GRAPHICS_ROOT" "$ARM_READBACK" "$SHADER_DIR" "$CALIBRATED_MESH_PREFIX"
+```
+
+QEMU 全系统使用同批 ARM64 llvmpipe 和验证层。校准网格从对应 Monado 版本导出，shader 目录包含 L3 spatial/mesh 与 L4 raycast 两组 SPIR-V。实机导入的 DMA-BUF 由生产者提供单一 mip 层。SHM 与全景图有独立的 mip 链。片元使用实际 UV 梯度；远距运动文字的闪烁仍需佩戴验收。
+
+## 实机数据
+
+[实机命令与采集口径](board-verification.md)记录完整 profile、同频预热配方、逐帧 present ID、Khronos 回调与退出后的资源和原会话交还。每个汇总文件均指向本目录的脱敏原始数据。
+
+- [同机黑底移窗 A/B/A](mix-motion-aba.json) 与[完整晴空单窗](mix-m5-motion.json)保留两种可见内容的实际成本。
+- [活动 Files 与四个静态主题区间](mix-f2-ubwc.json)分别统计客户端内容提交、窗口与天空纹理上传、显示帧数。
+- [双窗、Dock 与两个弹窗的 Turnip 追踪](mix-t3-trace.json)和[图像创建清单](mix-image-inventory.json)覆盖渲染通道及分配。局部 12 个候选面的预算、透视/投影图层所有权与透明叠窗的能力范围见[场景来源](scene-inputs.md)。

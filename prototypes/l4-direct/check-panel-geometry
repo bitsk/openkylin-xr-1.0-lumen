@@ -21,3 +21,7 @@ for curve in 0 2; do
     "$out/panel-readback" direct "$out" "$mesh" "$out/chart.rgba" "$out/geometry-$curve.rgba" local "$curve"
     "$CARGO_TARGET_DIR/debug/examples/compare-geometry" "$mesh" "$out/geometry-$curve.rgba" "$curve"
 done
+"$GLSLANG_VALIDATOR" -V --target-env vulkan1.1 -o "$out/raycast.vert.spv" "$shell/vultra-backend-direct/shaders/plane.vert"
+"$GLSLANG_VALIDATOR" -V --target-env vulkan1.1 -o "$out/raycast.frag.spv" "$root/planar-uv.frag"
+"$out/panel-readback" direct "$out" "$mesh" "$out/chart.rgba" "$out/geometry-projective.rgba" local 0
+"$CARGO_TARGET_DIR/debug/examples/compare-geometry" "$mesh" "$out/geometry-projective.rgba" 0

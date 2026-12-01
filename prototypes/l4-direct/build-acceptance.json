@@ -1,0 +1,37 @@
+{
+  "shell_commit": "f8c6be1c4452fcace2bd1049ce2c9ec01c4d20cc",
+  "sources_locked": true,
+  "dependency_network": "disabled",
+  "rustflags": "-D warnings",
+  "arm_target": "aarch64-unknown-linux-gnu",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "host_workspace_tests": {
+    "passed": 38,
+    "failed": 0
+  },
+  "full_system_arm_workspace_tests": {
+    "passed": 38,
+    "failed": 0,
+    "kernel": "Linux 7.0.0-3-generic aarch64"
+  },
+  "arm64_package": {
+    "name": "xr-shell-direct_0.3.28_arm64.deb",
+    "sha256_independent_clean_builds": [
+      "d219d2f30e9c3187cd129c628f81d6997c145472453e9caecf573d6d676ba39e",
+      "d219d2f30e9c3187cd129c628f81d6997c145472453e9caecf573d6d676ba39e"
+    ],
+    "depends": "libc6 (>= 2.43), libgcc-s1, xr-monado-direct, libvulkan1",
+    "executable": "usr/bin/xr-shell-direct",
+    "elf_needed": [
+      "libgcc_s.so.1",
+      "libm.so.6",
+      "libc.so.6"
+    ],
+    "physical_smoke_elf_sha256": "1e9c35f27b25b610e1b7c39c3038688ce7b5e8ebe17de222987b5d0275a00426",
+    "runtime_json_entries": 0,
+    "autostart_entries": 0,
+    "reproduce": "build-direct-deb with the two source repositories, target sysroot and matching shlibs file in two empty output directories"
+  },
+  "display_provider": "native-provider.json",
+  "graphics": "host-gpu-checks.json"
+}

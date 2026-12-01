@@ -1,0 +1,161 @@
+{
+  "intel": {
+    "device": "Intel(R) UHD Graphics 770 (ADL-S GT1)",
+    "scope": "Offscreen 1920x3664 stereo panel with the calibrated production mesh. Coverage mismatches are checked against optical and analytic silhouettes.",
+    "reference": "hyperspace_scene::spatial::Frame::project at each panel pixel center; error unit is a 1600x900 source pixel",
+    "analytic_plane": [
+      {
+        "eye": 0,
+        "curve_m": 0,
+        "compared_pixels": 1704246,
+        "coverage_mismatches": 4,
+        "max_source_pixel_error": 0.017039634
+      },
+      {
+        "eye": 1,
+        "curve_m": 0,
+        "compared_pixels": 1704246,
+        "coverage_mismatches": 5,
+        "max_source_pixel_error": 0.01679364
+      }
+    ],
+    "analytic_cylinder": [
+      {
+        "eye": 0,
+        "curve_m": 2,
+        "compared_pixels": 1911480,
+        "coverage_mismatches": 5,
+        "max_source_pixel_error": 0.018132273
+      },
+      {
+        "eye": 1,
+        "curve_m": 2,
+        "compared_pixels": 1911480,
+        "coverage_mismatches": 5,
+        "max_source_pixel_error": 0.018099805
+      }
+    ],
+    "projective_plane": [
+      {
+        "eye": 0,
+        "curve_m": 0,
+        "compared_pixels": 1704246,
+        "coverage_mismatches": 4,
+        "max_source_pixel_error": 0.017039634
+      },
+      {
+        "eye": 1,
+        "curve_m": 0,
+        "compared_pixels": 1704246,
+        "coverage_mismatches": 5,
+        "max_source_pixel_error": 0.01679364
+      }
+    ],
+    "khronos": {
+      "runs": 3,
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "llvmpipe": {
+    "device": "llvmpipe (LLVM 21.1.8, 256 bits)",
+    "scope": "Offscreen 1920x3664 stereo panel with the calibrated production mesh. Coverage mismatches are checked against optical and analytic silhouettes.",
+    "reference": "hyperspace_scene::spatial::Frame::project at each panel pixel center; error unit is a 1600x900 source pixel",
+    "analytic_plane": [
+      {
+        "eye": 0,
+        "curve_m": 0,
+        "compared_pixels": 1704248,
+        "coverage_mismatches": 0,
+        "max_source_pixel_error": 0.014263434
+      },
+      {
+        "eye": 1,
+        "curve_m": 0,
+        "compared_pixels": 1704249,
+        "coverage_mismatches": 0,
+        "max_source_pixel_error": 0.014555189
+      }
+    ],
+    "analytic_cylinder": [
+      {
+        "eye": 0,
+        "curve_m": 2,
+        "compared_pixels": 1911480,
+        "coverage_mismatches": 1,
+        "max_source_pixel_error": 0.016472207
+      },
+      {
+        "eye": 1,
+        "curve_m": 2,
+        "compared_pixels": 1911480,
+        "coverage_mismatches": 2,
+        "max_source_pixel_error": 0.016770346
+      }
+    ],
+    "projective_plane": [
+      {
+        "eye": 0,
+        "curve_m": 0,
+        "compared_pixels": 1704247,
+        "coverage_mismatches": 1,
+        "max_source_pixel_error": 0.0142535055
+      },
+      {
+        "eye": 1,
+        "curve_m": 0,
+        "compared_pixels": 1704248,
+        "coverage_mismatches": 1,
+        "max_source_pixel_error": 0.0144043295
+      }
+    ],
+    "khronos": {
+      "runs": 3,
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "projective_vs_analytic_linear_sky": {
+    "unit": "8-bit sRGB code values",
+    "eyes": [
+      {
+        "pixels": 3517440,
+        "mean_absolute_rgb": 0.002009036875303251,
+        "p99_absolute_rgb": 0.0,
+        "maximum_absolute_rgb": 117,
+        "pixels_differing_by_more_than_one": 2
+      },
+      {
+        "pixels": 3517440,
+        "mean_absolute_rgb": 0.0024518778808830665,
+        "p99_absolute_rgb": 0.0,
+        "maximum_absolute_rgb": 106,
+        "pixels_differing_by_more_than_one": 16
+      }
+    ],
+    "validation": {
+      "reference": [
+        "gpu=llvmpipe (LLVM 21.1.8, 256 bits)",
+        "validation_errors=0 validation_warnings=0"
+      ],
+      "projective": [
+        "gpu=llvmpipe (LLVM 21.1.8, 256 bits)",
+        "validation_errors=0 validation_warnings=0"
+      ]
+    }
+  },
+  "arm_full_system": {
+    "kernel": "Linux 7.0.0-3-generic aarch64",
+    "device": "llvmpipe (LLVM 22.1.1, 128 bits)",
+    "scope": "Full-system QEMU, CPU-driven Vulkan offscreen readback. No physical presentation or DMA-BUF claim.",
+    "readback_sha256": {
+      "two_pass": "4dbfb4860adaa82f1edb15bac1a3356ca7c26dd5c275ec0429abd0b6bb85f385",
+      "direct": "9b992ce64cbe1b6dc9fd1c02560e4e9d9346673a92d0c9be5feee090a286aa93"
+    },
+    "khronos": {
+      "runs": 2,
+      "errors": 0,
+      "warnings": 0
+    }
+  }
+}
