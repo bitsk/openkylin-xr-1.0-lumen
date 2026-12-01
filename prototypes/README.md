@@ -21,9 +21,9 @@ git -C ../xr-image-tools show 02603364c630e0d8cf154a3c833ecd8468719625:component
   diff - prototypes/baseline-commits.json
 ```
 
-## L1/L2 离线构建入口
+## L1/L2 离线构建入口与热区复用规范
 
-`LUMEN_BUILD_ROOT` 指向源码仓外的持久磁盘目录。所有工作树使用同一套源缓存和磁盘 target。发行版交叉工具链、sysroot、宿主着色器编译器以及各组件的 Git 提交另行锁定。
+`LUMEN_BUILD_ROOT` 必须指向高速本地 NVMe 磁盘上的唯一热构建目录（**严禁指向机械/氦气冷归档盘或 `/tmp` tmpfs**）。所有工作树共用同一套 `vendor/`、`cargo-home/`、唯一 `target/` 与单份只读共享 QEMU 底镜像；严禁按实验复制独立 `target/` 或整份 QEMU 根盘。每轮实验摘要入仓后立即删除本轮临时诊断目录，将 `$LUMEN_BUILD_ROOT` 常态占用控制在 `<= 20 GiB`。发行版交叉工具链、sysroot、宿主着色器编译器以及各组件的 Git 提交另行锁定。
 
 ```sh
 : "${LUMEN_BUILD_ROOT:?set the external disk build directory}"
