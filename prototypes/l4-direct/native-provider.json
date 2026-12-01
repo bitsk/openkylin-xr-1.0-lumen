@@ -563,6 +563,139 @@
         "p2_patch_sha256": "31cb6de5ccae402411eb6ac3821ab85b778fa3b7671aeed87993740a2a95dafa",
         "p3_patch_sha256": "571cd7d71391b4fc5e3cabb21ebcc9ddfb39e9984342ee233981db1765c1cf8b",
         "p4_patch_sha256": "3b3360b29b3e5e778eae4f1a7619539c992a65aa4af95f1b379c85cd26bbfc5a"
+      },
+      "p4": {
+        "gate": "Full-sky single-window KMS scanout with measured work budget and missed-flip guard; FIFO priority requested on the isolated render thread.",
+        "experiment_commit": "0d0ad69c07b5ebadc6c56227e5d82e185b98ddc5",
+        "elf_sha256": "276bf2b4b55b547272bc35cfb1b1844d6f9dafce8d3c279e5a10d634fef61a0a",
+        "shell_elf_sha256": "229b4d259da4e630f177499ffe91a4cb80b7fa84c000a8e8b6f09cb7e329a1d5",
+        "duration_s": 8.00019,
+        "complete_frame_sample": 672,
+        "new_frames_hz_within_first_and_last_latch": 83.9959,
+        "latch_interval_ms_p50_p95_p99": [
+          11.1565,
+          21.079,
+          22.2431
+        ],
+        "intervals_over_one_and_a_half_scans": 48,
+        "feedback": {
+          "present_ids_in_trace": 671,
+          "unique_same_id_joins": 575,
+          "percentiles": [
+            "p50",
+            "p95",
+            "p99"
+          ],
+          "ms": {
+            "latch_to_crtc": [
+              10.4627,
+              10.7866,
+              10.8614
+            ],
+            "gpu_complete_to_crtc": [
+              4.8951,
+              5.7935,
+              6.0498
+            ],
+            "submit_to_gpu_complete": [
+              5.0649,
+              6.4258,
+              6.8484
+            ],
+            "latch_to_submit": [
+              0.4799,
+              0.7104,
+              0.8541
+            ],
+            "predicted_minus_crtc": [
+              4.0009,
+              4.3853,
+              4.4788
+            ],
+            "predicted_minus_crtc_and_model_4ms": [
+              0.0009,
+              0.3853,
+              0.4788
+            ]
+          },
+          "first_pixel_vs_crtc_samples": 441,
+          "first_pixel_host_observation_minus_kernel_crtc_ms": [
+            0.302,
+            1.1284,
+            1.6614
+          ]
+        },
+        "validation_errors": 0,
+        "validation_warnings": 0,
+        "requested_fifo_priority": 2,
+        "actual_sched_getscheduler_and_priority": {
+          "before": [
+            {
+              "render_main": false,
+              "policy": 0,
+              "priority": 0,
+              "thread_count": 6
+            },
+            {
+              "render_main": false,
+              "policy": 3,
+              "priority": 0,
+              "thread_count": 5
+            },
+            {
+              "render_main": true,
+              "policy": 0,
+              "priority": 0,
+              "thread_count": 1
+            }
+          ],
+          "after": [
+            {
+              "render_main": false,
+              "policy": 0,
+              "priority": 0,
+              "thread_count": 6
+            },
+            {
+              "render_main": false,
+              "policy": 3,
+              "priority": 0,
+              "thread_count": 5
+            },
+            {
+              "render_main": true,
+              "policy": 0,
+              "priority": 0,
+              "thread_count": 1
+            }
+          ]
+        },
+        "scheduler_abi": "Policy 0 is SCHED_OTHER and 3 is SCHED_BATCH. The isolated process recorded EPERM requesting FIFO. Twelve task policies and priorities were read at both ends; none were real-time.",
+        "candidate_retired_receipt": {
+          "graphics_processes": [],
+          "active_session_sockets": [],
+          "process_held_candidate_dmabufs": 0,
+          "tracking_pass": true,
+          "process_held_fastrpc_objects": 0,
+          "process_held_fastrpc_bytes": 0,
+          "still_open_cdsp_fds": 0,
+          "global_kernel_reclamation_checked": false,
+          "khronos_clean": true
+        },
+        "restored_stock_units": {
+          "qiyu-openkylin-xr": "active",
+          "qiyu-openkylin-xr-tracking": "active",
+          "qiyu-openkylin-xr-boot": "active",
+          "lightdm": "inactive"
+        },
+        "stock_scene_ready": true,
+        "stock_first_head_packet": true,
+        "production_promoted": false,
+        "portable_trace": "raw/p4-phase.json.gz",
+        "raw": "l4-direct-board/trials/p4/control/native-0.log",
+        "kernel_edges": "l4-direct-board/trials/p4/measure/crtc.log",
+        "direct_sched_log": "DIRECT_SCHED requested=FIFO granted=false reason=Operation not permitted (os error 1)",
+        "observation": "The matched full-sky graphics GPU timestamp median was 4.135624 ms in both P3 and P4. The same-ID latch-to-kernel-edge median in P4 was 10.4627 ms. The direct frame interval P99 and 90 Hz throughput both missed their cutoffs; P4 remains an experiment."
       }
     },
     "public_reproduce": "python3 check-present-phase.py raw/*-phase.json.gz",
