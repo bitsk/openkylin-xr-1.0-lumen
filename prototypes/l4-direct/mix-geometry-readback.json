@@ -1,0 +1,119 @@
+{
+  "device": "MIX A081 Turnip Adreno 650",
+  "storage": "QCOM_COMPRESSED sampled DMA-BUF source and real hardware 1920x3664 sRGB render-pass pixel readback",
+  "reference": "hyperspace_scene::spatial::Frame::project at each panel pixel center, using a calibrated 164x164 optical mesh and a 1600x900 logical surface. The GPU diagnostic fragment returns the actual shared geometry as two 16-bit logical UV coordinates. Include silhouette disagreements only when under 0.5 source pixel from a geometry or optical boundary.",
+  "device_geometry_pass": true,
+  "stock_after": {
+    "stock_units": {
+      "qiyu-openkylin-xr": "active",
+      "qiyu-openkylin-xr-tracking": "active",
+      "qiyu-openkylin-xr-boot": "active",
+      "lightdm": "inactive"
+    },
+    "stock_scene_ready": true,
+    "first_head_packet": true,
+    "stock_pose_socket_live": true
+  },
+  "variants": [
+    {
+      "variant": "plane",
+      "panel_sha256": "bd75940e056f98cb4bb22f37c757e8b9b4650e5eec2d041c9bccb867b528fe9d",
+      "panel_bytes": 28139520,
+      "curve_m": 0,
+      "shell_source": "45ed8e5123b23f22aa391618a2cb4529b22163b7",
+      "shader_sha256": {
+        "vert": "c150478eb1a23de916a7f20cca6beb41eca15e3fc94d5de46a3592dc6549aca5",
+        "frag": "11d20062ca2eeed8881d5265a75fdef193019aea342bfbb26a0f363ceb95c965"
+      },
+      "errors": 0,
+      "warnings": 0,
+      "eyes": [
+        {
+          "eye": 0,
+          "curve_m": 0,
+          "compared_pixels": 1704246,
+          "coverage_mismatches": 4,
+          "max_source_pixel_error": 0.01703362
+        },
+        {
+          "eye": 1,
+          "curve_m": 0,
+          "compared_pixels": 1704246,
+          "coverage_mismatches": 5,
+          "max_source_pixel_error": 0.017229466
+        }
+      ],
+      "passed": true,
+      "checker_message": "",
+      "lossless_raw": "raw/g1-plane-uv.png",
+      "raw_encoding": "RGBA8, exact panel bytes; RG encode little-endian U16 and BA encode little-endian V16"
+    },
+    {
+      "variant": "cylinder",
+      "panel_sha256": "915a204ed27be923ae527fbfe4b729634030d36ba3460236ccb0c1ff0c28c8a9",
+      "panel_bytes": 28139520,
+      "curve_m": 2,
+      "shell_source": "45ed8e5123b23f22aa391618a2cb4529b22163b7",
+      "shader_sha256": {
+        "vert": "c150478eb1a23de916a7f20cca6beb41eca15e3fc94d5de46a3592dc6549aca5",
+        "frag": "11d20062ca2eeed8881d5265a75fdef193019aea342bfbb26a0f363ceb95c965"
+      },
+      "errors": 0,
+      "warnings": 0,
+      "eyes": [
+        {
+          "eye": 0,
+          "curve_m": 2,
+          "compared_pixels": 1911480,
+          "coverage_mismatches": 5,
+          "max_source_pixel_error": 0.018132273
+        },
+        {
+          "eye": 1,
+          "curve_m": 2,
+          "compared_pixels": 1911480,
+          "coverage_mismatches": 5,
+          "max_source_pixel_error": 0.018786637
+        }
+      ],
+      "passed": true,
+      "checker_message": "",
+      "lossless_raw": "raw/g1-cylinder-uv.png",
+      "raw_encoding": "RGBA8, exact panel bytes; RG encode little-endian U16 and BA encode little-endian V16"
+    },
+    {
+      "variant": "projective",
+      "panel_sha256": "7d407aba78473b190f9a599b3c8d484209356d58a15d00d8338510e81315ea55",
+      "panel_bytes": 28139520,
+      "curve_m": 0,
+      "shell_source": "45ed8e5123b23f22aa391618a2cb4529b22163b7",
+      "shader_sha256": {
+        "vert": "2fc621bde597cdeef29635087206c2323fa689a5aa7c61404b243ccd3822852d",
+        "frag": "cf37c881cef7519a4e1a312fdab683f288f9f42d466778128a0076f542146dd9"
+      },
+      "errors": 0,
+      "warnings": 0,
+      "eyes": [
+        {
+          "eye": 0,
+          "curve_m": 0,
+          "compared_pixels": 1704246,
+          "coverage_mismatches": 4,
+          "max_source_pixel_error": 0.01703362
+        },
+        {
+          "eye": 1,
+          "curve_m": 0,
+          "compared_pixels": 1704246,
+          "coverage_mismatches": 5,
+          "max_source_pixel_error": 0.01751029
+        }
+      ],
+      "passed": true,
+      "checker_message": "",
+      "lossless_raw": "raw/g1-projective-uv.png",
+      "raw_encoding": "RGBA8, exact panel bytes; RG encode little-endian U16 and BA encode little-endian V16"
+    }
+  ],
+  "log": "raw/g1-vulkan.log"
+}

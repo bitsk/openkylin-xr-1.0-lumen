@@ -16,7 +16,7 @@ MIX 的同一张 1600 × 900 sRGB 图卡包含 1 px 明暗条纹、1:8 倾斜的
 所需输入为锁定的 xr-monado 与 xr-shell 源码、上述工作树的着色器、Vulkan 头文件和 loader、Khronos 验证层、glslangValidator、Python、NumPy 与 Pillow。以磁盘构建目录为当前目录，`L4_PROTOTYPE` 指向本目录，`L3_SHELL` 指向 f436a8e 的 xr-shell，`L3_MONADO` 指向 f799514e 的 xr-monado，`L4_SHELL` 指向 raycast 分支。交叉编译沿用 L3 的 ARM64 锁定工具链。
 
 ```sh
-c++ -std=c++17 -O2 -Wall -Wextra -Werror "$L4_PROTOTYPE/panel-readback.cpp" -lvulkan -o panel-readback
+c++ -std=c++20 -O2 -Wall -Wextra -Werror "$L4_PROTOTYPE/panel-readback.cpp" -lvulkan -o panel-readback
 "$A081_OPTICS_SAMPLES" a081 0 a081-0
 gzip -dc "$L4_PROTOTYPE/chart.rgba.gz" >chart.rgba
 for stage in vert frag; do
@@ -43,3 +43,15 @@ python3 "$L4_PROTOTYPE/chart.py" chromatic a081-0.exact
 ![MIX 双遍与单遍原始面板像素的相同位置裁片](mix-optical-crops.png)
 
 使用 `python3 panel-crops.py mix-optical-crops.png` 从本目录的两次实机读回重建。
+
+## MIX 上的逐眼拾取误差
+
+最终合流候选 `45ed8e5123b23f22aa391618a2cb4529b22163b7` 的三套 GPU 几何读回着色器由锁定的 glslang 工具编译成 SPIR-V，在 MIX Turnip 建立 Vulkan 管线并执行。几何探针把真实求交得到的 U、V 各编码为 16 位，完整读回 1920 × 3664 sRGB 附件，再对每个面板像素中心与 `hyperspace_scene::spatial::Frame::project` 比对。三个 PNG 均无损保留全部 RGBA 字节，编码值与覆盖判据可用锁定的 `compare-geometry` 独立复查。[逐眼结果与原图](mix-geometry-readback.json)
+
+| 路径 | 左眼最大误差，源像素 | 右眼最大误差，源像素 | 左 / 右眼边界覆盖差异数 |
+|---|---:|---:|---:|
+| 通用平面 | 0.017034 | 0.017229 | 4 / 5 |
+| 半径 2 m 柱面 | 0.018132 | 0.018787 | 5 / 5 |
+| 齐次投影平面 | 0.017034 | 0.017510 | 4 / 5 |
+
+每个覆盖差异均落在距轮廓或光学截止不足半个源像素的范围内，三次 Khronos 均为 0/0。第四次运行使用实际生产平面着色器和原始文字图卡，双眼中心对比度为 0.9061 / 0.8973，中心 10%–90% 边缘宽度为 1.5296 / 1.4957 面板像素。[最终源的实机文字读回](mix-final-optical-readback.json)
