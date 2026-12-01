@@ -9,10 +9,10 @@ struct UbwcInput {
     ImageRes consumer;
 };
 
-static UbwcInput make_ubwc(vk::Device device, vk::PhysicalDevice physical, uint32_t width, uint32_t height) {
+static UbwcInput make_ubwc(vk::Device device, vk::PhysicalDevice physical, uint32_t width, uint32_t height,
+                           vk::Format color = vk::Format::eR8G8B8A8Srgb) {
     constexpr uint64_t qcom_compressed = (uint64_t(5) << 56) | 1;
     constexpr auto handle_type = vk::ExternalMemoryHandleTypeFlagBits::eDmaBufEXT;
-    constexpr auto color = vk::Format::eR8G8B8A8Srgb;
     const auto usage = vk::ImageUsageFlagBits::eSampled | vk::ImageUsageFlagBits::eTransferDst;
     vk::ImageCreateInfo image_spec({}, vk::ImageType::e2D, color, vk::Extent3D(width, height, 1), 1, 1,
                                    vk::SampleCountFlagBits::e1, vk::ImageTiling::eDrmFormatModifierEXT, usage);
@@ -26,7 +26,7 @@ static UbwcInput make_ubwc(vk::Device device, vk::PhysicalDevice physical, uint3
     auto found = std::find_if(values.begin(), values.end(),
                               [&](const auto &info) { return info.drmFormatModifier == qcom_compressed; });
     if (found == values.end())
-        throw std::runtime_error("QCOM_COMPRESSED unavailable for sRGB fixture");
+        throw std::runtime_error("QCOM_COMPRESSED unavailable for the fixture image format");
     vk::ExternalMemoryImageCreateInfo ext(handle_type);
     vk::ImageDrmFormatModifierListCreateInfoEXT select(1, &qcom_compressed);
     image_spec.pNext = &ext;

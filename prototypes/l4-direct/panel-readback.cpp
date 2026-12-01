@@ -109,11 +109,14 @@ int main(int argc, char **argv) try {
     const bool overlay = mode == "transparent-ui";
     const bool underlay = mode == "underlay";
     const bool stack = mode == "depth-stack";
-    if (mode != "two-pass" && mode != "direct" && !underlay && !overlay && !trimmed && !tiled && !stack)
+    const bool layers = mode == "layers";
+    if (layers && argc != 9) throw runtime_error("layers requires a Scene block and sample-count output");
+    const bool measure_counts = layers && std::string_view(argv[8]) != "-";
+    if (mode != "two-pass" && mode != "direct" && !underlay && !overlay && !trimmed && !tiled && !stack && !layers)
         throw runtime_error("unknown mode");
     bool direct = mode != "two-pass";
     if (!direct && argc >= 8) throw runtime_error("curve applies to direct geometry only");
-    const float curve = argc >= 8 && !fixture ? stof(argv[7]) : 0.f;
+    const float curve = argc >= 8 && !fixture && !layers ? stof(argv[7]) : 0.f;
     const path shaders = argv[2];
     const string prefix = argv[3];
     ApplicationInfo ai("lumen-panel-readback", 1, "", 1, VK_API_VERSION_1_2);
@@ -200,18 +203,27 @@ int main(int argc, char **argv) try {
         const auto attach = ImageUsageFlagBits::eColorAttachment;
         const auto frag = ShaderStageFlagBits::eFragment, vert = ShaderStageFlagBits::eVertex;
         const ShaderStageFlags both = frag | vert;
-        ImageRes local;
-        UbwcInput external;
-        if (ubwc)
-            external = make_ubwc(*dev, phys, SW, SH);
-        else
-            local = make_image(SW, SH, color, sampled | ImageUsageFlagBits::eTransferDst);
-        const auto &source = ubwc ? external.producer : local;
-        const auto &texture = ubwc ? external.consumer : local;
+        const uint32_t sw = layers ? 64 : SW, sh = layers ? 64 : SH;
+        // Layers 0, 2 and 3 enter through independent exported allocations on Turnip.
+        // Window 1 and the panorama use bytes staged from the shared memory file descriptor.
+        const unsigned nimages = layers ? 5 : 1;
+        struct Source { ImageRes local; UbwcInput dma; bool imported; };
+        std::vector<Source> sources(nimages);
+        auto image_for = [&](unsigned i, bool consumer) -> const ImageRes & {
+            auto &input=sources[i];
+            return input.imported ? (consumer?input.dma.consumer:input.dma.producer) : input.local;
+        };
+        for (unsigned i=0;i<nimages;++i) {
+            auto &input=sources[i];
+            input.imported=ubwc && (!layers || i==0 || i==2 || i==3);
+            const auto fmt=layers && i<3 ? Format::eR8G8B8A8Unorm : color;
+            if (input.imported) input.dma=make_ubwc(*dev,phys,sw,sh,fmt);
+            else input.local=make_image(sw,sh,fmt,sampled | ImageUsageFlagBits::eTransferDst);
+        }
+        const auto &texture=image_for(0,true);
         const auto panel = make_image(W, 2 * H, color, attach | ImageUsageFlagBits::eTransferSrc);
         const auto raw = load(argv[4]);
-        if (raw.size() != SW * SH)
-            throw runtime_error("fixture size differs");
+        if (raw.size() != nimages*sw*sh) throw runtime_error("fixture input extent differs");
         const auto stagesrc = buffer(4 * raw.size(), BufferUsageFlagBits::eTransferSrc);
         std::memcpy(stagesrc.map, raw.data(), 4 * raw.size());
         const auto resultbuf = buffer(W * H * 8, BufferUsageFlagBits::eTransferDst);
@@ -258,28 +270,35 @@ int main(int argc, char **argv) try {
                                    Extent3D(w, h, 1));
         };
         c.begin(CommandBufferBeginInfo{});
-        transition(*source.image, ImageLayout::eUndefined, ImageLayout::eTransferDstOptimal, {},
-                   AccessFlagBits::eTransferWrite, PipelineStageFlagBits::eTopOfPipe,
-                   PipelineStageFlagBits::eTransfer);
-        c.copyBufferToImage(*stagesrc.buf, *source.image, ImageLayout::eTransferDstOptimal, region(SW, SH));
+        for(unsigned i=0;i<nimages;++i) {
+            const auto &input=image_for(i,false);
+            transition(*input.image,ImageLayout::eUndefined,ImageLayout::eTransferDstOptimal,{},
+                       AccessFlagBits::eTransferWrite,PipelineStageFlagBits::eTopOfPipe,PipelineStageFlagBits::eTransfer);
+            auto area=region(sw,sh);area.bufferOffset=DeviceSize(i)*sw*sh*4;
+            c.copyBufferToImage(*stagesrc.buf,*input.image,ImageLayout::eTransferDstOptimal,area);
+            if(sources[i].imported) {
+                transition(*input.image, ImageLayout::eTransferDstOptimal, ImageLayout::eGeneral,
+                           AccessFlagBits::eTransferWrite, {}, PipelineStageFlagBits::eTransfer,
+                           PipelineStageFlagBits::eBottomOfPipe,qf,VK_QUEUE_FAMILY_FOREIGN_EXT);
+            } else {
+                transition(*input.image,ImageLayout::eTransferDstOptimal,ImageLayout::eShaderReadOnlyOptimal,
+                           AccessFlagBits::eTransferWrite,AccessFlagBits::eShaderRead,
+                           PipelineStageFlagBits::eTransfer,PipelineStageFlagBits::eFragmentShader);
+            }
+        }
         if (ubwc) {
-            transition(*source.image, ImageLayout::eTransferDstOptimal, ImageLayout::eGeneral,
-                       AccessFlagBits::eTransferWrite, {}, PipelineStageFlagBits::eTransfer,
-                       PipelineStageFlagBits::eBottomOfPipe, qf, VK_QUEUE_FAMILY_FOREIGN_EXT);
             c.end();
-            auto ready = dev->createFenceUnique({});
-            q.submit(SubmitInfo({}, {}, c, {}), *ready);
-            if (dev->waitForFences(*ready, true, UINT64_MAX) != Result::eSuccess)
+            auto ready=dev->createFenceUnique({});
+            q.submit(SubmitInfo({}, {}, c, {}),*ready);
+            if (dev->waitForFences(*ready,true,UINT64_MAX)!=Result::eSuccess)
                 throw runtime_error("producer write did not complete");
             dev->resetCommandPool(*cp);
             c.begin(CommandBufferBeginInfo{});
-            transition(*texture.image, ImageLayout::eGeneral, ImageLayout::eShaderReadOnlyOptimal, {},
-                       AccessFlagBits::eShaderRead, PipelineStageFlagBits::eTopOfPipe,
-                       PipelineStageFlagBits::eFragmentShader, VK_QUEUE_FAMILY_FOREIGN_EXT, qf);
-        } else
-            transition(*source.image, ImageLayout::eTransferDstOptimal, ImageLayout::eShaderReadOnlyOptimal,
-                       AccessFlagBits::eTransferWrite, AccessFlagBits::eShaderRead,
-                       PipelineStageFlagBits::eTransfer, PipelineStageFlagBits::eFragmentShader);
+            for(unsigned i=0;i<nimages;++i) if(sources[i].imported)
+                transition(*image_for(i,true).image,ImageLayout::eGeneral,ImageLayout::eShaderReadOnlyOptimal,{},
+                           AccessFlagBits::eShaderRead, PipelineStageFlagBits::eTopOfPipe,
+                           PipelineStageFlagBits::eFragmentShader, VK_QUEUE_FAMILY_FOREIGN_EXT,qf);
+        }
         SamplerCreateInfo si({}, Filter::eLinear, Filter::eLinear, SamplerMipmapMode::eLinear,
                              SamplerAddressMode::eClampToEdge, SamplerAddressMode::eClampToEdge,
                              SamplerAddressMode::eClampToEdge);
@@ -407,7 +426,7 @@ int main(int argc, char **argv) try {
         };
         std::array<DescriptorPoolSize, 3> sizes = {
             DescriptorPoolSize(DescriptorType::eCombinedImageSampler, 26),
-            DescriptorPoolSize(DescriptorType::eStorageBuffer, 1),
+            DescriptorPoolSize(DescriptorType::eStorageBuffer, 2),
             DescriptorPoolSize(DescriptorType::eUniformBuffer, 2)};
         auto pool = dev->createDescriptorPoolUnique(DescriptorPoolCreateInfo({}, 3, sizes));
         auto setFor = [&](DescriptorSetLayout layout) {
@@ -493,16 +512,17 @@ int main(int argc, char **argv) try {
             dev->unmapMemory(*uniform.memory);
             dev->unmapMemory(*storage.memory);
         } else {
-            std::array<DescriptorSetLayoutBinding, 2> bindings = {
+            std::array<DescriptorSetLayoutBinding,3> bindings = {
                 DescriptorSetLayoutBinding(0, DescriptorType::eUniformBuffer, 1, both),
-                DescriptorSetLayoutBinding(1, DescriptorType::eCombinedImageSampler, 13, frag)};
-            auto dl = dev->createDescriptorSetLayoutUnique(DescriptorSetLayoutCreateInfo({}, bindings));
+                DescriptorSetLayoutBinding(1, DescriptorType::eCombinedImageSampler, 13, frag),
+                DescriptorSetLayoutBinding(2, DescriptorType::eStorageBuffer,1,frag)};
+            auto dl = dev->createDescriptorSetLayoutUnique(DescriptorSetLayoutCreateInfo({}, measure_counts ? 3u : 2u, bindings.data()));
             PushConstantRange push(both, 0, 64);
             auto pl = dev->createPipelineLayoutUnique(PipelineLayoutCreateInfo({}, *dl, push));
             auto pipe = createPipeline(*pl, RenderKind::Direct);
             std::array<DescriptorSet,2> sets={setFor(*dl),setFor(*dl)};
             DirectBlock block{};
-            if (argc == 9 && !fixture) {
+            if (argc == 9 && !fixture && !layers) {
                 const auto bytes = load(argv[8]);
                 if (bytes.size() * sizeof(uint32_t) != offsetof(DirectBlock, settings))
                     throw runtime_error("Aether uniform extent differs from shader layout");
@@ -553,11 +573,25 @@ int main(int argc, char **argv) try {
                     ui.material = {1, 0, empty, empty};
                 }
             }
+            HostBuffer counters;
+            if(layers) {
+                auto bytes=load(argv[7]);
+                if(bytes.size()*4!=sizeof(block)) throw runtime_error("fixture Scene block size differs");
+                std::memcpy(&block,bytes.data(),sizeof(block));
+            }
+            if (measure_counts) {
+                counters=buffer(W*2*H*4,BufferUsageFlagBits::eStorageBuffer);
+                std::memset(counters.map,0xff,W*2*H*4);
+            }
             const auto alignment=prop.limits.minUniformBufferOffsetAlignment;
             const auto stride=(sizeof(block)+alignment-1)/alignment*alignment;
             auto u = buffer(2*stride, BufferUsageFlagBits::eUniformBuffer);
             std::array<DescriptorImageInfo, 13> desc;
             desc.fill(descriptor(*surfaceSampler, *texture.view));
+            if(layers) {
+                for(unsigned i=0;i<4;++i) desc[i]=descriptor(*surfaceSampler,*image_for(i,true).view);
+                desc[12]=descriptor(*surfaceSampler,*image_for(4,true).view);
+            }
             for(unsigned eye=0;eye<2;++eye) {
                 for(int i=0;i<int(block.settings[0]);++i)
                     block.projected_bounds[i]=projection_bounds(block.shapes[i],offsets[eye]);
@@ -567,6 +601,10 @@ int main(int argc, char **argv) try {
                     WriteDescriptorSet(sets[eye], 0, 0, 1, DescriptorType::eUniformBuffer, nullptr, &buf),
                     WriteDescriptorSet(sets[eye], 1, 0, 13, DescriptorType::eCombinedImageSampler, desc.data())};
                 dev->updateDescriptorSets(wr, {});
+                if(measure_counts) {
+                    DescriptorBufferInfo target(*counters.buf,0,W*2*H*4);
+                    dev->updateDescriptorSets(WriteDescriptorSet(sets[eye],2,0,1,DescriptorType::eStorageBuffer,nullptr,&target),{});
+                }
             }
             beginPass(*panelFb, W, 2 * H);
             c.bindPipeline(PipelineBindPoint::eGraphics, *pipe);
@@ -577,6 +615,13 @@ int main(int argc, char **argv) try {
                 drawEyeMesh(eye);
             }
             finishPanel();
+            if(measure_counts) {
+                ofstream counts;
+                counts.exceptions(ios::failbit|ios::badbit);
+                counts.open(argv[8],ios::binary);
+                counts.write(static_cast<const char*>(counters.map),W*2*H*4);
+                dev->unmapMemory(*counters.memory);
+            }
             dev->unmapMemory(*u.memory);
         }
         for (const auto *b : {&stagesrc, &resultbuf, &vb, &ib})
