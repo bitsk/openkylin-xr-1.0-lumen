@@ -1,0 +1,125 @@
+{
+  "workload": "Five real 1600x900 Files starts; each alternates 75 views, then the window manager closes the client. The compositor and Wayland provider remain live between rounds.",
+  "executable_sha256": "1e9c35f27b25b610e1b7c39c3038688ce7b5e8ebe17de222987b5d0275a00426",
+  "rounds": [
+    {
+      "round": 1,
+      "updates": 75,
+      "post_close_fds": {
+        "shell": {
+          "total": 17,
+          "dma_buf": 3
+        },
+        "provider": {
+          "total": 12,
+          "dma_buf": 0
+        }
+      }
+    },
+    {
+      "round": 2,
+      "updates": 75,
+      "post_close_fds": {
+        "shell": {
+          "total": 16,
+          "dma_buf": 3
+        },
+        "provider": {
+          "total": 12,
+          "dma_buf": 0
+        }
+      }
+    },
+    {
+      "round": 3,
+      "updates": 75,
+      "post_close_fds": {
+        "shell": {
+          "total": 16,
+          "dma_buf": 3
+        },
+        "provider": {
+          "total": 12,
+          "dma_buf": 0
+        }
+      }
+    },
+    {
+      "round": 4,
+      "updates": 75,
+      "post_close_fds": {
+        "shell": {
+          "total": 16,
+          "dma_buf": 3
+        },
+        "provider": {
+          "total": 12,
+          "dma_buf": 0
+        }
+      }
+    },
+    {
+      "round": 5,
+      "updates": 75,
+      "post_close_fds": {
+        "shell": {
+          "total": 16,
+          "dma_buf": 3
+        },
+        "provider": {
+          "total": 12,
+          "dma_buf": 0
+        }
+      }
+    }
+  ],
+  "retired": {
+    "graphics_processes": [],
+    "active_session_sockets": [],
+    "process_held_candidate_dmabufs": 0,
+    "tracking_pass": true,
+    "process_held_fastrpc_objects": 0,
+    "process_held_fastrpc_bytes": 0,
+    "still_open_cdsp_fds": 0,
+    "global_kernel_reclamation_checked": false,
+    "khronos_clean": true
+  },
+  "stock_after": {
+    "stock_units": {
+      "qiyu-openkylin-xr": "active",
+      "qiyu-openkylin-xr-tracking": "active",
+      "qiyu-openkylin-xr-boot": "active",
+      "lightdm": "inactive"
+    },
+    "stock_scene_ready": true,
+    "first_head_packet": true,
+    "stock_pose_socket_live": true
+  },
+  "initial_fds": {
+    "shell": {
+      "total": 17,
+      "dma_buf": 3
+    },
+    "provider": {
+      "total": 12,
+      "dma_buf": 0
+    }
+  },
+  "dmabuf_import_count": 385,
+  "direct_validation": [
+    "DIRECT_VALIDATION errors=0 warnings=0"
+  ],
+  "final_stats": {
+    "buffer_releases": 0,
+    "cancellations": 0,
+    "connections": 74,
+    "disconnects": 74,
+    "dmabuf_commits": 385,
+    "focus_changes": 10,
+    "input_events": 0,
+    "protocol_errors": 0,
+    "scene_transactions": 0,
+    "shm_commits": 0
+  },
+  "wayland_released": 385
+}

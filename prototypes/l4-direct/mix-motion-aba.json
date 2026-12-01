@@ -1,0 +1,218 @@
+{
+  "device": "MIX A081, Turnip Adreno 650, direct FIFO",
+  "order": [
+    "L3.4 A1",
+    "L4 B",
+    "L3.4 A2"
+  ],
+  "recipe": "Three isolated display sessions in order; identical 90 s moving preheat, 30 s settling, 60 s / 100 moves, frozen 320x240 SHM source, solid black background in all arms. Khronos enabled. The system returned to stock at every boundary. Every graphics client is included in the DRM totals.",
+  "legs": [
+    {
+      "run": "l3a",
+      "implementation": "L3.4 two-pass native",
+      "elapsed_s": 60.000205028,
+      "source": "mix-l3a-motion.json",
+      "eyes": [
+        1532,
+        1604
+      ],
+      "panel": [
+        1920,
+        3664
+      ],
+      "client_size": [
+        320,
+        240
+      ],
+      "window_updates": 100,
+      "client_commits": {
+        "shm_commits": 0,
+        "dmabuf_commits": 0,
+        "buffer_releases": 0,
+        "protocol_errors": 0
+      },
+      "gpu_ms_per_s": 372.5069719253345,
+      "net_discharge_w": 0.19275215796537146,
+      "net_input_w": null,
+      "display_submit_hz": 89.983026,
+      "crtc_hz": 89.983026,
+      "latch_interval_ms": {
+        "p50": 11.126116999999999,
+        "p95": 11.250905999999999,
+        "p99": 11.349236
+      },
+      "distinct_scene_hz": 89.81636,
+      "completed_present_ids": 5399,
+      "gpu_frequency_samples": {
+        "587000000": 60
+      },
+      "gpu_top_C": [
+        51.5,
+        53.1
+      ],
+      "gpu_bottom_C": [
+        50.7,
+        51.5
+      ],
+      "validation": {
+        "service_validation": [
+          0,
+          0
+        ],
+        "shell_validation": [
+          0,
+          0
+        ]
+      },
+      "temperature_percentiles_C": {
+        "gpu-top-thermal": {
+          "p5": 51.5,
+          "p50": 52.300000000000004,
+          "p95": 53.1
+        },
+        "gpu-bottom-thermal": {
+          "p5": 50.7,
+          "p50": 50.7,
+          "p95": 51.1
+        }
+      }
+    },
+    {
+      "run": "m6",
+      "implementation": "L4 Vultra-Direct",
+      "elapsed_s": 60.000520848,
+      "source": "mix-m6-motion.json",
+      "eyes": null,
+      "panel": [
+        1920,
+        3664
+      ],
+      "client_size": [
+        320,
+        240
+      ],
+      "window_updates": 100,
+      "client_commits": {
+        "dmabuf_commits": 0,
+        "shm_commits": 0,
+        "buffer_releases": 0,
+        "protocol_errors": 0
+      },
+      "gpu_ms_per_s": 134.46690256519727,
+      "net_discharge_w": 0.023473946423427608,
+      "net_input_w": null,
+      "display_submit_hz": 89.98771354653537,
+      "crtc_hz": 89.98751344830595,
+      "latch_interval_ms": {
+        "p50": 11.10343,
+        "p95": 11.24782525,
+        "p99": 11.356833689999998
+      },
+      "distinct_scene_hz": 89.98771354653537,
+      "completed_present_ids": 5399,
+      "gpu_frequency_samples": {
+        "587000000": 60
+      },
+      "gpu_top_C": [
+        45.300000000000004,
+        46.9
+      ],
+      "gpu_bottom_C": [
+        45.300000000000004,
+        46.9
+      ],
+      "validation": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "temperature_percentiles_C": {
+        "gpu-top-thermal": {
+          "p5": 45.7,
+          "p50": 45.7,
+          "p95": 46.5
+        },
+        "gpu-bottom-thermal": {
+          "p5": 45.7,
+          "p50": 46.1,
+          "p95": 46.5
+        }
+      }
+    },
+    {
+      "run": "l3b",
+      "implementation": "L3.4 two-pass native",
+      "elapsed_s": 60.000208674,
+      "source": "mix-l3b-motion.json",
+      "eyes": [
+        1532,
+        1604
+      ],
+      "panel": [
+        1920,
+        3664
+      ],
+      "client_size": [
+        320,
+        240
+      ],
+      "window_updates": 100,
+      "client_commits": {
+        "shm_commits": 0,
+        "dmabuf_commits": 0,
+        "buffer_releases": 0,
+        "protocol_errors": 0
+      },
+      "gpu_ms_per_s": 372.65155922584665,
+      "net_discharge_w": 0.13360049662459947,
+      "net_input_w": null,
+      "display_submit_hz": 89.98302,
+      "crtc_hz": 89.98302,
+      "latch_interval_ms": {
+        "p50": 11.127212,
+        "p95": 11.265488,
+        "p99": 11.391264999999999
+      },
+      "distinct_scene_hz": 89.766354,
+      "completed_present_ids": 5399,
+      "gpu_frequency_samples": {
+        "587000000": 60
+      },
+      "gpu_top_C": [
+        50.800000000000004,
+        52.300000000000004
+      ],
+      "gpu_bottom_C": [
+        49.6,
+        50.300000000000004
+      ],
+      "validation": {
+        "service_validation": [
+          0,
+          0
+        ],
+        "shell_validation": [
+          0,
+          0
+        ]
+      },
+      "temperature_percentiles_C": {
+        "gpu-top-thermal": {
+          "p5": 51.18,
+          "p50": 51.5,
+          "p95": 51.9
+        },
+        "gpu-bottom-thermal": {
+          "p5": 49.885,
+          "p50": 49.9,
+          "p95": 50.300000000000004
+        }
+      }
+    }
+  ],
+  "common_gpu_top_range_C": null,
+  "reduction_vs_bracketing_mean_percent": 63.90918255811635,
+  "mean_bracketing_gpu_ms_per_s": 372.57926557559057,
+  "power_scope": "Signed net battery power while externally connected. Input power unmetered.",
+  "full_aether_sky_reference": "mix-m5-motion.json",
+  "thermal_note": "GPU frequency is verified every second. Reported temperature ranges cover the complete measured windows. Workload preconditioning is identical; temperature readings and any cross-run intersection are recorded explicitly."
+}

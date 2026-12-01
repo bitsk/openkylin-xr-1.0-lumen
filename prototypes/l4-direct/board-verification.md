@@ -25,18 +25,22 @@ I3 在同样的多窗 profile 为直显进程加载独立测试 layer。它拦�
 
 ## 移窗与活跃 Files
 
-移窗复用 L3 的 320 × 240 静态 Wayland 窗口。每 600 ms 用 `xr-shellctl` 向同一窗口发送 `WindowIntent` 的 `move`，正弦轨迹和节拍沿用 L3 热态脚本。先移动 90 s，再静置 30 s，再计量 60 s 中的 100 次位移。L4 不分配左右眼中间纹理，记录同一物理面板的 CRTC event、每次 late latch 的时间戳和对应 present ID。使用 `lumen-bench --resources-only "$resource_config"` 读取渲染进程的 DRM fdinfo，按 DRM client ID 去重。净放电功率只在工作负载期间采集。外部输入功率未测得，USB 接入时净电池读数也受外部供电影响。
+移窗复用 L3 的 320 × 240 静态 Wayland 窗口。每 600 ms 用 `xr-shellctl` 向同一窗口发送 `WindowIntent` 的 `move`，对第 i 次位移取 `[0.25 * sin(0.45 * i), 1.4, -1.7]` 米，预热和计量分别从 i = 0 开始。请求携带当前映射窗口的 `surface_id`、`window_server_generation`、`intent: "move"` 和 `position_m`。先移动 90 s，再静置 30 s，再计量 60 s 中的 100 次位移。L4 不分配左右眼中间纹理，记录同一物理面板的 CRTC event、每次 late latch 的时间戳和对应 present ID。使用 `lumen-bench --resources-only "$resource_config"` 读取渲染进程的 DRM fdinfo，按 DRM client ID 去重。净放电功率只在工作负载期间采集。外部输入功率未测得，USB 接入时净电池读数也受外部供电影响。
 
-Files 使用实际 `xr-files --window "$files_dir"`。沿用 L3 的 1600 × 900 目标尺寸，在 62 s 内向 `xr-app-control.v1` 发送 2426 次 `set_view`，交替设为 `workbench` 与 `treemap3d`，记录 Wayland DMA-BUF 发布、GPU 完成后释放、正 FD、fourcc 和 modifier。F2 同时每 600 ms 向主题 Unix datagram 写入 `liuxia`、`xingye`、`qingkong`。计量结束后，保持 Files 窗口静止，单独显示流霞、星野、全景和晴空，分别在命令发出约 320 ms、680 ms 观察累计上传字节、拷贝数、帧号和客户端计数。程序化主题过渡需 600 ms。完整天空纹理只在启动时上传。2426 次主动内容更新是有效负载，静止窗口的独立区间单列在 `static_window_theme_only`。工作负载之外的关闭监测只计数进程持有的具体 `/dmabuf:` 引用，排除 Smithay 反馈表 memfd。FastRPC/CDSP 记录跟踪进程退出时的对象、字节及文件描述符。
+Files 使用实际 `xr-files --window "$files_dir"`。沿用 L3 的 1600 × 900 目标尺寸，在 62 s 内向 `xr-app-control.v1` 按单调时间 `t0 + i × 62 / 2426` 秒发送 2426 次 `set_view`，交替设为 `workbench` 与 `treemap3d`，记录 Wayland DMA-BUF 发布、GPU 完成后释放、正 FD、fourcc 和 modifier。F2 同时每 600 ms 向主题 Unix datagram 写入 `liuxia`、`xingye`、`qingkong`。计量结束后，保持 Files 窗口静止，单独显示流霞、星野、全景和晴空，分别在命令发出约 320 ms、680 ms 观察累计上传字节、拷贝数、帧号和客户端计数。程序化主题过渡需 600 ms。完整天空纹理只在启动时上传。2426 次主动内容更新是有效负载，静止窗口的独立区间单列在 `static_window_theme_only`。工作负载之外的关闭监测只计数进程持有的具体 `/dmabuf:` 引用，排除 Smithay 反馈表 memfd。FastRPC/CDSP 记录跟踪进程退出时的对象、字节及文件描述符。
 
 | 同机样本 | 场景及显示频率 | GPU ms/s | 净放电 W | 合成 Hz | latch P99 ms |
 |---|---|---:|---:|---:|---:|
-| SteamVR A1 / A2 | 单窗移动，72 Hz | 435.69 / 436.53 | 0.255 / 0.248 | 72.00 / 72.00 | 见 OpenVR 时间戳 |
-| L3.4 双遍图形网格 | 单窗移动，90 Hz | 372.52 | 0.1605 | 89.98 | 11.27 |
+| SteamVR A1 / A2 | 单窗移动，72 Hz | 435.69 / 436.53 | 0.255 / 0.248 | 72.00 / 72.00 | 14.054 / 14.052，OpenVR 系统帧间隔 |
+| L3.4 A1 / A2 双遍 | 同轮黑底单窗，90 Hz | 372.51 / 372.65 | 0.1928 / 0.1336 | 89.98 / 89.98 | 11.35 / 11.39 |
 | L4 M4 平面直采 | 单窗移动，90 Hz | 426.93 | 0.0311 | 89.99 | 11.32 |
-| L3.4 双遍图形网格 | 活跃 Files，默认眼图分辨率 | 748.67 | 0.1835 | 89.98，独立 shell 图像 59.77 | 见原始时序 |
+| L4 M5 平面直采与光学网格裁剪 | 程序化晴空，90 Hz | 372.70 | 0.0805 | 89.99 | 11.34 |
+| L4 M6 单窗直采 | 与 L3 一致的黑背景，90 Hz | 134.47 | 0.0235 | 89.99 | 11.36 |
+| L3.4 双遍图形网格 | 活跃 Files，默认眼图分辨率 | 748.67 | 0.1835 | 89.98，独立 shell 图像 59.77 | 11.53 |
 | L4 F2 平面直采 | 活跃 Files 加天象，90 Hz | 454.65 | 0.0305 | 89.93 | 11.47 |
 
-L3 单窗投影试验为黑背景，L4 M4 绘制程序化天空。对外的同场景节能结论需同一可见内容与热态复测。M4 的账面 GPU 门槛未通过。两组活跃 Files 的客户端内容操作与尺寸一致，L4 F2 同时绘制主题过渡。L3 独立 shell 帧与 L4 完成的直接呈现可代表桌面合成吞吐，Files 应用自身的 2426 次更新另计。MIX 的两组 SteamVR 数据采用 72 Hz，不以它代替 90 Hz 等吞吐基线。L3 原始来源为 [72 Hz 移窗 A/B/A](../l3-native/mix-final-motion-aba.json)、[90 Hz 单窗资源](../l3-native/per-frame/mix-s9-motion-resources.json)、[90 Hz 单窗时序](../l3-native/per-frame/mix-s9-motion-timing.json) 和 [Files 工作负载](../l3-native/mix-final-files.json)。
+本轮同一台 MIX、相同黑背景、相同 587 MHz 下，顺序为 L3 A1 → L4 M6 → L3 A2。L4 比前后两段 L3 均值减少 63.91% 的 DRM GPU 时间。三段顶温分别为 51.5–53.1、45.3–46.9、50.8–52.3 °C。温区没有共同交集，整机等温功耗需要独立测量。M5 全功能晴空为 372.70 ms/s，接近双遍单窗黑底的数据。完整对照含温度分布和每帧时间戳。[同轮 A/B/A](mix-motion-aba.json)
+
+两组活跃 Files 的客户端内容操作与尺寸一致，L4 F2 同时绘制主题过渡。L3 独立 shell 帧与 L4 完成的直接呈现可代表桌面合成吞吐，Files 应用自身的 2426 次更新另计。MIX 的两组 SteamVR 数据采用 72 Hz，不以它代替 90 Hz 等吞吐基线。L3 原始来源为 [72 Hz 移窗 A/B/A](../l3-native/mix-final-motion-aba.json)、[90 Hz 单窗资源](../l3-native/per-frame/mix-s9-motion-resources.json)、[90 Hz 单窗时序](../l3-native/per-frame/mix-s9-motion-timing.json) 和 [Files 工作负载](../l3-native/mix-final-files.json)。
 
 各项数据记录原分辨率、GPU 时钟和温度、进程和 FD 盘点、验证计数以及原系统返回回执。公开原始帧日志使用相对单调时间。早期 F1 复现窗口关闭期间的视图仍在飞行，`mix-close.json` 记录修复后的五轮独立启动、375 次快速内容切换和关闭。Khronos 计数属于实际开启该层的直显进程。佩戴、镜片成像质量、光电脉宽以及内核全局回收均独立于上述测量。

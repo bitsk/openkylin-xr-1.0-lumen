@@ -255,6 +255,45 @@
       "node_count": 50
     }
   ],
+  "stable_multiscene": {
+    "starting_frame": 219,
+    "ending_frame": 265,
+    "visible": 147,
+    "completed_present_ids": 47,
+    "rate_hz": 16.89764155767056,
+    "latch_interval_ms": {
+      "count": 46,
+      "p50": 55.604501,
+      "p95": 66.74602,
+      "p99": 66.82436065,
+      "min": 44.377646,
+      "max": 66.874843
+    },
+    "gpu_frame_ms": {
+      "count": 47,
+      "p50": 61.264841999999994,
+      "p95": 61.5877845,
+      "p99": 61.659769,
+      "min": 54.153226999999994,
+      "max": 61.665518999999996
+    },
+    "draw_counts": {
+      "293": 47
+    },
+    "submitted_index_counts": {},
+    "turnip_stage_p50_ms": {
+      "cmd_buffer": 61.26974,
+      "gmem_clear": 0.007969,
+      "sysmem_clear": 0.0,
+      "gmem_store": 0.005992,
+      "binning_ib": 1.764062,
+      "draw_ib_gmem": 59.431092,
+      "render_pass": 61.261509999999994
+    },
+    "median_submitted_indices": null,
+    "raw_turnip_stage_timings": "raw/t2-turnip-stages.jsonl.gz",
+    "stage_scope": "Mesa trace frame zero maps to direct frame one; event nesting is preserved, so totals across nested stages must not be added."
+  },
   "opened_windows": 2,
   "initial_candidate_fds": {
     "shell": {

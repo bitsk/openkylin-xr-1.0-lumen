@@ -424,6 +424,48 @@
     "commits": {
       "dmabuf_commits": 0,
       "shm_commits": 0
-    }
+    },
+    "all_frames": "raw/f2-theme-frames.csv.gz",
+    "contiguous_frame_count": 244,
+    "commands": [
+      "liuxia",
+      "xingye",
+      "panorama",
+      "qingkong"
+    ],
+    "scope": "Transition clock is for procedural Aether themes. The panorama command uses its separate blend. Upload bytes and copy-region counters are sampled on every direct frame of all four intervals."
+  },
+  "producer_and_release_evidence": {
+    "capture": "F2 full Files lifetime including the two initial images and all 2426 workload updates. This table only publishes buffer layout and timeline counters.",
+    "count": 2428,
+    "raw_fields": [
+      "fourcc",
+      "modifier",
+      "planes",
+      "fd",
+      "acquire",
+      "release"
+    ],
+    "first": {
+      "fd": "17",
+      "fourcc": "0x34325241",
+      "modifier": "0x500000000000001",
+      "planes": "1",
+      "acquire": "1",
+      "release": "1"
+    },
+    "last": {
+      "fd": "17",
+      "fourcc": "0x34325241",
+      "modifier": "0x500000000000001",
+      "planes": "1",
+      "acquire": "607",
+      "release": "607"
+    },
+    "fd_min": 13,
+    "fd_max": 20,
+    "provider": "XR_WAYLAND_SUMMARY snapshots=0 releases=2428",
+    "producer": "XR_FILES_WSI adapter=\"Turnip Adreno (TM) 650\" formats=[Bgra8UnormSrgb, Rgba8UnormSrgb, Bgra8Unorm, Rgba8Unorm] alpha_modes=[Opaque, PreMultiplied]",
+    "raw": "raw/f2-dmabuf-imports.csv.gz"
   }
 }

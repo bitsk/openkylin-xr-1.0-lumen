@@ -1,0 +1,186 @@
+{
+  "device": "MIX A081, Turnip Adreno 650",
+  "mode": "L3.4 two-pass graphics, single-window projection over black, 100 static client window moves on 90 Hz KMS",
+  "source": "f799514ed27fa5fb079d4382f2281a65d81a5be3",
+  "runtime_payload": {
+    "archive_sha256": "0ce94264e770bb4e9cad4fea94e4f9ea7d23b1b0af4563b7df48c6abf788b97e",
+    "service_library_sha256": "34480f29a6e5934a87b1b6f8480fde056bed04f6c1778532cf7f402c0d0d0230",
+    "openxr_client_library_sha256": "f63a11b47a05d14fdb1815ea23e4a39cd11a0f77ec053b9574ca54dbad66e1c9"
+  },
+  "running_elf": {
+    "service": {
+      "library": "libmonado-service.so.1",
+      "library_sha256": "34480f29a6e5934a87b1b6f8480fde056bed04f6c1778532cf7f402c0d0d0230",
+      "executable": "monado-service",
+      "executable_sha256": "9576e4311b50a054999a54b383b00be65d6232f6d2cbb90b584339be9652c147"
+    },
+    "shell": {
+      "library": "libopenxr_monado.so",
+      "library_sha256": "f63a11b47a05d14fdb1815ea23e4a39cd11a0f77ec053b9574ca54dbad66e1c9",
+      "executable": "xr-shell-final",
+      "executable_sha256": "2ff5b24d12798c9865efa53d3b42f126a322df713a4c61dd2d5635198c328c3c"
+    }
+  },
+  "loaded_layers": {
+    "service": {
+      "layer": "VK_LAYER_KHRONOS_validation",
+      "actual_mapping": [
+        "current.so"
+      ],
+      "mapped_library_sha256": [
+        "d811086b9fd4977c047ba86abb86c1f7ba43dfa7e7d688274ae8af1bb5e2558d"
+      ],
+      "application": "monado-service"
+    },
+    "shell": {
+      "layer": "VK_LAYER_KHRONOS_validation",
+      "actual_mapping": [
+        "current.so"
+      ],
+      "mapped_library_sha256": [
+        "d811086b9fd4977c047ba86abb86c1f7ba43dfa7e7d688274ae8af1bb5e2558d"
+      ],
+      "application": "xr-shell-final"
+    },
+    "provider": {
+      "layer": "VK_LAYER_KHRONOS_validation",
+      "actual_mapping": [],
+      "mapped_library_sha256": [],
+      "application": "xr-window-server-soak"
+    }
+  },
+  "eyes": [
+    {
+      "eye": 0,
+      "extent": [
+        1532,
+        1604
+      ],
+      "images": 3
+    },
+    {
+      "eye": 1,
+      "extent": [
+        1532,
+        1604
+      ],
+      "images": 3
+    }
+  ],
+  "client_window": [
+    320,
+    240
+  ],
+  "state_changes": 100,
+  "client_commits": {
+    "shm_commits": 0,
+    "dmabuf_commits": 0,
+    "buffer_releases": 0,
+    "protocol_errors": 0
+  },
+  "elapsed_s": 60.000205028,
+  "actual_latches": 5399,
+  "unique_shell_hz": 89.81636,
+  "unique_shell_ids": 5389,
+  "latches_hz": 89.983026,
+  "latch_interval_ms": {
+    "p50": 11.126116999999999,
+    "p95": 11.250905999999999,
+    "p99": 11.349236
+  },
+  "crtc_hz": 89.983026,
+  "crtc_ticks": 5399,
+  "missing_crtc_sequence_edges": 0,
+  "present_ids_completed": 5399,
+  "sum_gpu_ms_per_s": 372.5069719253345,
+  "per_process_gpu_ms_per_s": {
+    "runtime": 160.28021756248327,
+    "shell": 212.22675436285118,
+    "provider": 0
+  },
+  "power": {
+    "mean_battery_net_discharge_w": 0.19275215796537146,
+    "mean_input_w": null,
+    "samples": 61,
+    "window_s": 60.00020409
+  },
+  "gpu_freq_hz_counts": {
+    "587000000": 60
+  },
+  "gpu_temp_range_C": {
+    "gpu-top-thermal": [
+      51.5,
+      53.1
+    ],
+    "gpu-bottom-thermal": [
+      50.7,
+      51.5
+    ]
+  },
+  "retired": {
+    "graphics_processes": [],
+    "session_socket_count": 0,
+    "process_held_candidate_dmabufs": 0,
+    "fastrpc_objects": 0,
+    "fastrpc_bytes": 0,
+    "open_cdsp_fds": 0,
+    "global_kernel_reclamation": false,
+    "tracker_pass": true,
+    "shell_validation": [
+      0,
+      0
+    ],
+    "service_validation": [
+      0,
+      0
+    ]
+  },
+  "stock_after": {
+    "stock_units": {
+      "qiyu-openkylin-xr": "active",
+      "qiyu-openkylin-xr-tracking": "active",
+      "qiyu-openkylin-xr-boot": "active",
+      "lightdm": "inactive"
+    },
+    "stock_scene_ready": true,
+    "first_head_packet": true,
+    "stock_pose_socket_live": true
+  },
+  "fd": {
+    "before": {
+      "runtime": {
+        "total": 33,
+        "dmabuf": 17
+      },
+      "shell": {
+        "total": 12,
+        "dmabuf": 0
+      },
+      "provider": {
+        "total": 19,
+        "dmabuf": 0
+      }
+    },
+    "closed": {
+      "runtime": {
+        "total": 33,
+        "dmabuf": 17
+      },
+      "shell": {
+        "total": 11,
+        "dmabuf": 0
+      },
+      "provider": {
+        "total": 19,
+        "dmabuf": 0
+      }
+    }
+  },
+  "wayland_cleanup": true,
+  "raw": {
+    "latches": "raw/l3a-latches.jsonl.gz",
+    "present": "raw/l3a-present.jsonl.gz",
+    "crtc": "raw/l3a-crtc.jsonl.gz",
+    "gpu": "raw/l3a-gpu.jsonl.gz"
+  }
+}
