@@ -1,0 +1,101 @@
+{
+  "source": "09ca57607264740d04799f0939741b81f1cf1959",
+  "begin_ns": 31872407914915,
+  "end_ns": 31887408135470,
+  "duration_s": 15.000220555,
+  "bench_sha256": "95fafc55230270ec424fec2e5ac1eb970a90d5c4f1dda79ca21c0029fcbf6578",
+  "raw_pb_sha256": "82154152091460b059e15b05dbb8150ae2ed5213a0df0debf54b28f45e8a1a9f",
+  "service_sha256": "e9cbbe3ea0ade1d40cffcc5d008bab1c8c1e24898c5b9bdd03dfc11b787b7321",
+  "app": [
+    {
+      "session_id": 0,
+      "latches": 1349,
+      "distinct_app_ids": 1259,
+      "repeated_latches": 90,
+      "distinct_hz": 83.932099,
+      "latches_hz": 89.932011,
+      "latch_interval": {
+        "p50_ns": 11403290,
+        "p95_ns": 11747602,
+        "p99_ns": 11854890
+      },
+      "distinct_first_latch_interval": {
+        "p50_ns": 11432820,
+        "p95_ns": 20345197,
+        "p99_ns": 23136516
+      },
+      "app_wait_wakes": 1278,
+      "app_wake_hz": 85.198747,
+      "discarded": 0,
+      "app_wake_interval": {
+        "p50_ns": 11351207,
+        "p95_ns": 19791256,
+        "p99_ns": 21120017
+      }
+    }
+  ],
+  "graphics": {
+    "service_log_sha256": "e9cbbe3ea0ade1d40cffcc5d008bab1c8c1e24898c5b9bdd03dfc11b787b7321",
+    "whole_gpu_frame": {
+      "count": 1349,
+      "p50_ns": 2732864,
+      "p95_ns": 2742291,
+      "p99_ns": 2750260
+    },
+    "passes": {
+      "mesh_projection": {
+        "count": 1349,
+        "p50_ns": 2731354,
+        "p95_ns": 2740833,
+        "p99_ns": 2748541
+      }
+    },
+    "quantiles": "nearest rank, nanoseconds"
+  },
+  "frame_starts": 1349,
+  "compositor_hz": 89.932011,
+  "crtc_ticks": 1350,
+  "crtc_hz": 89.998677,
+  "crtc_missing_sequence_edges": 0,
+  "crtc_interval": {
+    "p50_ns": 11112590,
+    "p95_ns": 11114122,
+    "p99_ns": 11114508
+  },
+  "observed_present_ids_for_frame_starts": 1349,
+  "wsi_completions_with_upper_bound_in_window": 1350,
+  "known_unobserved_ids_for_starts": 0,
+  "complete_bounds_crtc_edge_counts": {
+    "1": 1347
+  },
+  "single_edge_submit_to_scan": {
+    "p50_ns": 17763977,
+    "p95_ns": 19615921,
+    "p99_ns": 21362084
+  },
+  "single_edge_minus_predicted_display": {
+    "p50_ns": -4030461,
+    "p95_ns": -4007231,
+    "p99_ns": -4001428
+  },
+  "physical_present_info_rows": 0,
+  "latch_definition": "Used records in the resource window by when_ns. Distinct ID rates count different session_frame_id values. Repeated latches reuse an application frame. GPU starts are selected by mono_start_ns. Present completion is bounded by KHR present-wait, separate from the independent CRTC counter. A sole CRTC event in a complete bound is a candidate, not an optical measurement.",
+  "resources": "mix-mf-static-resources.json",
+  "traces": {
+    "runtime": {
+      "file": "mix-mf-static-runtime-frames.ndjson.gz",
+      "sha256": "dc5e15ab8ea83f9ad9767bcaffdfde20ad98fdf1b0dff4cd7811fccbbea84486",
+      "rows": 5325
+    },
+    "present": {
+      "file": "mix-mf-static-present-frames.ndjson.gz",
+      "sha256": "94402cf68326e31859b26aba781f53f0afc7fc9602da84ba10de6bc9ca21f32c",
+      "rows": 1349
+    },
+    "graphics": {
+      "file": "mix-mf-static-graphics-frames.ndjson.gz",
+      "sha256": "538258d06f714965eab76337522578f9fe3cbe8478a5c22b7cf7d93e3cb6cc56",
+      "rows": 1349
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "board": "MIX A081",
+  "runtime_source": "09ca57607264740d04799f0939741b81f1cf1959",
+  "recommended_and_actual_eye_pixels": [
+    2564,
+    2688
+  ],
+  "scale_percent": 140,
+  "native_panel_per_eye_pixels": [
+    1832,
+    1920
+  ],
+  "import": {
+    "count_whole_session": 2665,
+    "format": "DRM_FORMAT_ARGB8888",
+    "modifier": "DRM_FORMAT_MOD_QCOM_COMPRESSED",
+    "memory_planes": 1
+  },
+  "windows": {
+    "static": {
+      "size": [
+        320,
+        240
+      ],
+      "duration_s": 15.000220555,
+      "protocol_stats_delta": {
+        "shm_commits": 0,
+        "dmabuf_commits": 0,
+        "buffer_releases": 0,
+        "protocol_errors": 0
+      },
+      "compositor_hz": 89.932011,
+      "unique_shell_frames": 1259,
+      "unique_shell_hz": 83.932099,
+      "repeated_latches": 90,
+      "whole_compositor_gpu_p50_ns": 2732864,
+      "completed_present_ids": 1349,
+      "gpu_ms_per_s": 749.5681795225728,
+      "resources": "per-frame/mix-mf-static-resources.json",
+      "timing": "per-frame/mix-mf-static-timing.json"
+    },
+    "ubwc": {
+      "size": [
+        1600,
+        900
+      ],
+      "duration_s": 62.000211732,
+      "protocol_stats_delta": {
+        "shm_commits": 0,
+        "dmabuf_commits": 2424,
+        "buffer_releases": 0,
+        "protocol_errors": 0
+      },
+      "compositor_hz": 89.983564,
+      "unique_shell_frames": 3431,
+      "unique_shell_hz": 55.338521,
+      "repeated_latches": 2148,
+      "whole_compositor_gpu_p50_ns": 2697031,
+      "completed_present_ids": 5579,
+      "gpu_ms_per_s": 716.1034445019457,
+      "resources": "per-frame/mix-mf-ubwc-resources.json",
+      "timing": "per-frame/mix-mf-ubwc-timing.json"
+    }
+  },
+  "shell_teardown": {
+    "frames": 5517,
+    "validation_errors": 0,
+    "validation_warnings": 0,
+    "cleanup": {
+      "exit_requested": true,
+      "resources_destroyed": true,
+      "session_begun": true,
+      "session_ended": true
+    }
+  },
+  "raw": "$LUMEN_BUILD_ROOT/l3-gfx-board/raw/mix-mf.tgz",
+  "raw_sha256": "0047f1c6df9849c3ed140643d65f1a24da5afd1c3e8386d84f22faa30680224b",
+  "original_desktop_restored": {
+    "stock_ready": true,
+    "stock_head_socket": true,
+    "stock_shell": true,
+    "stock_vrcompositor": true,
+    "stock_tracking": true
+  },
+  "limits": "Content DMA-BUF commits, unique shell images, compositor frames and display refreshes count separate operations. The static client's content was unchanged. The 140% per-axis scale is retained, with source sampling density documented in optical-sampling-density.json."
+}

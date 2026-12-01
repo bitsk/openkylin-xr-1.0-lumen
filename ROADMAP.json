@@ -870,6 +870,22 @@
             "whole_system_w_measured": false,
             "distinct_steam_application_frames": null,
             "device_ab_verified": false
+          },
+          "mix_default_files": {
+            "evidence": "prototypes/l3-native/mix-default-files.json",
+            "distinct_shell_hz": 55.338521,
+            "compositor_hz": 89.983564,
+            "content_dmabuf_commits": 2424,
+            "window_s": 62,
+            "native_90hz_application_gate": false
+          },
+          "mix_turnip_render_pass": {
+            "evidence": "prototypes/l3-native/mix-turnip-renderpasses.json",
+            "final_ubwc_passes": 1206,
+            "final_tiled_passes": 0,
+            "scratch_passes": 806,
+            "scratch_ubwc_passes": 0,
+            "driver_decision": "Autotune selected sysmem"
           }
         },
         "L3.5": {

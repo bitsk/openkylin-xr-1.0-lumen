@@ -1,0 +1,116 @@
+{
+  "device": "MIX A081, Turnip Adreno 650",
+  "runtime_sha256": "07159b6854150ce564413d20a7792dcb6f8d4a89df9a55e50400edbb0d66205f",
+  "client": "known three-color projection, projection plus quad, empty layer sequence",
+  "raw_sha256": "9eb743e4baadfd4883caa09d472b044bed632e47f5ba8509d2bdbb5f4d696f13",
+  "driver_events": {
+    "start_cmd_buffer": 2414,
+    "end_cmd_buffer": 2414,
+    "start_render_pass": 2012,
+    "start_draw_ib_sysmem": 2012,
+    "end_draw_ib_sysmem": 2012,
+    "start_gmem_clear": 2012,
+    "end_gmem_clear": 2012,
+    "start_sysmem_clear": 2012,
+    "end_sysmem_clear": 2012,
+    "end_render_pass": 2012
+  },
+  "render_passes": [
+    {
+      "width": 1920,
+      "height": 3664,
+      "begin_ubwc": "y",
+      "end_tiledRender": "false",
+      "end_sysmemReason": "",
+      "attachments": "1",
+      "count": 1206,
+      "example_fields": {
+        "begin_fields": {
+          "maxSamples": "1",
+          "clearCPP": "4",
+          "loadCPP": "0",
+          "storeCPP": "4",
+          "hasDepth": "false",
+          "ubwc": "y",
+          "msrtss": "false",
+          "cbDisableReason": "",
+          "width": "1920",
+          "height": "3664",
+          "attachment_count": "1",
+          "numberOfBins": "25",
+          "binWidth": "384",
+          "binHeight": "736"
+        },
+        "end_fields": {
+          "tiledRender": "false",
+          "tilingDisableReason": "Autotune selected sysmem",
+          "drawCount": "0",
+          "avgPerSampleBandwidth": "0",
+          "lrz": "false",
+          "lrzDisableReason": "",
+          "lrzDisabledAtDraw": "-1",
+          "lrzWriteDisableReason": "",
+          "lrzWriteDisabledAtDraw": "-1",
+          "lrzStatus": "DISABLED",
+          "binInfo": "binInfo"
+        }
+      }
+    },
+    {
+      "width": 2564,
+      "height": 2688,
+      "begin_ubwc": "n",
+      "end_tiledRender": "false",
+      "end_sysmemReason": "",
+      "attachments": "1",
+      "count": 806,
+      "example_fields": {
+        "begin_fields": {
+          "maxSamples": "1",
+          "clearCPP": "4",
+          "loadCPP": "0",
+          "storeCPP": "4",
+          "hasDepth": "false",
+          "ubwc": "n",
+          "msrtss": "false",
+          "cbDisableReason": "",
+          "width": "2564",
+          "height": "2688",
+          "attachment_count": "1",
+          "numberOfBins": "24",
+          "binWidth": "864",
+          "binHeight": "336"
+        },
+        "end_fields": {
+          "tiledRender": "false",
+          "tilingDisableReason": "Autotune selected sysmem",
+          "drawCount": "2",
+          "avgPerSampleBandwidth": "8",
+          "lrz": "false",
+          "lrzDisableReason": "",
+          "lrzDisabledAtDraw": "-1",
+          "lrzWriteDisableReason": "",
+          "lrzWriteDisabledAtDraw": "-1",
+          "lrzStatus": "DISABLED",
+          "binInfo": "binInfo"
+        }
+      }
+    }
+  ],
+  "gpu_freq_hz": [
+    587000000
+  ],
+  "gpu_samples": 68,
+  "gpu_temperatures_mC": {
+    "gpu-top-thermal": [
+      46100,
+      55000
+    ],
+    "gpu-bottom-thermal": [
+      46500,
+      54900
+    ]
+  },
+  "private_archive": "$LUMEN_BUILD_ROOT/l3-gfx-board/raw/mix-tr.tgz",
+  "source": "09ca57607264740d04799f0939741b81f1cf1959"
+}
