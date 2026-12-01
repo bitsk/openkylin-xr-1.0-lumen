@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+set -eu -o pipefail
+
+if [ "$#" -ne 4 ]; then
+    echo "usage: check-qemu ARM64_KERNEL GRAPHICAL_INITRD_GZ ARM64_CAPTURE_LAYER NEW_OUTPUT_DIR" >&2
+    exit 2
+fi
+kernel=$(realpath "$1")
+base=$(realpath "$2")
+layer=$(realpath "$3")
+here=$(cd "$(dirname "$0")" && pwd)
+mkdir "$4"
+out=$(cd "$4" && pwd)
+guest="$out/overlay"
+mkdir -p "$guest/lib" "$guest/usr/share/vulkan/implicit_layer.d"
+cp "$layer" "$guest/lib/libVkLayer_MESA_screenshot.so"
+cat > "$guest/usr/share/vulkan/implicit_layer.d/VkLayer_MESA_screenshot.json" <<'MANIFEST'
+{
+  "file_format_version": "1.0.0",
+  "layer": {
+    "name": "VK_LAYER_MESA_screenshot",
+    "type": "GLOBAL",
+    "library_path": "libVkLayer_MESA_screenshot.so",
+    "api_version": "1.4.303",
+    "implementation_version": "1",
+    "description": "Mesa panel capture",
+    "enable_environment": {"LUMEN_QEMU_SCREENSHOT_TEST": "1"},
+    "disable_environment": {"LUMEN_QEMU_DISABLE_SCREENSHOT": "1"}
+  }
+}
+MANIFEST
+
+# Reuse the same headless Weston and Xwayland startup as the desktop check.
+sed '/^\/bin\/xr-shell-direct /,$d' "$here/../qemu-desktop-init" > "$guest/init"
+cat >> "$guest/init" <<'INIT'
+mkdir -p /run/pics
+export LUMEN_QEMU_SCREENSHOT_TEST=1 VK_LAYER_MESA_SCREENSHOT_CONFIG=frames=all,output_dir=/run/pics
+/bin/xr-shell-direct --target xcb --desktop-socket /run/direct.sock --validation --frames 9 --single-window >/run/capture.log 2>&1
+echo "CAPTURE_STATUS=$?"
+grep -E 'VUID|VALIDATION|ERROR|DIRECT_TARGET|Failed|SCREENSHOT' /run/capture.log
+sha256sum /run/pics/*.png
+poweroff -f
+INIT
+chmod 755 "$guest/init"
+cp "$base" "$out/initrd.gz"
+(cd "$guest" && find . -print0 | cpio --null --quiet -o -H newc | gzip -1) >> "$out/initrd.gz"
+timeout 150 qemu-system-aarch64 -M virt,accel=tcg -cpu max -m 2048 -smp 4 \
+    -nographic -no-reboot -kernel "$kernel" -initrd "$out/initrd.gz" \
+    -append 'console=ttyAMA0 rdinit=/init loglevel=3 panic=-1' > "$out/guest.log" 2>&1
+tr -d '\r' < "$out/guest.log" > "$out/serial.log"
+grep -Fx 'CAPTURE_STATUS=0' "$out/serial.log"
+grep -Fx 'DIRECT_VALIDATION errors=0 warnings=0' "$out/serial.log"
+for index in {0..8}; do
+    grep -E "^[[:xdigit:]]{64}  /run/pics/$index[.]png$" "$out/serial.log"
+done

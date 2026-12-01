@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Build only the screenshot observer from an existing pinned Mesa Ninja graph."""
+import argparse
+import hashlib
+from pathlib import Path
+import shlex
+import shutil
+import subprocess
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("mesa_source", type=Path)
+parser.add_argument("mesa_build", type=Path)
+parser.add_argument("output", type=Path, help="new directory on disk")
+args = parser.parse_args()
+
+folder = Path("src/vulkan/screenshot-layer")
+source = folder / "screenshot.cpp"
+layer = "libVkLayer_MESA_screenshot.so"
+target = str(folder / layer)
+obj = target + ".p/screenshot.cpp.o"
+original = args.mesa_source / source
+if hashlib.sha256(original.read_bytes()).hexdigest() != "c60c4220aa9efeedf3beac077d0db179382fe3e2600582dec506f5822b666099":
+    parser.error("locked Mesa screenshot source differs")
+out = args.output.resolve()
+out.mkdir()
+(out / folder).mkdir(parents=True)
+shutil.copyfile(original, out / source)
+patch = Path(__file__).resolve().with_name("capture.patch")
+subprocess.run(["git", "apply", "--no-index", str(patch)], cwd=out, check=True)
+
+build = args.mesa_build.resolve()
+lines = subprocess.check_output(["ninja", "-t", "commands", target], cwd=build, text=True).splitlines()
+commands = [shlex.split(line) for line in lines]
+compile_args, = (c for c in commands if "-c" in c and c[c.index("-c") + 1].endswith(str(source)))
+new_obj = str(out / "screenshot.cpp.o")
+for option, value in (("-MQ", new_obj), ("-MF", new_obj + ".d"), ("-o", new_obj), ("-c", str(out / source))):
+    compile_args[compile_args.index(option) + 1] = value
+subprocess.run(compile_args + ["-Werror"], cwd=build, check=True)
+link_args, = (c for c in commands if "-o" in c and c[c.index("-o") + 1] == target)
+link_args[link_args.index(obj)] = new_obj
+link_args[link_args.index("-o") + 1] = str(out / layer)
+subprocess.run(link_args, cwd=build, check=True)
+print(hashlib.sha256((out / layer).read_bytes()).hexdigest(), layer)

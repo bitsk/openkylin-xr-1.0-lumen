@@ -1,0 +1,252 @@
+{
+  "board": "MIX A081, Adreno 650",
+  "subject": "L3.4 two-pass A1 from the RGB benchmark compared with two earlier L3.4 motion runs",
+  "quantiles": "Time arrays are nearest-rank P50/P95/P99 unless the field names a range. Runtime phase membership uses session when_wait_woke_ns and system/session pair when_ns. Measured windows use lumen-bench boundaries. Warmup and settling use the thermal sampler phase origin. Retained shell timeline summaries cover the last 4096 shell frames, including teardown.",
+  "matched_inputs": {
+    "monado_source": "f799514ed27fa5fb079d4382f2281a65d81a5be3",
+    "running_elf": {
+      "service": {
+        "library": "libmonado-service.so.1",
+        "library_sha256": "34480f29a6e5934a87b1b6f8480fde056bed04f6c1778532cf7f402c0d0d0230",
+        "executable": "monado-service",
+        "executable_sha256": "9576e4311b50a054999a54b383b00be65d6232f6d2cbb90b584339be9652c147"
+      },
+      "shell": {
+        "library": "libopenxr_monado.so",
+        "library_sha256": "f63a11b47a05d14fdb1815ea23e4a39cd11a0f77ec053b9574ca54dbad66e1c9",
+        "executable": "xr-shell-final",
+        "executable_sha256": "2ff5b24d12798c9865efa53d3b42f126a322df713a4c61dd2d5635198c328c3c"
+      }
+    },
+    "validation_layer_sha256": "d811086b9fd4977c047ba86abb86c1f7ba43dfa7e7d688274ae8af1bb5e2558d",
+    "projection": "single plane on black, two eyes at 1532x1604 with three images per eye, panel 1920x3664",
+    "motion": "320x240 static client, 100 moves in 60 s, zero client commits during measurement"
+  },
+  "runs": {
+    "l3a": {
+      "motion_evidence": "mix-l3a-motion.json",
+      "native_pb_sha256": "609fbd6c2fde83299225fe6f12f10eeb5b1b675af806c92edaf887ff2f3b4c89",
+      "retained_timeline_frames": 4096,
+      "retained_timeline_stages_ms": {
+        "desktop_before_wait": [0.011875, 0.148433, 0.673677],
+        "input_and_atlas_prepare": [0.145777, 0.246399, 0.291397],
+        "late_locate_record_queue_submit": [0.5354, 1.194859, 1.384541],
+        "locate_views": [0.065258, 0.109788, 0.134683],
+        "swapchain_acquire_wait": [0.259836, 0.376603, 0.464725],
+        "swapchain_release": [0.159266, 0.230618, 0.312335],
+        "xrEndFrame_and_resource_retire": [2.280555, 3.440519, 3.806394],
+        "xrWaitFrame_and_begin": [7.235925, 8.139439, 8.338078]
+      },
+      "phases": {
+        "preheat": {
+          "seconds": 90.0,
+          "moves": 150,
+          "app_frames_woken": 8099,
+          "system_latches": 8099,
+          "distinct_app_ids_latched": 8090,
+          "repeat_latches": 9,
+          "unique_app_hz": 89.88889,
+          "app_budget_ms": [3.875895, 4.748453, 5.285397],
+          "app_actual_minus_requested_wake_ms": [0.038528, 0.061903, 0.084844],
+          "app_wake_to_begin_wall_ms": [0.03026, 0.051665, 0.0663],
+          "app_begin_to_delivered_wall_ms": [1.744113, 2.292795, 2.737208],
+          "app_delivered_to_gpu_done_notification_ms": [2.092228, 3.474476, 3.898318]
+        },
+        "settle": {
+          "seconds": 30.0,
+          "moves": 0,
+          "app_frames_woken": 2699,
+          "system_latches": 2700,
+          "distinct_app_ids_latched": 2696,
+          "repeat_latches": 4,
+          "unique_app_hz": 89.86667,
+          "app_budget_ms": [3.863399, 4.449663, 4.965075],
+          "app_actual_minus_requested_wake_ms": [0.039455, 0.06284, 0.088189],
+          "app_wake_to_begin_wall_ms": [0.030728, 0.051873, 0.062862],
+          "app_begin_to_delivered_wall_ms": [1.769425, 2.280346, 2.679293],
+          "app_delivered_to_gpu_done_notification_ms": [2.027854, 3.190788, 3.809779]
+        },
+        "gpu-thermal": {
+          "seconds": 60.000205,
+          "moves": 100,
+          "app_frames_woken": 5399,
+          "system_latches": 5399,
+          "distinct_app_ids_latched": 5389,
+          "repeat_latches": 10,
+          "unique_app_hz": 89.81636,
+          "app_budget_ms": [3.878739, 4.471779, 4.99579],
+          "app_actual_minus_requested_wake_ms": [0.039336, 0.064463, 0.088609],
+          "app_wake_to_begin_wall_ms": [0.030728, 0.052082, 0.062915],
+          "app_begin_to_delivered_wall_ms": [1.709114, 2.331908, 2.772311],
+          "app_delivered_to_gpu_done_notification_ms": [2.111029, 3.319898, 3.795092],
+          "crtc_ticks": 5399,
+          "missed_crtc": 0,
+          "completed_present_ids": 5399,
+          "gpu_clock_hz": {
+            "587000000": 60
+          },
+          "gpu_top_range_c": [51.5, 53.1],
+          "mesh_gpu_ms": [1.773489, 1.780885, 1.787239],
+          "shell_gpu_ms_per_s": 212.22675436285118,
+          "shell_gpu_ms_per_app_woken": 2.35852,
+          "resource_bench_cpu_percent_one_core": 0.0245899409728923
+        }
+      }
+    },
+    "l3b": {
+      "motion_evidence": "mix-l3b-motion.json",
+      "native_pb_sha256": "6545dcbb753bca1b39b47e0a6554515df1e4b712c415c03bd99e21a2092ccbd9",
+      "retained_timeline_frames": 4096,
+      "retained_timeline_stages_ms": {
+        "desktop_before_wait": [0.013072, 0.150777, 0.760085],
+        "input_and_atlas_prepare": [0.170829, 0.254838, 0.298378],
+        "late_locate_record_queue_submit": [0.867373, 1.207469, 1.415588],
+        "locate_views": [0.066353, 0.113018, 0.141403],
+        "swapchain_acquire_wait": [0.273847, 0.373844, 0.459831],
+        "swapchain_release": [0.194786, 0.233848, 0.313638],
+        "xrEndFrame_and_resource_retire": [2.254368, 3.426109, 3.90943],
+        "xrWaitFrame_and_begin": [7.208822, 8.14536, 8.433008]
+      },
+      "phases": {
+        "preheat": {
+          "seconds": 90.0,
+          "moves": 150,
+          "app_frames_woken": 8098,
+          "system_latches": 8098,
+          "distinct_app_ids_latched": 8086,
+          "repeat_latches": 12,
+          "unique_app_hz": 89.84444,
+          "app_budget_ms": [3.811227, 4.553191, 5.150074],
+          "app_actual_minus_requested_wake_ms": [0.038041, 0.060716, 0.081228],
+          "app_wake_to_begin_wall_ms": [0.029947, 0.051353, 0.064634],
+          "app_begin_to_delivered_wall_ms": [1.6435, 2.244528, 2.571133],
+          "app_delivered_to_gpu_done_notification_ms": [2.112343, 3.333823, 3.915475]
+        },
+        "settle": {
+          "seconds": 30.0,
+          "moves": 0,
+          "app_frames_woken": 2700,
+          "system_latches": 2699,
+          "distinct_app_ids_latched": 2695,
+          "repeat_latches": 4,
+          "unique_app_hz": 89.83333,
+          "app_budget_ms": [3.851571, 4.952316, 5.418897],
+          "app_actual_minus_requested_wake_ms": [0.039142, 0.062224, 0.082182],
+          "app_wake_to_begin_wall_ms": [0.030572, 0.05203, 0.060572],
+          "app_begin_to_delivered_wall_ms": [1.75058, 2.249526, 2.607589],
+          "app_delivered_to_gpu_done_notification_ms": [2.038281, 3.709279, 3.924796]
+        },
+        "gpu-thermal": {
+          "seconds": 60.000209,
+          "moves": 100,
+          "app_frames_woken": 5399,
+          "system_latches": 5399,
+          "distinct_app_ids_latched": 5386,
+          "repeat_latches": 13,
+          "unique_app_hz": 89.76635,
+          "app_budget_ms": [3.866245, 4.700356, 5.241673],
+          "app_actual_minus_requested_wake_ms": [0.039162, 0.064058, 0.083361],
+          "app_wake_to_begin_wall_ms": [0.030521, 0.052186, 0.064843],
+          "app_begin_to_delivered_wall_ms": [1.727455, 2.316866, 2.718263],
+          "app_delivered_to_gpu_done_notification_ms": [2.097289, 3.489753, 3.905002],
+          "crtc_ticks": 5399,
+          "missed_crtc": 0,
+          "completed_present_ids": 5399,
+          "gpu_clock_hz": {
+            "587000000": 60
+          },
+          "gpu_top_range_c": [50.800000000000004, 52.300000000000004],
+          "mesh_gpu_ms": [1.773854, 1.782395, 1.787291],
+          "shell_gpu_ms_per_s": 212.26944623821754,
+          "shell_gpu_ms_per_app_woken": 2.358994,
+          "resource_bench_cpu_percent_one_core": 0.027345471561851707
+        }
+      }
+    },
+    "rgbla2": {
+      "motion_evidence": "mix-rgbla2-motion.json",
+      "native_pb_sha256": "302fcfee3d12ba9776376397496b75e4da71e7a9867e7fd41fbc1b25cf85ad6f",
+      "retained_timeline_frames": 4096,
+      "retained_timeline_stages_ms": {
+        "desktop_before_wait": [0.017343, 0.253065, 0.803153],
+        "input_and_atlas_prepare": [0.736071, 2.133686, 2.359356],
+        "late_locate_record_queue_submit": [1.329596, 2.692471, 3.141937],
+        "locate_views": [0.584618, 2.031814, 2.240349],
+        "swapchain_acquire_wait": [1.464904, 2.921839, 3.171519],
+        "swapchain_release": [0.738624, 2.124519, 2.428416],
+        "xrEndFrame_and_resource_retire": [2.725595, 3.908424, 4.520072],
+        "xrWaitFrame_and_begin": [3.783324, 11.815999, 12.867946]
+      },
+      "phases": {
+        "preheat": {
+          "seconds": 90.0,
+          "moves": 150,
+          "app_frames_woken": 6765,
+          "system_latches": 8099,
+          "distinct_app_ids_latched": 6209,
+          "repeat_latches": 1890,
+          "unique_app_hz": 68.98889,
+          "app_budget_ms": [8.33341, 9.161358, 9.568411],
+          "app_actual_minus_requested_wake_ms": [0.212118, 1.440401, 1.848853],
+          "app_wake_to_begin_wall_ms": [0.227493, 0.533005, 1.785831],
+          "app_begin_to_delivered_wall_ms": [6.551991, 9.095351, 10.164746],
+          "app_delivered_to_gpu_done_notification_ms": [1.689689, 3.121781, 3.837749]
+        },
+        "settle": {
+          "seconds": 30.0,
+          "moves": 0,
+          "app_frames_woken": 2253,
+          "system_latches": 2700,
+          "distinct_app_ids_latched": 2077,
+          "repeat_latches": 623,
+          "unique_app_hz": 69.23333,
+          "app_budget_ms": [8.365626, 9.271947, 9.577741],
+          "app_actual_minus_requested_wake_ms": [0.211477, 1.491124, 1.868191],
+          "app_wake_to_begin_wall_ms": [0.228587, 0.547536, 1.80682],
+          "app_begin_to_delivered_wall_ms": [6.563501, 9.150818, 10.529423],
+          "app_delivered_to_gpu_done_notification_ms": [1.67922, 3.080845, 3.786605]
+        },
+        "gpu-thermal": {
+          "seconds": 60.000445,
+          "moves": 100,
+          "app_frames_woken": 4543,
+          "system_latches": 5400,
+          "distinct_app_ids_latched": 4162,
+          "repeat_latches": 1238,
+          "unique_app_hz": 69.36615,
+          "app_budget_ms": [8.319329, 9.12348, 9.476899],
+          "app_actual_minus_requested_wake_ms": [0.22403, 1.336407, 1.80099],
+          "app_wake_to_begin_wall_ms": [0.229108, 0.562848, 1.842132],
+          "app_begin_to_delivered_wall_ms": [6.448087, 9.010041, 10.177975],
+          "app_delivered_to_gpu_done_notification_ms": [1.732448, 3.130844, 3.87155],
+          "crtc_ticks": 5399,
+          "missed_crtc": 0,
+          "completed_present_ids": 5400,
+          "gpu_clock_hz": {
+            "587000000": 60
+          },
+          "gpu_top_range_c": [52.300000000000004, 54.300000000000004],
+          "mesh_gpu_ms": [1.765572, 1.774687, 1.780052],
+          "shell_gpu_ms_per_s": 178.55921457399174,
+          "shell_gpu_ms_per_app_woken": 2.358273,
+          "resource_bench_cpu_percent_one_core": 0.028158216199316053,
+          "resource_sampler": {
+            "reads": 60,
+            "covered_wall_ms_total": 332.272141,
+            "covered_wall_ms": [7.802995, 9.332792, 9.459299],
+            "app_begin_delivery_frames_outside_all_direct_sampling_spans": 4484,
+            "outside_sampling_begin_to_delivery_wall_ms": [6.443296, 9.018479, 10.192245]
+          }
+        }
+      }
+    }
+  },
+  "interpretation": [
+    "The new A1 completed 5400 presents at approximately 90 Hz. Reusing an application frame 1238 times left 4162 distinct shell IDs. The runtime received 4543 session frame records in the measurement window.",
+    "Application begin-to-delivery wall time, requested wake lateness and multiple shell CPU/IPC/wait stages increased. Compositor mesh GPU duration and shell DRM time per generated application frame stayed close to both earlier runs.",
+    "The newer once-per-second resource sampler first ran in the measurement phase. The same reduced throughput and longer begin-to-delivery interval already occurred during 90 s of preheat and 30 s of settling. The overlap calculation measures direct temporal coincidence only.",
+    "All GPU frequency samples are 587 MHz. A1 GPU top temperature is higher; the same 53.1 C endpoint bin also contains one stable old interval near 90 Hz and four new intervals near 69 Hz. CPU cluster frequency, per-TID scheduling, IRQ and queue wait traces are missing. They preclude attributing the wall-time changes to one of those mechanisms.",
+    "Keep the same-session comparison with its actual distinct throughput. For a roughly 90 Hz throughput comparison use the separately labeled earlier L3 runs. Net battery discharge excludes external input."
+  ],
+  "private_raw_inputs": "$LUMEN_BUILD_ROOT/l4-direct-board/trials/{l3a,l3b,rgbla2}/{native/native.pb,native/captures/summary.json,timing/cadence.json,motion/}"
+}

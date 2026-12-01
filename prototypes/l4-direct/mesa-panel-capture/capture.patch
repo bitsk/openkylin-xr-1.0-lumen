@@ -1,0 +1,734 @@
+--- a/src/vulkan/screenshot-layer/screenshot.cpp
++++ b/src/vulkan/screenshot-layer/screenshot.cpp
+@@ -49,6 +49,7 @@
+ #include <pthread.h>
+ #include <png.h>
+ #include <time.h>
++#include <vector>
+
+ #include <vulkan/vulkan_core.h>
+ #include <vulkan/vk_layer.h>
+@@ -104,11 +105,6 @@
+    const char *filename;
+ };
+
+-const VkPipelineStageFlags dstStageWaitBeforeSubmission = VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT;
+-const VkSemaphore *pSemaphoreWaitBeforePresent;
+-uint32_t semaphoreWaitBeforePresentCount;
+-VkSemaphore semaphoreWaitAfterSubmission;
+-
+ /* Mapped from VkDevice */
+ struct queue_data;
+ struct device_data {
+@@ -145,8 +141,9 @@
+    VkExtent2D imageExtent;
+    VkFormat format;
+
+-   VkImage image;
+-   uint32_t imageListSize;
++   VkImage *images;
++   VkSemaphore *capture_done;
++   uint32_t image_count;
+ };
+
+ static struct hash_table_u64 *vk_object_to_data = NULL;
+@@ -183,33 +180,6 @@
+    simple_mtx_lock(&vk_object_to_data_mutex);
+    _mesa_hash_table_u64_remove(vk_object_to_data, obj);
+    simple_mtx_unlock(&vk_object_to_data_mutex);
+-}
+-
+-void map_images(swapchain_data *data, VkImage *imageList, uint32_t size) {
+-   data->imageListSize = size;
+-   VkImage *image;
+-   image = (VkImage *)malloc(sizeof(VkImage) * size);
+-   for (uint32_t index = 0; index < size; index++) {
+-      image[index] = imageList[index];
+-      map_object(HKEY(index), &image[index]);
+-   }
+-}
+-
+-void select_image_from_map(swapchain_data *data, uint32_t index) {
+-   data->image = *(FIND(VkImage, index));
+-}
+-
+-void unmap_images(swapchain_data *data) {
+-   VkImage *image, *first;
+-   first = nullptr;
+-   for (uint32_t index = 0; index < data->imageListSize; index++) {
+-      image = FIND(VkImage, index);
+-      if (!first)
+-         first = image;
+-      unmap_object(HKEY(index));
+-   }
+-   free(first);
+-   data->imageListSize = 0;
+ }
+
+ #define VK_CHECK(expr) \
+@@ -353,6 +323,8 @@
+                                                  struct device_data *device_data)
+ {
+    struct swapchain_data *data = rzalloc(NULL, struct swapchain_data);
++   if (!data)
++      return NULL;
+    data->device = device_data;
+    data->swapchain = swapchain;
+    map_object(HKEY(data->swapchain), data);
+@@ -361,7 +333,11 @@
+
+ static void destroy_swapchain_data(struct swapchain_data *data)
+ {
+-   unmap_images(data);
++   if (data->capture_done) {
++      for (uint32_t i = 0; i < data->image_count; ++i)
++         if (data->capture_done[i])
++            data->device->vtable.DestroySemaphore(data->device->device, data->capture_done[i], NULL);
++   }
+    unmap_object(HKEY(data->swapchain));
+    ralloc_free(data);
+ }
+@@ -612,33 +588,28 @@
+    loader_platform_thread_lock_mutex(&globalLock);
+
+    struct swapchain_data *swapchain_data = new_swapchain_data(*pSwapchain, device_data);
+-   swapchain_data->imageExtent = pCreateInfo->imageExtent;
+-   swapchain_data->format = pCreateInfo->imageFormat;
+-   loader_platform_thread_unlock_mutex(&globalLock);
+-   return result;
+-}
+-
+-static VkResult screenshot_GetSwapchainImagesKHR(
+-   VkDevice                                        device,
+-   VkSwapchainKHR                                  swapchain,
+-   uint32_t*                                       pCount,
+-   VkImage*                                        pSwapchainImages)
+-{
+-   struct swapchain_data *swapchain_data = FIND(struct swapchain_data, swapchain);
+-   struct vk_device_dispatch_table *vtable = &(swapchain_data->device->vtable);
+-   VkResult result = vtable->GetSwapchainImagesKHR(device, swapchain, pCount, pSwapchainImages);
+-
+-   loader_platform_thread_lock_mutex(&globalLock);
+-   LOG(DEBUG, "Swapchain size: %d\n", *pCount);
+-   if (swapchain_data->imageListSize > 0)
+-      unmap_images(swapchain_data);
+-   if (result == VK_SUCCESS) {
+-      // Save the images produced from the swapchain in a hash table
+-      if (*pCount > 0) {
+-            if(pSwapchainImages){
+-               map_images(swapchain_data, pSwapchainImages, *pCount);
+-         }
++   if (!swapchain_data) {
++      result = VK_ERROR_OUT_OF_HOST_MEMORY;
++   } else {
++      swapchain_data->imageExtent = pCreateInfo->imageExtent;
++      swapchain_data->format = pCreateInfo->imageFormat;
++      uint32_t count;
++      result = device_data->vtable.GetSwapchainImagesKHR(device, *pSwapchain, &count, NULL);
++      if (result == VK_SUCCESS) {
++         swapchain_data->images = ralloc_array(swapchain_data, VkImage, count);
++         swapchain_data->capture_done = rzalloc_array(swapchain_data, VkSemaphore, count);
++         if (!swapchain_data->images || !swapchain_data->capture_done)
++            result = VK_ERROR_OUT_OF_HOST_MEMORY;
++         else
++            result = device_data->vtable.GetSwapchainImagesKHR(device, *pSwapchain, &count, swapchain_data->images);
++         swapchain_data->image_count = count;
+       }
++   }
++   if (result != VK_SUCCESS) {
++      if (swapchain_data)
++         destroy_swapchain_data(swapchain_data);
++      device_data->vtable.DestroySwapchainKHR(device, *pSwapchain, pAllocator);
++      *pSwapchain = VK_NULL_HANDLE;
+    }
+    loader_platform_thread_unlock_mutex(&globalLock);
+    return result;
+@@ -678,36 +649,6 @@
+       bits_type >>= 1;
+    }
+    return false;
+-}
+-
+-VkQueue getQueueForScreenshot(struct device_data *device_data,
+-                              struct instance_data *instance_data) {
+-   // Find a queue that we can use for taking a screenshot
+-   VkQueue queue = VK_NULL_HANDLE;
+-   uint32_t n_family_props;
+-   instance_data->pd_vtable.GetPhysicalDeviceQueueFamilyProperties(device_data->physical_device,
+-                                                                   &n_family_props,
+-                                                                   NULL);
+-   if (n_family_props > 0) {
+-      VkQueueFamilyProperties *family_props =
+-      (VkQueueFamilyProperties *)malloc(sizeof(VkQueueFamilyProperties) * n_family_props);
+-      instance_data->pd_vtable.GetPhysicalDeviceQueueFamilyProperties(device_data->physical_device,
+-                                                                      &n_family_props,
+-                                                                      family_props);
+-
+-      // Iterate over all queues for this device, searching for a queue that is graphics capable
+-      for (auto it = device_data->queue_data_head; it != VK_NULL_HANDLE; it = it->next) {
+-         queue = it->queue;
+-         if((family_props[it->familyIndex].queueFlags & VK_QUEUE_GRAPHICS_BIT) != 0) {
+-            break;
+-         } else {
+-            // Clear the queue if it's not graphics capable
+-            queue = VK_NULL_HANDLE;
+-         }
+-      }
+-      free(family_props);
+-   }
+-   return queue;
+ }
+
+ // Track allocated resources in writeFile()
+@@ -768,6 +709,7 @@
+     uint32_t width;
+     uint32_t height;
+     uint32_t numChannels;
++    bool bgra;
+     WriteFileCleanupData cleanup;
+ };
+
+@@ -775,7 +717,7 @@
+ void writePNG(void *job, void *gdata, UNUSED int thread_index) {
+    struct ThreadSaveData *threadData = (struct ThreadSaveData*)job;
+    struct device_data *device_data = (struct device_data*)gdata;
+-   FILE *file;
++   FILE *file = NULL;
+    const char *tmpStr = ".tmp";
+    char *tmpFilename = (char *)malloc(strlen(threadData->filename) + 1 + 4); // Allow for ".tmp"
+    png_byte *row_pointer;
+@@ -784,7 +726,6 @@
+    uint64_t rowPitch = threadData->srLayout.rowPitch;
+    uint64_t start_time, end_time;
+    const int RGB_NUM_CHANNELS = 3;
+-   const int RGBA_NUM_CHANNELS = 4;
+    int localHeight = threadData->height;
+    int localWidth = threadData->width;
+    int numChannels = threadData->numChannels;
+@@ -792,7 +733,17 @@
+    strcpy(tmpFilename, threadData->filename);
+    strcat(tmpFilename, tmpStr);
+
+-   device_data->vtable.WaitForFences(device_data->device, 1, &threadData->cleanup.fence, VK_TRUE, UINT64_MAX);
++   VkMappedMemoryRange readable = {};
++   readable.sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE;
++   readable.memory = threadData->cleanup.mem3mapped ? threadData->cleanup.mem3 : threadData->cleanup.mem2;
++   readable.size = VK_WHOLE_SIZE;
++   VkResult result = device_data->vtable.WaitForFences(device_data->device, 1, &threadData->cleanup.fence, VK_TRUE, UINT64_MAX);
++   if (result == VK_SUCCESS)
++      result = device_data->vtable.InvalidateMappedMemoryRanges(device_data->device, 1, &readable);
++   if (result != VK_SUCCESS) {
++      LOG(ERROR, "Panel readback failed: %s\n", vk_Result_to_str(result));
++      goto cleanup;
++   }
+
+    file = fopen(tmpFilename, "wb"); //create file for output
+    if (!file) {
+@@ -821,12 +772,6 @@
+    // buffer that we wouldn't want to be png encoding from.
+    row_pointer = (png_byte *)malloc(sizeof(png_byte) * matrixSize);
+    memcpy(row_pointer, threadData->pFramebuffer, matrixSize);
+-   /* Ensure alpha bits are set to 'opaque' if image is of RGBA format */
+-   if (numChannels == RGBA_NUM_CHANNELS) {
+-      for (int i = 3; i < matrixSize; i += RGBA_NUM_CHANNELS) {
+-         row_pointer[i] = 0xFF;
+-      }
+-   }
+    end_time = get_time();
+    print_time_difference(start_time, end_time);
+    png_init_io(png, file); // Initialize file output
+@@ -846,7 +791,9 @@
+    png_set_filter(png, PNG_FILTER_TYPE_BASE, PNG_FILTER_SUB);
+    png_set_compression_mem_level(png, 9);
+    png_set_compression_buffer_size(png, 65536);
+-   png_write_info(png, info);         // Write png image information to file
++   png_write_info(png, info);
++   if (threadData->bgra)
++      png_set_bgr(png);         // Write png image information to file
+    for (int y = 0; y < matrixSize; y+=rowPitch) {
+       png_write_row(png, &row_pointer[y]);
+    }
+@@ -875,15 +822,23 @@
+    free(tmpFilename);
+ }
+
+-/* Write an image to file. Upon encountering issues, do not impact the
+-   Present operation,  */
+-static bool write_image(
++#define CAPTURE_CHECK(expr) do {                     \
++   VkResult status = (expr);                         \
++   if (status != VK_SUCCESS) {                       \
++      LOG(ERROR, "%s: %s\\n", #expr, vk_Result_to_str(status)); \
++      return status;                                 \
++   }                                                 \
++} while (0)
++
++static VkResult write_image(
+    const char*             filename,
+    VkImage                 image,
+    struct device_data*     device_data,
+    struct instance_data*   instance_data,
+    struct queue_data*      queue_data,
+-   struct swapchain_data*  swapchain_data)
++   struct swapchain_data*  swapchain_data,
++   const VkPresentInfoKHR& present,
++   VkSemaphore             capture_done)
+ {
+    VkDevice device = device_data->device;
+    VkPhysicalDevice physical_device = device_data->physical_device;
+@@ -912,66 +867,14 @@
+           instance_data->params.region.endY*100, regionEndY);
+    }
+
+-   VkQueue queue = getQueueForScreenshot(device_data, instance_data);
+-   if (!queue) {
+-      LOG(ERROR, "Unable to find a valid graphics-enabled queue\n");
+-      return false;
+-   }
+-
+-   /* Attempt to set destination format to RGB to make writing to file much faster.
+-      If not available, try to fall back to RGBA. If both fail, abort the screenshot */
+-   VkFormat supported_formats[] = {VK_FORMAT_R8G8B8_UNORM, VK_FORMAT_R8G8B8A8_UNORM, VK_FORMAT_UNDEFINED};
+-   uint32_t supported_formats_count = sizeof(supported_formats) / sizeof(VkFormat);
+-   VkFormat destination_format;
+-   uint32_t numChannels = 0;
+-   /* If origin and destination formats are the same, no need to convert */
+-   bool copyOnly = false;
+-   bool needs_2_steps = false;
+-   bool blt_linear, blt_optimal;
+-   VkFormatProperties device_format_properties;
+-
+-   for (uint32_t i = 0; i < supported_formats_count; i++) {
+-      destination_format = supported_formats[i];
+-      instance_data->pd_vtable.GetPhysicalDeviceFormatProperties(physical_device,
+-                                                                 destination_format,
+-                                                                 &device_format_properties);
+-      if(destination_format == VK_FORMAT_UNDEFINED) {
+-         LOG(ERROR, "Could not use the supported surface formats!\n");
+-         return false;
+-      }
+-      if (destination_format == format && not instance_data->region_enabled) {
+-         copyOnly = true;
+-         LOG(DEBUG, "Only copying since the src/dest surface formats are the same.\n");
+-         break;
+-      } else {
+-         blt_linear = device_format_properties.linearTilingFeatures & VK_FORMAT_FEATURE_BLIT_DST_BIT ? true : false;
+-         blt_optimal = device_format_properties.optimalTilingFeatures & VK_FORMAT_FEATURE_BLIT_DST_BIT ? true : false;
+-         if (!blt_linear && !blt_optimal) {
+-            LOG(DEBUG, "Can't blit to linear nor optimal with surface format '%s'\n", vk_Format_to_str(supported_formats[i]));
+-         } else if (blt_linear) {
+-            break;
+-         } else if (blt_optimal) {
+-            // Can't blit to linear target, but can blit to optimal
+-            needs_2_steps = true;
+-            LOG(DEBUG, "Needs 2 steps\n");
+-            break;
+-         }
+-      }
+-   }
+-   LOG(DEBUG, "Using surface format '%s' for copy.\n", vk_Format_to_str(destination_format));
+-
+-   switch (destination_format)
+-   {
+-   case VK_FORMAT_R8G8B8_UNORM:
+-      numChannels = 3;
+-      break;
+-   case VK_FORMAT_R8G8B8A8_UNORM:
+-      numChannels = 4;
+-      break;
+-   default:
+-      LOG(ERROR, "Unsupported format, aborting screenshot!\n");
+-      break;
+-   }
++   // Copy panel storage verbatim. PNG only rearranges BGRA channels.
++   const bool bgra = format == VK_FORMAT_B8G8R8A8_SRGB;
++   if (format != VK_FORMAT_R8G8B8A8_SRGB && !bgra)
++      return VK_ERROR_FORMAT_NOT_SUPPORTED;
++   VkFormatProperties props;
++   instance_data->pd_vtable.GetPhysicalDeviceFormatProperties(physical_device, format, &props);
++   if (!(props.linearTilingFeatures & VK_FORMAT_FEATURE_TRANSFER_DST_BIT))
++      return VK_ERROR_FORMAT_NOT_SUPPORTED;
+
+    WriteFileCleanupData data = {};
+    data.dev_data = device_data;
+@@ -981,7 +884,7 @@
+       NULL,
+       0,
+       VK_IMAGE_TYPE_2D,
+-      destination_format,
++      format,
+       {newWidth, newHeight, 1},
+       1,
+       1,
+@@ -993,12 +896,6 @@
+       NULL,
+       VK_IMAGE_LAYOUT_UNDEFINED,
+    };
+-   VkImageCreateInfo img_create_info3 = img_create_info2;
+-
+-   if (needs_2_steps) {
+-      img_create_info2.tiling = VK_IMAGE_TILING_OPTIMAL;
+-      img_create_info2.usage = VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT;
+-   }
+    VkMemoryAllocateInfo mem_alloc_info = {
+       VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO,
+       NULL,
+@@ -1008,37 +905,20 @@
+    VkMemoryRequirements mem_requirements;
+    VkPhysicalDeviceMemoryProperties mem_properties;
+
+-   VK_CHECK(device_data->vtable.CreateImage(device, &img_create_info2, NULL, &data.image2));
++   CAPTURE_CHECK(device_data->vtable.CreateImage(device, &img_create_info2, NULL, &data.image2));
+    device_data->vtable.GetImageMemoryRequirements(device, data.image2, &mem_requirements);
+    mem_alloc_info.allocationSize = mem_requirements.size;
+    instance_data->pd_vtable.GetPhysicalDeviceMemoryProperties(physical_device, &mem_properties);
+    if(!get_mem_type_from_properties(&mem_properties,
+                                     mem_requirements.memoryTypeBits,
+-                                    needs_2_steps ? VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT : VK_MEMORY_PROPERTY_HOST_CACHED_BIT,
++                                    VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT,
+                                     &mem_alloc_info.memoryTypeIndex)) {
+       LOG(ERROR, "Unable to get memory type from the intermediate/final image properties.\n");
+-      return false;
+-   }
+-
+-   VK_CHECK(device_data->vtable.AllocateMemory(device, &mem_alloc_info, NULL, &data.mem2));
+-   VK_CHECK(device_data->vtable.BindImageMemory(device, data.image2, data.mem2, 0));
+-
+-   if (needs_2_steps) {
+-      VK_CHECK(device_data->vtable.CreateImage(device, &img_create_info3, NULL, &data.image3));
+-      device_data->vtable.GetImageMemoryRequirements(device, data.image3, &mem_requirements);
+-      mem_alloc_info.allocationSize = mem_requirements.size;
+-      instance_data->pd_vtable.GetPhysicalDeviceMemoryProperties(physical_device, &mem_properties);
+-
+-      if(!get_mem_type_from_properties(&mem_properties,
+-                                       mem_requirements.memoryTypeBits,
+-                                       VK_MEMORY_PROPERTY_HOST_CACHED_BIT,
+-                                       &mem_alloc_info.memoryTypeIndex)) {
+-         LOG(ERROR, "Unable to get memory type from the temporary image properties.\n");
+-         return false;
+-      }
+-      VK_CHECK(device_data->vtable.AllocateMemory(device, &mem_alloc_info, NULL, &data.mem3));
+-      VK_CHECK(device_data->vtable.BindImageMemory(device, data.image3, data.mem3, 0));
+-   }
++      return VK_ERROR_FEATURE_NOT_PRESENT;
++   }
++
++   CAPTURE_CHECK(device_data->vtable.AllocateMemory(device, &mem_alloc_info, NULL, &data.mem2));
++   CAPTURE_CHECK(device_data->vtable.BindImageMemory(device, data.image2, data.mem2, 0));
+
+    /* Setup command pool */
+    VkCommandPoolCreateInfo cmd_pool_info = {};
+@@ -1047,15 +927,15 @@
+    cmd_pool_info.queueFamilyIndex = queue_data->familyIndex;
+    cmd_pool_info.flags = 0;
+
+-   VK_CHECK(device_data->vtable.CreateCommandPool(device, &cmd_pool_info, NULL, &data.commandPool));
++   CAPTURE_CHECK(device_data->vtable.CreateCommandPool(device, &cmd_pool_info, NULL, &data.commandPool));
+
+    /* Set up command buffer */
+    const VkCommandBufferAllocateInfo cmd_buf_alloc_info = {VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO, NULL,
+                                                            data.commandPool, VK_COMMAND_BUFFER_LEVEL_PRIMARY, 1};
+-   VK_CHECK(device_data->vtable.AllocateCommandBuffers(device, &cmd_buf_alloc_info, &data.commandBuffer));
++   CAPTURE_CHECK(device_data->vtable.AllocateCommandBuffers(device, &cmd_buf_alloc_info, &data.commandBuffer));
+
+    if (device_data->set_device_loader_data) {
+-      VK_CHECK(device_data->set_device_loader_data(device, (void *)data.commandBuffer));
++      CAPTURE_CHECK(device_data->set_device_loader_data(device, (void *)data.commandBuffer));
+    } else {
+       *((const void **)data.commandBuffer) = *(void **)device;
+    }
+@@ -1065,12 +945,12 @@
+       NULL,
+       VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT,
+    };
+-   VK_CHECK(device_data->vtable.BeginCommandBuffer(data.commandBuffer, &cmd_buf_begin_info));
++   CAPTURE_CHECK(device_data->vtable.BeginCommandBuffer(data.commandBuffer, &cmd_buf_begin_info));
+
+    // This barrier is used to transition from/to present Layout
+    VkImageMemoryBarrier presentMemoryBarrier = {VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER,
+                                                 NULL,
+-                                                VK_ACCESS_MEMORY_WRITE_BIT,
++                                                0,
+                                                 VK_ACCESS_TRANSFER_READ_BIT,
+                                                 VK_IMAGE_LAYOUT_PRESENT_SRC_KHR,
+                                                 VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
+@@ -1096,7 +976,7 @@
+    VkImageMemoryBarrier generalMemoryBarrier = {VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER,
+                                                 NULL,
+                                                 VK_ACCESS_TRANSFER_WRITE_BIT,
+-                                                VK_ACCESS_MEMORY_READ_BIT,
++                                                VK_ACCESS_HOST_READ_BIT,
+                                                 VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
+                                                 VK_IMAGE_LAYOUT_GENERAL,
+                                                 VK_QUEUE_FAMILY_IGNORED,
+@@ -1107,70 +987,25 @@
+    VkPipelineStageFlags srcStages = VK_PIPELINE_STAGE_TRANSFER_BIT;
+    VkPipelineStageFlags dstStages = VK_PIPELINE_STAGE_TRANSFER_BIT;
+
+-   device_data->vtable.CmdPipelineBarrier(data.commandBuffer, VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,
++   device_data->vtable.CmdPipelineBarrier(data.commandBuffer, VK_PIPELINE_STAGE_TRANSFER_BIT,
+                                           dstStages, 0, 0, NULL, 0, NULL, 1, &presentMemoryBarrier);
+
+    device_data->vtable.CmdPipelineBarrier(data.commandBuffer, srcStages, dstStages, 0, 0, NULL, 0, NULL, 1, &destMemoryBarrier);
+
+    const VkImageCopy img_copy = {
+       {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
+-      {0, 0, 0},
++      {int32_t(regionStartX), int32_t(regionStartY), 0},
+       {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
+       {0, 0, 0},
+       {newWidth, newHeight, 1}
+    };
+
+-   if (copyOnly) {
+-      device_data->vtable.CmdCopyImage(data.commandBuffer, image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, data.image2,
+-                     VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &img_copy);
+-   } else {
+-      VkImageBlit imageBlitRegion = {};
+-      imageBlitRegion.srcSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+-      imageBlitRegion.srcSubresource.baseArrayLayer = 0;
+-      imageBlitRegion.srcSubresource.layerCount = 1;
+-      imageBlitRegion.srcSubresource.mipLevel = 0;
+-      imageBlitRegion.srcOffsets[0].x = regionStartX;
+-      imageBlitRegion.srcOffsets[0].y = regionStartY;
+-      imageBlitRegion.srcOffsets[0].z = 0;
+-      imageBlitRegion.srcOffsets[1].x = regionEndX;
+-      imageBlitRegion.srcOffsets[1].y = regionEndY;
+-      imageBlitRegion.srcOffsets[1].z = 1;
+-      imageBlitRegion.dstSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+-      imageBlitRegion.dstSubresource.baseArrayLayer = 0;
+-      imageBlitRegion.dstSubresource.layerCount = 1;
+-      imageBlitRegion.dstSubresource.mipLevel = 0;
+-      imageBlitRegion.dstOffsets[1].x = newWidth;
+-      imageBlitRegion.dstOffsets[1].y = newHeight;
+-      imageBlitRegion.dstOffsets[1].z = 1;
+-
+-      device_data->vtable.CmdBlitImage(data.commandBuffer, image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, data.image2,
+-                     VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &imageBlitRegion, VK_FILTER_NEAREST);
+-      if (needs_2_steps) {
+-         // image 3 needs to be transitioned from its undefined state to a
+-         // transfer destination.
+-         destMemoryBarrier.image = data.image3;
+-         device_data->vtable.CmdPipelineBarrier(data.commandBuffer, srcStages, dstStages, 0, 0, NULL, 0, NULL, 1, &destMemoryBarrier);
+-
+-         // Transition image2 so that it can be read for the upcoming copy to
+-         // image 3.
+-         destMemoryBarrier.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+-         destMemoryBarrier.newLayout = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
+-         destMemoryBarrier.srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
+-         destMemoryBarrier.dstAccessMask = VK_ACCESS_TRANSFER_READ_BIT;
+-         destMemoryBarrier.image = data.image2;
+-         device_data->vtable.CmdPipelineBarrier(data.commandBuffer, srcStages, dstStages, 0, 0, NULL, 0, NULL, 1,
+-                              &destMemoryBarrier);
+-
+-         // This step essentially untiles the image.
+-         device_data->vtable.CmdCopyImage(data.commandBuffer, data.image2, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, data.image3,
+-                        VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &img_copy);
+-         generalMemoryBarrier.image = data.image3;
+-      }
+-   }
++   device_data->vtable.CmdCopyImage(data.commandBuffer, image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
++                                    data.image2, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &img_copy);
+
+    // The destination needs to be transitioned from the optimal copy format to
+    // the format we can read with the CPU.
+-   device_data->vtable.CmdPipelineBarrier(data.commandBuffer, srcStages, dstStages, 0, 0, NULL, 0, NULL, 1, &generalMemoryBarrier);
++   device_data->vtable.CmdPipelineBarrier(data.commandBuffer, srcStages, VK_PIPELINE_STAGE_HOST_BIT, 0, 0, NULL, 0, NULL, 1, &generalMemoryBarrier);
+
+    // Restore the swap chain image layout to what it was before.
+    // This may not be strictly needed, but it is generally good to restore
+@@ -1181,45 +1016,50 @@
+    presentMemoryBarrier.dstAccessMask = 0;
+    device_data->vtable.CmdPipelineBarrier(data.commandBuffer, srcStages, dstStages, 0, 0, NULL, 0, NULL, 1,
+                         &presentMemoryBarrier);
+-   VK_CHECK(device_data->vtable.EndCommandBuffer(data.commandBuffer));
++   CAPTURE_CHECK(device_data->vtable.EndCommandBuffer(data.commandBuffer));
+
+    VkFenceCreateInfo fenceInfo = {};
+    fenceInfo.sType = VK_STRUCTURE_TYPE_FENCE_CREATE_INFO;
+-   device_data->vtable.CreateFence(device_data->device, &fenceInfo, nullptr, &data.fence);
+-
+-   VkSubmitInfo submitInfo;
+-   submitInfo.sType = VK_STRUCTURE_TYPE_SUBMIT_INFO;
+-   submitInfo.pNext = NULL;
+-   submitInfo.waitSemaphoreCount = semaphoreWaitBeforePresentCount;
+-   submitInfo.pWaitSemaphores = pSemaphoreWaitBeforePresent;
+-   submitInfo.pWaitDstStageMask = &dstStageWaitBeforeSubmission;
+-   submitInfo.commandBufferCount = 1;
+-   submitInfo.pCommandBuffers = &data.commandBuffer;
+-   submitInfo.signalSemaphoreCount = 1;
+-   submitInfo.pSignalSemaphores = &semaphoreWaitAfterSubmission;
+-   VK_CHECK(device_data->vtable.QueueSubmit(queue, 1, &submitInfo, data.fence));
+-
+-   // Map the final image so that the CPU can read it.
++   CAPTURE_CHECK(device_data->vtable.CreateFence(device_data->device, &fenceInfo, nullptr, &data.fence));
++
+    const VkImageSubresource img_subresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0};
+    VkSubresourceLayout srLayout;
+    const char *pFramebuffer;
+-   if (!needs_2_steps) {
+-      device_data->vtable.GetImageSubresourceLayout(device, data.image2, &img_subresource, &srLayout);
+-      VK_CHECK(device_data->vtable.MapMemory(device, data.mem2, 0, VK_WHOLE_SIZE, 0, (void **)&pFramebuffer));
+-      data.mem2mapped = true;
+-    } else {
+-      device_data->vtable.GetImageSubresourceLayout(device, data.image3, &img_subresource, &srLayout);
+-      VK_CHECK(device_data->vtable.MapMemory(device, data.mem3, 0, VK_WHOLE_SIZE, 0, (void **)&pFramebuffer));
+-      data.mem3mapped = true;
+-   }
++   device_data->vtable.GetImageSubresourceLayout(device, data.image2, &img_subresource, &srLayout);
++   CAPTURE_CHECK(device_data->vtable.MapMemory(device, data.mem2, 0, VK_WHOLE_SIZE, 0, (void **)&pFramebuffer));
++   data.mem2mapped = true;
+
+    struct ThreadSaveData *threadData = (struct ThreadSaveData *)calloc(1, sizeof(*threadData));
++   if (!threadData)
++      return VK_ERROR_OUT_OF_HOST_MEMORY;
+    threadData->filename = strdup(filename);
+    threadData->pFramebuffer = pFramebuffer;
+    threadData->srLayout = srLayout;
+    threadData->width = newWidth;
+    threadData->height = newHeight;
+-   threadData->numChannels = numChannels;
++   threadData->numChannels = 4;
++   threadData->bgra = bgra;
++   if (!threadData->filename) {
++      free(threadData);
++      return VK_ERROR_OUT_OF_HOST_MEMORY;
++   }
++
++   std::vector<VkPipelineStageFlags> wait_stages(present.waitSemaphoreCount, VK_PIPELINE_STAGE_TRANSFER_BIT);
++   VkSubmitInfo submit = {};
++   submit.sType = VK_STRUCTURE_TYPE_SUBMIT_INFO;
++   submit.waitSemaphoreCount = present.waitSemaphoreCount;
++   submit.pWaitSemaphores = present.pWaitSemaphores;
++   submit.pWaitDstStageMask = wait_stages.data();
++   submit.commandBufferCount = 1;
++   submit.pCommandBuffers = &data.commandBuffer;
++   submit.signalSemaphoreCount = 1;
++   submit.pSignalSemaphores = &capture_done;
++   VkResult result = device_data->vtable.QueueSubmit(queue_data->queue, 1, &submit, data.fence);
++   if (result != VK_SUCCESS) {
++      free((void *)threadData->filename);
++      free(threadData);
++      return result;
++   }
+    // Transfer ownership of VK resources to the thread so they remain valid
+    // until writePNG is done with them.  Zero out data so its destructor is
+    // a no-op when write_image() returns.
+@@ -1229,8 +1069,10 @@
+    // Write the data to a PNG file.
+    util_queue_add_job(&device_data->png_write_queue, threadData, NULL, writePNG, NULL, 0);
+
+-   return true;
+-}
++   return VK_SUCCESS;
++}
++
++#undef CAPTURE_CHECK
+
+ static VkResult screenshot_QueuePresentKHR(
+     VkQueue                                     queue,
+@@ -1241,6 +1083,7 @@
+    struct instance_data *instance_data = device_data->instance;
+
+    VkPresentInfoKHR present_info = *pPresentInfo;
++   VkSemaphore capture_done = VK_NULL_HANDLE;
+
+    static uint32_t frame_counter = 0;
+
+@@ -1332,17 +1175,19 @@
+          path_size_used += strlen(filename);
+          if(path_size_used <= LARGE_BUFFER_SIZE+STANDARD_BUFFER_SIZE) {
+             strcat(full_path, filename);
+-            pSemaphoreWaitBeforePresent = pPresentInfo->pWaitSemaphores;
+-            semaphoreWaitBeforePresentCount = pPresentInfo->waitSemaphoreCount;
+-            semaphoreInfo.sType = VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO;
+-            device_data->vtable.CreateSemaphore(device_data->device, &semaphoreInfo, nullptr, &semaphoreWaitAfterSubmission);
+-            if(write_image(full_path,
+-                           swapchain_data->image,
+-                           device_data,
+-                           instance_data,
+-                           queue_data,
+-                           swapchain_data)) {
+-               present_info.pWaitSemaphores = &semaphoreWaitAfterSubmission; // Make semaphore here
++            const uint32_t index = pPresentInfo->pImageIndices[0];
++            VkSemaphore &image_done = swapchain_data->capture_done[index];
++            if (!image_done) {
++               semaphoreInfo.sType = VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO;
++               result = device_data->vtable.CreateSemaphore(device_data->device, &semaphoreInfo, nullptr, &image_done);
++            }
++            if (result == VK_SUCCESS) {
++               capture_done = image_done;
++               result = write_image(full_path, swapchain_data->images[index], device_data,
++                                    instance_data, queue_data, swapchain_data, *pPresentInfo, capture_done);
++            }
++            if (result == VK_SUCCESS) {
++               present_info.pWaitSemaphores = &capture_done;
+                present_info.waitSemaphoreCount = 1;
+             }
+          } else {
+@@ -1354,43 +1199,9 @@
+    instance_data->screenshot_enabled = false;
+    instance_data->region_enabled = false;
+    loader_platform_thread_unlock_mutex(&globalLock);
+-   VkResult chain_result = queue_data->device->vtable.QueuePresentKHR(queue, &present_info);
+-   if (pPresentInfo->pResults)
+-      pPresentInfo->pResults[0] = chain_result;
+-   if (chain_result != VK_SUCCESS && result == VK_SUCCESS)
+-      result = chain_result;
+-
+-   if (semaphoreWaitAfterSubmission != VK_NULL_HANDLE) {
+-      device_data->vtable.DestroySemaphore(device_data->device, semaphoreWaitAfterSubmission, nullptr);
+-      semaphoreWaitAfterSubmission = VK_NULL_HANDLE;
+-   }
+-   return result;
+-}
+-
+-static VkResult screenshot_AcquireNextImageKHR(
+-    VkDevice                                    device,
+-    VkSwapchainKHR                              swapchain,
+-    uint64_t                                    timeout,
+-    VkSemaphore                                 semaphore,
+-    VkFence                                     fence,
+-    uint32_t*                                   pImageIndex)
+-{
+-   struct swapchain_data *swapchain_data =
+-      FIND(struct swapchain_data, swapchain);
+-   struct device_data *device_data = swapchain_data->device;
+-
+-   VkResult result = device_data->vtable.AcquireNextImageKHR(device, swapchain, timeout,
+-                                                             semaphore, fence, pImageIndex);
+-   loader_platform_thread_lock_mutex(&globalLock);
+-
+-   if (result == VK_SUCCESS) {
+-      // Use the index given by AcquireNextImageKHR() to obtain the image we intend to copy.
+-      if(pImageIndex){
+-         select_image_from_map(swapchain_data, *pImageIndex);
+-      }
+-   }
+-   loader_platform_thread_unlock_mutex(&globalLock);
+-   return result;
++   if (result != VK_SUCCESS)
++      return result;
++   return queue_data->device->vtable.QueuePresentKHR(queue, &present_info);
+ }
+
+ static VkResult screenshot_CreateDevice(
+@@ -1440,6 +1251,7 @@
+ {
+    struct device_data *device_data = FIND(struct device_data, device);
+
++   util_queue_finish(&device_data->png_write_queue);
+    util_queue_destroy(&device_data->png_write_queue);
+
+    device_data->vtable.DestroyDevice(device, pAllocator);
+@@ -1511,10 +1323,8 @@
+ #define ADD_HOOK(fn) { "vk" # fn, (void *) screenshot_ ## fn }
+ #define ADD_ALIAS_HOOK(alias, fn) { "vk" # alias, (void *) screenshot_ ## fn }
+    ADD_HOOK(CreateSwapchainKHR),
+-   ADD_HOOK(GetSwapchainImagesKHR),
+    ADD_HOOK(DestroySwapchainKHR),
+    ADD_HOOK(QueuePresentKHR),
+-   ADD_HOOK(AcquireNextImageKHR),
+
+    ADD_HOOK(CreateDevice),
+    ADD_HOOK(GetDeviceQueue),

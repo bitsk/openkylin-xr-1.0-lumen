@@ -1,0 +1,24 @@
+CAPTURE_STATUS=1
+VULKAN_VALIDATION: env var 'VK_INSTANCE_LAYERS' defined and adding layers "VK_LAYER_MESA_screenshot:VK_LAYER_KHRONOS_validation"
+VULKAN_VALIDATION: env var 'VK_INSTANCE_LAYERS' defined and adding layers "VK_LAYER_MESA_screenshot:VK_LAYER_KHRONOS_validation"
+DIRECT_TARGET extent=128<handle> slots=2 images=3 format=B8G8R8A8_SRGB anisotropy=16 external_images=0
+VULKAN_VALIDATION: vkDestroyDevice(): Object Tracking - For VkDevice <handle>[vk_bundle device], VkCommandBuffer <handle> has not been destroyed.
+The Vulkan spec states: All child objects created on device must have been destroyed prior to destroying device (https://docs.vulkan.org/spec/latest/chapters/devsandqueues.html#VUID-vkDestroyDevice-device-05137)
+VULKAN_VALIDATION: vkDestroyDevice(): Object Tracking - For VkDevice <handle>[vk_bundle device], VkImage <handle> has not been destroyed.
+The Vulkan spec states: All child objects created on device must have been destroyed prior to destroying device (https://docs.vulkan.org/spec/latest/chapters/devsandqueues.html#VUID-vkDestroyDevice-device-05137)
+VULKAN_VALIDATION: vkDestroyDevice(): Object Tracking - For VkDevice <handle>[vk_bundle device], VkFence <handle> has not been destroyed.
+The Vulkan spec states: All child objects created on device must have been destroyed prior to destroying device (https://docs.vulkan.org/spec/latest/chapters/devsandqueues.html#VUID-vkDestroyDevice-device-05137)
+VULKAN_VALIDATION: vkDestroyDevice(): Object Tracking - For VkDevice <handle>[vk_bundle device], VkDeviceMemory <handle> has not been destroyed.
+The Vulkan spec states: All child objects created on device must have been destroyed prior to destroying device (https://docs.vulkan.org/spec/latest/chapters/devsandqueues.html#VUID-vkDestroyDevice-device-05137)
+VULKAN_VALIDATION: vkDestroyDevice(): Object Tracking - For VkDevice <handle>[vk_bundle device], VkCommandPool <handle> has not been destroyed.
+The Vulkan spec states: All child objects created on device must have been destroyed prior to destroying device (https://docs.vulkan.org/spec/latest/chapters/devsandqueues.html#VUID-vkDestroyDevice-device-05137)
+DIRECT_VALIDATION errors=5 warnings=2
+a5811aee0ce2955a8f2fa5800c7bb764cf56573f7b1e4b8e6337cfeefb571ec3  /run/pics/0.png
+ba1a1efbe00e4d17d8dbde93fa11d7fdd02add59787ef337ba475957bd215eda  /run/pics/1.png
+0fd90f33b15d2eeb171a5fc5ae69c31ee9d73bca18a05a06251ff83c33ee1677  /run/pics/2.png
+988e0ce4b301328d88e69bc449de22b7555a88343b4a15664cc04e7c2330d83f  /run/pics/3.png
+6dc36c5d2dc46d012022d7d60e7a26848dc40721f74b2855e6ec147518ccd4c4  /run/pics/4.png
+f18b2d0f6d88eed8abf579218f81630074174e44387a48a82c12954db414d161  /run/pics/5.png
+613db5ad9ee3a3c3321fa44a06dbe405f27510febb7f3887b3ad79d9e7104b93  /run/pics/6.png
+7e8d02bd2c0c89c2160535a37989b851e8aecbc53905fa4ca40ebb43d44d5338  /run/pics/7.png
+[   19.018117] reboot: Power down

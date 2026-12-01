@@ -1,0 +1,65 @@
+{
+  "scope": "Isolated panel-pixel observer, applied only to capture runs.",
+  "mesa": {
+    "source": "https://github.com/evlaV/deckard-mesa.git",
+    "commit": "8aa73b4b194d3bb14a617e0f4976057a2436128c",
+    "version": "26.3.0-devel",
+    "git_archive_tar_sha256": "8e06b67e5a9a503a2a8448fcf859a9b680012b252337529ceb0c49a384ebf073",
+    "screenshot_cpp_blob": "daf1bf65268dc0c86703c1f8087ef720cb06d011",
+    "screenshot_cpp_sha256": "c60c4220aa9efeedf3beac077d0db179382fe3e2600582dec506f5822b666099"
+  },
+  "patch": {
+    "file": "capture.patch",
+    "sha256": "3181a7e3fb03b4206e2154ac3f59ee8f28ffbe1e5b6a3944b48330c4ebb5f27d",
+    "patched_cpp_sha256": "501e5aa2fc354ea006542edee32db548384006772f0764f19ff8f7d1b6a1b6c8"
+  },
+  "cross_build": {
+    "sysroot_archive_sha256": "fbee6c8ec2c3e388686d34a27511e2f9561499239f1452e1f64f9ad6fa67fe2f",
+    "cross_file_sha256": "77571ce3a51cec26ae1de0baeb2ae1921324db698ef376eeaf2eb9352a7383bd",
+    "native_file_sha256": "ba1e00dab4cd9555ade1aaf97ee9c4908badd8a74b6707474a43e9298e4032af",
+    "architecture": "AArch64",
+    "libc_highest_referenced": "GLIBC_2.38",
+    "libstdcxx_highest_referenced": "GLIBCXX_3.4",
+    "needed": [
+      "libpng16.so.16",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux-aarch64.so.1"
+    ],
+    "candidate_so_sha256": "e0448ad29543260a45d1bfe18579fce629e8070caf950c1aa627b3fc19211876",
+    "public_recipe_rebuild_sha256": "e0448ad29543260a45d1bfe18579fce629e8070caf950c1aa627b3fc19211876"
+  },
+  "baseline_defect": {
+    "turnip": "../mix-rgb-instrumentation.json",
+    "present_wait_semaphore_errors": 10,
+    "validation_id": "VUID-vkDestroySemaphore-semaphore-05149"
+  },
+  "qemu": {
+    "kernel_sha256": "d907b2073d64139c7519ab365a61ee1c0f282f0dbb42a6e857cb8c9c4a2a38e7",
+    "base_initrd_sha256": "db698682014b183f06b01e32f8815668c3557f3339175594aa33d2dea2963083",
+    "backend": "Full AArch64 system, simulated XRT pose, Weston/Xwayland XCB, llvmpipe, B8G8R8A8_SRGB 1280x720, two slots, three swapchain images",
+    "intermediate": {
+      "log": "qemu-capture-before.log",
+      "capture_completion": "8/9",
+      "errors": 5,
+      "warnings": 2,
+      "exit": 1,
+      "reason": "Finishing no pending PNG jobs before destroying the worker discarded a queued job and five Vulkan child objects. Two loader warnings record the explicit layer-environment announcement."
+    },
+    "validated": {
+      "log": "qemu-capture.log",
+      "capture_completion": "9/9",
+      "validation_errors": 0,
+      "validation_warnings": 0,
+      "shell_exit": 0
+    },
+    "public_recipe_retest": {
+      "log": "qemu-reproduced.log",
+      "capture_completion": "9/9",
+      "validation_errors": 0,
+      "validation_warnings": 0,
+      "shell_exit": 0
+    }
+  }
+}
