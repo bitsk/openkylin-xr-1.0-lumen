@@ -1,0 +1,320 @@
+{
+  "scope": "llvmpipe, both 1920 x 1832 eyes, analytic single window with per-fragment atmosphere vs specialized homogeneous plane with vertex atmosphere",
+  "cutoff_method": "An independent premultiplied-black texture with uniform alpha on white sky. The two adjacent UNORM8 alpha codes straddle 0.995. Both eye centres are read back through both real production fragment paths.",
+  "reproduce": "check-plane-sampling.py XR_SHELL_TREE MIX_MESH_PREFIX --preset NAME",
+  "presets": [
+    {
+      "preset": "liuxia",
+      "unit": "8-bit sRGB code values",
+      "eyes": [
+        {
+          "pixels": 3517440,
+          "mean_absolute_rgb": 0.0017535480349344977,
+          "p99_absolute_rgb": 0.0,
+          "maximum_absolute_rgb": 22,
+          "pixels_differing_by_more_than_one": 6,
+          "pixels_differing_by_more_than_two": 2
+        },
+        {
+          "pixels": 3517440,
+          "mean_absolute_rgb": 0.0022324000788452206,
+          "p99_absolute_rgb": 0.0,
+          "maximum_absolute_rgb": 28,
+          "pixels_differing_by_more_than_one": 39,
+          "pixels_differing_by_more_than_two": 5
+        }
+      ],
+      "validation": {
+        "reference": [
+          "gpu=llvmpipe (LLVM 21.1.8, 256 bits)",
+          "panel_gpu_ns=750554215",
+          "validation_errors=0 validation_warnings=0"
+        ],
+        "projective": [
+          "gpu=llvmpipe (LLVM 21.1.8, 256 bits)",
+          "panel_gpu_ns=170469396",
+          "validation_errors=0 validation_warnings=0"
+        ]
+      },
+      "opacity_cutoff": {
+        "general": [
+          {
+            "source_alpha_unorm8": 253,
+            "expected": 22,
+            "eyes_rgb": [
+              [
+                22,
+                22,
+                22
+              ],
+              [
+                22,
+                22,
+                22
+              ]
+            ]
+          },
+          {
+            "source_alpha_unorm8": 254,
+            "expected": 0,
+            "eyes_rgb": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        ],
+        "projective": [
+          {
+            "source_alpha_unorm8": 253,
+            "expected": 22,
+            "eyes_rgb": [
+              [
+                22,
+                22,
+                22
+              ],
+              [
+                22,
+                22,
+                22
+              ]
+            ]
+          },
+          {
+            "source_alpha_unorm8": 254,
+            "expected": 0,
+            "eyes_rgb": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "preset": "qingkong",
+      "unit": "8-bit sRGB code values",
+      "eyes": [
+        {
+          "pixels": 3517440,
+          "mean_absolute_rgb": 0.001641724284327996,
+          "p99_absolute_rgb": 0.0,
+          "maximum_absolute_rgb": 42,
+          "pixels_differing_by_more_than_one": 6,
+          "pixels_differing_by_more_than_two": 2
+        },
+        {
+          "pixels": 3517440,
+          "mean_absolute_rgb": 0.002114227013585638,
+          "p99_absolute_rgb": 0.0,
+          "maximum_absolute_rgb": 44,
+          "pixels_differing_by_more_than_one": 39,
+          "pixels_differing_by_more_than_two": 5
+        }
+      ],
+      "validation": {
+        "reference": [
+          "gpu=llvmpipe (LLVM 21.1.8, 256 bits)",
+          "panel_gpu_ns=1844743655",
+          "validation_errors=0 validation_warnings=0"
+        ],
+        "projective": [
+          "gpu=llvmpipe (LLVM 21.1.8, 256 bits)",
+          "panel_gpu_ns=226050311",
+          "validation_errors=0 validation_warnings=0"
+        ]
+      },
+      "opacity_cutoff": {
+        "general": [
+          {
+            "source_alpha_unorm8": 253,
+            "expected": 22,
+            "eyes_rgb": [
+              [
+                22,
+                22,
+                22
+              ],
+              [
+                22,
+                22,
+                22
+              ]
+            ]
+          },
+          {
+            "source_alpha_unorm8": 254,
+            "expected": 0,
+            "eyes_rgb": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        ],
+        "projective": [
+          {
+            "source_alpha_unorm8": 253,
+            "expected": 22,
+            "eyes_rgb": [
+              [
+                22,
+                22,
+                22
+              ],
+              [
+                22,
+                22,
+                22
+              ]
+            ]
+          },
+          {
+            "source_alpha_unorm8": 254,
+            "expected": 0,
+            "eyes_rgb": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "preset": "xingye",
+      "unit": "8-bit sRGB code values",
+      "eyes": [
+        {
+          "pixels": 3517440,
+          "mean_absolute_rgb": 0.0008705194687045124,
+          "p99_absolute_rgb": 0.0,
+          "maximum_absolute_rgb": 54,
+          "pixels_differing_by_more_than_one": 6,
+          "pixels_differing_by_more_than_two": 2
+        },
+        {
+          "pixels": 3517440,
+          "mean_absolute_rgb": 0.0013467180676855896,
+          "p99_absolute_rgb": 0.0,
+          "maximum_absolute_rgb": 54,
+          "pixels_differing_by_more_than_one": 39,
+          "pixels_differing_by_more_than_two": 5
+        }
+      ],
+      "validation": {
+        "reference": [
+          "gpu=llvmpipe (LLVM 21.1.8, 256 bits)",
+          "panel_gpu_ns=731632738",
+          "validation_errors=0 validation_warnings=0"
+        ],
+        "projective": [
+          "gpu=llvmpipe (LLVM 21.1.8, 256 bits)",
+          "panel_gpu_ns=177856644",
+          "validation_errors=0 validation_warnings=0"
+        ]
+      },
+      "opacity_cutoff": {
+        "general": [
+          {
+            "source_alpha_unorm8": 253,
+            "expected": 22,
+            "eyes_rgb": [
+              [
+                22,
+                22,
+                22
+              ],
+              [
+                22,
+                22,
+                22
+              ]
+            ]
+          },
+          {
+            "source_alpha_unorm8": 254,
+            "expected": 0,
+            "eyes_rgb": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        ],
+        "projective": [
+          {
+            "source_alpha_unorm8": 253,
+            "expected": 22,
+            "eyes_rgb": [
+              [
+                22,
+                22,
+                22
+              ],
+              [
+                22,
+                22,
+                22
+              ]
+            ]
+          },
+          {
+            "source_alpha_unorm8": 254,
+            "expected": 0,
+            "eyes_rgb": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "xr_shell": "7038c8beca15152f254bcbaf1331314bbace7107"
+}

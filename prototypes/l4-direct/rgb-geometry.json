@@ -1,0 +1,224 @@
+{
+  "device": "llvmpipe (LLVM 21.1.8, 256 bits)",
+  "panel": [
+    1920,
+    3664
+  ],
+  "source": [
+    1600,
+    900
+  ],
+  "calibration": "MIX, 164 x 164 optical mesh, two eyes, all three channel UV pairs",
+  "method": "For each calibrated optical component, encode the selected intersection UV as two UNORM16 values and compare against the WM Frame::project for each panel pixel. Each coverage disagreement must be within 0.5 source pixel of the analytic or optical boundary. The production planar vertex creates the homogeneous hit for the projective test.",
+  "reproduce": "check-panel-geometry XR_SHELL_TREE MIX_MESH_PREFIX",
+  "results": [
+    {
+      "path": "analytic",
+      "results": [
+        {
+          "eye": 0,
+          "channel": "red",
+          "curve_m": 0,
+          "compared_pixels": 1712019,
+          "coverage_mismatches": 0,
+          "max_source_pixel_error": 0.014477045
+        },
+        {
+          "eye": 1,
+          "channel": "red",
+          "curve_m": 0,
+          "compared_pixels": 1712018,
+          "coverage_mismatches": 0,
+          "max_source_pixel_error": 0.014497745
+        }
+      ],
+      "validation_errors": 0,
+      "validation_warnings": 0
+    },
+    {
+      "path": "analytic",
+      "results": [
+        {
+          "eye": 0,
+          "channel": "red",
+          "curve_m": 2,
+          "compared_pixels": 1919093,
+          "coverage_mismatches": 0,
+          "max_source_pixel_error": 0.016444558
+        },
+        {
+          "eye": 1,
+          "channel": "red",
+          "curve_m": 2,
+          "compared_pixels": 1919093,
+          "coverage_mismatches": 0,
+          "max_source_pixel_error": 0.016602468
+        }
+      ],
+      "validation_errors": 0,
+      "validation_warnings": 0
+    },
+    {
+      "path": "analytic",
+      "results": [
+        {
+          "eye": 0,
+          "channel": "green",
+          "curve_m": 0,
+          "compared_pixels": 1704248,
+          "coverage_mismatches": 0,
+          "max_source_pixel_error": 0.014263434
+        },
+        {
+          "eye": 1,
+          "channel": "green",
+          "curve_m": 0,
+          "compared_pixels": 1704249,
+          "coverage_mismatches": 0,
+          "max_source_pixel_error": 0.014555189
+        }
+      ],
+      "validation_errors": 0,
+      "validation_warnings": 0
+    },
+    {
+      "path": "analytic",
+      "results": [
+        {
+          "eye": 0,
+          "channel": "green",
+          "curve_m": 2,
+          "compared_pixels": 1911480,
+          "coverage_mismatches": 1,
+          "max_source_pixel_error": 0.016472207
+        },
+        {
+          "eye": 1,
+          "channel": "green",
+          "curve_m": 2,
+          "compared_pixels": 1911480,
+          "coverage_mismatches": 2,
+          "max_source_pixel_error": 0.016770346
+        }
+      ],
+      "validation_errors": 0,
+      "validation_warnings": 0
+    },
+    {
+      "path": "analytic",
+      "results": [
+        {
+          "eye": 0,
+          "channel": "blue",
+          "curve_m": 0,
+          "compared_pixels": 1695442,
+          "coverage_mismatches": 1,
+          "max_source_pixel_error": 0.014348009
+        },
+        {
+          "eye": 1,
+          "channel": "blue",
+          "curve_m": 0,
+          "compared_pixels": 1695441,
+          "coverage_mismatches": 1,
+          "max_source_pixel_error": 0.014521751
+        }
+      ],
+      "validation_errors": 0,
+      "validation_warnings": 0
+    },
+    {
+      "path": "analytic",
+      "results": [
+        {
+          "eye": 0,
+          "channel": "blue",
+          "curve_m": 2,
+          "compared_pixels": 1902532,
+          "coverage_mismatches": 0,
+          "max_source_pixel_error": 0.016484944
+        },
+        {
+          "eye": 1,
+          "channel": "blue",
+          "curve_m": 2,
+          "compared_pixels": 1902532,
+          "coverage_mismatches": 0,
+          "max_source_pixel_error": 0.016695207
+        }
+      ],
+      "validation_errors": 0,
+      "validation_warnings": 0
+    },
+    {
+      "path": "projective",
+      "results": [
+        {
+          "eye": 0,
+          "channel": "red",
+          "curve_m": 0,
+          "compared_pixels": 1712019,
+          "coverage_mismatches": 0,
+          "max_source_pixel_error": 0.014218997
+        },
+        {
+          "eye": 1,
+          "channel": "red",
+          "curve_m": 0,
+          "compared_pixels": 1712018,
+          "coverage_mismatches": 0,
+          "max_source_pixel_error": 0.014540753
+        }
+      ],
+      "validation_errors": 0,
+      "validation_warnings": 0
+    },
+    {
+      "path": "projective",
+      "results": [
+        {
+          "eye": 0,
+          "channel": "green",
+          "curve_m": 0,
+          "compared_pixels": 1704247,
+          "coverage_mismatches": 1,
+          "max_source_pixel_error": 0.0142535055
+        },
+        {
+          "eye": 1,
+          "channel": "green",
+          "curve_m": 0,
+          "compared_pixels": 1704247,
+          "coverage_mismatches": 2,
+          "max_source_pixel_error": 0.014340664
+        }
+      ],
+      "validation_errors": 0,
+      "validation_warnings": 0
+    },
+    {
+      "path": "projective",
+      "results": [
+        {
+          "eye": 0,
+          "channel": "blue",
+          "curve_m": 0,
+          "compared_pixels": 1695441,
+          "coverage_mismatches": 2,
+          "max_source_pixel_error": 0.014340664
+        },
+        {
+          "eye": 1,
+          "channel": "blue",
+          "curve_m": 0,
+          "compared_pixels": 1695441,
+          "coverage_mismatches": 1,
+          "max_source_pixel_error": 0.014477045
+        }
+      ],
+      "validation_errors": 0,
+      "validation_warnings": 0
+    }
+  ],
+  "xr_shell": "7038c8beca15152f254bcbaf1331314bbace7107"
+}

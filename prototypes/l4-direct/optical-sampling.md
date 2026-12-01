@@ -1,24 +1,37 @@
-# 直显光学校正与窗口采样
+# 直显光学校正、透明叠窗与采样预算
 
-核验对象是 `xr-shell@7bfb614baf7a3f24676ab3c6e50ca427d74066dd` 的 ARM64 发布产物。glslang 16.2.0 以 `-V --target-env vulkan1.1` 和 `build.rs` 的逐模块宏重编出八个字节相同的模块。每个模块均通过 `spirv-val` 并在已交付 ELF 的 `.rodata` 中找到唯一的完整副本。ELF SHA-256 为 `f10e22da4f5e41166bc8588975fbcd3236a2bf73efd815a892873fe359a2f435`。[编译宏、模块摘要与 ELF 偏移](optical-spirv.json)
+核验对象是 `xr-shell@7038c8beca15152f254bcbaf1331314bbace7107`，ARM64 发布 ELF 的 SHA-256 为 `85f433572b83065f4e07de5afb5d516aa6d3df42dd6f4be5d1a54b4960e18e9e`。逐一按生产 glslang 16.2.0、Vulkan 1.1 和 Cargo 宏重编八个模块，每个 SPIR-V 都通过校验，且与 ELF 的 `.rodata` 中唯一的一份完整字节序列相同。[编译宏、摘要与 ELF 偏移](rgb-optical-spirv.json)
 
-两条顶点路径都读取逐眼校准网格的两个四分量顶点属性。通用路径从 `position_red.zw`、`green_blue.xy`、`green_blue.zw` 分别取 R、G、B 的光学坐标，用该眼 FOV 与旋转生成三条世界视线，由硬件插值传入片元。窗口求交和取色共用绿色视线，解析玻璃可用三条视线计算高光。无玻璃单平面路径在顶点用绿色视线与平面求齐次 UV，插值分子、分母后在片元相除。两个顶点模块图像采样指令均为零。片元可读的图像只来自窗口或独立全景，两条路径逐像素畸变 LUT 读取均为零。[共同 UV 色差实测](chromatic-mix.json)
+## 三条校正光线
 
-| 片元模块 | 模块内静态采样指令数 | 一个片元实际可走的颜色读取路径 |
+两个顶点程序从 164×164 逐眼校准网格的 `position_red.zw`、`green_blue.xy`、`green_blue.zw` 分别生成红、绿、蓝视线。通用程序插值世界视线，单平面程序插值三组平面命中的齐次分子和分母。每个片元通道使用自己的光学边界、射线或齐次坐标、屏幕导数、UV 和反走样覆盖率。为三色分别求交时，圆柱法线、玻璃高光、场景次序和全景经度也随该通道的命中改变。两个顶点程序的纹理指令均为零。片元的采样图像来自窗口和全景，光学网格插值不读取逐像素畸变 LUT。[光学几何的双眼逐通道读回](rgb-geometry.json)
+
+## 源读取次数
+
+| 片元模块 | 静态采样指令数 | 每条通道光线可执行的取色 |
 | --- | ---: | --- |
-| `plane-fragment` | 1 | 光学边界和窗口裁剪通过后，从该窗口取一次 RGB。使用齐次坐标的屏幕导数按商法则计算梯度。 |
-| `window` | 14 | 单一纹理窗口命中后从第 0 个描述符读取一次。发布代码选择此专用管线时要求全景为空，模块中通用全景函数包含的 13 条静态指令在该选择下不会取色。 |
-| `surfaces`、`ordered` | 各 13 | 最近深度扫描或经认证的前后顺序选择一个窗口。每次调用描述符选择函数只进入一个分支。剩余透明度需要背景且全景权重大于零时，还可独立取一次全景。 |
-| `procedural`、`ordered-glass` | 均为 0 | 程序化天空与解析玻璃使用数值计算。 |
+| `plane-fragment` | 1 | 单平面有效命中后从本窗读取一次。全景为空时可选用这条生产路径。 |
+| `window` | 14 | 单纹理窗命中并通过透明覆盖检查后读取一次。通用全景函数保留在模块中，生产路径选择单窗时要求全景为空。 |
+| `surfaces`、`ordered` | 各 13 | 沿光线从近到远访问。每个实际窗口读取计一次，最多三次。达三次仍有透射量时以背景收尾；有图像的全景可再读取一次。 |
+| `procedural`、`ordered-glass` | 均为 0 | 解析玻璃和程序化天空只做数值计算。 |
 
-独立的 13 个描述符分支服务于最多 12 个局部窗口候选和一个全景。最终 SPIR-V 的 `OpSwitch` 中每个目标基本块恰有一条 `OpImageSampleExplicitLod … Grad`，执行后立即返回。多窗循环里，已证明全透明的覆盖可以跳过。实际窗口读取后，同一基本块将 `sampled_window` 置真，后续迭代遇到纹理候选直接继续循环。通用窗口 UV 的梯度来自绿色视线的屏幕导数与命中面切平面。这样每次片元执行最多读取一个窗口，加上全景最多两次着色器纹理操作。过滤器可以在一次操作内部读取多个纹素，物理内存访问次数取决于过滤和缓存。这项核验依据最终字节码的控制流；真机每帧图形通道另有 Turnip 跟踪。[共面透明块及后窗限制](scene-inputs.md) · [Turnip 单通道证据](mix-t6-trace.json)
+`OpSwitch` 的 13 个互斥基本块覆盖 12 个局部窗口描述符和一个全景描述符，每个基本块执行一条 `OpImageSampleExplicitLod … Grad` 并立即返回。多窗每次实际读取后才增加计数。若累计覆盖率达到 0.995 或已完成三次读取，控制流离开图层循环。完全透明且整个滤波足迹都可证为空的 SHM 区域无需取色。窗口项使用预乘线性 source-over，经过抗锯齿的边缘仍按实际覆盖率混合。对于标准 Wayland UNORM 输入，着色器将取出的预乘 sRGB 码值解除 alpha 关联、线性化并再次预乘。单一不透明窗内部正常执行三次窗口纹理操作，各取一个通道。三条光线均依次命中三个半透明窗时，上限是九次窗口纹理操作，有图像的剩余背景还能增加最多三次全景操作。一次各向异性采样内部可能读取多个纹素。以上上限来自已交付 SPIR-V 的控制流，具体像素的运行次数另以插桩画面和 GPU 读回校验。[核验脚本](check-optical-spirv.py)
 
-复算需要 Python、GNU `readelf`、`spirv-dis`、`spirv-val` 和锁定的 glslang。将 SPIRV-Tools 加入 `PATH`，在干净的指定提交按 L4 离线方式构建。以下命令在该次 ARM64 构建的 Cargo target 中选取八个模块，并与交付 ELF 比对。[核验脚本](check-optical-spirv.py)
+## 双眼读回
+
+llvmpipe 上分别对平面、半径 2 m 柱面和单平面齐次路径进行了九次 1920×3664 双眼读回，Vulkan validation 均为 0 错误、0 警告。各通道的命中位置与 `Frame::project` 比对，最大误差低于 0.017 个源像素。轮廓分歧沿用已有 0.5 源像素上限。两种生产片元程序另用白色天空和两张预乘纯黑窗口测透明阈值。两眼均在 alpha=253/255 时读到 sRGB 码值 22，在 254/255 时读到 0。三种主题下，单平面路径与通用单窗逐片元大气计算的 8 位 sRGB 通道差 P99 均为 0。个别像素最大相差 54 码值，逐眼统计见记录。[几何读回](rgb-geometry.json) · [单窗阈值、主题与完整差分统计](rgb-plane-sampling.json)
+
+复算使用 GNU `readelf`、`spirv-dis`、`spirv-val` 和记录中的 glslang。在干净的指定提交中，按 L4 离线方式生成 ARM64 产物后，从该次 Cargo build 输出选取包含八个模块的目录。
 
 ```sh
-set -- "$CARGO_TARGET_DIR"/aarch64-unknown-linux-gnu/release/build/vultra-backend-direct-*/out/mesh.spv
-test "$#" -eq 1 || exit 1
-python3 check-optical-spirv.py "$SHELL_TREE" "$(dirname "$1")" \
-  "$LUMEN_BUILD_ROOT/l4-direct/releases/verified/xr-shell-direct" \
-  --compiler "$LUMEN_BUILD_ROOT/host/bin/glslangValidator"
+rev=7038c8beca15152f254bcbaf1331314bbace7107
+python3 check-optical-spirv.py "$SHELL_TREE" "$SPIRV_OUTPUT_DIR" \
+  "$LUMEN_BUILD_ROOT/l4-direct/releases/rgb-wayland/xr-shell-direct" \
+  --compiler "$LUMEN_BUILD_ROOT/host/bin/glslangValidator" --revision "$rev"
+check-panel-geometry "$SHELL_TREE" "$MIX_MESH_PREFIX"
+for theme in qingkong liuxia xingye; do
+    python3 check-plane-sampling.py "$SHELL_TREE" "$MIX_MESH_PREFIX" --preset "$theme"
+done
 ```
+
+早期 `7bfb614` 的共同绿色 UV 版本可从协调仓 `69b5362` 复算。其规则和原始结果保存在历史记录中。[共同 UV 版 ELF 清单](optical-spirv.json) · [共同 UV 版色差](chromatic-mix.json)

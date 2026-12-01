@@ -8,7 +8,6 @@ import re
 import subprocess
 import tempfile
 
-REVISION = '7bfb614baf7a3f24676ab3c6e50ca427d74066dd'
 MODULES = {
     'mesh': ('mesh.vert', []),
     'plane-vertex': ('plane.vert', []),
@@ -55,16 +54,33 @@ def audit(name, assembly):
     require(all((k=='%scene' and v=='0') or (k in resources and v=='1') for k,v in binding),
             f'{name} has an unexpected descriptor binding')
 
-    if name=='mesh':
-        for attr, lanes, ray in [('position_red','2 3','red_ray'),('green_blue','0 1','green_ray'),('green_blue','2 3','blue_ray')]:
-            vertex_ray(main,attr,lanes,ray)
-    if name=='plane-vertex':
-        require(re.search(r'(%\w+) = OpLoad %v4float %green_blue\s+(%\w+) = OpVectorShuffle %v2float \1 \1 0 1\s+OpStore %optical_uv \2',main),
-                'plane lost the shared green optical coordinate')
-        require('OpStore %homogeneous_uv' in main and 'OpDot' in main,'plane projection varying changed')
-    if name=='plane-fragment':
-        require('OpDPdx' in main and 'OpDPdy' in main and 'OpFDiv' in main,'plane UV/gradient computation changed')
-
+    colours=('red','green','blue')
+    if name in ('mesh','plane-vertex'):
+        for i,(attr,lanes) in enumerate([('position_red','2 3'),('green_blue','0 1'),('green_blue','2 3')]):
+            vertex_ray(main,attr,lanes,colours[i]+'_ray' if name=='mesh' else 'rgb'[i])
+        if name=='plane-vertex':
+            for colour in colours:
+                require(re.search(r'(%\w+) = OpFunctionCall %v3float %plane_hit_[^\n]+\n\s+OpStore %'+colour+r'_hit \1',main),
+                        'missing per-colour projective hit')
+    if name.endswith('vertex') or name=='mesh':
+        return {'sample_instructions_in_module':len(grad),'sampled_image_bindings':resources}
+    planar = name=='plane-fragment'
+    trace_name = 'channel' if planar else 'trace_channel'
+    trace = next(code for key,code in funcs.items() if key.startswith('%'+trace_name+'_'))
+    calls=re.findall(r'OpFunctionCall %float %'+trace_name+r'_\w+ ([^\n]+)',main)
+    require(len(calls)==3, 'each calibrated ray must trace its own channel')
+    for i,arguments in enumerate(calls):
+        arg=arguments.split()
+        source=colours[i]+('_hit' if planar else '_ray')
+        require('OpStore '+arg[0]+' %int_'+str(i)+'\n' in main, 'channel index changed')
+        ray_arg=arg[2] if planar else arg[1]
+        require(re.search(r'(%\w+) = OpLoad %v3float %'+source+r'\s+OpStore '+ray_arg+r' \1\n',main),
+                'channel does not receive its own ray or projective hit')
+        for op in ('OpDPdx','OpDPdy'):
+            require(re.search(r'(%\w+) = OpLoad %v3float %'+source+r'\s+%\w+ = '+op+r' %v3float \1',main),
+                    'gradient does not differentiate this calibrated ray')
+    if planar:
+        require('OpFDiv' in trace and 'OpLoopMerge' not in trace,'projective colour/UV calculation changed')
     if name in ('window','surfaces','ordered'):
         select = next(code for key,code in funcs.items() if key.startswith('%sample_source_'))
         switch = re.findall(r'(?m)\bOpSwitch %\w+ ([^\n]+)',select)
@@ -80,32 +96,32 @@ def audit(name, assembly):
             require(f'%sources %int_{i}\n' in body and body.count('OpImageSampleExplicitLod')==1 and
                     re.search(r'(%\w+) = OpImageSampleExplicitLod[^\n]+\n\s*OpReturnValue \1\s*$',body),
                     f'descriptor arm {i} must return immediately after its single sample')
-        sky=next(code for key,code in funcs.items() if key.startswith('%sky_color_'))
+        sky=next(code for key,code in funcs.items() if key.startswith('%sky_channel_'))
+        layer=next(code for key,code in funcs.items() if key.startswith('%layer_channel_'))
         require(sky.count('OpFunctionCall %v4float %sample_source_')==1 and 'OpLoopMerge' not in sky and
                 '%scene %int_5 %uint_1' in sky and 'OpFOrdGreaterThan' in sky,'panorama guard changed')
-        for op in ['OpDPdx','OpDPdy']:
-            require(re.search(r'(%\w+) = OpLoad %v3float %green_ray\s+%\w+ = '+op+r' %v3float \1',main),
-                    f'{name} derivative must use the green calibrated ray')
-        hits=re.findall(r'OpFunctionCall %bool %intersect_shape_\w+ %\w+ %\w+ (%\w+) %\w+',main)
-        require(len(hits)==1 and re.search(r'(%\w+) = OpLoad %v3float %green_ray\s+OpStore '+hits[0]+r' \1',main),
-                'window intersection does not use the green ray')
-        require(main.count('OpFunctionCall %v3float %sky_color_')==1,'unexpected background call sites')
-    if name in ('surfaces','ordered'):
-        body=blocks(main)
-        windows=[b for b in body.values() if 'OpFunctionCall %v4float %sample_source_' in b]
-        require(len(windows)==1 and 'OpStore %sampled_window %true' in windows[0] and
-                re.findall(r'OpStore %sampled_window (%\w+)',main)==['%false','%true'],
-                'sampled-window flag must become true within the physical colour-read block')
-        cont=set(re.findall(r'OpLoopMerge %\w+ (%\w+) ',main))
-        guard=next(b for b in body.values() if 'OpLoad %bool %sampled_window' in b)
-        flag,material,merge=re.search(r'OpBranchConditional (%\w+) (%\w+) (%\w+)',guard).groups()
-        require(f'{flag} = OpLoad %bool %sampled_window' in guard,'flag does not guard material check')
-        require('%int_4 %uint_0' in body[material] and 'OpFOrdGreaterThanEqual' in body[material],
-                'repeated colour source needs the material-index check')
-        decision,skip,_=re.search(r'OpBranchConditional (%\w+) (%\w+) (%\w+)',body[merge]).groups()
-        require(f'{decision} = OpPhi %bool' in body[merge] and
-                any(re.search(rf'OpBranch {label}\s*$',body[skip]) for label in cont),
-                'sampled texture candidate must continue without another colour read')
+        require(trace.count('OpFunctionCall %float %sky_channel_')==1 and
+                re.search(r'OpFOrdLessThan %bool %\w+ %float_0_995',trace),'background cutoff changed')
+        require(trace.count('OpFunctionCall %v2float %layer_channel_')==1,'unexpected colour layer call sites')
+        read_op = 'OpImageSampleExplicitLod' if name=='window' else 'OpFunctionCall %v4float %sample_source_'
+        load_blocks = [b for b in blocks(layer).values() if read_op in b]
+        require(len(load_blocks)==1 and layer.count(read_op)==1,'one source operation per selected layer')
+        require(re.search(r'(%\w+) = OpLoad %int %samples\s+(%\w+) = OpIAdd %int \1 %int_1\s+OpStore %samples \2',
+                          load_blocks[0]),'actual colour read and increment must share one basic block')
+        require(layer.count('OpStore %samples ')==1 and 'OpLoopMerge' not in layer,
+                'source count or inner colour loop changed')
+        if name=='window':
+            require('OpLoopMerge' not in trace,'single window must have no traversal loop')
+        else:
+            pattern=(r'(%\w+) = OpFOrdGreaterThanEqual %bool %\w+ %float_0_995\w*\s+'
+                     r'(%\w+) = OpLoad %int %samples_\d+\s+(%\w+) = OpIEqual %bool \2 %int_3\s+'
+                     r'(%\w+) = OpLogicalOr %bool \1 \3\s+OpSelectionMerge %\w+ None\s+'
+                     r'OpBranchConditional \4 (%\w+) %\w+')
+            stop=re.search(pattern,trace)
+            require(stop,'missing opacity-or-third-read exit')
+            dest=blocks(trace)[stop[5]]
+            merge=re.search(r'OpBranch (%\w+)\s*$',dest)
+            require(merge and f'OpLoopMerge {merge[1]} ' in trace,'cutoff must break out of the layer loop')
     return {'sample_instructions_in_module':len(grad),'sampled_image_bindings':resources}
 
 def main():
@@ -113,10 +129,12 @@ def main():
     parser.add_argument('source',type=Path)
     parser.add_argument('shader_outputs',type=Path)
     parser.add_argument('arm64_elf',type=Path)
+    parser.add_argument('--revision',required=True,help='exact audited xr-shell commit')
     parser.add_argument('--compiler',default='glslangValidator')
     args=parser.parse_args()
     sha=subprocess.check_output(['git','-C',args.source,'rev-parse','HEAD'],text=True).strip()
-    require(sha==REVISION,'select the documented xr-shell commit')
+    require(sha==args.revision,'select the documented xr-shell commit')
+    subprocess.run(['git','-C',args.source,'diff','--exit-code','HEAD','--','vultra-backend-direct/shaders','vultra-backend-direct/build.rs'],check=True,stdout=subprocess.DEVNULL)
     flags=['-V','--target-env','vulkan1.1']
     exe=args.arm64_elf.read_bytes()
     require(exe[:7]==b'\x7fELF\x02\x01\x01' and int.from_bytes(exe[18:20],'little')==183,'expected AArch64 ELF')

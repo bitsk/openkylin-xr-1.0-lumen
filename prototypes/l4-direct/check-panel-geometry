@@ -14,14 +14,28 @@ export GLSLANG_VALIDATOR="$LUMEN_BUILD_ROOT/host/bin/glslangValidator"
 mkdir -p "$out"
 c++ -std=c++20 -O2 -Wall -Wextra -Werror "$root/panel-readback.cpp" -lvulkan -o "$out/panel-readback"
 gzip -cd "$root/chart.rgba.gz" > "$out/chart.rgba"
-"$GLSLANG_VALIDATOR" -V --target-env vulkan1.1 -o "$out/raycast.vert.spv" "$shell/vultra-backend-direct/shaders/mesh.vert"
-"$GLSLANG_VALIDATOR" -V --target-env vulkan1.1 -o "$out/raycast.frag.spv" "$shell/vultra-backend-direct/tests/geometry-readback.frag"
-cargo build --manifest-path "$shell/Cargo.toml" --offline --locked -p vultra-backend-direct --example compare-geometry
-for curve in 0 2; do
-    "$out/panel-readback" direct "$out" "$mesh" "$out/chart.rgba" "$out/geometry-$curve.rgba" local "$curve"
-    "$CARGO_TARGET_DIR/debug/examples/compare-geometry" "$mesh" "$out/geometry-$curve.rgba" "$curve"
+cargo build --manifest-path "$shell/Cargo.toml" --offline --locked -p vultra-backend-direct --release --example compare-geometry
+for pipeline in analytic projective; do
+    if [ "$pipeline" = analytic ]; then
+        vertex="$shell/vultra-backend-direct/shaders/mesh.vert"
+        fragment="$shell/vultra-backend-direct/tests/geometry-readback.frag"
+        curves="0 2"
+    else
+        vertex="$shell/vultra-backend-direct/shaders/plane.vert"
+        fragment="$root/planar-uv.frag"
+        curves=0
+    fi
+    "$GLSLANG_VALIDATOR" -V --target-env vulkan1.1 -o "$out/raycast.vert.spv" "$vertex"
+    component=0
+    for channel in red green blue; do
+        "$GLSLANG_VALIDATOR" -V --target-env vulkan1.1 -DREADBACK_CHANNEL="$component" -o "$out/raycast.frag.spv" "$fragment"
+        for curve in $curves; do
+            sample="$pipeline-$channel-$curve"
+            "$out/panel-readback" direct "$out" "$mesh" "$out/chart.rgba" "$out/panel.rgba" local "$curve" > "$out/$sample.log" 2>&1
+            cat "$out/$sample.log"
+            "$CARGO_TARGET_DIR/release/examples/compare-geometry" "$mesh" "$out/panel.rgba" "$curve" "$channel" > "$out/$sample.jsonl"
+            cat "$out/$sample.jsonl"
+        done
+        component=$((component+1))
+    done
 done
-"$GLSLANG_VALIDATOR" -V --target-env vulkan1.1 -o "$out/raycast.vert.spv" "$shell/vultra-backend-direct/shaders/plane.vert"
-"$GLSLANG_VALIDATOR" -V --target-env vulkan1.1 -o "$out/raycast.frag.spv" "$root/planar-uv.frag"
-"$out/panel-readback" direct "$out" "$mesh" "$out/chart.rgba" "$out/geometry-projective.rgba" local 0
-"$CARGO_TARGET_DIR/debug/examples/compare-geometry" "$mesh" "$out/geometry-projective.rgba" 0
