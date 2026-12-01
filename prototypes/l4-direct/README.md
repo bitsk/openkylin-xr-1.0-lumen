@@ -10,6 +10,8 @@
 - 图形模块与正式 ARM64 ELF 的逐字节核对见[采样控制流](optical-sampling.md)。宿主、QEMU、独立断网制包与多窗读回见[构建记录](rgb-build-readback.json)。
 - 独立 Wayland 窗口的构建和实机命令见[生产窗口验证](wayland-alpha-acceptance.md)。MIX 的[双眼 KMS 原图与取色](mix-rgbp2-alpha.json)、[逐帧 Turnip Pass 与图像创建](mix-opt-live-trace.json)、[五轮 FD 与缓冲归还](mix-optc-close.json)均记录实际映射的 ELF。旧截图层的误差和一次组合观测工具导致的设备丢失见[独立诊断记录](mix-rgb-instrumentation.json)。
 
+MIX 的直显目标报告三张 1920×3664 sRGB 图像、两个在飞槽和 16 倍各向异性上限。四个独立的 QCOM_COMPRESSED 案例中，对同一校准眼图执行全眼与分区着色，八张整眼读回逐字节相同。[MIX 分区实测](mix-window-sky-readback.json) · [从真实 WM 移窗到光学边缘的复算](host-window-move-replay.json)
+
 ## 直显组件版本
 
 | 组件 | 本地分支 | 提交 |
@@ -17,6 +19,7 @@
 | xr-shell | `lumen/l4-direct-kms`、`lumen/l4-raycast-warp` | `b9e3f4b612218bbd370663744083f4dbf1a02564` |
 | xr-monado | `lumen/l4-direct-kms`、`lumen/l4-scan-phase` | `4f107103ca6baa4df28d85c0bdc3f896bb6ca351` |
 | xr-session-manager | `lumen/l4-direct-kms` | `3690ffe3c997aacc3cca831544e36c0cd82ab832` |
+| xr-monado 显示图像就绪后的姿态调度实验 | `lumen/l4-fifo-ready-pose` | `bcfecffa842a912d1df446920c64c39140aee015` |
 | xr-monado 呈现相位实验 | `lumen/l4-present-phase` | `0d0ad69c07b5ebadc6c56227e5d82e185b98ddc5` |
 | Mesa 宿主 X11 WSI 诊断 | `lumen/l4-host-mesa-wsi` | `74e4023dd4f22eff432291d06487b7f942d551e2` |
 | xr-shell 单窗与天空分区及移窗回放 | `lumen/l4-single-sky-regions` | `1d3f0cc6da4c46f8b55aa3c7fec9962f0aa7af71` |

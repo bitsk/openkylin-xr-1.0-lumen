@@ -192,6 +192,10 @@ MIX 的 14 种颜色与叠窗场景各执行生产和计数读回，28 次验证
 
 本轮 A/B/A 的 B 段较两段 L3 的 GPU 均值减少 13.46%。三段的独立帧率与温区均有差异，外部输入功率未测。62 s 的活跃 Files 负载覆盖 2,426 次客户端主动更新和 600 ms 主题切换。分区版在 5,481 帧中每眼有一半区域只运行天空着色器，GPU 中位数 6.584 ms。开头 6 帧的全景淡出仍使用通用着色器，GPU 中位数 138.82 ms。静止窗的独立主题切换区间连续 138 帧，客户端提交、窗口与天空上传字节和拷贝数的增量均为零。
 
+同一分区版还在另一实际视角复测了完整 Files 负载。两眼的窗口保守包围区均覆盖整个视口，得到 83.57 Hz、985.75 GPU ms/s、latch P99 20.968 ms 和净放电 0.041 W。该次使用独立 FIFO 调度候选，全部 5,173 帧的额外等待均为零。不同视角的窗口覆盖率影响 GPU 开销。[全视口覆盖复测](prototypes/l4-direct/mix-fifof-ubwc.json)
+
+正式分区版在可见窗口的 100 次移动中完成 5,400/5,400 次呈现，真实 latch P99 为 12.690 ms，11.5 ms 门槛仍开放。实测抖动集中在显示图像获取。独立调度候选只在已确认双周期 FIFO 且剩余绘制预算足够时延后取姿。候选的长测移窗阶段仍有已跟踪的朝向，位置的 tracked 位为零。5,399 帧的可见表面和绘制数均为零，清屏原因未能由这组姿态标志确定，该段排除于移窗对比。继续使用原直显库。交还时原 XR 场景 ready，十个视频节点仅由原追踪进程持有，姿态套接字和首个头姿包均已确认。L4.3 和 L4.5 可开始隔离开发，正式设备 A/B 门禁和佩戴验收仍开放。[逐帧图像就绪诊断](prototypes/l4-direct/fifo-ready-diagnosis.json) · [候选 F 后接 M 的原始实测](prototypes/l4-direct/mix-final-fifo-fm.json) · [全景慢帧的定界](prototypes/l4-direct/panorama-fade.md)
+
 [同轮 A/B/A 与已匹配呈现](prototypes/l4-direct/mix-rgb-motion-aba.json) · [全眼移窗复测](prototypes/l4-direct/mix-glsm-motion.json) · [单窗与天穹分区的实机逐帧结果](prototypes/l4-direct/mix-optf-ubwc.json) · [复验命令与历代基线](prototypes/l4-direct/board-verification.md)
 
 以下共同绿色 UV 版本的数据保留为历史对照。三色独立求交候选单独验收。

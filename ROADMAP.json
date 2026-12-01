@@ -1155,7 +1155,7 @@
             "prototypes/l4-direct/mix-optc-close.json",
             "prototypes/l4-direct/mix-rgbp2-alpha.json",
             "prototypes/l4-direct/rgb-build-readback.json",
-            "prototypes/l4-direct/mix-final-handoff.json"
+            "prototypes/l4-direct/mix-final-fifo-fm.json"
           ],
           "continuous_device_scanout": {
             "seconds": 1800,
@@ -1186,7 +1186,14 @@
               "sampling_scope": "Historical common-UV release."
             },
             "scope": "Time from the real pose latch to the kernel edge for the matched present ID. Absolute panel emission remains unmeasured.",
-            "evidence": "prototypes/l4-direct/mix-scan-phase-diagnosis.json"
+            "evidence": "prototypes/l4-direct/mix-scan-phase-diagnosis.json",
+            "double_fifo_experiment": {
+              "source": "bcfecffa842a912d1df446920c64c39140aee015",
+              "release_source": "4f107103ca6baa4df28d85c0bdc3f896bb6ca351",
+              "verified_on_device_in_visible_motion": false,
+              "replay": "prototypes/l4-direct/fifo-ready-diagnosis.json",
+              "device_files_then_motion": "prototypes/l4-direct/mix-final-fifo-fm.json"
+            }
           }
         },
         "L4.2": {
@@ -1231,8 +1238,9 @@
           },
           "scene_source_ownership": "prototypes/l4-direct/scene-inputs.md",
           "remaining": [
-            "复杂多窗达到实时帧预算",
-            "外部输入功率与严格同温能效",
+            "同温等吞吐并实测整机输入功率",
+            "有可见窗口的不同 FIFO 相位均达到 latch P99 <11.5 ms",
+            "全景淡出的六个慢帧、全视口窗口与复杂多窗达到实时帧预算",
             "佩戴确认边缘色差、文字闪烁与天象玻璃观感"
           ],
           "historical_common_uv_final_motion_latch_p99_below_11_5_ms": true,
@@ -1276,7 +1284,11 @@
             "host_independent_optics": "prototypes/l4-direct/intel-window-sky.json",
             "native_isolated_verified": true,
             "partitioned_motion": "prototypes/l4-direct/mix-optm-motion.json",
-            "partition_comparison": "prototypes/l4-direct/mix-rgb-files-comparison.json"
+            "partition_comparison": "prototypes/l4-direct/mix-rgb-files-comparison.json",
+            "turnip_full_vs_partitioned_eye_readback": "prototypes/l4-direct/mix-window-sky-readback.json",
+            "whole_viewport_files_repeat": "prototypes/l4-direct/mix-fifof-ubwc.json",
+            "release_motion_latch_p99_below_11_5_ms": false,
+            "experimental_panorama_diagnosis": "prototypes/l4-direct/panorama-fade.md"
           }
         },
         "L4.3": {
