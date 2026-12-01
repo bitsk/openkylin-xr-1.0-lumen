@@ -84,6 +84,53 @@
       "existing_archive_sha256": "d01cce2bee4da983a40afa09c58722a3aedc3c4b23858de397c6a072907497ba",
       "new_hash_and_validation_receipt": "raw/rgb-islands-lvp-hashes.jsonl.gz",
       "receipt_sha256": "284fbcc1acec1a11e105075fead099f57451372e75c86c725195169a3e11f71f"
+    },
+    "turnip": {
+      "device": "Turnip Adreno (TM) 650",
+      "source_domain": "UBWC DMA-BUF imported per external input",
+      "complete_production_to_metered_rgba_matches": 14,
+      "identical_reference_eye_images_and_sample_word_images": 62,
+      "identical_two_eye_rgb_mtf_reports": [
+        "l3",
+        "generic",
+        "plane"
+      ],
+      "independent_oracle_channels_checked": 17657762,
+      "oracle_failures": 0,
+      "validated_draws": 32,
+      "validation_errors": 0,
+      "validation_warnings": 0,
+      "two_eye_wayland_red_over_blue_rgba": [
+        [
+          188,
+          0,
+          187,
+          255
+        ],
+        [
+          188,
+          0,
+          187,
+          255
+        ]
+      ],
+      "existing_image_archive": "raw/rgb-alpha-turnip.tar.gz",
+      "existing_archive_sha256": "df7cca830276760d8600a029feecae0acbab5e6671d6d0acf8e60daf43381649",
+      "new_hash_and_validation_receipt": "raw/rgb-islands-turnip-hashes.jsonl.gz",
+      "receipt_sha256": "d848f654ff59fb33915f48bec1cba505d35a4b97b4885cf38208b92bc0381ccf",
+      "verified_qcom_compressed_imports_across_all_draws": 90,
+      "trial": "rgbopt",
+      "stock_after": {
+        "stock_units": {
+          "qiyu-openkylin-xr": "active",
+          "qiyu-openkylin-xr-tracking": "active",
+          "qiyu-openkylin-xr-boot": "active",
+          "lightdm": "inactive"
+        },
+        "stock_scene_ready": true,
+        "first_head_packet": true,
+        "stock_pose_socket_live": true
+      }
     }
   }
 }
