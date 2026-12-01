@@ -72,7 +72,7 @@ struct DirectBlock {
 int main(int argc, char **argv) try {
     if (argc < 7 || argc > 9)
         throw runtime_error(
-            "usage: panel-readback two-pass|direct|direct-trim|direct-tiles|direct-scissor|underlay|transparent-ui shader-dir mesh-prefix source.rgba panel.rgba local|ubwc [direct_curve_m [aether-uniform.bin]]");
+            "usage: panel-readback two-pass|direct|direct-trim|direct-tiles|direct-scissor|underlay|transparent-ui|depth-stack shader-dir mesh-prefix source.rgba panel.rgba local|ubwc [direct_curve_m [aether-uniform.bin]]");
     std::string domain = argv[6];
     if (domain != "ubwc" && domain != "local")
         throw runtime_error("unknown input memory domain");
@@ -84,7 +84,8 @@ int main(int argc, char **argv) try {
     if (fixture && argc != 9) throw runtime_error("direct-scissor also requires shape and draw-list files");
     const bool overlay = mode == "transparent-ui";
     const bool underlay = mode == "underlay";
-    if (mode != "two-pass" && mode != "direct" && !underlay && !overlay && !trimmed && !tiled)
+    const bool stack = mode == "depth-stack";
+    if (mode != "two-pass" && mode != "direct" && !underlay && !overlay && !trimmed && !tiled && !stack)
         throw runtime_error("unknown mode");
     bool direct = mode != "two-pass";
     if (!direct && argc >= 8) throw runtime_error("curve applies to direct geometry only");
@@ -493,6 +494,24 @@ int main(int argc, char **argv) try {
                     block.shapes[0].centre[axis]=std::bit_cast<float>(shape[axis]);
                     block.shapes[0].right[axis]=std::bit_cast<float>(shape[4+axis]);
                     block.shapes[0].down[axis]=std::bit_cast<float>(shape[8+axis]);
+                }
+            }
+            if (stack) {
+                block.settings[0] = 12;
+                block.glass = {.7f, .8f, .9f, .16f};
+                block.optics = {45, 23, .5f, 0};
+                for (int i = 0; i < 12; ++i) {
+                    float yaw = .008f*(i%5-2), pitch = .003f*(i%3-1);
+                    float cy=cos(yaw), sy=sin(yaw), cp=cos(pitch), sp=sin(pitch);
+                    float width = .8f + .10f*(i%4);
+                    auto &shape=block.shapes[i];
+                    shape.centre={.12f*(i%4-1.5f),.10f*(i/4-1),-1.f-.30f*i,i%3==0?5.f:0.f};
+                    shape.right={cy,0,-sy,width};
+                    shape.down={sy*sp,-cp,cy*sp,.75f*width};
+                    shape.pixels={1600,900,float(i*2),1.f/900};
+                    const float empty = std::bit_cast<float>(0x0f0f0f0fu);
+                    shape.material={i%5==0?-1.f:0.f,1,empty,empty};
+                    shape.tint={.55f+.03f*i,.72f-.04f*i,.85f-.03f*i,1};
                 }
             }
             if (underlay || overlay) {

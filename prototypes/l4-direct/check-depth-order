@@ -1,0 +1,31 @@
+#!/bin/sh
+set -eu
+if [ "$#" != 2 ]; then
+    echo "usage: check-depth-order xr-shell-worktree calibrated-mesh-prefix" >&2
+    exit 2
+fi
+: "${LUMEN_BUILD_ROOT:?set the persistent disk build directory}"
+root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+source=$(CDPATH= cd -- "$1" && pwd)
+mesh=$(realpath -m -- "$2")
+out="$LUMEN_BUILD_ROOT/l4-ordered-readback"
+glsl="$source/vultra-backend-direct/shaders"
+compiler="$LUMEN_BUILD_ROOT/host/bin/glslangValidator"
+mkdir -p "$out/ordered" "$out/nearest"
+c++ -std=c++20 -O2 -Wall -Wextra -Werror "$root/panel-readback.cpp" -lvulkan -o "$out/panel-readback"
+python3 - "$out/source.rgba" <<'PY'
+from pathlib import Path
+import sys
+Path(sys.argv[1]).write_bytes((bytes(800*4)+bytes([255,0,0,255])*400+bytes([0,0,255,255])*400)*900)
+PY
+for mode in nearest ordered; do
+    flags=-DHAS_TEXTURES=1
+    if [ "$mode" = ordered ]; then flags="$flags -DORDERED_DEPTH=1"; fi
+    "$compiler" -V --target-env vulkan1.1 "$glsl/mesh.vert" -o "$out/$mode/raycast.vert.spv"
+    "$compiler" -V --target-env vulkan1.1 $flags "$glsl/raycast.frag" -o "$out/$mode/raycast.frag.spv"
+done
+for mode in nearest ordered ordered nearest; do
+    "$out/panel-readback" depth-stack "$out/$mode" "$mesh" "$out/source.rgba" "$out/$mode.rgba" local
+done
+cmp "$out/nearest.rgba" "$out/ordered.rgba"
+sha256sum "$out/ordered.rgba"

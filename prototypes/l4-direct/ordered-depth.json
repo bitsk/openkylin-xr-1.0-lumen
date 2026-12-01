@@ -1,0 +1,23 @@
+{
+  "scope": "Host llvmpipe, original MIX 164-cell mesh, 1920 by 3664 sRGB panel. Timings are GPU query intervals per isolated readback, not an Adreno performance result.",
+  "candidate": "22b48e4c931fa778ecbb6c4e91e95ee8488b4c37",
+  "shapes": "Twelve partially overlapping surfaces at separated depths; eight planes and four cylinders. Three analytical glass surfaces and nine sparse premultiplied color sources share conservative alpha coverage.",
+  "rgba_bytes_compared": 28139520,
+  "same_sha256": "66e305b55073497e6aeb2b8c6f2484fa5f693a7c7ea03b073c1a9a8b54602b4c",
+  "validation_per_run": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "gpu_interval_ns": {
+    "nearest": [
+      516236458,
+      512777227
+    ],
+    "ordered": [
+      441063606,
+      440286455
+    ]
+  },
+  "coverage_reference": "Unit rays across an intersecting plane pair compare ordered hit distances on a restricted cone. Full-frustum plane crossing and an overlapping cylinder pair reject certified order.",
+  "reproduce": "check-depth-order XR_SHELL_WORKTREE A081_MESH_PREFIX"
+}
