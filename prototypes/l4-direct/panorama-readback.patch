@@ -1,0 +1,79 @@
+--- a/panel-readback.cpp
++++ b/panel-readback.cpp
+@@ -106 +106,3 @@
+-    const bool skytiles = mode == "window-sky";
++    const bool fade = mode == "panorama-fade";
++    if (fade && ubwc) throw runtime_error("offscreen panorama experiment requires local fixture images");
++    const bool skytiles = fade || mode == "window-sky";
+@@ -188 +190 @@
+-        auto make_image = [&](uint32_t width, uint32_t height, Format format, ImageUsageFlags usage) {
++        auto make_image = [&](uint32_t width, uint32_t height, Format format, ImageUsageFlags usage, uint32_t levels=1) {
+@@ -192 +194 @@
+-            ImageCreateInfo ci({}, ImageType::e2D, format, Extent3D(width, height, 1), 1, 1,
++            ImageCreateInfo ci({}, ImageType::e2D, format, Extent3D(width, height, 1), levels, 1,
+@@ -199 +201 @@
+-                                    ImageSubresourceRange(ImageAspectFlagBits::eColor, 0, 1, 0, 1)));
++                                    ImageSubresourceRange(ImageAspectFlagBits::eColor, 0, levels, 0, 1)));
+@@ -211 +213 @@
+-        const unsigned nimages = layers ? 5 : 1;
++        const unsigned nimages = layers ? 5 : (fade ? 2 : 1);
+@@ -221 +223 @@
+-            const auto fmt=layers && i<3 ? Format::eR8G8B8A8Unorm : color;
++            const auto fmt=(fade && i==0) || (layers && i<3) ? Format::eR8G8B8A8Unorm : color;
+@@ -222,0 +225 @@
++            else if(fade && i==1) input.local=make_image(4096,2048,color,sampled|ImageUsageFlagBits::eTransferDst|ImageUsageFlagBits::eTransferSrc,13);
+@@ -228 +231 @@
+-        if (raw.size() != nimages*sw*sh) throw runtime_error("fixture input extent differs");
++        if (raw.size() != (fade ? sw*sh+4096u*2048 : nimages*sw*sh)) throw runtime_error("fixture input extent differs");
+@@ -279 +282 @@
+-            auto area=region(sw,sh);area.bufferOffset=DeviceSize(i)*sw*sh*4;
++            auto area=region(fade && i==1?4096u:sw,fade && i==1?2048u:sh);area.bufferOffset=DeviceSize(i)*sw*sh*4;
+@@ -281 +284,20 @@
+-            if(sources[i].imported) {
++            if(fade && i==1) {
++                auto barrier=[&](unsigned level,ImageLayout from,ImageLayout to,AccessFlags src,AccessFlags dst) {
++                    ImageMemoryBarrier m(src,dst,from,to,VK_QUEUE_FAMILY_IGNORED,VK_QUEUE_FAMILY_IGNORED,*input.image,
++                        ImageSubresourceRange(ImageAspectFlagBits::eColor,level,1,0,1));
++                    c.pipelineBarrier(PipelineStageFlagBits::eTransfer,PipelineStageFlagBits::eTransfer|PipelineStageFlagBits::eFragmentShader,{}, {},{},m);
++                };
++                for(unsigned level=1;level<13;++level) {
++                    auto w=4096u>>(level-1),h=std::max(1u,2048u>>(level-1));
++                    barrier(level-1,ImageLayout::eTransferDstOptimal,ImageLayout::eTransferSrcOptimal,AccessFlagBits::eTransferWrite,AccessFlagBits::eTransferRead);
++                    barrier(level,ImageLayout::eUndefined,ImageLayout::eTransferDstOptimal,{},AccessFlagBits::eTransferWrite);
++                    ImageBlit blit;
++                    blit.srcSubresource=ImageSubresourceLayers(ImageAspectFlagBits::eColor,level-1,0,1);
++                    blit.dstSubresource=ImageSubresourceLayers(ImageAspectFlagBits::eColor,level,0,1);
++                    blit.srcOffsets[1]=Offset3D(int(w),int(h),1);
++                    blit.dstOffsets[1]=Offset3D(int(w/2),int(std::max(1u,h/2)),1);
++                    c.blitImage(*input.image,ImageLayout::eTransferSrcOptimal,*input.image,ImageLayout::eTransferDstOptimal,blit,Filter::eLinear);
++                    barrier(level-1,ImageLayout::eTransferSrcOptimal,ImageLayout::eShaderReadOnlyOptimal,AccessFlagBits::eTransferRead,AccessFlagBits::eShaderRead);
++                }
++                barrier(12,ImageLayout::eTransferDstOptimal,ImageLayout::eShaderReadOnlyOptimal,AccessFlagBits::eTransferWrite,AccessFlagBits::eShaderRead);
++            } else if(sources[i].imported) {
+@@ -291 +313 @@
+-        if (ubwc) {
++        if (ubwc || fade) {
+@@ -308,0 +331 @@
++        if(fade) si.maxAnisotropy=std::min(16.f,prop.limits.maxSamplerAnisotropy);
+@@ -309,0 +333,4 @@
++        auto panoInfo = si;
++        panoInfo.addressModeU = SamplerAddressMode::eRepeat;
++        panoInfo.maxLod = 12;
++        auto panoSampler=dev->createSamplerUnique(panoInfo);
+@@ -529,0 +557 @@
++            float panoBlend{};
+@@ -540,0 +569,5 @@
++                if (fade) {
++                    if (shape.size() != 41) throw runtime_error("panorama blend absent from shape");
++                    panoBlend = std::bit_cast<float>(shape.back());
++                    shape.pop_back();
++                }
+@@ -596,0 +630,5 @@
++            if (fade) {
++                block.shapes[0].material[1] = 4;
++                block.settings = {1, panoBlend, 1, 0};
++                desc[1] = descriptor(*panoSampler, *image_for(1, true).view);
++            }
+@@ -603 +641 @@
+-                    block.projected_bounds[i]=projection_bounds(block.shapes[i],offsets[eye]);
++                    block.projected_bounds[i]=fade ? Vec{0,0,1,1} : projection_bounds(block.shapes[i],offsets[eye]);
