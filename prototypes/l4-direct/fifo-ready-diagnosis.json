@@ -135,5 +135,46 @@
         "added_wait_p50_ms": 0.0
       }
     }
+  },
+  "physical_candidate_trial": {
+    "record": "fifo2-black-cadence.json",
+    "per_frame_waits": "raw/fifo2-confirmed-waits.jsonl.gz",
+    "clock_events": "raw/fifo2-crtc.jsonl.gz",
+    "frames": 1081,
+    "unique_crtc_matches": 723,
+    "physical_fifo_depth_counts": {
+      "1": 723
+    },
+    "confirmed_double_fifo_frames": 0,
+    "active_additional_wait_frames": 0,
+    "true_latch_ms": {
+      "p0_ms": 9.647838,
+      "p50_ms": 11.166517,
+      "p95_ms": 11.289729,
+      "p99_ms": 11.405785,
+      "p100_ms": 12.753839
+    },
+    "acquire_wait_ms": {
+      "p0_ms": 0.03604,
+      "p50_ms": 0.062706,
+      "p95_ms": 0.128694,
+      "p99_ms": 0.159454,
+      "p100_ms": 0.476288
+    },
+    "fence_before_crtc_ms": {
+      "p0_ms": 8.690149,
+      "p50_ms": 11.838788,
+      "p95_ms": 12.700303,
+      "p99_ms": 12.996029,
+      "p100_ms": 13.814274
+    },
+    "latch_before_crtc_ms": {
+      "p0_ms": 15.128439,
+      "p50_ms": 16.438888,
+      "p95_ms": 17.302779,
+      "p99_ms": 17.625599,
+      "p100_ms": 18.563093
+    },
+    "finding": "One-period FIFO throughout the measured sample. The guarded branch was correctly inactive. This run verifies unchanged one-period behavior and cannot validate the two-period timing rule or predict its CPU and power costs. The two-period candidate remains isolated, with no release package change."
   }
 }
