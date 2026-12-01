@@ -46,6 +46,7 @@ lumen-bench "$sample_dir/config.json" > "$sample_dir/output.tmp" &&
 ## 结果语义
 
 - DRM 按设备与 client ID 去重。保存累计纳秒的两端读数与按实际时长计算的 GPU ms/s，并为每个进程保存 FD 和 DMA-BUF FD 起止计数。计数器回绕、客户集合变化或进程更换会使采集失败。
+- 分离的 MSM DPU 显示节点按 fdinfo 驱动名 `msm-kms`、sysfs 驱动 `msm_dpu` 和该设备没有注册 render node 识别。每个进程的 `display_only_clients` 列出其显示设备和 client ID，GPU 计时仍要求对应的渲染客户给出累计纳秒。
 - 输入功率用充电器实测电压和电流。电池净放电为正，充电为负。按约 1 秒间隔取样，用实际经过时间做梯形积分。
 - 帧按观察器单调时钟的轮询时刻归入窗口。运行时历史至少成熟 250 ms 才读取。帧号须连续、运行时时刻须递增，窗口边界及轮询间隙均检查覆盖。分位数取 OpenVR 客户端帧间隔的 nearest rank。错过 VBlank 取运行时逐帧报告的 dropped 之和；面板光学时序需独立测量。
 - CPU 以一个逻辑核为 100%，计入窗口内观察器的进程 CPU 时间，以及采集器自身运行至聚合完成时的 CPU 时间。合计达到 0.5% 即拒绝该窗口。
