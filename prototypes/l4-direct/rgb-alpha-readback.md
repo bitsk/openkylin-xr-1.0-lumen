@@ -25,6 +25,10 @@ Turnip 在十四组场景中分别运行生产模块和插桩模块，28 张完�
 
 首次 MIX 测量在 Vulkan 实例创建时返回 `ErrorLayerNotPresent`。复测显式选择原实验环境的 Turnip ICD 和 Khronos 层，沿用同一 ARM64 测量程序、SPIR-V 与图卡。两次退场均恢复原场景与首个头姿包。
 
+下图取自同一 MIX 左眼面板附件的相同像素坐标。原始码值包含镜片所需的三色色散预校正，裁片按最近邻等比放大。可用 `python3 panel-crops.py --rgb-archive raw/rgb-alpha-turnip.tar.gz mix-rgb-optical-crops.png` 从双眼原图归档重建。
+
+![MIX 左眼中心文字、边缘文字与 1 px 线对的双遍和三色单遍实测裁片](mix-rgb-optical-crops.png)
+
 ## 复算
 
 先选择一个 Vulkan ICD，配置 Khronos 验证层，再从本目录运行以下命令。输出目录须位于持久磁盘。`MIX_MESH` 指向 164 × 164 边缘加密光学网格前缀；`XR_SHELL_TREE` 是锁定的 L4 源码。
