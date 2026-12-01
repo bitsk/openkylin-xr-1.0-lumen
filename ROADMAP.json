@@ -1497,7 +1497,7 @@
         "L1",
         "L4"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "acceptance_level": "wearer_accepted",
       "tasks": [
         "L5.1",
@@ -1522,6 +1522,45 @@
         "physical_single_use_snapshot_approval_verified": false,
         "production_theme_portal_atomic_undo_verified": false,
         "trusted_physical_tier2_gate_verified": false
+      },
+      "phase_2": {
+        "status": "in_progress",
+        "wm_semantic_tap_and_idle_no_packets_host_verified": true,
+        "wm_cognitive_stream_idle_observation_ms": 450,
+        "wm_staggered_layout_and_atomic_theme_undo_host_verified": true,
+        "native_passive_orbit_card_delta_and_owner_disconnect_host_verified": true,
+        "complete_a2xrui_control_catalog_verified": false,
+        "xdg_settings_portal_light_to_dark_host_verified": true,
+        "aether_assets": {
+          "panorama_width": 4096,
+          "panorama_height": 2048,
+          "official_cover_count": 5,
+          "liuxia_and_xingye_u_seam_max_srgb_code": 1,
+          "liuxia_and_xingye_pole_span_srgb_code": 0,
+          "xingye_stereoscopic_scanout_verified": false,
+          "xingye_72hz_180deg_s_proxy_p99_srgb_code": 2.14,
+          "xingye_72hz_180deg_s_proxy_max_srgb_code": 7.27,
+          "minimum_compiled_apca_lc": 78.33,
+          "source_locked_debian_build_verified": true
+        },
+        "avatar_openxr_shader_build_and_wm_socket_host_verified": true,
+        "vultra_workspace_arm64_compile_checked": true,
+        "avatar_physical_rendering_verified": false,
+        "physical_gate_and_snapshot_authorization_verified": false,
+        "cognitive_isolated_service_integration_verified": false,
+        "new_desktop_image_closure_verified": false,
+        "checked_component_revisions": {
+          "xr-protocols": "61dbe23fd2d807beb99049f5fb198277e04bb360",
+          "xr-agxrui-bridge": "37635d13f2e01af963aca0d1a7b99724ca720e39",
+          "hyperspace-wm": "1f1a2198c719dd181a5a0794d5cce8096b71c836",
+          "vultra-compositor": "a6380e648f6a3724a7e567c321bad61419c91974",
+          "xr-agent-avatar": "a49b35c0625b3e98fab70c9b776aa1495fcc8098",
+          "xr-environments": "7ac764ac1f80a86108bbb5134b343718e48037e6",
+          "xr-system-ui": "5081625010f0736e31c07a036a83c324766cd7ab",
+          "xr-wayland": "0516fa8899d95d56016ef8f5a09d245eeb4b9cf2",
+          "xr-dock": "8728cc253ab5fbb620461fa200c46eed25789db7",
+          "xr-image-tools": "315ee1548d4ad431e47ef54aa6cd1be019957da9"
+        }
       }
     },
     {
@@ -1541,10 +1580,14 @@
     }
   ],
   "next_task_ids": [
+    "L5.2",
+    "L5.3",
+    "L5.4",
+    "L5.5",
+    "L4.5",
     "L4.1",
     "L4.2",
     "L4.3",
-    "L4.5",
     "L3.2",
     "L3.3",
     "L3.4",
