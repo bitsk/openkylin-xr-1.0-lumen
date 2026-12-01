@@ -1,0 +1,139 @@
+{
+  "schema": "lumen.l4-direct.fifo-ready-diagnosis-1",
+  "source": {
+    "device": "MIX",
+    "refresh_period_ns": 11112963,
+    "published_provider": "4f107103ca6baa4df28d85c0bdc3f896bb6ca351",
+    "experiment_branch": "lumen/l4-fifo-ready-pose",
+    "experiment_commit": "bcfecffa842a912d1df446920c64c39140aee015",
+    "experiment_arm64_elf_sha256": "884f1c174419dfac5690d6910f9f40e0ee5d131893cbf9bea88a170816bd91c1",
+    "host_ctest_passed": 27,
+    "host_xcb_lavapipe_assertions": 514
+  },
+  "input": {
+    "supplement": "raw/fifo-ready-replay.json.gz",
+    "sha256": "c64288012ba6001d5964b84a50c43ea7569f46897c7fe3ace80a7e71fd96b56d",
+    "join": "Per-run frames, pose-timing and CRTC archives keyed by present/frame ID. Absolute times in the private control logs are normalized to the start of each measured workload. All time values in input rows are nanoseconds. SHA-256 of each original control log is in the supplement.",
+    "command": "python3 prototypes/l4-direct/replay-fifo-ready.py"
+  },
+  "measurements": {
+    "rgbm": {
+      "frames": 5400,
+      "certified_fifo_scan_counts": {
+        "1": 3653
+      },
+      "ready_after_target": 131,
+      "over_11p5ms": 45,
+      "real_latch_p99_ms": 11.433294,
+      "wsi_wait_p50_p95_p99_ms": [
+        0.093122,
+        0.134735,
+        0.154059
+      ],
+      "gpu_p50_ms": 3.259895,
+      "slot_wait_max_ms": 0.0,
+      "latch_to_confirmed_crtc_p50_ms": 14.722583
+    },
+    "glsm": {
+      "frames": 5400,
+      "certified_fifo_scan_counts": {
+        "2": 3275
+      },
+      "ready_after_target": 5400,
+      "over_11p5ms": 960,
+      "real_latch_p99_ms": 12.631064,
+      "wsi_wait_p50_p95_p99_ms": [
+        7.667193,
+        8.865028,
+        9.493118
+      ],
+      "gpu_p50_ms": 3.26026,
+      "slot_wait_max_ms": 0.0,
+      "latch_to_confirmed_crtc_p50_ms": 21.903194
+    },
+    "rgbf": {
+      "frames": 5164,
+      "certified_fifo_scan_counts": {
+        "0": 2419,
+        "1": 972,
+        "11": 1,
+        "21": 1
+      },
+      "ready_after_target": 0,
+      "over_11p5ms": 1679,
+      "real_latch_p99_ms": 21.050318,
+      "wsi_wait_p50_p95_p99_ms": [
+        0.110726,
+        8.840147,
+        10.385979
+      ],
+      "gpu_p50_ms": 11.430546,
+      "slot_wait_max_ms": 118.943573,
+      "latch_to_confirmed_crtc_p50_ms": 16.393786
+    },
+    "glsf": {
+      "frames": 5155,
+      "certified_fifo_scan_counts": {
+        "0": 2395,
+        "1": 919
+      },
+      "ready_after_target": 0,
+      "over_11p5ms": 1743,
+      "real_latch_p99_ms": 21.220943,
+      "wsi_wait_p50_p95_p99_ms": [
+        0.111767,
+        8.702963,
+        10.534116
+      ],
+      "gpu_p50_ms": 11.430416,
+      "slot_wait_max_ms": 128.031222,
+      "latch_to_confirmed_crtc_p50_ms": 16.350207
+    }
+  },
+  "p99_rank_example": {
+    "run": "glsm",
+    "previous_id": 15872,
+    "id": 15873,
+    "desired_interval_ns": 11112963,
+    "coarse_return_interval_ns": 11042742,
+    "change_in_wsi_wait_ns": 1533913,
+    "change_in_slot_wait_ns": 0,
+    "change_in_gpu_duration_ns": 2761,
+    "ready_interval_ns": 12629935,
+    "original_pose_target_interval_ns": 11030560,
+    "actual_latch_interval_ns": 12631029
+  },
+  "finding": "Both motion runs presented at 90 Hz. The image source became available after the planned pose target on every glsm frame. The acquire-side wait includes the prior image-acquire fence and vkAcquireNextImageKHR. These traces cannot apportion the wait between them. Slot-fence reuse, GPU duration and the nominal planned latch do not account for the measured glsm interval increase.",
+  "counterfactual": {
+    "model": "Use a unique recorded CRTC edge inside the observed bounds for the previous present ID. Only observations available by the current frame entry can affect its decision. With recent two-period FIFO evidence and a one-period workload, bounded late pose time can follow actual image readiness. No future observed edge participates in the decision.",
+    "assumptions": "One-shot replay holds measured WSI arrivals, CPU durations, GPU work and subsequent presentation fixed. It shifts the observed fence by the extra wait to estimate headroom. It cannot measure a new steady state, CPU or power cost, or photons.",
+    "result": {
+      "rgbm": {
+        "eligible": 0,
+        "held": 0,
+        "model_latch_p99_ms": 11.433294,
+        "added_wait_p50_ms": 0.0
+      },
+      "glsm": {
+        "eligible": 5397,
+        "held": 5315,
+        "model_latch_p99_ms": 11.251908,
+        "added_wait_p50_ms": 1.405299,
+        "min_to_verified_scan_ms": 12.306459,
+        "min_to_preceding_scan_ms": 1.193496
+      },
+      "rgbf": {
+        "eligible": 0,
+        "held": 0,
+        "model_latch_p99_ms": 21.050318,
+        "added_wait_p50_ms": 0.0
+      },
+      "glsf": {
+        "eligible": 0,
+        "held": 0,
+        "model_latch_p99_ms": 21.220943,
+        "added_wait_p50_ms": 0.0
+      }
+    }
+  }
+}
