@@ -1,0 +1,442 @@
+{
+  "phase_black_short_pass": true,
+  "duration_s": 12.011300183000001,
+  "window_operations": 20,
+  "frame_count": 1080,
+  "matching_present_ids": 1080,
+  "crtc_event_count": 1081,
+  "crtc_missing_sequence": 0,
+  "latch_skips_over_one_and_half_periods": 0,
+  "actual_latch_hz": 89.98966758986575,
+  "crtc_hz": 89.98814382208306,
+  "latch_ms": {
+    "p50": 11.169338,
+    "p95": 11.272422899999999,
+    "p99": 11.32506818
+  },
+  "predicted_interval_ms": {
+    "p50": 11.112962999999999,
+    "p95": 11.112962999999999,
+    "p99": 11.15872942
+  },
+  "late_budget_ms": {
+    "p50": 18.9900025,
+    "p95": 19.568061649999997,
+    "p99": 19.813598669999998
+  },
+  "gpu_time_ms": {
+    "p50": 1.47526,
+    "p95": 1.5824989999999999,
+    "p99": 1.64634749
+  },
+  "gpu_frequency_hz": {
+    "587000000": 13
+  },
+  "client_commits": {
+    "shm_commits": 0,
+    "protocol_errors": 0
+  },
+  "pose_counts": {
+    "63": 1080
+  },
+  "validation": [
+    {
+      "errors": 0,
+      "warnings": 0
+    }
+  ],
+  "mapped_shell_library": {
+    "shell": "fd252a8e0d49b30939c764b4f5c2a736ba33636950baf1280c05c707803572f7",
+    "direct_libraries": [
+      "faf738393473e8e12608f4d9a1c3a54826c23ac7fec6aaf7052b3024021b2c93"
+    ]
+  },
+  "retired": {
+    "graphics_processes": [],
+    "active_session_sockets": [],
+    "process_held_candidate_dmabufs": 0,
+    "tracking_pass": true,
+    "process_held_fastrpc_objects": 0,
+    "process_held_fastrpc_bytes": 0,
+    "still_open_cdsp_fds": 0,
+    "global_kernel_reclamation_checked": false,
+    "khronos_clean": true
+  },
+  "stock": {
+    "stock_units": {
+      "qiyu-openkylin-xr": "active",
+      "qiyu-openkylin-xr-tracking": "active",
+      "qiyu-openkylin-xr-boot": "active",
+      "lightdm": "inactive"
+    },
+    "stock_scene_ready": true,
+    "first_head_packet": true,
+    "stock_pose_socket_live": true
+  },
+  "raw": [
+    "raw/k3-cadence.jsonl.gz",
+    "raw/k3-crtc.jsonl.gz",
+    "raw/k3-thread-clocks.jsonl.gz"
+  ],
+  "wake_timing": {
+    "per_frame": "raw/k3-wake-timing.jsonl.gz",
+    "frame_count": 1080,
+    "tracefs": {
+      "clock": "mono",
+      "collected": true,
+      "scheduler_trace_available": true,
+      "private_instance_removed": true,
+      "file": "raw/k3-sched-events.jsonl.gz",
+      "recorded_events": 60777,
+      "timer_tracepoints": {
+        "hrtimer_start": "enabled",
+        "hrtimer_expire_entry": "enabled",
+        "cpu_idle": "enabled"
+      },
+      "main_thread_timers": "raw/k3-main-hrtimers.jsonl.gz",
+      "cpu_idle_events": "raw/k3-cpu-idle.jsonl.gz",
+      "cpu_idle_count": 277308,
+      "timer_arm_expiry_pairs": 1746,
+      "ring_stats": {
+        "cpu0": {
+          "entries": 73248,
+          "overrun": 0,
+          "commit overrun": 0,
+          "dropped events": 0
+        },
+        "cpu1": {
+          "entries": 44369,
+          "overrun": 0,
+          "commit overrun": 0,
+          "dropped events": 0
+        },
+        "cpu2": {
+          "entries": 47385,
+          "overrun": 0,
+          "commit overrun": 0,
+          "dropped events": 0
+        },
+        "cpu3": {
+          "entries": 42686,
+          "overrun": 0,
+          "commit overrun": 0,
+          "dropped events": 0
+        },
+        "cpu4": {
+          "entries": 40260,
+          "overrun": 0,
+          "commit overrun": 0,
+          "dropped events": 0
+        },
+        "cpu5": {
+          "entries": 41739,
+          "overrun": 0,
+          "commit overrun": 0,
+          "dropped events": 0
+        },
+        "cpu6": {
+          "entries": 43606,
+          "overrun": 0,
+          "commit overrun": 0,
+          "dropped events": 0
+        },
+        "cpu7": {
+          "entries": 40555,
+          "overrun": 0,
+          "commit overrun": 0,
+          "dropped events": 0
+        }
+      },
+      "main_tid": 418304,
+      "no_ring_losses": true
+    },
+    "requested_interval_ms": {
+      "p01": 10.46337086,
+      "p50": 11.171313999999999,
+      "p95": 11.2764435,
+      "p99": 11.31121338,
+      "max": 11.379157
+    },
+    "actual_interval_ms": {
+      "p01": 9.5750057,
+      "p50": 11.158244999999999,
+      "p95": 11.868856799999998,
+      "p99": 12.708985460000001,
+      "max": 13.410413
+    },
+    "before_wait_interval_ms": {
+      "p01": 10.01065764,
+      "p50": 11.145849,
+      "p95": 11.7106276,
+      "p99": 12.17526082,
+      "max": 13.589573999999999
+    },
+    "window_budget_before_desired_present_ms": {
+      "p01": 3.21865964,
+      "p50": 4.072350999999999,
+      "p95": 4.67376625,
+      "p99": 4.918205789999999,
+      "max": 5.777492
+    },
+    "requested_wait_ms": {
+      "p01": 8.60952058,
+      "p50": 10.0194075,
+      "p95": 10.628976549999999,
+      "p99": 10.69336401,
+      "max": 10.737261
+    },
+    "actual_wake_minus_requested_ms": {
+      "p01": -2.15769655,
+      "p50": -1.4862549999999999,
+      "p95": -0.3997585500000002,
+      "p99": -0.08101437999999794,
+      "max": 0.883397
+    },
+    "actual_wake_to_latch_ms": {
+      "p01": 0.29255465,
+      "p50": 1.6620309999999998,
+      "p95": 2.24043805,
+      "p99": 2.35957473,
+      "max": 2.381801
+    },
+    "actual_latch_interval_ms": {
+      "p01": 10.3700723,
+      "p50": 11.169338,
+      "p95": 11.272422899999999,
+      "p99": 11.32506818,
+      "max": 12.148734
+    },
+    "fuzzy_early_or_late_entry_count": 0,
+    "matched_last_wakeup_switch_count": 1080,
+    "events_with_multiple_wakeup_switch_pairs": 0,
+    "kernel_runnable_to_main_scheduled_ms": {
+      "p01": 0.001,
+      "p50": 0.006,
+      "p95": 0.016,
+      "p99": 0.03442000000000007,
+      "max": 0.11299999999999999
+    },
+    "kernel_runnable_minus_requested_ms": {
+      "p01": -2.16555304,
+      "p50": -1.4982164999999998,
+      "p95": -0.40777305,
+      "p99": -0.0899380199999981,
+      "max": 0.874177
+    },
+    "kernel_switch_to_user_wake_ms": {
+      "p01": 0.00177536,
+      "p50": 0.0049685,
+      "p95": 0.008598099999999996,
+      "p99": 0.013038280000000008,
+      "max": 0.10210999999999999
+    },
+    "source": "All ns fields use CLOCK_MONOTONIC and are paired using the direct ID. Software scheduler tracing uses a private kernel instance filtered to the live process threads. A frame pairs wakeup and next switch only when both are between entering and returning from the actual wait.",
+    "coarse_return_to_prepare_start_ms": {
+      "p01": 5.2e-05,
+      "p50": 0.00036399999999999996,
+      "p95": 0.0008850499999999999,
+      "p99": 0.0011049200000000019,
+      "max": 0.001354
+    },
+    "prep_after_coarse_ms": {
+      "p01": 0.11446147999999999,
+      "p50": 0.2409295,
+      "p95": 0.38215684999999994,
+      "p99": 0.43604693,
+      "max": 0.5104529999999999
+    },
+    "post_prepare_until_pose_ms": {
+      "p01": 0.0,
+      "p50": 1.4249554999999998,
+      "p95": 2.0506208,
+      "p99": 2.1479281500000003,
+      "max": 2.222638
+    },
+    "read_to_callback_return_ms": {
+      "p01": 0.0014069999999999998,
+      "p50": 0.003698,
+      "p95": 0.007708,
+      "p99": 0.00901021,
+      "max": 0.02625
+    },
+    "actual_read_to_submit_ms": {
+      "p01": 0.16151962,
+      "p50": 0.4759225,
+      "p95": 0.6965513999999999,
+      "p99": 0.82678317,
+      "max": 0.9190339999999999
+    },
+    "actual_latch_minus_pose_target_ms": {
+      "p01": 0.0014643199999999999,
+      "p50": 0.003784,
+      "p95": 0.008145399999999997,
+      "p99": 0.03000423000000065,
+      "max": 0.9230109999999999
+    },
+    "true_pose_read_interval_ms": {
+      "p01": 10.3714298,
+      "p50": 11.169182,
+      "p95": 11.2714339,
+      "p99": 11.325785960000001,
+      "max": 12.14988
+    },
+    "true_pose_target_interval_ms": {
+      "p01": 10.45876974,
+      "p50": 11.16949,
+      "p95": 11.2647843,
+      "p99": 11.302104799999999,
+      "max": 11.375231
+    },
+    "advance_margin_ms": {
+      "p01": 0.37680134000000004,
+      "p50": 1.644947,
+      "p95": 2.2225919999999997,
+      "p99": 2.2225919999999997,
+      "max": 2.2225919999999997
+    },
+    "kernel_hrtimer_paired_frames": 1080,
+    "kernel_timer_slack_range_ms": {
+      "p01": 0.049999999999999996,
+      "p50": 0.049999999999999996,
+      "p95": 0.049999999999999996,
+      "p99": 0.049999999999999996,
+      "max": 0.049999999999999996
+    },
+    "soft_expiry_to_kernel_expire_ms": {
+      "p01": 0.03124517,
+      "p50": 0.084407,
+      "p95": 0.8086725999999991,
+      "p99": 1.61305155,
+      "max": 2.283333
+    },
+    "coarse_timer_hard_expiry_to_tracepoint_ms": {
+      "p01": -0.018754829999999997,
+      "p50": 0.034407,
+      "p95": 0.7586725999999991,
+      "p99": 1.56305155,
+      "max": 2.233333
+    },
+    "semantics": "The whole-frame requested wake and early coarse timer return precede scene preparation. pose_ready_ns follows preparation, pose_target_ns is the remaining-work deadline, and pose_read_ns is immediately before the driver call. The Rust latch timestamps its return. Post-preparation elapsed time includes bounded waiting and scheduler interruptions; render-thread CPU is reported separately."
+  },
+  "measured_workload_power": {
+    "mean_battery_net_discharge_w": 0.01853341975506645,
+    "mean_input_w": null,
+    "samples": 13,
+    "window_s": 12.001196282
+  },
+  "drm_gpu_ms_per_s": 134.57078298814886,
+  "matched_short_trials": {
+    "kd": {
+      "frames": 1080,
+      "latch_ms": {
+        "p50": 11.140753,
+        "p95": 11.612655599999998,
+        "p99": 12.348791080000002
+      },
+      "wake_to_pose_ms": {
+        "p50": 0.2821265,
+        "p95": 0.4157326,
+        "p99": 0.46112279,
+        "max": 0.567379
+      },
+      "pose_to_gpu_submit_ms": {
+        "p50": 0.522067,
+        "p95": 0.7248550499999998,
+        "p99": 0.8169566,
+        "max": 1.044916
+      },
+      "pose_to_observed_present_upper_ms": {
+        "p50": 23.092495999999997,
+        "p95": 23.7501373,
+        "p99": 24.3969068,
+        "max": 25.672235
+      },
+      "render_cpu_s": 1.414210978,
+      "wall_s": 11.997363445000001,
+      "one_core_percent": 11.78768138919209,
+      "cpu_ms_per_frame": 1.3094546092592594,
+      "main_runqueue_delay_ms": 1.865572,
+      "main_switch_count": 1088
+    },
+    "k2": {
+      "frames": 1080,
+      "latch_ms": {
+        "p50": 11.15532,
+        "p95": 11.351288399999998,
+        "p99": 11.51465518
+      },
+      "wake_to_pose_ms": {
+        "p50": 0.1779115,
+        "p95": 0.41083049999999993,
+        "p99": 0.47836709,
+        "max": 0.633209
+      },
+      "pose_to_gpu_submit_ms": {
+        "p50": 0.252492,
+        "p95": 0.72031505,
+        "p99": 0.8469495500000003,
+        "max": 1.193295
+      },
+      "pose_to_observed_present_upper_ms": {
+        "p50": 22.7907815,
+        "p95": 23.62573355,
+        "p99": 23.86619009,
+        "max": 25.071489999999997
+      },
+      "render_cpu_s": 2.7707788630000003,
+      "wall_s": 11.995433501,
+      "one_core_percent": 23.098613841417354,
+      "cpu_ms_per_frame": 2.5655359842592595,
+      "main_runqueue_delay_ms": 2.475456,
+      "main_switch_count": 1107
+    },
+    "k3": {
+      "frames": 1080,
+      "latch_ms": {
+        "p50": 11.169338,
+        "p95": 11.272422899999999,
+        "p99": 11.32506818
+      },
+      "wake_to_pose_ms": {
+        "p50": 1.6620309999999998,
+        "p95": 2.24043805,
+        "p99": 2.35957473,
+        "max": 2.381801
+      },
+      "pose_to_gpu_submit_ms": {
+        "p50": 0.472068,
+        "p95": 0.6885876999999999,
+        "p99": 0.81707152,
+        "max": 0.911065
+      },
+      "pose_to_observed_present_upper_ms": {
+        "p50": 22.873970999999997,
+        "p95": 23.505182199999997,
+        "p99": 23.697646579999997,
+        "max": 24.374028
+      },
+      "render_cpu_s": 2.671511268,
+      "wall_s": 12.003171063,
+      "one_core_percent": 22.256712446888173,
+      "cpu_ms_per_frame": 2.4736215444444447,
+      "main_runqueue_delay_ms": 2.134791,
+      "main_switch_count": 1093
+    }
+  },
+  "scope": "Same 320x240 black-background frozen Wayland window, 20 transforms and a single 12-second measurement. XR shell latch is recorded after the native pose call returns. The present event horizon is software/KMS timing; CPU clocks and net power were sampled during the workload.",
+  "final_handoff": "mix-final-handoff.json",
+  "cost": {
+    "sampled_main_timerslack_ns": {
+      "50000": 13
+    },
+    "gpu_top_C_range": [
+      50.4,
+      51.5
+    ],
+    "net_battery_current_uA_range": [
+      -5859,
+      -488
+    ],
+    "extra_main_cpu_ms_per_frame_vs_kd": 1.1641669351851853
+  }
+}
