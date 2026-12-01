@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
-if [ "$#" != 2 ]; then
-    echo "usage: check-depth-order xr-shell-worktree calibrated-mesh-prefix" >&2
+if [ "$#" -lt 2 ] || [ "$#" -gt 3 ]; then
+    echo "usage: check-depth-order xr-shell-worktree calibrated-mesh-prefix [reference-revision]" >&2
     exit 2
 fi
 : "${LUMEN_BUILD_ROOT:?set the persistent disk build directory}"
@@ -29,3 +29,15 @@ for mode in nearest ordered ordered nearest; do
 done
 cmp "$out/nearest.rgba" "$out/ordered.rgba"
 sha256sum "$out/ordered.rgba"
+
+if [ "$#" = 3 ]; then
+    mkdir -p "$out/reference/src"
+    git -C "$source" archive --output="$out/reference/shaders.tar" "$3:vultra-backend-direct/shaders"
+    tar -xf "$out/reference/shaders.tar" -C "$out/reference/src"
+    "$compiler" -V --target-env vulkan1.1 "$out/reference/src/mesh.vert" -o "$out/reference/raycast.vert.spv"
+    "$compiler" -V --target-env vulkan1.1 -DHAS_TEXTURES=1 -DORDERED_DEPTH=1 \
+        "$out/reference/src/raycast.frag" -o "$out/reference/raycast.frag.spv"
+    "$out/panel-readback" depth-stack "$out/reference" "$mesh" "$out/source.rgba" "$out/reference.rgba" local
+    cmp "$out/reference.rgba" "$out/ordered.rgba"
+    sha256sum "$out/reference.rgba"
+fi

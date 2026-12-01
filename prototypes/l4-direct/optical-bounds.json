@@ -1,0 +1,88 @@
+{
+  "scope": "Host llvmpipe GPU and real Wayland, dock, launcher and keyboard processes. Frozen binocular view, real window image and panel scene for each six-stage cohort. XCB target uses the simulated HMD mesh. The separate 1920x3664 full-panel raster uses the calibrated MIX mesh.",
+  "candidates": {
+    "nearest": "per-fragment traversal in the T5 binary; certification disabled for reference stages",
+    "T5": "22b48e4c931fa778ecbb6c4e91e95ee8488b4c37",
+    "T6": "5738d06f9d92210581492a322cd6809b1a7da00c"
+  },
+  "policies": {
+    "0": "certified depth, existing tile density",
+    "1": "certified depth, discretionary splits only when a child covers no surface",
+    "2": "certified depth, split only to meet 12-surface local budget",
+    "3": "original nearest-depth traversal, existing tile density",
+    "4": "T6 immediate four-comparison conservative eye UV bounds",
+    "5": "experimental once-per-fragment candidate bit mask"
+  },
+  "gpu_intervals": "milliseconds, P50/P95/P99 via native Vulkan timestamps, 20 steady frames per stage. Fragment-count images are separate executions; those timings excluded.",
+  "tile_density_and_T5": {
+    "frame_sample_count_per_stage": 20,
+    "same_full_xwd_pixel_sha256": "bb931b14a959cee8c3554ab180c1c9cdd354435ac3fc0a716c46aa7e68a3318d",
+    "geometry_count": 145,
+    "fields": ["policy", "GPU_ms_P50", "GPU_ms_P95", "GPU_ms_P99", "draws", "ordered_draws", "different_window_pixels"],
+    "stages": [
+      [3, 5.4654, 5.7209, 5.8712, 251, 0, 0],
+      [0, 4.9077, 5.6312, 5.6649, 251, 138, 0],
+      [1, 4.8964, 5.8318, 6.1782, 206, 105, 0],
+      [2, 5.0756, 5.875, 5.8887, 158, 97, 0],
+      [0, 4.9825, 6.0682, 6.5618, 251, 138, 0],
+      [3, 5.5893, 6.8184, 6.9076, 251, 0, 0]
+    ]
+  },
+  "T6": {
+    "frame_sample_count_per_stage": 20,
+    "same_full_xwd_pixel_sha256": "860101591816ce8323251bc036a9684db0dd0c533db58326b4aca58ea988f002",
+    "geometry_count": 145,
+    "fields": ["policy", "GPU_ms_P50", "GPU_ms_P95", "GPU_ms_P99", "draws", "ordered_draws", "different_window_pixels"],
+    "stages": [
+      [0, 4.8204, 4.9747, 4.9863, 251, 138, 0],
+      [4, 4.4962, 4.9006, 5.0511, 251, 138, 0],
+      [5, 4.5505, 4.8696, 5.0289, 251, 138, 0],
+      [5, 4.5162, 4.8879, 5.319, 251, 138, 0],
+      [4, 4.479, 4.8228, 4.9403, 251, 138, 0],
+      [0, 4.8547, 5.2377, 5.5248, 251, 138, 0]
+    ]
+  },
+  "T5_actual_intersections": {
+    "calibrated_pixels": 921600,
+    "fields": ["policy", "multi_candidate_pixels", "mean", "P50", "P95", "P99", "max"],
+    "stages": [
+      [3, 262800, 7.49739, 6, 18, 22, 36],
+      [0, 262800, 4.87334, 4, 11, 20, 36],
+      [1, 262800, 7.46282, 7, 20, 30, 36],
+      [2, 385200, 7.40281, 6, 20, 22, 36],
+      [0, 262800, 4.87334, 4, 11, 20, 36],
+      [3, 262800, 7.49739, 6, 18, 22, 36]
+    ]
+  },
+  "T6_actual_intersections": {
+    "calibrated_pixels": 921600,
+    "fields": ["policy", "multi_candidate_pixels", "mean", "P50", "P95", "P99", "max"],
+    "stages": [
+      [0, 262800, 4.87334, 4, 11, 20, 36],
+      [4, 262800, 1.48722, 1, 4, 8, 12],
+      [5, 262800, 1.48722, 1, 4, 8, 12],
+      [5, 262800, 1.48722, 1, 4, 8, 12],
+      [4, 262800, 1.48722, 1, 4, 8, 12],
+      [0, 262800, 4.87334, 4, 11, 20, 36]
+    ]
+  },
+  "T6_panel_comparison": {
+    "eyes": 2,
+    "shapes": 12,
+    "dimensions": [1920, 3664],
+    "RGBA_bytes": 28139520,
+    "sha256": "66e305b55073497e6aeb2b8c6f2484fa5f693a7c7ea03b073c1a9a8b54602b4c",
+    "validation_errors": 0,
+    "validation_warnings": 0,
+    "reference": "T5",
+    "method": "Independent per-eye reference bounds for all eight planes and four cylinders, backed by aligned native UBO ranges. Full output matches the reference with and without depth-order certification.",
+    "command": "check-depth-order XR_SHELL_WORKTREE A081_MESH_PREFIX 22b48e4c931fa778ecbb6c4e91e95ee8488b4c37"
+  },
+  "frozen_scene_reproduction": {
+    "disk_directory": "l4-shader-diagnosis",
+    "script": "reproduce-detached.sh",
+    "variants": ["geometry-partition", "frozen-six", "frozen-counters", "t6-bounds", "t6-counters"],
+    "private_inputs_sha256_manifest": "3a65eab5860317bfd2eae0194684d06c846112bdd8d2633f0912fa125e201ae3",
+    "calibrated_readback_replaces_private_inputs_for_public_correctness_test": true
+  }
+}

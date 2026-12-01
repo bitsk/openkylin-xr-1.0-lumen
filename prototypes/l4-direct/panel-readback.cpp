@@ -67,7 +67,31 @@ struct DirectShape {
 struct DirectBlock {
     Vec sky[3], glass, foreground, accent, optics, settings;
     DirectShape shapes[12];
+    Vec projected_bounds[12];
 };
+
+// Independent frontal-eye reference for the calibrated readback fixture.
+Vec projection_bounds(const DirectShape &shape, float eye_x) {
+    Vec b = {1e30f,1e30f,-1e30f,-1e30f};
+    const float r=shape.centre[3];
+    const float arc=r>0 ? std::min(3.141593f,shape.right[3]/(2*r)) : 0;
+    const float half_width=r>0 ? r*std::sin(std::min(arc,1.5707964f)) : shape.right[3]/2;
+    const float depth=r*(1-std::cos(arc));
+    bool crosses_eye=false;
+    for(float x : {-half_width,half_width}) for(float y : {-.5f,.5f}) for(float z : {0.f,depth}) {
+        float point[3];
+        for(int i=0;i<3;++i) {
+            const int j=(i+1)%3, k=(i+2)%3;
+            const float normal=shape.down[j]*shape.right[k]-shape.down[k]*shape.right[j];
+            point[i]=shape.centre[i]+shape.right[i]*x+shape.down[i]*(shape.down[3]*y)+normal*z;
+        }
+        if(point[2]>=0) { crosses_eye=true; continue; }
+        const float u=((point[0]-eye_x)/-point[2]/TX+1)*.5f;
+        const float v=(1-point[1]/-point[2]/TY)*.5f;
+        b={std::min(b[0],u-1e-5f),std::min(b[1],v-1e-5f),std::max(b[2],u+1e-5f),std::max(b[3],v+1e-5f)};
+    }
+    return crosses_eye ? Vec{0,0,1,1} : b;
+}
 
 int main(int argc, char **argv) try {
     if (argc < 7 || argc > 9)
@@ -382,7 +406,7 @@ int main(int argc, char **argv) try {
             return DescriptorImageInfo(sampler, view, ImageLayout::eShaderReadOnlyOptimal);
         };
         std::array<DescriptorPoolSize, 3> sizes = {
-            DescriptorPoolSize(DescriptorType::eCombinedImageSampler, 16),
+            DescriptorPoolSize(DescriptorType::eCombinedImageSampler, 26),
             DescriptorPoolSize(DescriptorType::eStorageBuffer, 1),
             DescriptorPoolSize(DescriptorType::eUniformBuffer, 2)};
         auto pool = dev->createDescriptorPoolUnique(DescriptorPoolCreateInfo({}, 3, sizes));
@@ -476,7 +500,7 @@ int main(int argc, char **argv) try {
             PushConstantRange push(both, 0, 64);
             auto pl = dev->createPipelineLayoutUnique(PipelineLayoutCreateInfo({}, *dl, push));
             auto pipe = createPipeline(*pl, RenderKind::Direct);
-            auto ds = setFor(*dl);
+            std::array<DescriptorSet,2> sets={setFor(*dl),setFor(*dl)};
             DirectBlock block{};
             if (argc == 9 && !fixture) {
                 const auto bytes = load(argv[8]);
@@ -529,19 +553,25 @@ int main(int argc, char **argv) try {
                     ui.material = {1, 0, empty, empty};
                 }
             }
-            auto u = buffer(sizeof(block), BufferUsageFlagBits::eUniformBuffer);
-            memcpy(u.map, &block, sizeof(block));
-            DescriptorBufferInfo buf(*u.buf, 0, sizeof(block));
+            const auto alignment=prop.limits.minUniformBufferOffsetAlignment;
+            const auto stride=(sizeof(block)+alignment-1)/alignment*alignment;
+            auto u = buffer(2*stride, BufferUsageFlagBits::eUniformBuffer);
             std::array<DescriptorImageInfo, 13> desc;
             desc.fill(descriptor(*surfaceSampler, *texture.view));
-            std::array<WriteDescriptorSet, 2> wr = {
-                WriteDescriptorSet(ds, 0, 0, 1, DescriptorType::eUniformBuffer, nullptr, &buf),
-                WriteDescriptorSet(ds, 1, 0, 13, DescriptorType::eCombinedImageSampler, desc.data())};
-            dev->updateDescriptorSets(wr, {});
+            for(unsigned eye=0;eye<2;++eye) {
+                for(int i=0;i<int(block.settings[0]);++i)
+                    block.projected_bounds[i]=projection_bounds(block.shapes[i],offsets[eye]);
+                std::memcpy(static_cast<char*>(u.map)+eye*stride,&block,sizeof(block));
+                DescriptorBufferInfo buf(*u.buf,eye*stride,sizeof(block));
+                std::array<WriteDescriptorSet, 2> wr = {
+                    WriteDescriptorSet(sets[eye], 0, 0, 1, DescriptorType::eUniformBuffer, nullptr, &buf),
+                    WriteDescriptorSet(sets[eye], 1, 0, 13, DescriptorType::eCombinedImageSampler, desc.data())};
+                dev->updateDescriptorSets(wr, {});
+            }
             beginPass(*panelFb, W, 2 * H);
             c.bindPipeline(PipelineBindPoint::eGraphics, *pipe);
-            c.bindDescriptorSets(PipelineBindPoint::eGraphics, *pl, 0, ds, {});
             for (unsigned eye = 0; eye < 2; ++eye) {
+                c.bindDescriptorSets(PipelineBindPoint::eGraphics,*pl,0,sets[eye],{});
                 Vec pose[4] = {{0, 0, 0, 1}, {offsets[eye], 0, 0, 0}, {-TX, TX, TY, -TY}, {0, 1, -1, 0}};
                 c.pushConstants(*pl, both, 0, sizeof(pose), pose);
                 drawEyeMesh(eye);
