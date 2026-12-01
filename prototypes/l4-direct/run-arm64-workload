@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Boot the shared l2-vm initrd and run a read-only workload volume."""
+from pathlib import Path
+from struct import unpack_from
+from tempfile import TemporaryDirectory
+import os
+import selectors
+import subprocess
+import sys
+import time
+
+if len(sys.argv) != 4:
+    raise SystemExit('usage: run-arm64-workload KERNEL_PACKAGE INITRD WORKLOAD_DIRECTORY')
+image, initrd, files = [Path(p).resolve(strict=True) for p in sys.argv[1:]]
+root = Path(os.environ['LUMEN_BUILD_ROOT']).resolve(strict=True)
+with TemporaryDirectory(prefix='qemu-workload-', dir=root) as directory:
+    scratch = Path(directory)
+    assert (files / 'run').is_file()
+    pe = image.read_bytes()
+    if pe[4:8] != b'zimg' or pe[24:28] != b'zstd':
+        raise ValueError('Expected the existing ARM64 packaged zstd Image')
+    offset, size = unpack_from('<II', pe, 8)
+    kernel = scratch/'Image'
+    subprocess.run(['zstd', '-dq', '-f', '-o', str(kernel)], input=pe[offset:offset+size], check=True)
+    volume = scratch/'workload.ext4'
+    total = sum(p.stat().st_size for p in files.rglob('*') if p.is_file())
+    with volume.open('wb') as f:
+        f.truncate(max(16*1024**2, total*2))
+    subprocess.run(['mke2fs','-F','-q','-d',str(files),'-t','ext4',str(volume)], check=True)
+    cmd = ['qemu-system-aarch64','-M','virt,accel=tcg','-cpu','max','-smp','4','-m','3072',
+           '-display','none','-monitor','none','-serial','stdio','-no-reboot','-snapshot',
+           '-kernel',str(kernel),'-initrd',str(initrd),
+           '-drive',f'if=virtio,format=raw,readonly=on,file={volume}',
+           '-append','console=ttyAMA0 rdinit=/bin/busybox loglevel=3 panic=-1 -- sh']
+    guest_cmd = b'''/bin/busybox mount -t devtmpfs devtmpfs /dev
+    /bin/busybox mount -t proc proc /proc
+    /bin/busybox mount -t sysfs sysfs /sys
+    /bin/busybox mkdir -p /mnt
+    /bin/busybox mount -t ext4 -o ro /dev/vda /mnt || /bin/busybox poweroff -f
+    /bin/busybox sh /mnt/run
+    rc=$?
+    echo "LUMEN_ARM_WORKLOAD_EXIT=$rc"
+    exec /bin/busybox poweroff -f
+    '''
+    with subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                          stderr=subprocess.STDOUT, bufsize=0,
+                          env=dict(os.environ, TMPDIR=str(scratch))) as proc:
+        selector = selectors.DefaultSelector()
+        selector.register(proc.stdout, selectors.EVENT_READ)
+        sent = False
+        valid = False
+        tail = b''
+        deadline = time.monotonic()+200
+        try:
+            while time.monotonic() < deadline:
+                if not selector.select(1):
+                    continue
+                part = os.read(proc.stdout.fileno(), 4096)
+                if not part:
+                    break
+                sys.stdout.buffer.write(part)
+                sys.stdout.buffer.flush()
+                tail = (tail + part)[-1024:]
+                if not sent and (b'~ # ' in tail or b'/ #' in tail):
+                    proc.stdin.write(guest_cmd)
+                    sent = True
+                valid |= b'LUMEN_ARM_WORKLOAD_EXIT=0\r' in tail
+        finally:
+            if proc.poll() is None:
+                proc.terminate()
+        if proc.wait(timeout=8) != 0 or not valid:
+            raise RuntimeError('ARM64 guest workload did not return success')

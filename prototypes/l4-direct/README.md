@@ -28,11 +28,11 @@ MIX 的直显目标报告三张 1920×3664 sRGB 图像、两个在飞槽和 16 �
 
 ## 构建与复验
 
-使用与 L1/L2 相同的离线 Cargo 源缓存。并行开发的各分支在持久磁盘上使用独立 target，避免同名工作区混用构建产物。下列命令中的 `SHELL_TREE` 是 L4 xr-shell 工作树，其相邻 `xr-spatial-kit` 来自 L1 的锁定版本。
+使用与 L1/L2 相同的离线 Cargo 源缓存。各分支交替复用 NVMe 上唯一的 target。切换源码树时，仅清理接口或构建脚本已改变的本地 crate，外部依赖继续复用。下列命令中的 `SHELL_TREE` 是 L4 xr-shell 工作树，其相邻 `xr-spatial-kit` 来自 L1 的锁定版本。
 
 ```sh
 export CARGO_HOME="$LUMEN_BUILD_ROOT/cargo-home"
-export CARGO_TARGET_DIR="$LUMEN_BUILD_ROOT/l4-direct/target"
+export CARGO_TARGET_DIR="$LUMEN_BUILD_ROOT/target"
 export GLSLANG_VALIDATOR="$LUMEN_BUILD_ROOT/host/bin/glslangValidator"
 export RUSTFLAGS="-D warnings"
 export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=aarch64-linux-gnu-gcc
@@ -70,11 +70,10 @@ QEMU 全系统使用同批 ARM64 llvmpipe 和验证层。校准网格从对应 M
 ARM64 全系统也实际启动了单进程桌面。QEMU 的显示库启用 `XRT_HAVE_XCB=ON` 和 `XRT_BUILD_DRIVER_SIMULATED=ON`，真实 KMS 包保留板机配置。将 [guest init](qemu-desktop-init) 安装为图形 initramfs 的 `init`，其中包含 ARM64 的 Weston、Xwayland、xkbcomp/XKB 数据、llvmpipe、Khronos 层、直显 ELF 与配套库、Wayland 服务和静态窗口。该测试用模拟姿态渲染了映射窗口，关闭后回收一份缓冲。[全系统桌面验证](qemu-desktop.json)
 
 ```sh
-(cd "$GUEST_ROOT" && find . -print0 | cpio --null --quiet -o -H newc | gzip -1) > "$LUMEN_BUILD_ROOT/l4-direct/desktop-initrd.gz"
-qemu-system-aarch64 -M virt,accel=tcg -cpu max -m 3072 -smp 4 -nographic -no-reboot \
-  -kernel "$ARM_KERNEL" -initrd "$LUMEN_BUILD_ROOT/l4-direct/desktop-initrd.gz" \
-  -append 'console=ttyAMA0 rdinit=/init loglevel=3 panic=-1'
+./run-arm64-workload "$ARM_KERNEL_PACKAGE" "$LUMEN_BUILD_ROOT/l2-vm/initrd.gz" "$WORKLOAD_DIR"
 ```
+
+工作负载目录包含 ARM64 二进制和入口文件 `run`。共享 initrd 只读复用，脚本在 NVMe 热区创建临时只读工作负载卷，以 `-snapshot` 引导来宾并于结束时移除临时文件。
 
 ## 实机数据
 
