@@ -1,0 +1,457 @@
+{
+  "source_commit": "761e78604a6f7a953f801c977514cec546300bc4",
+  "host_backend": "Mesa llvmpipe, calibrated MIX mesh, local VkImage textures",
+  "arm64_elf_sha256": "46500327f6d8b151a76ce7b36913ac49914eb130fc828163a12b98db98f8c52c",
+  "arm64_modules": "rgb-island-spirv.json",
+  "qemu_full_system_log": "raw/island-qemu.log",
+  "lossless_panel_archive": "raw/island-panels.tar.gz",
+  "archive_sha256": "2180e0dee983fcc2758d20cfb8faccbe034c171b84303ac14f6179db03765765",
+  "panel_pixels": [
+    1920,
+    3664
+  ],
+  "validation_errors": 0,
+  "validation_warnings": 0,
+  "reference_rgb8": [
+    [
+      79,
+      188,
+      248
+    ],
+    [
+      199,
+      156,
+      205
+    ],
+    [
+      193,
+      213,
+      175
+    ]
+  ],
+  "cases": [
+    {
+      "pipeline": "nearest",
+      "case": "plane-center-horizontal",
+      "eyes": [
+        {
+          "differing_pixels": 0,
+          "sha256": "854da52f2a61cfe3f65040c8e3bbfba8e969a7c2a8f031ad74c76d71daae5ea7",
+          "reference_samples_back_glass_foreground": [
+            55086,
+            4141,
+            2677
+          ]
+        },
+        {
+          "differing_pixels": 0,
+          "sha256": "c4a3fe995aa5cf4bd5ead60b4c71895df7c6d5cea17e12eff16ad797ce8c9537",
+          "reference_samples_back_glass_foreground": [
+            55145,
+            4164,
+            2651
+          ]
+        }
+      ]
+    },
+    {
+      "pipeline": "nearest",
+      "case": "plane-center-vertical",
+      "eyes": [
+        {
+          "differing_pixels": 0,
+          "sha256": "854da52f2a61cfe3f65040c8e3bbfba8e969a7c2a8f031ad74c76d71daae5ea7",
+          "reference_samples_back_glass_foreground": [
+            55086,
+            4141,
+            2677
+          ]
+        },
+        {
+          "differing_pixels": 0,
+          "sha256": "c4a3fe995aa5cf4bd5ead60b4c71895df7c6d5cea17e12eff16ad797ce8c9537",
+          "reference_samples_back_glass_foreground": [
+            55145,
+            4164,
+            2651
+          ]
+        }
+      ]
+    },
+    {
+      "pipeline": "nearest",
+      "case": "plane-edge-horizontal",
+      "eyes": [
+        {
+          "differing_pixels": 0,
+          "sha256": "491318c9795e9104241d0c42d2123d382a097d7375ea9810da1937b6106555b0",
+          "reference_samples_back_glass_foreground": [
+            39900,
+            2770,
+            779
+          ]
+        },
+        {
+          "differing_pixels": 0,
+          "sha256": "de177e870d48102b0201c2e2db42b79839c559d580a015e48cae8450d207923c",
+          "reference_samples_back_glass_foreground": [
+            40414,
+            2807,
+            821
+          ]
+        }
+      ]
+    },
+    {
+      "pipeline": "nearest",
+      "case": "plane-edge-vertical",
+      "eyes": [
+        {
+          "differing_pixels": 0,
+          "sha256": "491318c9795e9104241d0c42d2123d382a097d7375ea9810da1937b6106555b0",
+          "reference_samples_back_glass_foreground": [
+            39900,
+            2770,
+            779
+          ]
+        },
+        {
+          "differing_pixels": 0,
+          "sha256": "de177e870d48102b0201c2e2db42b79839c559d580a015e48cae8450d207923c",
+          "reference_samples_back_glass_foreground": [
+            40414,
+            2807,
+            821
+          ]
+        }
+      ]
+    },
+    {
+      "pipeline": "nearest",
+      "case": "cylinder-center-horizontal",
+      "eyes": [
+        {
+          "differing_pixels": 0,
+          "sha256": "f5cacd2e592209f23d7579b561840c3760fe1df3c3f67a3d2c3ef3b08e2508b3",
+          "reference_samples_back_glass_foreground": [
+            54953,
+            4273,
+            2677
+          ]
+        },
+        {
+          "differing_pixels": 0,
+          "sha256": "6018996af121ecc9bbed8b99dc47e5fd4255bfb14a5b54103e0435120db2dbcb",
+          "reference_samples_back_glass_foreground": [
+            54975,
+            4312,
+            2651
+          ]
+        }
+      ]
+    },
+    {
+      "pipeline": "nearest",
+      "case": "cylinder-center-vertical",
+      "eyes": [
+        {
+          "differing_pixels": 0,
+          "sha256": "f5cacd2e592209f23d7579b561840c3760fe1df3c3f67a3d2c3ef3b08e2508b3",
+          "reference_samples_back_glass_foreground": [
+            54953,
+            4273,
+            2677
+          ]
+        },
+        {
+          "differing_pixels": 0,
+          "sha256": "6018996af121ecc9bbed8b99dc47e5fd4255bfb14a5b54103e0435120db2dbcb",
+          "reference_samples_back_glass_foreground": [
+            54975,
+            4312,
+            2651
+          ]
+        }
+      ]
+    },
+    {
+      "pipeline": "nearest",
+      "case": "cylinder-edge-horizontal",
+      "eyes": [
+        {
+          "differing_pixels": 0,
+          "sha256": "a8a3d2ce4a81bd0633ca467d454fe43cc6d89d91485aab204f4eb53e2c0bcaba",
+          "reference_samples_back_glass_foreground": [
+            40050,
+            2635,
+            871
+          ]
+        },
+        {
+          "differing_pixels": 0,
+          "sha256": "c90cda74b78c3c3f58bb6fc316d586ad79bc853838cc3d59884cff31d61fd279",
+          "reference_samples_back_glass_foreground": [
+            40546,
+            2687,
+            900
+          ]
+        }
+      ]
+    },
+    {
+      "pipeline": "nearest",
+      "case": "cylinder-edge-vertical",
+      "eyes": [
+        {
+          "differing_pixels": 0,
+          "sha256": "a8a3d2ce4a81bd0633ca467d454fe43cc6d89d91485aab204f4eb53e2c0bcaba",
+          "reference_samples_back_glass_foreground": [
+            40050,
+            2635,
+            871
+          ]
+        },
+        {
+          "differing_pixels": 0,
+          "sha256": "c90cda74b78c3c3f58bb6fc316d586ad79bc853838cc3d59884cff31d61fd279",
+          "reference_samples_back_glass_foreground": [
+            40546,
+            2687,
+            900
+          ]
+        }
+      ]
+    },
+    {
+      "pipeline": "ordered",
+      "case": "plane-center-horizontal",
+      "eyes": [
+        {
+          "differing_pixels": 0,
+          "sha256": "854da52f2a61cfe3f65040c8e3bbfba8e969a7c2a8f031ad74c76d71daae5ea7",
+          "reference_samples_back_glass_foreground": [
+            55086,
+            4141,
+            2677
+          ]
+        },
+        {
+          "differing_pixels": 0,
+          "sha256": "c4a3fe995aa5cf4bd5ead60b4c71895df7c6d5cea17e12eff16ad797ce8c9537",
+          "reference_samples_back_glass_foreground": [
+            55145,
+            4164,
+            2651
+          ]
+        }
+      ]
+    },
+    {
+      "pipeline": "ordered",
+      "case": "plane-center-vertical",
+      "eyes": [
+        {
+          "differing_pixels": 0,
+          "sha256": "854da52f2a61cfe3f65040c8e3bbfba8e969a7c2a8f031ad74c76d71daae5ea7",
+          "reference_samples_back_glass_foreground": [
+            55086,
+            4141,
+            2677
+          ]
+        },
+        {
+          "differing_pixels": 0,
+          "sha256": "c4a3fe995aa5cf4bd5ead60b4c71895df7c6d5cea17e12eff16ad797ce8c9537",
+          "reference_samples_back_glass_foreground": [
+            55145,
+            4164,
+            2651
+          ]
+        }
+      ]
+    },
+    {
+      "pipeline": "ordered",
+      "case": "plane-edge-horizontal",
+      "eyes": [
+        {
+          "differing_pixels": 0,
+          "sha256": "491318c9795e9104241d0c42d2123d382a097d7375ea9810da1937b6106555b0",
+          "reference_samples_back_glass_foreground": [
+            39900,
+            2770,
+            779
+          ]
+        },
+        {
+          "differing_pixels": 0,
+          "sha256": "de177e870d48102b0201c2e2db42b79839c559d580a015e48cae8450d207923c",
+          "reference_samples_back_glass_foreground": [
+            40414,
+            2807,
+            821
+          ]
+        }
+      ]
+    },
+    {
+      "pipeline": "ordered",
+      "case": "plane-edge-vertical",
+      "eyes": [
+        {
+          "differing_pixels": 0,
+          "sha256": "491318c9795e9104241d0c42d2123d382a097d7375ea9810da1937b6106555b0",
+          "reference_samples_back_glass_foreground": [
+            39900,
+            2770,
+            779
+          ]
+        },
+        {
+          "differing_pixels": 0,
+          "sha256": "de177e870d48102b0201c2e2db42b79839c559d580a015e48cae8450d207923c",
+          "reference_samples_back_glass_foreground": [
+            40414,
+            2807,
+            821
+          ]
+        }
+      ]
+    },
+    {
+      "pipeline": "ordered",
+      "case": "cylinder-center-horizontal",
+      "eyes": [
+        {
+          "differing_pixels": 0,
+          "sha256": "f5cacd2e592209f23d7579b561840c3760fe1df3c3f67a3d2c3ef3b08e2508b3",
+          "reference_samples_back_glass_foreground": [
+            54953,
+            4273,
+            2677
+          ]
+        },
+        {
+          "differing_pixels": 0,
+          "sha256": "6018996af121ecc9bbed8b99dc47e5fd4255bfb14a5b54103e0435120db2dbcb",
+          "reference_samples_back_glass_foreground": [
+            54975,
+            4312,
+            2651
+          ]
+        }
+      ]
+    },
+    {
+      "pipeline": "ordered",
+      "case": "cylinder-center-vertical",
+      "eyes": [
+        {
+          "differing_pixels": 0,
+          "sha256": "f5cacd2e592209f23d7579b561840c3760fe1df3c3f67a3d2c3ef3b08e2508b3",
+          "reference_samples_back_glass_foreground": [
+            54953,
+            4273,
+            2677
+          ]
+        },
+        {
+          "differing_pixels": 0,
+          "sha256": "6018996af121ecc9bbed8b99dc47e5fd4255bfb14a5b54103e0435120db2dbcb",
+          "reference_samples_back_glass_foreground": [
+            54975,
+            4312,
+            2651
+          ]
+        }
+      ]
+    },
+    {
+      "pipeline": "ordered",
+      "case": "cylinder-edge-horizontal",
+      "eyes": [
+        {
+          "differing_pixels": 0,
+          "sha256": "a8a3d2ce4a81bd0633ca467d454fe43cc6d89d91485aab204f4eb53e2c0bcaba",
+          "reference_samples_back_glass_foreground": [
+            40050,
+            2635,
+            871
+          ]
+        },
+        {
+          "differing_pixels": 0,
+          "sha256": "c90cda74b78c3c3f58bb6fc316d586ad79bc853838cc3d59884cff31d61fd279",
+          "reference_samples_back_glass_foreground": [
+            40546,
+            2687,
+            900
+          ]
+        }
+      ]
+    },
+    {
+      "pipeline": "ordered",
+      "case": "cylinder-edge-vertical",
+      "eyes": [
+        {
+          "differing_pixels": 0,
+          "sha256": "a8a3d2ce4a81bd0633ca467d454fe43cc6d89d91485aab204f4eb53e2c0bcaba",
+          "reference_samples_back_glass_foreground": [
+            40050,
+            2635,
+            871
+          ]
+        },
+        {
+          "differing_pixels": 0,
+          "sha256": "c90cda74b78c3c3f58bb6fc316d586ad79bc853838cc3d59884cff31d61fd279",
+          "reference_samples_back_glass_foreground": [
+            40546,
+            2687,
+            900
+          ]
+        }
+      ]
+    }
+  ],
+  "reference_shell": "e1c5eb1dc8fd2f4fd2cab7ec867fcec9129c1ae0",
+  "controls": [
+    {
+      "case": "plane-center-horizontal",
+      "source_frame_baseline_split_vs_union": [
+        {
+          "different_pixels": 238,
+          "max_channel_delta": 40
+        },
+        {
+          "different_pixels": 238,
+          "max_channel_delta": 40
+        }
+      ],
+      "reference_split_and_union_panel_sha256": [
+        "4caf5ada57df369ce2c082450bb4bb300581f4c21f58caf21922d33189eee340",
+        "3bb20dceb5125af73e517b71b415af3d2e3b15dda6cb2eabc18115e4aeb679c1"
+      ],
+      "ordinary_sdf_full_rgba_difference": 0
+    },
+    {
+      "case": "cylinder-edge-horizontal",
+      "source_frame_baseline_split_vs_union": [
+        {
+          "different_pixels": 618,
+          "max_channel_delta": 44
+        },
+        {
+          "different_pixels": 624,
+          "max_channel_delta": 44
+        }
+      ],
+      "reference_split_and_union_panel_sha256": [
+        "5fca27bcb971f263a1f0609a7409e050edc30c25837b6f23d235f3940cbbec1c",
+        "a8d941eb5b19399e6060b01b7f4128fa9eb687136374dc20de4b05a9e34c6705"
+      ],
+      "ordinary_sdf_full_rgba_difference": 0
+    }
+  ]
+}

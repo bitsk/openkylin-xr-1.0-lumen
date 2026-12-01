@@ -1,0 +1,98 @@
+{
+  "xr_shell": "761e78604a6f7a953f801c977514cec546300bc4",
+  "elf_sha256": "46500327f6d8b151a76ce7b36913ac49914eb130fc828163a12b98db98f8c52c",
+  "compiler": "Glslang Version: 11:16.2.0",
+  "validation_target": "vulkan1.1",
+  "modules": {
+    "mesh": {
+      "sample_instructions_in_module": 0,
+      "sampled_image_bindings": [],
+      "sha256": "d0e42c1296c47744d77e1389601776b166d76eac090ebfbabd94ca2f642fae50",
+      "ELF_file_offset": 5785869,
+      "source": "mesh.vert",
+      "defines": []
+    },
+    "plane-vertex": {
+      "sample_instructions_in_module": 0,
+      "sampled_image_bindings": [],
+      "sha256": "5fdd80122f3edae887a382e6fd51a1568f6751be0cd31f6e1a498d041029a4c6",
+      "ELF_file_offset": 5904721,
+      "source": "plane.vert",
+      "defines": []
+    },
+    "plane-fragment": {
+      "sample_instructions_in_module": 1,
+      "sampled_image_bindings": [
+        "%window_source"
+      ],
+      "sha256": "172af522f2c14b6520d11657661f84259c1773d6dfe5aa6f9fe19729734e1520",
+      "ELF_file_offset": 5918073,
+      "source": "plane.frag",
+      "defines": []
+    },
+    "surfaces": {
+      "sample_instructions_in_module": 13,
+      "sampled_image_bindings": [
+        "%sources"
+      ],
+      "sha256": "5539d6574f1ed1f74a3cf3a8c3fadd0c53f716bc2379959a28f03a61396faa65",
+      "ELF_file_offset": 5819793,
+      "source": "raycast.frag",
+      "defines": [
+        "HAS_TEXTURES"
+      ]
+    },
+    "window": {
+      "sample_instructions_in_module": 14,
+      "sampled_image_bindings": [
+        "%sources"
+      ],
+      "sha256": "1688f4a427ffc106b095095d8c5fbf0b0db9e44a78b81dc085ce073df39f512a",
+      "ELF_file_offset": 5927821,
+      "source": "raycast.frag",
+      "defines": [
+        "HAS_TEXTURES",
+        "SINGLE_WINDOW"
+      ]
+    },
+    "procedural": {
+      "sample_instructions_in_module": 0,
+      "sampled_image_bindings": [],
+      "sha256": "39f2b9baf4452efd30545b6ab26af6b1eabc046effa6a96fdc604c6bb7e6964a",
+      "ELF_file_offset": 5795393,
+      "source": "raycast.frag",
+      "defines": []
+    },
+    "ordered": {
+      "sample_instructions_in_module": 13,
+      "sampled_image_bindings": [
+        "%sources"
+      ],
+      "sha256": "a3dc4191302ac29ca21b0d497ab8f8b79d6d122ca4b845f490b773295f3f87e3",
+      "ELF_file_offset": 5852629,
+      "source": "raycast.frag",
+      "defines": [
+        "HAS_TEXTURES",
+        "ORDERED_DEPTH"
+      ]
+    },
+    "ordered-glass": {
+      "sample_instructions_in_module": 0,
+      "sampled_image_bindings": [],
+      "sha256": "47803f3173871e8ddde131f478207d518a4e59a8f7af1ef620821893e2bce4be",
+      "ELF_file_offset": 5883901,
+      "source": "raycast.frag",
+      "defines": [
+        "ORDERED_DEPTH"
+      ]
+    },
+    "sky": {
+      "sample_instructions_in_module": 0,
+      "sampled_image_bindings": [],
+      "sha256": "95983882a581b7e2332052b51e234ee6ab6d55980ce17d4296722ed1e65d6563",
+      "ELF_file_offset": 5817777,
+      "source": "sky.frag",
+      "defines": []
+    }
+  }
+}

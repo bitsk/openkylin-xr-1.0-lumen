@@ -23,4 +23,10 @@ XR24 和 XB24 的 Vulkan 导入视图将 alpha 设为 1。AR24、AB24 及 SHM �
 
 ## 当前可复现实测
 
+同组、相邻、同色的无纹理解析拼片可在 4 m 外静止 600 ms 后合并。拆开的成员和合并后的矩形使用同一个平面或圆柱坐标系，半开 UV 子域确定每条色光在共边的唯一归属。纹理、圆角、装饰边线及输入拾取沿用各自的既有路径。
+
+在 llvmpipe 上，中心和边缘位置各测横、竖接缝，两种求交排序共得到 32 张逐眼对照图。每张都含真实采样的半透明前窗、解析玻璃和不透明后窗，合并前后所有 RGBA 字节一致。用原来的独立坐标系重放，中央平面左右眼各差 238 像素，边缘圆柱分别差 618、624 像素。配方中的普通窗沿、圆角和纹理与原版模块的完整眼图相同。ARM64 QEMU 另行验证窗口进入、释放、退出及 Vulkan 0/0。[逐眼数据](analytic-islands.json) · [QEMU 日志](raw/island-qemu.log)
+
+在统一离线环境中运行 `python3 check-analytic-islands.py "$XR_SHELL" "$LUMEN_BUILD_ROOT/l3-meshuv-optics/final/a081-0" "$LUMEN_BUILD_ROOT/l4-island-readback"` 即可重建 SPIR-V、材质夹具与整面板读回。六张无损 PNG 包含中心平面及边缘柱面两组的原版拆分、原版合并与修复后整面板。正式 ARM64 ELF 内九个模块均通过 Vulkan 1.1 静态验证与只读数据段逐字节核对。[原始面板](raw/island-panels.tar.gz) · [模块摘要](rgb-island-spirv.json)
+
 `host-multiscene.py` 以正式直显入口打开两个 Wayland 客户端、Dock、应用库及键盘。带类型来源的候选在 llvmpipe 模拟头显下出现 144 个有效表面，Khronos 0 错误/0 警告。两次 SHM 提交均释放，协议错误为 0。生产 DMA-BUF 经过独立的 MIX 链路验证；本次主机多窗运行使用 SHM。
