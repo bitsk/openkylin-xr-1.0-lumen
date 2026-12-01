@@ -210,5 +210,180 @@
   "raw_frames": "mixed-depth-alpha-frames.csv.gz",
   "fixture_source": "02ce51ee625068cd5fd5c2503d85d9e02677d164",
   "workload": "Independent OpenXR stereo projection, actual depth images and straight alpha. Simultaneous 900 by 600 mixed Files window with repeated workbench and treemap views.",
-  "refresh_gate_90_hz": false
+  "refresh_gate_90_hz": false,
+  "short_planar_depth_comparison": {
+    "device": "MIX A081 / Adreno 650 Turnip",
+    "shell_source": "2103fe7b430ea4bb854dbe58394f50b9e9099202",
+    "provider_source": "0394f51e2ed8a715d91521a5c7775a8d062f62f2",
+    "binary": {
+      "shell": "c912cd347674fc30411eecbb6ba39280cd92058796f9a7116766f96d1e64fb2c",
+      "runtime": [
+        "3cbd40ec030717dde284a6e5a3970784999efe92c5e3be1eb53941ae2ef24614"
+      ],
+      "provider": "29fac996a4e7c0ae2ecc6dcf8508da252192380b67bb1fda17dfaba42704e2df"
+    },
+    "exit_code": 0,
+    "status": {},
+    "validation": [
+      {
+        "errors": 0,
+        "warnings": 0
+      }
+    ],
+    "provider_validation": {
+      "signal": {
+        "summary": null,
+        "stderr_diagnostics": 0
+      }
+    },
+    "validation_diagnostics": {},
+    "stock_before": {
+      "stock_units": {
+        "qiyu-openkylin-xr": "active",
+        "qiyu-openkylin-xr-tracking": "active",
+        "qiyu-openkylin-xr-boot": "active",
+        "lightdm": "inactive"
+      },
+      "stock_scene_ready": true,
+      "first_head_packet": true,
+      "stock_pose_socket_live": true
+    },
+    "stock_after": {
+      "stock_units": {
+        "qiyu-openkylin-xr": "active",
+        "qiyu-openkylin-xr-tracking": "active",
+        "qiyu-openkylin-xr-boot": "active",
+        "lightdm": "inactive"
+      },
+      "stock_scene_ready": true,
+      "first_head_packet": true,
+      "stock_pose_socket_live": true
+    },
+    "retired": {
+      "graphics_processes": [],
+      "active_session_sockets": [],
+      "process_held_candidate_dmabufs": 0,
+      "tracking_pass": true,
+      "process_held_fastrpc_objects": 0,
+      "process_held_fastrpc_bytes": 0,
+      "still_open_cdsp_fds": 0,
+      "global_kernel_reclamation_checked": false,
+      "validation": [
+        {
+          "errors": 0,
+          "warnings": 0
+        }
+      ]
+    },
+    "visible_histogram": {
+      "1": 349
+    },
+    "max_surface_pixels": [
+      8793600,
+      8793600
+    ],
+    "optical_draws": {
+      "8": 349
+    },
+    "panel_renderpasses": null,
+    "timing": {
+      "latch_hz": 28.939619018717256,
+      "latch_ms": {
+        "p50": 33.4131685,
+        "p95": 44.3483887,
+        "p99": 45.13552721,
+        "max": 45.779831
+      },
+      "gpu_ms": {
+        "p50": 34.449947,
+        "p95": 34.493373600000005,
+        "p99": 34.50754896,
+        "max": 34.51953
+      },
+      "frames": 349,
+      "confirmed_presents": 349
+    },
+    "panorama_fade": null,
+    "producer_delta": {
+      "dmabuf_commits": 120,
+      "shm_commits": 0,
+      "protocol_errors": 0
+    },
+    "frequency_histogram": {
+      "587000000": 12
+    },
+    "temperature_mC": {
+      "62800": 8,
+      "63200": 3,
+      "63600": 1
+    },
+    "drm": {
+      "seconds": 12.058568654,
+      "gpu_ms_per_s": {
+        "shell": 997.3377429841682,
+        "files": 2.0884269702811116
+      },
+      "gpu_total_ms_per_s": 999.4261699544493
+    },
+    "camera": [],
+    "ordinary_camera_directory_access": null,
+    "camera_process_access": null,
+    "camera_app": null,
+    "mixed_presented_frames": 349,
+    "mixed_gpu_ms": {
+      "p50": 34.449947,
+      "p95": 34.493373600000005,
+      "p99": 34.50754896,
+      "max": 34.51953
+    },
+    "mixed_exit": [
+      {
+        "close": "signal",
+        "result": -9,
+        "projected_frames": 359,
+        "scene": {
+          "frame_id": 290,
+          "pose_flags": 63,
+          "visible": 1,
+          "draws": 8,
+          "ordered_draws": 6,
+          "submitted_indices": 324640
+        },
+        "unix_runtime_present": true,
+        "before": {
+          "shell": {
+            "count": 22,
+            "dma_buf": 4
+          },
+          "provider": {
+            "count": 26,
+            "dma_buf": 4
+          }
+        },
+        "after": {
+          "shell": {
+            "count": 22,
+            "dma_buf": 4
+          },
+          "provider": {
+            "count": 26,
+            "dma_buf": 4
+          }
+        }
+      }
+    ],
+    "mixed_reopen": {
+      "wayland_window_remapped": true,
+      "wayland_frame_received": true
+    },
+    "kernel_gpu_faults": {
+      "ring_faults": 0,
+      "hangcheck_recoveries": 0
+    },
+    "protocol_cleanup": true,
+    "physical_display_mode_hz": 89.985354705318,
+    "raw_frames": "mixed-planar-depth-short-frames.csv.gz",
+    "workload": "Twelve-second short comparison, repeated Files view updates and actual stereo OpenXR projection with depth and alpha.",
+    "satisfies_sixty_second_gate": false
+  }
 }
