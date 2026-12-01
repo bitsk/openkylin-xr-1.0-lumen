@@ -1,0 +1,108 @@
+{
+  "scope": "MIX, Turnip at a sampled 587 MHz, 1600x900 Files, 62 s, 2426 view updates and a new theme every 600 ms. Workloads include the panorama-to-procedural transition at the beginning. The three sessions are independent runs.",
+  "full_window": {
+    "rgbf": {
+      "shell": "1b4a3f65bd68fc6536a81cc63c51b0ba4858c15bd1a1893fbc4c28c1d41c346b",
+      "source": "e1c5eb1dc8fd2f4fd2cab7ec867fcec9129c1ae0",
+      "latches_hz": 83.44214981451053,
+      "latch_p99_ms": 21.0503182,
+      "gpu_frame_ms": {
+        "count": 5164,
+        "p50": 11.430546,
+        "p95": 11.439999,
+        "p99": 11.443943849999998,
+        "min": 11.41802,
+        "max": 128.855257
+      },
+      "gpu_ms_per_s": 988.1895665379154,
+      "net_battery_w": 0.0689667766137009,
+      "present_ids_matched": 5164,
+      "raw_measurement": "raw/rgbf-gpu-queries.csv.gz",
+      "top_temperature_range_c": [
+        50.800000000000004,
+        57.4
+      ]
+    },
+    "glsf": {
+      "shell": "46500327f6d8b151a76ce7b36913ac49914eb130fc828163a12b98db98f8c52c",
+      "source": "761e78604a6f7a953f801c977514cec546300bc4",
+      "latches_hz": 83.29633438993767,
+      "latch_p99_ms": 21.22094287000001,
+      "gpu_frame_ms": {
+        "count": 5155,
+        "p50": 11.430416,
+        "p95": 11.439754599999999,
+        "p99": 11.443772919999999,
+        "min": 11.418071999999999,
+        "max": 139.448069
+      },
+      "gpu_ms_per_s": 987.776225583298,
+      "net_battery_w": 0.07007664607965997,
+      "present_ids_matched": 5155,
+      "raw_measurement": "raw/glsf-gpu-queries.csv.gz",
+      "top_temperature_range_c": [
+        50.4,
+        57.4
+      ]
+    },
+    "optf": {
+      "shell": "8a784c27eb6e55347e0e968048873883339e1b55d0f6d720f018c5bb62c232ae",
+      "source": "b9e3f4b612218bbd370663744083f4dbf1a02564",
+      "latches_hz": 88.67757465750948,
+      "latch_p99_ms": 12.056457649999999,
+      "gpu_frame_ms": {
+        "count": 5487,
+        "p50": 6.583697,
+        "p95": 6.597550999999999,
+        "p99": 6.601666,
+        "min": 6.562342999999999,
+        "max": 139.48135
+      },
+      "gpu_ms_per_s": 620.9531204503422,
+      "net_battery_w": 0.04693358840305564,
+      "present_ids_matched": 5487,
+      "raw_measurement": "raw/optf-gpu-queries.csv.gz",
+      "top_temperature_range_c": [
+        50.4,
+        54.300000000000004
+      ]
+    }
+  },
+  "scissor_change_gpu_reduction_percent": 37.1362557259708,
+  "temperature_matched_samples": [],
+  "raw_per_role_counters": [
+    "raw/rgbf-resource-samples.jsonl.gz",
+    "raw/glsf-resource-samples.jsonl.gz",
+    "raw/optf-resource-samples.jsonl.gz"
+  ],
+  "shader_draw_groups": {
+    "2": {
+      "frames": 6,
+      "gpu_ms": {
+        "p50": 138.81840799999998,
+        "p95": 139.46601149999998,
+        "p99": 139.4782823,
+        "max": 139.48135
+      }
+    },
+    "8": {
+      "frames": 5481,
+      "gpu_ms": {
+        "p50": 6.583697,
+        "p95": 6.597499,
+        "p99": 6.6014164,
+        "max": 6.617083
+      }
+    }
+  },
+  "physical_input_power_w": null,
+  "thermal_method": "Consecutive same-reading GPU-top endpoints at a fixed measured clock. Signed net battery reading only.",
+  "short_calibration": "The first 12 s runner issued 470 content updates and then compared its count against the 2426 expected in the full 62 s mode. Its failed scope is excluded. opt12b repeats a complete 12 s scope with precisely 470 commands; optf uses the original 2426-update requirement.",
+  "selected_source": "b9e3f4b612218bbd370663744083f4dbf1a02564",
+  "selected_elf_sha256": "8a784c27eb6e55347e0e968048873883339e1b55d0f6d720f018c5bb62c232ae",
+  "same_build_followup": {
+    "motion": "mix-optm-motion.json",
+    "single_pass_and_image_inventory": "mix-opt-live-trace.json",
+    "five_files_lifecycles": "mix-optc-close.json"
+  }
+}

@@ -1,0 +1,522 @@
+{
+  "pass": {
+    "mapped_elf": {
+      "shell": "8a784c27eb6e55347e0e968048873883339e1b55d0f6d720f018c5bb62c232ae",
+      "direct_libraries": [
+        "faf738393473e8e12608f4d9a1c3a54826c23ac7fec6aaf7052b3024021b2c93"
+      ]
+    },
+    "exit": 0,
+    "validation": [
+      "DIRECT_VALIDATION errors=0 warnings=0"
+    ],
+    "retired": {
+      "graphics_processes": [],
+      "active_session_sockets": [],
+      "process_held_candidate_dmabufs": 0,
+      "tracking_pass": true,
+      "process_held_fastrpc_objects": 0,
+      "process_held_fastrpc_bytes": 0,
+      "still_open_cdsp_fds": 0,
+      "global_kernel_reclamation_checked": false,
+      "khronos_clean": true
+    },
+    "stock": {
+      "stock_units": {
+        "qiyu-openkylin-xr": "active",
+        "qiyu-openkylin-xr-tracking": "active",
+        "qiyu-openkylin-xr-boot": "active",
+        "lightdm": "inactive"
+      },
+      "stock_scene_ready": true,
+      "first_head_packet": true,
+      "stock_pose_socket_live": true
+    },
+    "releases": "XR_WAYLAND_SUMMARY snapshots=0 releases=9",
+    "imported_sources": [
+      {
+        "panel": "window:1:1",
+        "fd": "17",
+        "fourcc": "0x34325258",
+        "modifier": "0x500000000000001",
+        "planes": "1",
+        "acquire": "1",
+        "release": "1"
+      },
+      {
+        "panel": "window:1:2",
+        "fd": "17",
+        "fourcc": "0x34325258",
+        "modifier": "0x500000000000001",
+        "planes": "1",
+        "acquire": "1",
+        "release": "1"
+      },
+      {
+        "panel": "window:1:3",
+        "fd": "17",
+        "fourcc": "0x34325241",
+        "modifier": "0x500000000000001",
+        "planes": "1",
+        "acquire": "1",
+        "release": "1"
+      },
+      {
+        "panel": "window:1:4",
+        "fd": "17",
+        "fourcc": "0x34325258",
+        "modifier": "0x500000000000001",
+        "planes": "1",
+        "acquire": "1",
+        "release": "1"
+      },
+      {
+        "panel": "window:1:5",
+        "fd": "20",
+        "fourcc": "0x34325241",
+        "modifier": "0x500000000000001",
+        "planes": "1",
+        "acquire": "1",
+        "release": "1"
+      },
+      {
+        "panel": "window:1:6",
+        "fd": "24",
+        "fourcc": "0x34325241",
+        "modifier": "0x500000000000001",
+        "planes": "1",
+        "acquire": "1",
+        "release": "1"
+      },
+      {
+        "panel": "window:1:7",
+        "fd": "18",
+        "fourcc": "0x34325241",
+        "modifier": "0x500000000000001",
+        "planes": "1",
+        "acquire": "1",
+        "release": "1"
+      },
+      {
+        "panel": "window:1:8",
+        "fd": "12",
+        "fourcc": "0x34325258",
+        "modifier": "0x500000000000001",
+        "planes": "1",
+        "acquire": "1",
+        "release": "1"
+      },
+      {
+        "panel": "window:1:9",
+        "fd": "27",
+        "fourcc": "0x34325241",
+        "modifier": "0x500000000000001",
+        "planes": "1",
+        "acquire": "1",
+        "release": "1"
+      }
+    ],
+    "windows": [
+      {
+        "case": "sky",
+        "windows": [],
+        "frame": 284,
+        "visible": 0,
+        "tracked": 63,
+        "present_observed": true
+      },
+      {
+        "case": "neutral-transfer-reference",
+        "windows": [
+          "mid-gray"
+        ],
+        "frame": 322,
+        "visible": 8,
+        "tracked": 63,
+        "present_observed": true
+      },
+      {
+        "case": "single-rgb-lines",
+        "windows": [
+          "opaque-line-chart"
+        ],
+        "frame": 366,
+        "visible": 8,
+        "tracked": 63,
+        "present_observed": true
+      },
+      {
+        "case": "single-translucent",
+        "windows": [
+          "red-alone"
+        ],
+        "frame": 406,
+        "visible": 8,
+        "tracked": 63,
+        "present_observed": true
+      },
+      {
+        "case": "opaque-blue",
+        "windows": [
+          "back-blue"
+        ],
+        "frame": 451,
+        "visible": 8,
+        "tracked": 63,
+        "present_observed": true
+      },
+      {
+        "case": "red-over-blue",
+        "windows": [
+          "back-blue",
+          "front-red"
+        ],
+        "frame": 475,
+        "visible": 13,
+        "tracked": 63,
+        "present_observed": true
+      },
+      {
+        "case": "red-green-over-blue",
+        "windows": [
+          "back-blue",
+          "front-red",
+          "middle-green"
+        ],
+        "frame": 491,
+        "visible": 18,
+        "tracked": 63,
+        "present_observed": true
+      },
+      {
+        "case": "red-green-over-sky",
+        "windows": [
+          "front-red",
+          "middle-green"
+        ],
+        "frame": 509,
+        "visible": 13,
+        "tracked": 63,
+        "present_observed": true
+      },
+      {
+        "case": "three-over-sky",
+        "windows": [
+          "front-red",
+          "middle-green",
+          "third-blue"
+        ],
+        "frame": 522,
+        "visible": 18,
+        "tracked": 63,
+        "present_observed": true
+      },
+      {
+        "case": "fourth-capped",
+        "windows": [
+          "front-red",
+          "middle-green",
+          "third-blue",
+          "fourth-yellow"
+        ],
+        "frame": 535,
+        "visible": 23,
+        "tracked": 63,
+        "present_observed": true
+      },
+      {
+        "case": "almost-opaque",
+        "windows": [
+          "front-red",
+          "middle-green",
+          "third-blue",
+          "fourth-yellow",
+          "near-covered"
+        ],
+        "frame": 551,
+        "visible": 28,
+        "tracked": 63,
+        "present_observed": true
+      },
+      {
+        "case": "restored-sky",
+        "windows": [],
+        "frame": 670,
+        "visible": 0,
+        "tracked": 63,
+        "present_observed": true
+      }
+    ],
+    "pass_count": 686,
+    "per_frame_pass_count": {
+      "1": 686,
+      "0": 1
+    },
+    "panel_single_ubwc_pass": true,
+    "raw": "raw/optt-pass.jsonl.gz"
+  },
+  "images": {
+    "mapped_elf": {
+      "shell": "8a784c27eb6e55347e0e968048873883339e1b55d0f6d720f018c5bb62c232ae",
+      "direct_libraries": [
+        "faf738393473e8e12608f4d9a1c3a54826c23ac7fec6aaf7052b3024021b2c93"
+      ]
+    },
+    "exit": 0,
+    "validation": [
+      "DIRECT_VALIDATION errors=0 warnings=0"
+    ],
+    "retired": {
+      "graphics_processes": [],
+      "active_session_sockets": [],
+      "process_held_candidate_dmabufs": 0,
+      "tracking_pass": true,
+      "process_held_fastrpc_objects": 0,
+      "process_held_fastrpc_bytes": 0,
+      "still_open_cdsp_fds": 0,
+      "global_kernel_reclamation_checked": false,
+      "khronos_clean": true
+    },
+    "stock": {
+      "stock_units": {
+        "qiyu-openkylin-xr": "active",
+        "qiyu-openkylin-xr-tracking": "active",
+        "qiyu-openkylin-xr-boot": "active",
+        "lightdm": "inactive"
+      },
+      "stock_scene_ready": true,
+      "first_head_packet": true,
+      "stock_pose_socket_live": true
+    },
+    "releases": "XR_WAYLAND_SUMMARY snapshots=0 releases=9",
+    "imported_sources": [
+      {
+        "panel": "window:1:1",
+        "fd": "16",
+        "fourcc": "0x34325258",
+        "modifier": "0x500000000000001",
+        "planes": "1",
+        "acquire": "1",
+        "release": "1"
+      },
+      {
+        "panel": "window:1:2",
+        "fd": "16",
+        "fourcc": "0x34325258",
+        "modifier": "0x500000000000001",
+        "planes": "1",
+        "acquire": "1",
+        "release": "1"
+      },
+      {
+        "panel": "window:1:3",
+        "fd": "16",
+        "fourcc": "0x34325241",
+        "modifier": "0x500000000000001",
+        "planes": "1",
+        "acquire": "1",
+        "release": "1"
+      },
+      {
+        "panel": "window:1:4",
+        "fd": "16",
+        "fourcc": "0x34325258",
+        "modifier": "0x500000000000001",
+        "planes": "1",
+        "acquire": "1",
+        "release": "1"
+      },
+      {
+        "panel": "window:1:5",
+        "fd": "19",
+        "fourcc": "0x34325241",
+        "modifier": "0x500000000000001",
+        "planes": "1",
+        "acquire": "1",
+        "release": "1"
+      },
+      {
+        "panel": "window:1:6",
+        "fd": "22",
+        "fourcc": "0x34325241",
+        "modifier": "0x500000000000001",
+        "planes": "1",
+        "acquire": "1",
+        "release": "1"
+      },
+      {
+        "panel": "window:1:7",
+        "fd": "17",
+        "fourcc": "0x34325241",
+        "modifier": "0x500000000000001",
+        "planes": "1",
+        "acquire": "1",
+        "release": "1"
+      },
+      {
+        "panel": "window:1:8",
+        "fd": "16",
+        "fourcc": "0x34325258",
+        "modifier": "0x500000000000001",
+        "planes": "1",
+        "acquire": "1",
+        "release": "1"
+      },
+      {
+        "panel": "window:1:9",
+        "fd": "29",
+        "fourcc": "0x34325241",
+        "modifier": "0x500000000000001",
+        "planes": "1",
+        "acquire": "1",
+        "release": "1"
+      }
+    ],
+    "windows": [
+      {
+        "case": "sky",
+        "windows": [],
+        "frame": 266,
+        "visible": 0,
+        "tracked": 63,
+        "present_observed": true
+      },
+      {
+        "case": "neutral-transfer-reference",
+        "windows": [
+          "mid-gray"
+        ],
+        "frame": 306,
+        "visible": 8,
+        "tracked": 63,
+        "present_observed": true
+      },
+      {
+        "case": "single-rgb-lines",
+        "windows": [
+          "opaque-line-chart"
+        ],
+        "frame": 351,
+        "visible": 8,
+        "tracked": 63,
+        "present_observed": true
+      },
+      {
+        "case": "single-translucent",
+        "windows": [
+          "red-alone"
+        ],
+        "frame": 394,
+        "visible": 8,
+        "tracked": 63,
+        "present_observed": true
+      },
+      {
+        "case": "opaque-blue",
+        "windows": [
+          "back-blue"
+        ],
+        "frame": 442,
+        "visible": 8,
+        "tracked": 63,
+        "present_observed": true
+      },
+      {
+        "case": "red-over-blue",
+        "windows": [
+          "back-blue",
+          "front-red"
+        ],
+        "frame": 466,
+        "visible": 13,
+        "tracked": 63,
+        "present_observed": true
+      },
+      {
+        "case": "red-green-over-blue",
+        "windows": [
+          "back-blue",
+          "front-red",
+          "middle-green"
+        ],
+        "frame": 479,
+        "visible": 18,
+        "tracked": 63,
+        "present_observed": true
+      },
+      {
+        "case": "red-green-over-sky",
+        "windows": [
+          "front-red",
+          "middle-green"
+        ],
+        "frame": 497,
+        "visible": 13,
+        "tracked": 63,
+        "present_observed": true
+      },
+      {
+        "case": "three-over-sky",
+        "windows": [
+          "front-red",
+          "middle-green",
+          "third-blue"
+        ],
+        "frame": 513,
+        "visible": 18,
+        "tracked": 63,
+        "present_observed": true
+      },
+      {
+        "case": "fourth-capped",
+        "windows": [
+          "front-red",
+          "middle-green",
+          "third-blue",
+          "fourth-yellow"
+        ],
+        "frame": 525,
+        "visible": 23,
+        "tracked": 63,
+        "present_observed": true
+      },
+      {
+        "case": "almost-opaque",
+        "windows": [
+          "front-red",
+          "middle-green",
+          "third-blue",
+          "fourth-yellow",
+          "near-covered"
+        ],
+        "frame": 541,
+        "visible": 28,
+        "tracked": 63,
+        "present_observed": true
+      },
+      {
+        "case": "restored-sky",
+        "windows": [],
+        "frame": 659,
+        "visible": 0,
+        "tracked": 63,
+        "present_observed": true
+      }
+    ],
+    "swapchains": [
+      {
+        "call": "swapchain",
+        "result": 0,
+        "width": 1920,
+        "height": 3664,
+        "layers": 1,
+        "min_images": 3,
+        "usage": 16,
+        "format": 50
+      }
+    ],
+    "image_count": 115,
+    "offscreen_color_attachment_images": 0,
+    "raw": "raw/opti-images.jsonl.gz"
+  }
+}
