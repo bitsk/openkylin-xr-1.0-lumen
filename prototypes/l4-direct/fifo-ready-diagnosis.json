@@ -175,6 +175,14 @@
       "p99_ms": 17.625599,
       "p100_ms": 18.563093
     },
-    "finding": "One-period FIFO throughout the measured sample. The guarded branch was correctly inactive. This run verifies unchanged one-period behavior and cannot validate the two-period timing rule or predict its CPU and power costs. The two-period candidate remains isolated, with no release package change."
+    "finding": "One-period FIFO throughout the measured sample. The guarded branch was correctly inactive. This run verifies unchanged one-period behavior and cannot validate the two-period timing rule or predict its CPU and power costs. The two-period candidate remains isolated, with no release package change.",
+    "startup_before_measured_window": {
+      "first_frame_id": 8,
+      "last_frame_id": 154,
+      "frames_with_internal_fifo2_feedback": 146,
+      "frames_with_actual_extra_wait": 136,
+      "maximum_extra_wait_ns": 1953703,
+      "evidence": "Independent CRTC sampling started after warm-up. These pre-window feedback events establish execution only and are excluded from cadence and verified-edge counts."
+    }
   }
 }
