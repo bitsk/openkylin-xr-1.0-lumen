@@ -886,6 +886,24 @@
             "scratch_passes": 806,
             "scratch_ubwc_passes": 0,
             "driver_decision": "Autotune selected sysmem"
+          },
+          "mix_native_compute_vs_graphics": {
+            "same_board_eye_pixels": [
+              1532,
+              1604
+            ],
+            "display_hz": 90,
+            "median_compositor_gpu_ms": [
+              6.751822,
+              1.769218
+            ],
+            "unique_shell_hz": [
+              86.549517,
+              89.966375
+            ],
+            "compute_window": "prototypes/l3-native/per-frame/mix-cm-motion-timing.json",
+            "graphics_window": "prototypes/l3-native/per-frame/mix-mb-motion-timing.json",
+            "multiple_layers": "prototypes/l3-native/mix-graphics-compute-layers.json"
           }
         },
         "L3.5": {

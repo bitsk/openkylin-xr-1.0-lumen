@@ -1,0 +1,198 @@
+{
+  "tr": {
+    "trace_selector": "print_json",
+    "in_workload_gpu_frequency_hz_count": {
+      "587000000": 67
+    },
+    "workload_temperature_millidegrees_celsius": {
+      "gpu-top-thermal": [
+        46500,
+        55000
+      ],
+      "gpu-bottom-thermal": [
+        47300,
+        54900
+      ]
+    },
+    "gpu_sample_log_sha256": "1869fa90ce9d1fa906ceeb5ad040d710f6f14523f1beea1e62595b21f9981e9f",
+    "source": "09ca57607264740d04799f0939741b81f1cf1959",
+    "requested_app_frames": 1200,
+    "source_service_sha256": "19168161dd42836db8a9ccf91df512e04362bbe8fd646a899daa78019e15197c",
+    "source_client_sha256": "dfd1e6a6fe0e6f92bcb6ff393bbf173131e78630a9afc2c2dcdb0979499b9623",
+    "source_metrics_sha256": "d3c76ddb46903623b687af70d9a19d4f46997ee046f1a0a153a4346fe116cb66",
+    "frames": "per-frame/mix-tr-phase-joined.ndjson.gz",
+    "frames_sha256": "50f3e35676bda772b792272b0f6c9b24c426bcaeea168d0fb7b58073987becc8",
+    "phases": {
+      "projection": {
+        "submitted_app_frames": 400,
+        "system_gpu": {
+          "count": 400,
+          "p50_ns": 2890312,
+          "p95_ns": 2893437,
+          "p99_ns": 2899687
+        },
+        "exceeds_90hz_gpu_period": 0,
+        "passes": {
+          "mesh_projection": {
+            "count": 400,
+            "p50_ns": 2888854,
+            "p95_ns": 2891822,
+            "p99_ns": 2898072
+          }
+        },
+        "distinct_latched_app_frames": 399
+      },
+      "projection_plus_quad": {
+        "submitted_app_frames": 400,
+        "system_gpu": {
+          "count": 403,
+          "p50_ns": 10989010,
+          "p95_ns": 11255780,
+          "p99_ns": 11328541
+        },
+        "exceeds_90hz_gpu_period": 106,
+        "passes": {
+          "squash_eye": {
+            "count": 806,
+            "p50_ns": 3096458,
+            "p95_ns": 3244791,
+            "p99_ns": 3323124
+          },
+          "mesh_after_layers": {
+            "count": 403,
+            "p50_ns": 4807395,
+            "p95_ns": 4975885,
+            "p99_ns": 5053385
+          }
+        },
+        "distinct_latched_app_frames": 376
+      },
+      "no_layers": {
+        "submitted_app_frames": 400,
+        "system_gpu": {
+          "count": 398,
+          "p50_ns": 548749,
+          "p95_ns": 550312,
+          "p99_ns": 552083
+        },
+        "exceeds_90hz_gpu_period": 0,
+        "passes": {
+          "clear": {
+            "count": 398,
+            "p50_ns": 547916,
+            "p95_ns": 549479,
+            "p99_ns": 551302
+          }
+        },
+        "distinct_latched_app_frames": null
+      }
+    },
+    "private_archive": "$LUMEN_BUILD_ROOT/l3-gfx-board/raw/mix-tr.tgz",
+    "archive_sha256": "b0ce792f5c6031f3ddba17c19e1fe83e5df6f6ad7de4997859578345c1ec07c5"
+  },
+  "mc": {
+    "trace_selector": "print_json",
+    "in_workload_gpu_frequency_hz_count": {
+      "587000000": 206
+    },
+    "workload_temperature_millidegrees_celsius": {
+      "gpu-top-thermal": [
+        46900,
+        56600
+      ],
+      "gpu-bottom-thermal": [
+        47300,
+        53800
+      ]
+    },
+    "gpu_sample_log_sha256": "d23730b5acc661a2fe315c0e983655c2ac5310be5cc3bae065d66012e7e6c66d",
+    "source": "9a5ecc6cad053cae3a2c3030e7966b2e6bd348bd",
+    "requested_app_frames": 1200,
+    "source_service_sha256": "7bd6e6f885de761dc80dad0ec72e62d1d27a12e2e90ffa4fdfafe53569d36a08",
+    "source_client_sha256": "8df008b1cdce50a086b94a4bd5ef5f0936db0ebe1b5902febcf3e7ff32a866ad",
+    "source_metrics_sha256": "8f8aa52d202e86aa322c95585ec03590c2f0e1b7db2ee48b19d5bef5e1beecc6",
+    "frames": "per-frame/mix-mc-phase-joined.ndjson.gz",
+    "frames_sha256": "a4ad984c5a90d65a8d2559150d81e8d3c043737dae5d5bf57504514c597fbf24",
+    "phases": {
+      "projection": {
+        "submitted_app_frames": 400,
+        "system_gpu": {
+          "count": 399,
+          "p50_ns": 6750312,
+          "p95_ns": 6751354,
+          "p99_ns": 6751979
+        },
+        "exceeds_90hz_gpu_period": 0,
+        "passes": {
+          "distortion_timewarp": {
+            "count": 399,
+            "p50_ns": 6748697,
+            "p95_ns": 6749687,
+            "p99_ns": 6750260
+          }
+        },
+        "distinct_latched_app_frames": 309
+      },
+      "projection_plus_quad": {
+        "submitted_app_frames": 400,
+        "system_gpu": {
+          "count": 667,
+          "p50_ns": 27243957,
+          "p95_ns": 27312655,
+          "p99_ns": 27344790
+        },
+        "exceeds_90hz_gpu_period": 667,
+        "passes": {
+          "layer_timewarp": {
+            "count": 1334,
+            "p50_ns": 9760937,
+            "p95_ns": 9763072,
+            "p99_ns": 9763906
+          },
+          "distortion_timewarp": {
+            "count": 667,
+            "p50_ns": 7718489,
+            "p95_ns": 7786458,
+            "p99_ns": 7819531
+          }
+        },
+        "distinct_latched_app_frames": 398
+      },
+      "no_layers": {
+        "submitted_app_frames": 400,
+        "system_gpu": {
+          "count": 1597,
+          "p50_ns": 1382812,
+          "p95_ns": 1394270,
+          "p99_ns": 1394791
+        },
+        "exceeds_90hz_gpu_period": 0,
+        "passes": {
+          "clear": {
+            "count": 1597,
+            "p50_ns": 1381406,
+            "p95_ns": 1392916,
+            "p99_ns": 1393281
+          }
+        },
+        "distinct_latched_app_frames": null
+      }
+    },
+    "private_archive": "$LUMEN_BUILD_ROOT/l3-gfx-board/raw/mix-mc.tgz",
+    "archive_sha256": "c92a3fa8b35bc7e8d06c1ab0def1e95398d184568da6b75419a69c2789b3dce3"
+  },
+  "units": "Nearest-rank nanoseconds. Nonempty phases join each of 400 application calls by CLOCK_MONOTONIC during xrBeginFrame/endFrame delivery, then identify every resulting system frame using runtime Used(session, frame_id). Zero-layer calls have no delivered layer to latch. Clear intervals count observed clears whose starts fall between the first and last zero-layer deliveries. An empty-layer call is not an individual presentation receipt.",
+  "board": "MIX A081",
+  "client_atlas_pixels": [
+    400,
+    300
+  ],
+  "runtime_recommended_eye_pixels": [
+    2564,
+    2688
+  ],
+  "output_panel_pixels": [
+    1920,
+    3664
+  ]
+}

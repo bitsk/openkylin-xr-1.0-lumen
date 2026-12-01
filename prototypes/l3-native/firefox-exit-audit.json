@@ -45,5 +45,29 @@
   "source": "desktop-app-fds.json",
   "browser_dmabuf_verified": false,
   "observed_transport": "SHM",
-  "conclusion": "The channel-close messages and address-zero signal do not establish which module caused the fault. The second run returned both live descriptor counts to baseline."
+  "conclusion": "The channel-close messages and address-zero signal do not establish which module caused the fault. The second run returned both live descriptor counts to baseline.",
+  "mix_existing_dumps": {
+    "scope": "MIX read-only query of pre-existing package and OS coredump journal records",
+    "packages": [
+      {
+        "package": "net.mozilla.firefox",
+        "version": "146.0.1"
+      }
+    ],
+    "coredumpctl_available": true,
+    "browser_launched": false,
+    "symbolized_existing_stack": null,
+    "existing_matching_entries": [
+      {
+        "comm": "firefox",
+        "record_count": 0,
+        "command_status": 1
+      },
+      {
+        "comm": "firefox-bin",
+        "record_count": 0,
+        "command_status": 1
+      }
+    ]
+  }
 }

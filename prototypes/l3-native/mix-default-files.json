@@ -14,7 +14,20 @@
     "count_whole_session": 2665,
     "format": "DRM_FORMAT_ARGB8888",
     "modifier": "DRM_FORMAT_MOD_QCOM_COMPRESSED",
-    "memory_planes": 1
+    "memory_planes": 1,
+    "actual_positive_fd_ranges": [
+      11,
+      18
+    ],
+    "all_frames_carried_acquire_release": true,
+    "acquire_point_range": [
+      1,
+      666
+    ],
+    "release_point_range": [
+      1,
+      666
+    ]
   },
   "windows": {
     "static": {
@@ -82,5 +95,6 @@
     "stock_vrcompositor": true,
     "stock_tracking": true
   },
-  "limits": "Content DMA-BUF commits, unique shell images, compositor frames and display refreshes count separate operations. The static client's content was unchanged. The 140% per-axis scale is retained, with source sampling density documented in optical-sampling-density.json."
+  "limits": "Content DMA-BUF commits, unique shell images, compositor frames and display refreshes count separate operations. The static client's content was unchanged. The 140% per-axis scale is retained, with source sampling density documented in optical-sampling-density.json.",
+  "provider_release_statistic": "buffer_releases was unchanged during DMA imports; this counter alone does not establish per-buffer timeline completion"
 }
