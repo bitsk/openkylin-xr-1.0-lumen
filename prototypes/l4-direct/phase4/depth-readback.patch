@@ -1,0 +1,97 @@
+--- a/panel-readback.cpp
++++ b/panel-readback.cpp
+@@ -57 +57 @@
+-enum class RenderKind { Spatial, Mesh, Direct, Sky, Glass };
++enum class RenderKind { Spatial, Mesh, Direct, Sky, Glass, Core };
+@@ -71 +71 @@
+-    Vec projected_bounds[12];
++    Vec projected_bounds[12], projections[14];
+@@ -101 +101 @@
+-        if (value != "4" && value != "8" && value != "16")
++        if (value != "1" && value != "4" && value != "8" && value != "16")
+@@ -123,2 +123,4 @@
+-    const bool chart = mode == "multidraw-chart";
+-    const bool dual = chart || mode == "multidraw";
++    const bool core = mode == "core-stack";
++    const bool projection = mode == "projection-chart";
++    const bool chart = projection || mode == "multidraw-chart";
++    const bool dual = core || chart || mode == "multidraw";
+@@ -211 +213,2 @@
+-                                    ImageSubresourceRange(ImageAspectFlagBits::eColor, 0, 1, 0, 1)));
++                                    ImageSubresourceRange(format==Format::eD16Unorm ? ImageAspectFlagBits::eDepth :
++                                        ImageAspectFlagBits::eColor, 0, 1, 0, 1)));
+@@ -319 +322 @@
+-        si.anisotropyEnable = VK_TRUE;
++        si.anisotropyEnable = !anisotropy || *anisotropy > 1.f;
+@@ -332,0 +336,10 @@
++        AttachmentReference dr(1,ImageLayout::eDepthStencilAttachmentOptimal);
++        std::vector<AttachmentDescription> attachments{ad};
++        ImageRes depth;
++        if(core) {
++            depth=make_image(W,2*H,Format::eD16Unorm,
++                ImageUsageFlagBits::eDepthStencilAttachment|ImageUsageFlagBits::eTransientAttachment);
++            attachments.emplace_back(AttachmentDescriptionFlags{},Format::eD16Unorm,SampleCountFlagBits::e1,
++                AttachmentLoadOp::eClear,AttachmentStoreOp::eDontCare,AttachmentLoadOp::eDontCare,
++                AttachmentStoreOp::eDontCare,ImageLayout::eUndefined,ImageLayout::eDepthStencilAttachmentOptimal);
++        }
+@@ -334 +347,2 @@
+-        auto rp = dev->createRenderPassUnique(RenderPassCreateInfo({}, ad, sub));
++        if(core) sub.pDepthStencilAttachment=&dr;
++        auto rp = dev->createRenderPassUnique(RenderPassCreateInfo({}, attachments, sub));
+@@ -336 +350,3 @@
+-            return dev->createFramebufferUnique(FramebufferCreateInfo({}, *rp, *i.view, i.w, i.h, 1));
++            std::vector<ImageView> views{*i.view};
++            if(core) views.push_back(*depth.view);
++            return dev->createFramebufferUnique(FramebufferCreateInfo({}, *rp, views, i.w, i.h, 1));
+@@ -345 +361,3 @@
+-            c.beginRenderPass(RenderPassBeginInfo(*rp, fb, Rect2D({0, 0}, {w, h}), clear),
++            std::vector<ClearValue> clear_values{clear};
++            if(core) clear_values.push_back(ClearValue(ClearDepthStencilValue(1,0)));
++            c.beginRenderPass(RenderPassBeginInfo(*rp, fb, Rect2D({0, 0}, {w, h}), clear_values),
+@@ -354 +372 @@
+-            const auto name = kind == RenderKind::Glass ? "glass" : kind == RenderKind::Sky ? "sky" :
++            const auto name = kind == RenderKind::Core ? "core" : kind == RenderKind::Glass ? "glass" : kind == RenderKind::Sky ? "sky" :
+@@ -387 +405 @@
+-            if (dual) {
++            if (dual && kind!=RenderKind::Core) {
+@@ -395,0 +414 @@
++            PipelineDepthStencilStateCreateInfo ds({},core,kind==RenderKind::Core,CompareOp::eLess);
+@@ -401 +420 @@
+-                                                                              &rs, &ms, nullptr, &bs, &dy,
++                                                                              &rs, &ms, core ? &ds : nullptr, &bs, &dy,
+@@ -548,0 +568,2 @@
++            UniquePipeline core_pipe;
++            if(core) core_pipe=createPipeline(*pl,RenderKind::Core);
+@@ -610,2 +631,8 @@
+-                if(bytes.size()*4!=sizeof(block)) throw runtime_error("fixture Scene block size differs");
+-                std::memcpy(&block,bytes.data(),sizeof(block));
++                if(bytes.size()*4!=offsetof(DirectBlock,projections)) throw runtime_error("fixture Scene block size differs");
++                std::memcpy(&block,bytes.data(),bytes.size()*4);
++                if (projection) {
++                    block.projections[0]={0,0,0,1};
++                    block.projections[2]={-.9f,.9f,.50625f,-.50625f};
++                    block.projections[3]={0,0,1,1};
++                    block.settings[2]=1;
++                }
+@@ -629,0 +657 @@
++                if(projection) block.projections[2]={-.9f-offsets[eye],.9f-offsets[eye],.50625f,-.50625f};
+@@ -660 +688,18 @@
+-                if (dual) {
++                if (core) {
++                    const auto draw=[&](int i,bool interior,float depth_code) {
++                        c.bindPipeline(PipelineBindPoint::eGraphics,interior ? *core_pipe : *pipe);
++                        c.bindDescriptorSets(PipelineBindPoint::eGraphics,*pl,0,layerSets[eye][i],{});
++                        const std::array<int,4> params{i,-1,0,0};
++                        c.pushConstants(*pl,both,64,16,params.data());
++                        c.setViewport(0,Viewport(0,float(eye*H),W,H,depth_code,depth_code));
++                        c.setScissor(0,interior ? Rect2D({int(W/2)-64,int(eye*H+H/2)-64},{128,128}) :
++                                                  Rect2D({0,int(eye*H)},{W,H}));
++                        c.bindVertexBuffers(0,*vb.buf,DeviceSize(0));
++                        c.bindIndexBuffer(*ib.buf,0,IndexType::eUint32);
++                        c.drawIndexed(ranges[2*eye+1],1,ranges[2*eye],0,0);
++                    };
++                    draw(1,true,.5f);
++                    draw(2,false,.75f);
++                    draw(1,false,.5f);
++                    draw(0,false,.25f);
++                } else if (dual) {

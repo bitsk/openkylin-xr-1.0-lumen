@@ -248,6 +248,14 @@ QSP1 逐眼相机投影移到校准网格顶点。公开 TUM-VI 相机参数按 
 
 L4.5 的 WiVRn 输出在 Intel GPU 验证双目 SBS、Alpha、AR24 DMA-BUF 导出和显式围栏交接，Khronos 0/0，FD 增量为 0。AR DP 骨架通过 NON_DESKTOP 租约、90/120 Hz SBS 时序规划、纯黑增透和伴侣态等离线验证。宿主 Spatial Pointer 在 Xvfb/XTEST 验证获焦捕获、两空间窗口的输入归属及失焦释放，合流工作区离线 46 项通过，宿主集成单独复验通过，ARM64 锁定构建通过。实际 WiVRn 编码器与 Quest/PICO 串流、DP 眼镜扫描输出与 HID 仍开放。MIX 原 XR 与首个头姿包已在清除隔离运行目录和试验单元后复核。L5 保持计划状态。统一 NVMe 构建区收回至 7.14 GiB，根盘可用 542.63 GiB。本轮临时及调试目录已清理，冷盘零写入，12 个 0.x 仓库和默认组件锁核对通过。[MIX 交还回执](prototypes/l4-direct/phase3/mix-final-handoff.json) · [存储与隔离账目](prototypes/l4-direct/phase3/storage-and-isolation.json)
 
+### Phase 4 单遍深度、柱面排序与投影混排
+
+MIX 587 MHz 最终候选使用同一 1920×3664 UBWC 图形 Pass 和瞬态 D16 深度附件。27 面桌面从 125 次左右绘制降到双眼合计 82–93 次，GPU P50 从 35.74 ms 降到 25.12 ms，显示 38.40 Hz。OpenXR 深度与 Alpha 投影和活跃 Files 融合后，GPU P50 从短测的 34.45 ms 降到 14.95 ms，最终长测 62.02 秒确认 4,110 个混合帧。自然退出、强杀、重开 Wayland 窗均通过，双端正常退出 validation 为 0/0，未观察到 GPU fault 或候选进程持有的 DMA-BUF、FastRPC、CDSP 残留。[工作负载与逐帧数据](prototypes/l4-direct/phase4/mix-workloads.json) · [Turnip 分阶段计时](prototypes/l4-direct/phase4/mix-turnip-timestamps.json)
+
+全景在 0.05、0.50、0.95、1.00 四个权重下逐眼最大差均为 1 码。四个窗口光学用例、带前后透明层的 D16 实心核也均在 1 码内，固定文字图卡逐字节相同。全视口 Files 为 73.08 Hz、GPU P50 13.02 ms，较 Phase 3 的 77.07 Hz、12.62 ms 回退，淡出前六帧 14.89–15.96 ms、纹理上传增量为零。AR24 内容的 Alpha 随纹素变化，当前只有来源能证明不透明的表面使用硬件 sRGB 实心核。OpenXR 投影采样器改为 LINEAR 后中心 MTF50 持平，边缘纹素取样结果有变化。[MIX 逐眼误差与 MTF](prototypes/l4-direct/phase4/mix-optics.json)
+
+QSP1 两档各通过五次开关、过期熔断与恢复，关闭后快照停止，普通应用访问被拒。四段无故障注入的 72 Hz 区间为 70.88–71.50 Hz，latch P99 为 17.31–20.07 ms。90 Hz 区间为 77.20–83.91 Hz，P99 为 22.73–23.91 ms。五次 Files 正常关窗后 FD 均回到基线。直接对 Files 发送 SIGTERM 再以同一控制端点启动，第二个实例报告 ECONNREFUSED，已单独登记。上述实时预算仍开放，L5 保持计划状态。MIX 交还已复核原系统首包头姿。[Phase 4 复现和门禁](prototypes/l4-direct/phase4/README.md) · [设备交还](prototypes/l4-direct/phase4/mix-final-handoff.json)
+
 | 任务 ID | 归属目录 / 仓库 (`lumen/*`) | 具体实施内容 | 约束与非目标 | 验收门禁（`wearer_accepted`） |
 | :--- | :--- | :--- | :--- | :--- |
 | **L4.1** | `xr-shell` + `xr-monado` (`lumen/l4-direct-kms`) | 基于 Monado `xrt_device` / `service-lib` 实现 `Vultra-Direct` KMS 直显引擎：直管头显双 DSI 面板原子提交（Atomic KMS），建立硬件 VBlank 锁相环与 `SCHED_FIFO` 合成线程；在距发光前 `2.5~3.0 ms` 直接从 800 Hz 姿态环执行 **Late Latching**，并按实测面板滚动扫描参数插值起止姿态。 | 未取得面板发光脉宽光电实测证据前，不盲写低余晖 DCS 寄存器。 | 连续运行 30 分钟无撕裂、无 KMS flip 超时；应用渲染帧率波动时，晚期锁存依然保持头动平滑补偿。 |

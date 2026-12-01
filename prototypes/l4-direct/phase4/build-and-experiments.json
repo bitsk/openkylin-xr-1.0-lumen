@@ -1,0 +1,74 @@
+{
+  "host": {
+    "cargo": "cargo test --workspace --offline --locked",
+    "rustflags": "-D warnings",
+    "workspace": {
+      "passed": 46,
+      "ignored": 1
+    },
+    "calibrated_scene_fixture": {
+      "passed": 1,
+      "ignored": 0
+    }
+  },
+  "qemu_aarch64_user": {
+    "vulkan": "llvmpipe",
+    "tests": {
+      "a081_prediction": {
+        "test_cases": 2,
+        "assertions": 46
+      },
+      "comp_layer_image_refs": {
+        "test_cases": 1,
+        "assertions": 23
+      },
+      "vk_immediate_submit": {
+        "test_cases": 1,
+        "assertions": 11
+      },
+      "comp_client_vulkan": {
+        "test_cases": 1,
+        "assertions": 3
+      }
+    }
+  },
+  "arm64_binary_sha256": {
+    "xr-shell-direct": "6c50a66c405406a769827eda363b4f819ed05ea67bb9ed4b801f2cd1ab021c7a",
+    "libvultra-direct.so": "c2defe747e0b1b1eea28d8f754528a3ae70e52df31ba328a43102c89c8e69b15",
+    "libopenxr_monado.so": "7699e0868f539b056d88ff99f710bebb0f286c62505a878a438c0833aef55a59"
+  },
+  "discarded_ar24_two_draw_probe": {
+    "timing": {
+      "latch_hz": 44.259620112499285,
+      "latch_ms": {
+        "p50": 22.242761,
+        "p95": 33.3842304,
+        "p99": 34.10582139,
+        "max": 44.266062
+      },
+      "gpu_ms": {
+        "p50": 19.735937,
+        "p95": 24.509727599999998,
+        "p99": 24.51975522,
+        "max": 34.837967
+      },
+      "frames": 2743,
+      "confirmed_presents": 2743
+    },
+    "frequency_histogram": {
+      "587000000": 62
+    },
+    "producer_delta": {
+      "dmabuf_commits": 2426,
+      "shm_commits": 0,
+      "protocol_errors": 0
+    },
+    "validation": [
+      {
+        "errors": 0,
+        "warnings": 0
+      }
+    ]
+  },
+  "discarded_probe_shell_sha256": "967739324d2590be177376f7556751ec9864e5028dc5d4aa60d68e6277e9b510"
+}

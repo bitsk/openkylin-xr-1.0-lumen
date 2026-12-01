@@ -1173,6 +1173,49 @@
           "l5_ready": false
         }
       },
+      "phase_4": {
+        "task_ids": [
+          "L4.2",
+          "L4.3"
+        ],
+        "status": "in_progress",
+        "l5_ready": false,
+        "branches": {
+          "xr-shell/lumen/l4-multidraw": "3ace2ba84462b9a747b91133946931bc7280acfc",
+          "xr-monado/lumen/l4-multidraw": "a40afec737d822ca1dd6ab379e57e95648145dd4"
+        },
+        "device": "MIX A081 / Turnip / 587 MHz",
+        "gates": {
+          "single_scanout_pass_with_transient_d16": true,
+          "four_optical_cases_each_eye_within_one_code": true,
+          "desktop_chart_bit_identical": true,
+          "panorama_four_weights_each_eye_within_one_code": true,
+          "panorama_fade_zero_reupload": true,
+          "initial_six_frames_below_10_ms": false,
+          "full_viewport_files_below_10_5_ms": false,
+          "desktop_27_below_14_ms": false,
+          "qsp1_72_latch_p99_below_13_89_ms": false,
+          "qsp1_90_at_least_89_5_hz": false,
+          "mixed_openxr_60s_1000_presents_lifecycle": true,
+          "mixed_openxr_72_hz": false,
+          "validation_and_process_retirement": true,
+          "ar24_files_has_certified_opaque_core": false,
+          "physical_gpu_limit_established": false,
+          "wearer_accepted": false,
+          "files_restart_same_session_after_sigterm": false
+        },
+        "evidence": {
+          "guide": "prototypes/l4-direct/phase4/README.md",
+          "workloads": "prototypes/l4-direct/phase4/mix-workloads.json",
+          "turnip_stages": "prototypes/l4-direct/phase4/mix-turnip-timestamps.json",
+          "turnip_optics": "prototypes/l4-direct/phase4/mix-optics.json",
+          "host_optics": "prototypes/l4-direct/phase4/llvmpipe-optics.json",
+          "handoff": "prototypes/l4-direct/phase4/mix-final-handoff.json",
+          "storage_and_isolation": "prototypes/l4-direct/phase4/storage-and-isolation.json",
+          "build_and_rejected_probe": "prototypes/l4-direct/phase4/build-and-experiments.json",
+          "five_files_window_cycles": "prototypes/l4-direct/phase4/mix-fd-cycles.json"
+        }
+      },
       "progress": {
         "L4.1": {
           "status": "in_progress",

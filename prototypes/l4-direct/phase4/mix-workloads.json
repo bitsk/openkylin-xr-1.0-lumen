@@ -1,0 +1,2289 @@
+{
+  "fullscreen-files": {
+    "device": "MIX A081 / Adreno 650 Turnip",
+    "shell_source": "3ace2ba84462b9a747b91133946931bc7280acfc",
+    "provider_source": "a40afec737d822ca1dd6ab379e57e95648145dd4",
+    "binary": {
+      "shell": "6c50a66c405406a769827eda363b4f819ed05ea67bb9ed4b801f2cd1ab021c7a",
+      "runtime": [
+        "c2defe747e0b1b1eea28d8f754528a3ae70e52df31ba328a43102c89c8e69b15"
+      ],
+      "provider": "29fac996a4e7c0ae2ecc6dcf8508da252192380b67bb1fda17dfaba42704e2df"
+    },
+    "exit_code": 0,
+    "status": {},
+    "validation": [
+      {
+        "errors": 0,
+        "warnings": 0
+      }
+    ],
+    "provider_validation": {},
+    "stock_before": {
+      "stock_units": {
+        "qiyu-openkylin-xr": "active",
+        "qiyu-openkylin-xr-tracking": "active",
+        "qiyu-openkylin-xr-boot": "active",
+        "lightdm": "inactive"
+      },
+      "stock_scene_ready": true,
+      "first_head_packet": true,
+      "stock_pose_socket_live": true
+    },
+    "stock_after": {
+      "stock_units": {
+        "qiyu-openkylin-xr": "active",
+        "qiyu-openkylin-xr-tracking": "active",
+        "qiyu-openkylin-xr-boot": "active",
+        "lightdm": "inactive"
+      },
+      "stock_scene_ready": true,
+      "first_head_packet": true,
+      "stock_pose_socket_live": true
+    },
+    "retired": {
+      "graphics_processes": [],
+      "active_session_sockets": [],
+      "process_held_candidate_dmabufs": 0,
+      "tracking_pass": true,
+      "process_held_fastrpc_objects": 0,
+      "process_held_fastrpc_bytes": 0,
+      "still_open_cdsp_fds": 0,
+      "global_kernel_reclamation_checked": false,
+      "validation": [
+        {
+          "errors": 0,
+          "warnings": 0
+        }
+      ]
+    },
+    "visible_histogram": {
+      "1": 4530
+    },
+    "max_surface_pixels": [
+      3517440,
+      3517440
+    ],
+    "optical_draws": {
+      "2": 3146,
+      "4": 1384
+    },
+    "panel_renderpasses": null,
+    "timing": {
+      "latch_hz": 73.0793373972562,
+      "latch_ms": {
+        "p50": 11.293501,
+        "p95": 22.543488,
+        "p99": 23.318776320000005,
+        "max": 66.961805
+      },
+      "gpu_ms": {
+        "p50": 13.016145,
+        "p95": 14.06893935,
+        "p99": 14.17355758,
+        "max": 15.982916
+      },
+      "frames": 4530,
+      "confirmed_presents": 4530
+    },
+    "panorama_fade": {
+      "frames": 6,
+      "gpu_ms": [
+        15.942864,
+        15.945416,
+        14.908124,
+        15.962343,
+        15.95026,
+        14.888905
+      ],
+      "panel_bytes": 0,
+      "sky_bytes": 0,
+      "command_offset_ns": 3427044,
+      "presented_frame_ids": [
+        751,
+        752,
+        753,
+        754,
+        755,
+        756
+      ]
+    },
+    "producer_delta": {
+      "dmabuf_commits": 2426,
+      "shm_commits": 0,
+      "protocol_errors": 0
+    },
+    "frequency_histogram": {
+      "587000000": 62
+    },
+    "temperature_mC": {
+      "65500": 1,
+      "63600": 21,
+      "63200": 11,
+      "62800": 17,
+      "58100": 1,
+      "62400": 7,
+      "64000": 4
+    },
+    "drm": {
+      "seconds": 62.021711215,
+      "gpu_ms_per_s": {
+        "shell": 976.2177015579784,
+        "files": 20.169206081135375
+      },
+      "gpu_total_ms_per_s": 996.3869076391138
+    },
+    "camera": [],
+    "ordinary_camera_directory_access": null,
+    "camera_process_access": null,
+    "camera_app": null,
+    "mixed_presented_frames": 0,
+    "mixed_gpu_ms": null,
+    "mixed_exit": null,
+    "mixed_reopen": null,
+    "kernel_gpu_faults": {
+      "faults": []
+    },
+    "protocol_cleanup": true,
+    "raw_frames": "fullscreen-files-frames.csv.gz",
+    "submitted_indices_per_binocular_frame": {
+      "min": 81160,
+      "p50": 81160.0,
+      "max": 161608,
+      "samples": 4530
+    },
+    "fd_start": {
+      "shell": {
+        "count": 16,
+        "dma_buf": 3
+      },
+      "provider": {
+        "count": 12,
+        "dma_buf": 0
+      }
+    },
+    "fd_closed": {
+      "shell": {
+        "count": 17,
+        "dma_buf": 3
+      },
+      "provider": {
+        "count": 12,
+        "dma_buf": 0
+      }
+    },
+    "crtc": {
+      "events": 5581,
+      "elapsed_ms": 62008.443235,
+      "physical_sequence_hz": 89.98774535998074,
+      "per_sequence_median_ms": 11.112634
+    },
+    "gpu_thermal_samples": [
+      {
+        "elapsed_s": 6.25e-06,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 65500,
+          "gpu-bottom-thermal": 59600
+        }
+      },
+      {
+        "elapsed_s": 1.001242578,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63600,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 2.000275158,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63200,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 3.000377809,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63200,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 4.000109579,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63600,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 5.00011269,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63200,
+          "gpu-bottom-thermal": 58400
+        }
+      },
+      {
+        "elapsed_s": 6.000212513,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63200,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 7.00021077,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63200,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 8.002008819,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 62800,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 9.000102429,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63600,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 10.000085776,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63600,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 11.000076774,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63200,
+          "gpu-bottom-thermal": 58400
+        }
+      },
+      {
+        "elapsed_s": 12.000091516,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 58100,
+          "gpu-bottom-thermal": 57300
+        }
+      },
+      {
+        "elapsed_s": 13.000217188,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 62800,
+          "gpu-bottom-thermal": 58400
+        }
+      },
+      {
+        "elapsed_s": 14.000077288,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63200,
+          "gpu-bottom-thermal": 58400
+        }
+      },
+      {
+        "elapsed_s": 15.000196231,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 62800,
+          "gpu-bottom-thermal": 58400
+        }
+      },
+      {
+        "elapsed_s": 16.001494773,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 62800,
+          "gpu-bottom-thermal": 58400
+        }
+      },
+      {
+        "elapsed_s": 17.000125308,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 62800,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 18.000175852,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 62400,
+          "gpu-bottom-thermal": 58400
+        }
+      },
+      {
+        "elapsed_s": 19.000205246,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 62800,
+          "gpu-bottom-thermal": 58400
+        }
+      },
+      {
+        "elapsed_s": 20.000429265,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63600,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 21.000721454,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63200,
+          "gpu-bottom-thermal": 58400
+        }
+      },
+      {
+        "elapsed_s": 22.001229675,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 62400,
+          "gpu-bottom-thermal": 58400
+        }
+      },
+      {
+        "elapsed_s": 23.001161395,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 62800,
+          "gpu-bottom-thermal": 58400
+        }
+      },
+      {
+        "elapsed_s": 24.000180062,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 62800,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 25.000078804,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 62400,
+          "gpu-bottom-thermal": 58400
+        }
+      },
+      {
+        "elapsed_s": 26.000174464,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 62400,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 27.000094914,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63200,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 28.000076556,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 62800,
+          "gpu-bottom-thermal": 58400
+        }
+      },
+      {
+        "elapsed_s": 29.000347144,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 62800,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 30.000203467,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 62800,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 31.000368527,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 62800,
+          "gpu-bottom-thermal": 58400
+        }
+      },
+      {
+        "elapsed_s": 32.000176457,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63600,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 33.000216562,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 62400,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 34.000106511,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 62800,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 35.000231083,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63200,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 36.000118366,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 62400,
+          "gpu-bottom-thermal": 58400
+        }
+      },
+      {
+        "elapsed_s": 37.000127516,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 62800,
+          "gpu-bottom-thermal": 58400
+        }
+      },
+      {
+        "elapsed_s": 38.00019869,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 62800,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 39.000547925,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 62400,
+          "gpu-bottom-thermal": 58400
+        }
+      },
+      {
+        "elapsed_s": 40.000221183,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63600,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 41.000128077,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63600,
+          "gpu-bottom-thermal": 58400
+        }
+      },
+      {
+        "elapsed_s": 42.000345009,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63200,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 43.000227415,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63600,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 44.000182157,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63600,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 45.000083198,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 62800,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 46.000100169,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64000,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 47.000070521,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63600,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 48.000080295,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63600,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 49.000081106,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63600,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 50.000217795,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63600,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 51.000427497,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 62800,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 52.000263246,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63600,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 53.000106855,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63600,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 54.000186964,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63600,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 55.000059573,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63600,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 56.000135141,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64000,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 57.000074041,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63600,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 58.000095955,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63600,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 59.000102345,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64000,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 60.000262579,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64000,
+          "gpu-bottom-thermal": 59600
+        }
+      },
+      {
+        "elapsed_s": 61.000100891,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63600,
+          "gpu-bottom-thermal": 59200
+        }
+      }
+    ]
+  },
+  "desktop-27": {
+    "device": "MIX A081 / Adreno 650 Turnip",
+    "shell_source": "3ace2ba84462b9a747b91133946931bc7280acfc",
+    "provider_source": "a40afec737d822ca1dd6ab379e57e95648145dd4",
+    "binary": {
+      "shell": "6c50a66c405406a769827eda363b4f819ed05ea67bb9ed4b801f2cd1ab021c7a",
+      "runtime": [
+        "c2defe747e0b1b1eea28d8f754528a3ae70e52df31ba328a43102c89c8e69b15"
+      ],
+      "provider": "29fac996a4e7c0ae2ecc6dcf8508da252192380b67bb1fda17dfaba42704e2df"
+    },
+    "exit_code": 0,
+    "status": {},
+    "validation": [
+      {
+        "errors": 0,
+        "warnings": 0
+      }
+    ],
+    "provider_validation": {},
+    "stock_before": {
+      "stock_units": {
+        "qiyu-openkylin-xr": "active",
+        "qiyu-openkylin-xr-tracking": "active",
+        "qiyu-openkylin-xr-boot": "active",
+        "lightdm": "inactive"
+      },
+      "stock_scene_ready": true,
+      "first_head_packet": true,
+      "stock_pose_socket_live": true
+    },
+    "stock_after": {
+      "stock_units": {
+        "qiyu-openkylin-xr": "active",
+        "qiyu-openkylin-xr-tracking": "active",
+        "qiyu-openkylin-xr-boot": "active",
+        "lightdm": "inactive"
+      },
+      "stock_scene_ready": true,
+      "first_head_packet": true,
+      "stock_pose_socket_live": true
+    },
+    "retired": {
+      "graphics_processes": [],
+      "active_session_sockets": [],
+      "process_held_candidate_dmabufs": 0,
+      "tracking_pass": true,
+      "process_held_fastrpc_objects": 0,
+      "process_held_fastrpc_bytes": 0,
+      "still_open_cdsp_fds": 0,
+      "global_kernel_reclamation_checked": false,
+      "validation": [
+        {
+          "errors": 0,
+          "warnings": 0
+        }
+      ]
+    },
+    "visible_histogram": {
+      "27": 461
+    },
+    "max_surface_pixels": [
+      3299820,
+      3262800
+    ],
+    "optical_draws": {
+      "93": 243,
+      "92": 3,
+      "84": 16,
+      "83": 160,
+      "82": 37,
+      "87": 2
+    },
+    "panel_renderpasses": {
+      "frames_by_pass_count": {
+        "1": 461
+      },
+      "formats": [
+        {
+          "width": 1920,
+          "height": 3664,
+          "ubwc": "y|y",
+          "attachment_count": 2,
+          "frames": 461
+        }
+      ]
+    },
+    "timing": {
+      "latch_hz": 38.39923657990252,
+      "latch_ms": {
+        "p50": 23.0709335,
+        "p95": 34.06854954999999,
+        "p99": 34.68206091,
+        "max": 34.851864
+      },
+      "gpu_ms": {
+        "p50": 25.116249,
+        "p95": 28.756665,
+        "p99": 29.0690714,
+        "max": 29.285259
+      },
+      "frames": 461,
+      "confirmed_presents": 461
+    },
+    "panorama_fade": null,
+    "producer_delta": {
+      "dmabuf_commits": 0,
+      "shm_commits": 0,
+      "protocol_errors": 0
+    },
+    "frequency_histogram": {
+      "587000000": 12
+    },
+    "temperature_mC": {
+      "58500": 5,
+      "58900": 6,
+      "58100": 1
+    },
+    "drm": {
+      "seconds": 12.046924706,
+      "gpu_ms_per_s": {
+        "shell": 1003.5633811987402
+      },
+      "gpu_total_ms_per_s": 1003.5633811987402
+    },
+    "camera": [],
+    "ordinary_camera_directory_access": null,
+    "camera_process_access": null,
+    "camera_app": null,
+    "mixed_presented_frames": 0,
+    "mixed_gpu_ms": null,
+    "mixed_exit": null,
+    "mixed_reopen": null,
+    "kernel_gpu_faults": {
+      "faults": []
+    },
+    "protocol_cleanup": true,
+    "raw_frames": "desktop-27-frames.csv.gz",
+    "submitted_indices_per_binocular_frame": {
+      "min": 314762,
+      "p50": 330422,
+      "max": 340700,
+      "samples": 461
+    },
+    "fd_start": {
+      "shell": {
+        "count": 17,
+        "dma_buf": 3
+      },
+      "provider": {
+        "count": 12,
+        "dma_buf": 0
+      }
+    },
+    "fd_closed": {
+      "shell": {
+        "count": 18,
+        "dma_buf": 3
+      },
+      "provider": {
+        "count": 12,
+        "dma_buf": 0
+      }
+    },
+    "crtc": {
+      "events": 1081,
+      "elapsed_ms": 12001.629022,
+      "physical_sequence_hz": 89.9877839933453,
+      "per_sequence_median_ms": 11.112629
+    },
+    "gpu_thermal_samples": [
+      {
+        "elapsed_s": 1.8489e-05,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 58500,
+          "gpu-bottom-thermal": 55300
+        }
+      },
+      {
+        "elapsed_s": 1.000101274,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 58500,
+          "gpu-bottom-thermal": 55300
+        }
+      },
+      {
+        "elapsed_s": 2.015148022,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 58900,
+          "gpu-bottom-thermal": 55300
+        }
+      },
+      {
+        "elapsed_s": 3.012159371,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 58500,
+          "gpu-bottom-thermal": 55300
+        }
+      },
+      {
+        "elapsed_s": 4.011907465,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 58500,
+          "gpu-bottom-thermal": 55700
+        }
+      },
+      {
+        "elapsed_s": 5.004362212,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 58900,
+          "gpu-bottom-thermal": 55700
+        }
+      },
+      {
+        "elapsed_s": 6.004407321,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 58900,
+          "gpu-bottom-thermal": 55700
+        }
+      },
+      {
+        "elapsed_s": 7.008746319,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 58900,
+          "gpu-bottom-thermal": 55700
+        }
+      },
+      {
+        "elapsed_s": 8.007953526,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 58100,
+          "gpu-bottom-thermal": 55700
+        }
+      },
+      {
+        "elapsed_s": 9.000297843,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 58900,
+          "gpu-bottom-thermal": 55700
+        }
+      },
+      {
+        "elapsed_s": 10.014396302,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 58500,
+          "gpu-bottom-thermal": 55700
+        }
+      },
+      {
+        "elapsed_s": 11.009604335,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 58900,
+          "gpu-bottom-thermal": 55700
+        }
+      }
+    ]
+  },
+  "qsp1-72": {
+    "device": "MIX A081 / Adreno 650 Turnip",
+    "shell_source": "3ace2ba84462b9a747b91133946931bc7280acfc",
+    "provider_source": "a40afec737d822ca1dd6ab379e57e95648145dd4",
+    "binary": {
+      "shell": "6c50a66c405406a769827eda363b4f819ed05ea67bb9ed4b801f2cd1ab021c7a",
+      "runtime": [
+        "c2defe747e0b1b1eea28d8f754528a3ae70e52df31ba328a43102c89c8e69b15"
+      ],
+      "provider": "29fac996a4e7c0ae2ecc6dcf8508da252192380b67bb1fda17dfaba42704e2df"
+    },
+    "exit_code": 0,
+    "status": {},
+    "validation": [
+      {
+        "errors": 0,
+        "warnings": 0
+      }
+    ],
+    "provider_validation": {},
+    "stock_before": {
+      "stock_units": {
+        "qiyu-openkylin-xr": "active",
+        "qiyu-openkylin-xr-tracking": "active",
+        "qiyu-openkylin-xr-boot": "active",
+        "lightdm": "inactive"
+      },
+      "stock_scene_ready": true,
+      "first_head_packet": true,
+      "stock_pose_socket_live": true
+    },
+    "stock_after": {
+      "stock_units": {
+        "qiyu-openkylin-xr": "active",
+        "qiyu-openkylin-xr-tracking": "active",
+        "qiyu-openkylin-xr-boot": "active",
+        "lightdm": "inactive"
+      },
+      "stock_scene_ready": true,
+      "first_head_packet": true,
+      "stock_pose_socket_live": true
+    },
+    "retired": {
+      "graphics_processes": [],
+      "active_session_sockets": [],
+      "process_held_candidate_dmabufs": 0,
+      "tracking_pass": true,
+      "process_held_fastrpc_objects": 0,
+      "process_held_fastrpc_bytes": 0,
+      "still_open_cdsp_fds": 0,
+      "global_kernel_reclamation_checked": false,
+      "validation": [
+        {
+          "errors": 0,
+          "warnings": 0
+        }
+      ]
+    },
+    "visible_histogram": {
+      "0": 186,
+      "1": 2669
+    },
+    "max_surface_pixels": [
+      2358450,
+      2358450
+    ],
+    "optical_draws": {
+      "0": 52,
+      "2": 218,
+      "4": 2585
+    },
+    "panel_renderpasses": null,
+    "timing": {
+      "latch_hz": 71.60023189322145,
+      "latch_ms": {
+        "p50": 13.920112,
+        "p95": 15.356912449999998,
+        "p99": 17.481159829999935,
+        "max": 25.532892
+      },
+      "gpu_ms": {
+        "p50": 11.073489,
+        "p95": 12.5400146,
+        "p99": 12.61844732,
+        "max": 12.758905
+      },
+      "frames": 2855,
+      "confirmed_presents": 2853
+    },
+    "panorama_fade": null,
+    "producer_delta": null,
+    "frequency_histogram": {
+      "587000000": 60
+    },
+    "temperature_mC": null,
+    "drm": null,
+    "camera": [
+      {
+        "timing": {
+          "latch_hz": 62.18996597545144,
+          "latch_ms": {
+            "p50": 14.033312500000001,
+            "p95": 16.04064235,
+            "p99": 20.10581368,
+            "max": 350.904523
+          },
+          "gpu_ms": {
+            "p50": 12.500468,
+            "p95": 12.6486761,
+            "p99": 12.69691,
+            "max": 12.758905
+          },
+          "frames": 175,
+          "confirmed_presents": 175
+        },
+        "fresh_frames": 175,
+        "fresh_present_frames": 175,
+        "panel_period_ms": 13.888888,
+        "tap_has_reader_while_active": true,
+        "tap_unlocked_after_off": true,
+        "writes_while_off": 0,
+        "adjacent_fresh_latch_p99_ms": 19.9882024,
+        "number_adjacent_intervals": 173,
+        "oldest_displayed_stereo_sample_ms": 141.829957,
+        "induced_gap": {
+          "producer_lock_ms": 420.239336,
+          "first_no_camera_ms_after_lock": 119.9854,
+          "first_fresh_ms_after_unlock": 38.670448
+        }
+      },
+      {
+        "timing": {
+          "latch_hz": 71.24045574111393,
+          "latch_ms": {
+            "p50": 13.941986,
+            "p95": 16.02323665,
+            "p99": 19.156280480000007,
+            "max": 21.068014
+          },
+          "gpu_ms": {
+            "p50": 12.516353,
+            "p95": 12.6175044,
+            "p99": 12.64768956,
+            "max": 12.720051
+          },
+          "frames": 175,
+          "confirmed_presents": 175
+        },
+        "fresh_frames": 175,
+        "fresh_present_frames": 175,
+        "panel_period_ms": 13.888888,
+        "tap_has_reader_while_active": true,
+        "tap_unlocked_after_off": true,
+        "writes_while_off": 0,
+        "adjacent_fresh_latch_p99_ms": 19.156280480000007,
+        "number_adjacent_intervals": 174,
+        "oldest_displayed_stereo_sample_ms": 59.476698
+      },
+      {
+        "timing": {
+          "latch_hz": 71.50475720892808,
+          "latch_ms": {
+            "p50": 13.902638,
+            "p95": 15.651657699999998,
+            "p99": 17.31313072000001,
+            "max": 20.348087
+          },
+          "gpu_ms": {
+            "p50": 12.3427075,
+            "p95": 12.45228575,
+            "p99": 12.50326452,
+            "max": 12.591666
+          },
+          "frames": 168,
+          "confirmed_presents": 168
+        },
+        "fresh_frames": 168,
+        "fresh_present_frames": 168,
+        "panel_period_ms": 13.888888,
+        "tap_has_reader_while_active": true,
+        "tap_unlocked_after_off": true,
+        "writes_while_off": 0,
+        "adjacent_fresh_latch_p99_ms": 17.31313072000001,
+        "number_adjacent_intervals": 167,
+        "oldest_displayed_stereo_sample_ms": 49.934351
+      },
+      {
+        "timing": {
+          "latch_hz": 70.91626047276472,
+          "latch_ms": {
+            "p50": 13.960554,
+            "p95": 16.066735399999995,
+            "p99": 19.57573644,
+            "max": 21.688883
+          },
+          "gpu_ms": {
+            "p50": 12.3713535,
+            "p95": 12.4937411,
+            "p99": 12.594820550000001,
+            "max": 12.614166
+          },
+          "frames": 168,
+          "confirmed_presents": 168
+        },
+        "fresh_frames": 168,
+        "fresh_present_frames": 168,
+        "panel_period_ms": 13.888888,
+        "tap_has_reader_while_active": true,
+        "tap_unlocked_after_off": true,
+        "writes_while_off": 0,
+        "adjacent_fresh_latch_p99_ms": 19.57573644,
+        "number_adjacent_intervals": 167,
+        "oldest_displayed_stereo_sample_ms": 53.925395
+      },
+      {
+        "timing": {
+          "latch_hz": 70.88497919863418,
+          "latch_ms": {
+            "p50": 14.022999500000001,
+            "p95": 15.85474525,
+            "p99": 20.065051849999993,
+            "max": 23.486697
+          },
+          "gpu_ms": {
+            "p50": 12.347655,
+            "p95": 12.4609939,
+            "p99": 12.52816372,
+            "max": 12.554739
+          },
+          "frames": 167,
+          "confirmed_presents": 167
+        },
+        "fresh_frames": 167,
+        "fresh_present_frames": 167,
+        "panel_period_ms": 13.888888,
+        "tap_has_reader_while_active": true,
+        "tap_unlocked_after_off": true,
+        "writes_while_off": 0,
+        "adjacent_fresh_latch_p99_ms": 20.065051849999993,
+        "number_adjacent_intervals": 166,
+        "oldest_displayed_stereo_sample_ms": 52.564223
+      }
+    ],
+    "ordinary_camera_directory_access": false,
+    "camera_process_access": {
+      "read_proc_mem": false,
+      "readlink_camera_fd": false
+    },
+    "camera_app": {
+      "updates_requested": 60,
+      "dmabuf_commits": 60,
+      "shm_commits": 0
+    },
+    "mixed_presented_frames": 0,
+    "mixed_gpu_ms": null,
+    "mixed_exit": null,
+    "mixed_reopen": null,
+    "kernel_gpu_faults": {
+      "faults": []
+    },
+    "protocol_cleanup": true,
+    "raw_frames": "qsp1-72-frames.csv.gz",
+    "submitted_indices_per_binocular_frame": {
+      "min": 0,
+      "p50": 136968,
+      "max": 138446,
+      "samples": 2855
+    },
+    "fd_start": {
+      "shell": {
+        "count": 16,
+        "dma_buf": 3
+      },
+      "provider": {
+        "count": 12,
+        "dma_buf": 0
+      }
+    },
+    "fd_closed": {
+      "shell": {
+        "count": 17,
+        "dma_buf": 3
+      },
+      "provider": {
+        "count": 12,
+        "dma_buf": 0
+      }
+    },
+    "crtc": {
+      "events": 2449,
+      "elapsed_ms": 33999.071341,
+      "physical_sequence_hz": 72.00196662571543,
+      "per_sequence_median_ms": 13.888485
+    }
+  },
+  "qsp1-90": {
+    "device": "MIX A081 / Adreno 650 Turnip",
+    "shell_source": "3ace2ba84462b9a747b91133946931bc7280acfc",
+    "provider_source": "a40afec737d822ca1dd6ab379e57e95648145dd4",
+    "binary": {
+      "shell": "6c50a66c405406a769827eda363b4f819ed05ea67bb9ed4b801f2cd1ab021c7a",
+      "runtime": [
+        "c2defe747e0b1b1eea28d8f754528a3ae70e52df31ba328a43102c89c8e69b15"
+      ],
+      "provider": "29fac996a4e7c0ae2ecc6dcf8508da252192380b67bb1fda17dfaba42704e2df"
+    },
+    "exit_code": 0,
+    "status": {},
+    "validation": [
+      {
+        "errors": 0,
+        "warnings": 0
+      }
+    ],
+    "provider_validation": {},
+    "stock_before": {
+      "stock_units": {
+        "qiyu-openkylin-xr": "active",
+        "qiyu-openkylin-xr-tracking": "active",
+        "qiyu-openkylin-xr-boot": "active",
+        "lightdm": "inactive"
+      },
+      "stock_scene_ready": true,
+      "first_head_packet": true,
+      "stock_pose_socket_live": true
+    },
+    "stock_after": {
+      "stock_units": {
+        "qiyu-openkylin-xr": "active",
+        "qiyu-openkylin-xr-tracking": "active",
+        "qiyu-openkylin-xr-boot": "active",
+        "lightdm": "inactive"
+      },
+      "stock_scene_ready": true,
+      "first_head_packet": true,
+      "stock_pose_socket_live": true
+    },
+    "retired": {
+      "graphics_processes": [],
+      "active_session_sockets": [],
+      "process_held_candidate_dmabufs": 0,
+      "tracking_pass": true,
+      "process_held_fastrpc_objects": 0,
+      "process_held_fastrpc_bytes": 0,
+      "still_open_cdsp_fds": 0,
+      "global_kernel_reclamation_checked": false,
+      "validation": [
+        {
+          "errors": 0,
+          "warnings": 0
+        }
+      ]
+    },
+    "visible_histogram": {
+      "0": 168,
+      "1": 3217
+    },
+    "max_surface_pixels": [
+      2320650,
+      2319300
+    ],
+    "optical_draws": {
+      "0": 3,
+      "2": 272,
+      "4": 3110
+    },
+    "panel_renderpasses": null,
+    "timing": {
+      "latch_hz": 84.72206023499083,
+      "latch_ms": {
+        "p50": 11.1646115,
+        "p95": 13.737185299999998,
+        "p99": 22.678533010000002,
+        "max": 867.347893
+      },
+      "gpu_ms": {
+        "p50": 10.472708,
+        "p95": 12.5268116,
+        "p99": 12.636662,
+        "max": 12.775416
+      },
+      "frames": 3385,
+      "confirmed_presents": 3382
+    },
+    "panorama_fade": null,
+    "producer_delta": null,
+    "frequency_histogram": {
+      "587000000": 60
+    },
+    "temperature_mC": null,
+    "drm": null,
+    "camera": [
+      {
+        "timing": {
+          "latch_hz": 68.59993391723552,
+          "latch_ms": {
+            "p50": 11.357705,
+            "p95": 22.959200600000003,
+            "p99": 24.580440220000007,
+            "max": 343.038438
+          },
+          "gpu_ms": {
+            "p50": 12.5202855,
+            "p95": 12.663043850000001,
+            "p99": 12.711405909999998,
+            "max": 12.775416
+          },
+          "frames": 200,
+          "confirmed_presents": 200
+        },
+        "fresh_frames": 200,
+        "fresh_present_frames": 200,
+        "panel_period_ms": 11.112963,
+        "tap_has_reader_while_active": true,
+        "tap_unlocked_after_off": true,
+        "writes_while_off": 0,
+        "adjacent_fresh_latch_p99_ms": 24.158160560000002,
+        "number_adjacent_intervals": 198,
+        "oldest_displayed_stereo_sample_ms": 144.206209,
+        "induced_gap": {
+          "producer_lock_ms": 420.277385,
+          "first_no_camera_ms_after_lock": 114.995764,
+          "first_fresh_ms_after_unlock": 26.660458
+        }
+      },
+      {
+        "timing": {
+          "latch_hz": 77.19810865299154,
+          "latch_ms": {
+            "p50": 11.376038,
+            "p95": 22.366722,
+            "p99": 23.8041302,
+            "max": 23.903606
+          },
+          "gpu_ms": {
+            "p50": 12.4909365,
+            "p95": 12.6468661,
+            "p99": 12.71327091,
+            "max": 12.770416
+          },
+          "frames": 182,
+          "confirmed_presents": 182
+        },
+        "fresh_frames": 182,
+        "fresh_present_frames": 182,
+        "panel_period_ms": 11.112963,
+        "tap_has_reader_while_active": true,
+        "tap_unlocked_after_off": true,
+        "writes_while_off": 0,
+        "adjacent_fresh_latch_p99_ms": 23.8041302,
+        "number_adjacent_intervals": 181,
+        "oldest_displayed_stereo_sample_ms": 65.041004
+      },
+      {
+        "timing": {
+          "latch_hz": 83.91138760523924,
+          "latch_ms": {
+            "p50": 11.3066905,
+            "p95": 21.73114835,
+            "p99": 22.73055952,
+            "max": 25.165603
+          },
+          "gpu_ms": {
+            "p50": 11.555051,
+            "p95": 11.8003742,
+            "p99": 11.93384116,
+            "max": 11.978072
+          },
+          "frames": 205,
+          "confirmed_presents": 205
+        },
+        "fresh_frames": 205,
+        "fresh_present_frames": 205,
+        "panel_period_ms": 11.112963,
+        "tap_has_reader_while_active": true,
+        "tap_unlocked_after_off": true,
+        "writes_while_off": 0,
+        "adjacent_fresh_latch_p99_ms": 22.73055952,
+        "number_adjacent_intervals": 204,
+        "oldest_displayed_stereo_sample_ms": 56.213111
+      },
+      {
+        "timing": {
+          "latch_hz": 81.29868984180368,
+          "latch_ms": {
+            "p50": 11.356455,
+            "p95": 21.8642564,
+            "p99": 23.668333760000003,
+            "max": 24.387498
+          },
+          "gpu_ms": {
+            "p50": 11.820623999999999,
+            "p95": 12.0040851,
+            "p99": 12.1055466,
+            "max": 12.227135
+          },
+          "frames": 190,
+          "confirmed_presents": 190
+        },
+        "fresh_frames": 190,
+        "fresh_present_frames": 190,
+        "panel_period_ms": 11.112963,
+        "tap_has_reader_while_active": true,
+        "tap_unlocked_after_off": true,
+        "writes_while_off": 0,
+        "adjacent_fresh_latch_p99_ms": 23.668333760000003,
+        "number_adjacent_intervals": 189,
+        "oldest_displayed_stereo_sample_ms": 59.290895
+      },
+      {
+        "timing": {
+          "latch_hz": 82.63496153023621,
+          "latch_ms": {
+            "p50": 11.1922925,
+            "p95": 22.291981149999998,
+            "p99": 23.90677464,
+            "max": 24.21417
+          },
+          "gpu_ms": {
+            "p50": 11.661978,
+            "p95": 11.9111552,
+            "p99": 11.98390764,
+            "max": 12.041249
+          },
+          "frames": 193,
+          "confirmed_presents": 193
+        },
+        "fresh_frames": 193,
+        "fresh_present_frames": 193,
+        "panel_period_ms": 11.112963,
+        "tap_has_reader_while_active": true,
+        "tap_unlocked_after_off": true,
+        "writes_while_off": 0,
+        "adjacent_fresh_latch_p99_ms": 23.90677464,
+        "number_adjacent_intervals": 192,
+        "oldest_displayed_stereo_sample_ms": 59.730342
+      }
+    ],
+    "ordinary_camera_directory_access": false,
+    "camera_process_access": {
+      "read_proc_mem": false,
+      "readlink_camera_fd": false
+    },
+    "camera_app": {
+      "updates_requested": 60,
+      "dmabuf_commits": 60,
+      "shm_commits": 0
+    },
+    "mixed_presented_frames": 0,
+    "mixed_gpu_ms": null,
+    "mixed_exit": null,
+    "mixed_reopen": null,
+    "kernel_gpu_faults": {
+      "faults": []
+    },
+    "protocol_cleanup": true,
+    "raw_frames": "qsp1-90-frames.csv.gz",
+    "submitted_indices_per_binocular_frame": {
+      "min": 0,
+      "p50": 135874,
+      "max": 138414,
+      "samples": 3385
+    },
+    "fd_start": {
+      "shell": {
+        "count": 16,
+        "dma_buf": 3
+      },
+      "provider": {
+        "count": 12,
+        "dma_buf": 0
+      }
+    },
+    "fd_closed": {
+      "shell": {
+        "count": 17,
+        "dma_buf": 3
+      },
+      "provider": {
+        "count": 12,
+        "dma_buf": 0
+      }
+    },
+    "crtc": {
+      "events": 3061,
+      "elapsed_ms": 34004.594977,
+      "physical_sequence_hz": 89.98783846917513,
+      "per_sequence_median_ms": 11.112614
+    }
+  },
+  "openxr-files": {
+    "device": "MIX A081 / Adreno 650 Turnip",
+    "shell_source": "3ace2ba84462b9a747b91133946931bc7280acfc",
+    "provider_source": "a40afec737d822ca1dd6ab379e57e95648145dd4",
+    "binary": {
+      "shell": "6c50a66c405406a769827eda363b4f819ed05ea67bb9ed4b801f2cd1ab021c7a",
+      "runtime": [
+        "c2defe747e0b1b1eea28d8f754528a3ae70e52df31ba328a43102c89c8e69b15"
+      ],
+      "provider": "29fac996a4e7c0ae2ecc6dcf8508da252192380b67bb1fda17dfaba42704e2df"
+    },
+    "exit_code": 0,
+    "status": {},
+    "validation": [
+      {
+        "errors": 0,
+        "warnings": 0
+      }
+    ],
+    "provider_validation": {
+      "natural": {
+        "summary": [
+          0,
+          0
+        ],
+        "stderr_diagnostics": 0
+      },
+      "signal": {
+        "summary": null,
+        "stderr_diagnostics": 0
+      }
+    },
+    "stock_before": {
+      "stock_units": {
+        "qiyu-openkylin-xr": "active",
+        "qiyu-openkylin-xr-tracking": "active",
+        "qiyu-openkylin-xr-boot": "active",
+        "lightdm": "inactive"
+      },
+      "stock_scene_ready": true,
+      "first_head_packet": true,
+      "stock_pose_socket_live": true
+    },
+    "stock_after": {
+      "stock_units": {
+        "qiyu-openkylin-xr": "active",
+        "qiyu-openkylin-xr-tracking": "active",
+        "qiyu-openkylin-xr-boot": "active",
+        "lightdm": "inactive"
+      },
+      "stock_scene_ready": true,
+      "first_head_packet": true,
+      "stock_pose_socket_live": true
+    },
+    "retired": {
+      "graphics_processes": [],
+      "active_session_sockets": [],
+      "process_held_candidate_dmabufs": 0,
+      "tracking_pass": true,
+      "process_held_fastrpc_objects": 0,
+      "process_held_fastrpc_bytes": 0,
+      "still_open_cdsp_fds": 0,
+      "global_kernel_reclamation_checked": false,
+      "validation": [
+        {
+          "errors": 0,
+          "warnings": 0
+        }
+      ]
+    },
+    "visible_histogram": {
+      "1": 4124
+    },
+    "max_surface_pixels": [
+      3517440,
+      3517440
+    ],
+    "optical_draws": {
+      "2": 4110,
+      "4": 14
+    },
+    "panel_renderpasses": null,
+    "timing": {
+      "latch_hz": 66.49161464273998,
+      "latch_ms": {
+        "p50": 11.481969,
+        "p95": 22.774708099999998,
+        "p99": 23.6448242,
+        "max": 24.559986
+      },
+      "gpu_ms": {
+        "p50": 14.9535145,
+        "p95": 15.2930486,
+        "p99": 15.37677416,
+        "max": 15.395416
+      },
+      "frames": 4124,
+      "confirmed_presents": 4124
+    },
+    "panorama_fade": null,
+    "producer_delta": {
+      "dmabuf_commits": 620,
+      "shm_commits": 0,
+      "protocol_errors": 0
+    },
+    "frequency_histogram": {
+      "587000000": 59
+    },
+    "temperature_mC": {
+      "63200": 1,
+      "63600": 1,
+      "64300": 14,
+      "64000": 3,
+      "64700": 15,
+      "65100": 19,
+      "65500": 5,
+      "65900": 1
+    },
+    "drm": {
+      "seconds": 62.017773738,
+      "gpu_ms_per_s": {
+        "shell": 995.8468407607127,
+        "files": 2.1052503682504886
+      },
+      "gpu_total_ms_per_s": 997.9520911289633
+    },
+    "camera": [],
+    "ordinary_camera_directory_access": null,
+    "camera_process_access": null,
+    "camera_app": null,
+    "mixed_presented_frames": 4110,
+    "mixed_gpu_ms": {
+      "p50": 14.954920999999999,
+      "p95": 15.29330135,
+      "p99": 15.37680328,
+      "max": 15.395416
+    },
+    "mixed_exit": [
+      {
+        "close": "natural",
+        "result": 0,
+        "projected_frames": 4121,
+        "scene": {
+          "frame_id": 237,
+          "image": 2,
+          "period_ns": 11112963,
+          "pose_flags": 27,
+          "visible": 1,
+          "panel_upload_bytes": 0,
+          "copy_regions": 0,
+          "sky_upload_bytes": 33554432,
+          "joined_static": 0,
+          "draws": 2,
+          "ordered_draws": 2,
+          "submitted_indices": 81160,
+          "busiest_region": 2,
+          "transition_ms": 3711,
+          "surface_px_l": 3517440,
+          "surface_px_r": 3517440,
+          "sky_px_l": 0,
+          "sky_px_r": 0,
+          "prediction_lead_ns": 36273455
+        },
+        "unix_runtime_present": true,
+        "before": {
+          "shell": {
+            "count": 22,
+            "dma_buf": 4
+          },
+          "provider": {
+            "count": 26,
+            "dma_buf": 4
+          }
+        },
+        "after": {
+          "shell": {
+            "count": 22,
+            "dma_buf": 4
+          },
+          "provider": {
+            "count": 26,
+            "dma_buf": 4
+          }
+        }
+      },
+      {
+        "close": "signal",
+        "result": -9,
+        "projected_frames": 5,
+        "scene": {
+          "frame_id": 4453,
+          "image": 0,
+          "period_ns": 11112963,
+          "pose_flags": 63,
+          "visible": 1,
+          "panel_upload_bytes": 0,
+          "copy_regions": 0,
+          "sky_upload_bytes": 33554432,
+          "joined_static": 0,
+          "draws": 2,
+          "ordered_draws": 2,
+          "submitted_indices": 81160,
+          "busiest_region": 2,
+          "transition_ms": 66775,
+          "surface_px_l": 3517440,
+          "surface_px_r": 3517440,
+          "sky_px_l": 0,
+          "sky_px_r": 0,
+          "prediction_lead_ns": 25600455
+        },
+        "unix_runtime_present": true,
+        "before": {
+          "shell": {
+            "count": 22,
+            "dma_buf": 4
+          },
+          "provider": {
+            "count": 26,
+            "dma_buf": 4
+          }
+        },
+        "after": {
+          "shell": {
+            "count": 22,
+            "dma_buf": 4
+          },
+          "provider": {
+            "count": 26,
+            "dma_buf": 4
+          }
+        }
+      }
+    ],
+    "mixed_reopen": {
+      "wayland_window_remapped": true,
+      "wayland_frame_received": true
+    },
+    "kernel_gpu_faults": {
+      "faults": []
+    },
+    "protocol_cleanup": true,
+    "raw_frames": "openxr-files-frames.csv.gz",
+    "submitted_indices_per_binocular_frame": {
+      "min": 81160,
+      "p50": 81160.0,
+      "max": 138446,
+      "samples": 4124
+    },
+    "fd_start": {
+      "shell": {
+        "count": 18,
+        "dma_buf": 3
+      },
+      "provider": {
+        "count": 12,
+        "dma_buf": 0
+      }
+    },
+    "fd_closed": {
+      "shell": {
+        "count": 19,
+        "dma_buf": 3
+      },
+      "provider": {
+        "count": 12,
+        "dma_buf": 0
+      }
+    },
+    "mixed_seconds": 62.017735614,
+    "crtc": {
+      "events": 5401,
+      "elapsed_ms": 60008.092923,
+      "physical_sequence_hz": 89.98786225266424,
+      "per_sequence_median_ms": 11.112603
+    },
+    "gpu_thermal_samples": [
+      {
+        "elapsed_s": 0.004658463,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63200,
+          "gpu-bottom-thermal": 57300
+        }
+      },
+      {
+        "elapsed_s": 1.103051837,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 63600,
+          "gpu-bottom-thermal": 57600
+        }
+      },
+      {
+        "elapsed_s": 2.201147351,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64300,
+          "gpu-bottom-thermal": 58000
+        }
+      },
+      {
+        "elapsed_s": 3.202629373,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64000,
+          "gpu-bottom-thermal": 58000
+        }
+      },
+      {
+        "elapsed_s": 4.302239475,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64300,
+          "gpu-bottom-thermal": 58000
+        }
+      },
+      {
+        "elapsed_s": 5.400667471,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64700,
+          "gpu-bottom-thermal": 58000
+        }
+      },
+      {
+        "elapsed_s": 6.401314405,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64300,
+          "gpu-bottom-thermal": 58400
+        }
+      },
+      {
+        "elapsed_s": 7.401872693,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64700,
+          "gpu-bottom-thermal": 58400
+        }
+      },
+      {
+        "elapsed_s": 8.501230655,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64300,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 9.502685527,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64000,
+          "gpu-bottom-thermal": 58400
+        }
+      },
+      {
+        "elapsed_s": 10.601123822,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64700,
+          "gpu-bottom-thermal": 58400
+        }
+      },
+      {
+        "elapsed_s": 11.601207685,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64300,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 12.701380457,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64300,
+          "gpu-bottom-thermal": 58400
+        }
+      },
+      {
+        "elapsed_s": 13.802770066,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64300,
+          "gpu-bottom-thermal": 58400
+        }
+      },
+      {
+        "elapsed_s": 14.901359022,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64000,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 15.901924476,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64300,
+          "gpu-bottom-thermal": 58400
+        }
+      },
+      {
+        "elapsed_s": 17.0018424,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 65100,
+          "gpu-bottom-thermal": 58400
+        }
+      },
+      {
+        "elapsed_s": 18.10148663,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 65100,
+          "gpu-bottom-thermal": 58400
+        }
+      },
+      {
+        "elapsed_s": 19.102054055,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64700,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 20.102467056,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64700,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 21.201085265,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64700,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 22.201334255,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64700,
+          "gpu-bottom-thermal": 58400
+        }
+      },
+      {
+        "elapsed_s": 23.202828259,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64700,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 24.302182012,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64300,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 25.401212647,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 65100,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 26.40138116,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 65100,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 27.502516521,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 65100,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 28.601792036,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 65100,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 29.702674586,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64300,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 30.800488209,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64300,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 31.802100315,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 65100,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 32.901666904,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64700,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 33.901892586,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64700,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 35.001733901,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64700,
+          "gpu-bottom-thermal": 59600
+        }
+      },
+      {
+        "elapsed_s": 36.101510268,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 65100,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 37.200996276,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64300,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 38.201848388,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 65100,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 39.301254965,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 65100,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 40.301611721,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 65100,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 41.302786005,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 65100,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 42.401382649,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64700,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 43.501220245,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64700,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 44.600875239,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 65100,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 45.601363178,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 65500,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 46.60149852,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64300,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 47.701307981,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64700,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 48.701361342,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 65500,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 49.801765312,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 65500,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 50.901778562,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 65900,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 51.902454242,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 65100,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 53.000930706,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 65100,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 54.100604895,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 65100,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 55.100802664,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 65500,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 56.100872257,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64300,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 57.10141397,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 65500,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 58.201003985,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 65100,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 59.201531787,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 65100,
+          "gpu-bottom-thermal": 58800
+        }
+      },
+      {
+        "elapsed_s": 60.302460665,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 65100,
+          "gpu-bottom-thermal": 59200
+        }
+      },
+      {
+        "elapsed_s": 61.401406314,
+        "frequency_hz": 587000000,
+        "temperature_mC": {
+          "gpu-top-thermal": 64700,
+          "gpu-bottom-thermal": 59200
+        }
+      }
+    ]
+  }
+}

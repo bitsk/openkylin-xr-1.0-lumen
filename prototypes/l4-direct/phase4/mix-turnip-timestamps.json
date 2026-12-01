@@ -1,0 +1,1187 @@
+{
+  "shell_sha256": "6c50a66c405406a769827eda363b4f819ed05ea67bb9ed4b801f2cd1ab021c7a",
+  "frequency_hz": 587000000,
+  "workloads": {
+    "desktop-27": {
+      "sysmem": {
+        "selected_frames": 561,
+        "traced_frames": 561,
+        "pass_configurations": [
+          {
+            "width": 1920,
+            "height": 3664,
+            "ubwc": "y|y",
+            "attachments": 2,
+            "load_cpp": 0,
+            "store_cpp": 4,
+            "tiled": "false",
+            "lrz_status": "DISABLED",
+            "frames": 561
+          }
+        ],
+        "per_frame_median_ms": {
+          "draw": 19.495051,
+          "draw_ib_sysmem": 21.016146,
+          "render_pass": 21.0625
+        },
+        "per_fragment_shader": {
+          "b97823bc97f6466f5597bedbbb72d79c7401850130075d42f32d9688605c7c23": {
+            "frames": 561,
+            "median_sum_ms_when_present": 1.561302
+          },
+          "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9": {
+            "frames": 561,
+            "median_sum_ms_when_present": 3.806614
+          },
+          "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f": {
+            "frames": 561,
+            "median_sum_ms_when_present": 9.733127
+          },
+          "41af2755a6b5f50aa5cacd2c563dde5204de218e6884b11ab4ee22257509bd8f": {
+            "frames": 561,
+            "median_sum_ms_when_present": 3.397605
+          },
+          "a6fadb1f35aad89bc08a64156d48ad021a64d0fc27b00b0a9d7748eac851dd93": {
+            "frames": 561,
+            "median_sum_ms_when_present": 0.680677
+          }
+        },
+        "representative_frame": {
+          "frame_id": 888,
+          "stage_ns": {
+            "render_pass": 21062500,
+            "draw_ib_sysmem": 21017135,
+            "draw": 19497447
+          },
+          "draws": [
+            {
+              "ordinal": 0,
+              "relative_begin_ns": 0,
+              "duration_ns": 774948,
+              "indices": 40580,
+              "fragment_shader": "b97823bc97f6466f5597bedbbb72d79c7401850130075d42f32d9688605c7c23"
+            },
+            {
+              "ordinal": 1,
+              "relative_begin_ns": 775364,
+              "duration_ns": 357604,
+              "indices": 3166,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 2,
+              "relative_begin_ns": 1133177,
+              "duration_ns": 91041,
+              "indices": 824,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 3,
+              "relative_begin_ns": 1224375,
+              "duration_ns": 254479,
+              "indices": 3166,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 4,
+              "relative_begin_ns": 1479010,
+              "duration_ns": 224271,
+              "indices": 3192,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 5,
+              "relative_begin_ns": 1703437,
+              "duration_ns": 469271,
+              "indices": 10643,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 6,
+              "relative_begin_ns": 2172916,
+              "duration_ns": 34480,
+              "indices": 778,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 7,
+              "relative_begin_ns": 2207500,
+              "duration_ns": 161562,
+              "indices": 824,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 8,
+              "relative_begin_ns": 2369271,
+              "duration_ns": 42656,
+              "indices": 824,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 9,
+              "relative_begin_ns": 2412083,
+              "duration_ns": 89896,
+              "indices": 824,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 10,
+              "relative_begin_ns": 2502135,
+              "duration_ns": 166979,
+              "indices": 824,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 11,
+              "relative_begin_ns": 2669271,
+              "duration_ns": 38958,
+              "indices": 824,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 12,
+              "relative_begin_ns": 2708541,
+              "duration_ns": 106459,
+              "indices": 824,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 13,
+              "relative_begin_ns": 2815156,
+              "duration_ns": 186250,
+              "indices": 824,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 14,
+              "relative_begin_ns": 3001562,
+              "duration_ns": 39271,
+              "indices": 824,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 15,
+              "relative_begin_ns": 3040989,
+              "duration_ns": 73907,
+              "indices": 824,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 16,
+              "relative_begin_ns": 3115052,
+              "duration_ns": 94687,
+              "indices": 2444,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 17,
+              "relative_begin_ns": 3209948,
+              "duration_ns": 465260,
+              "indices": 2444,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 18,
+              "relative_begin_ns": 3675416,
+              "duration_ns": 15886,
+              "indices": 2417,
+              "fragment_shader": "41af2755a6b5f50aa5cacd2c563dde5204de218e6884b11ab4ee22257509bd8f"
+            },
+            {
+              "ordinal": 19,
+              "relative_begin_ns": 3691458,
+              "duration_ns": 450833,
+              "indices": 10640,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 20,
+              "relative_begin_ns": 4142500,
+              "duration_ns": 485625,
+              "indices": 10643,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 21,
+              "relative_begin_ns": 4628333,
+              "duration_ns": 404375,
+              "indices": 11471,
+              "fragment_shader": "41af2755a6b5f50aa5cacd2c563dde5204de218e6884b11ab4ee22257509bd8f"
+            },
+            {
+              "ordinal": 22,
+              "relative_begin_ns": 5032916,
+              "duration_ns": 43125,
+              "indices": 236,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 23,
+              "relative_begin_ns": 5076198,
+              "duration_ns": 54114,
+              "indices": 3247,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 24,
+              "relative_begin_ns": 5130416,
+              "duration_ns": 46355,
+              "indices": 2637,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 25,
+              "relative_begin_ns": 5176927,
+              "duration_ns": 2189219,
+              "indices": 18346,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 26,
+              "relative_begin_ns": 7366354,
+              "duration_ns": 452344,
+              "indices": 6498,
+              "fragment_shader": "41af2755a6b5f50aa5cacd2c563dde5204de218e6884b11ab4ee22257509bd8f"
+            },
+            {
+              "ordinal": 27,
+              "relative_begin_ns": 7818854,
+              "duration_ns": 654323,
+              "indices": 10080,
+              "fragment_shader": "41af2755a6b5f50aa5cacd2c563dde5204de218e6884b11ab4ee22257509bd8f"
+            },
+            {
+              "ordinal": 28,
+              "relative_begin_ns": 8473385,
+              "duration_ns": 126302,
+              "indices": 3180,
+              "fragment_shader": "a6fadb1f35aad89bc08a64156d48ad021a64d0fc27b00b0a9d7748eac851dd93"
+            },
+            {
+              "ordinal": 29,
+              "relative_begin_ns": 8599896,
+              "duration_ns": 129322,
+              "indices": 3188,
+              "fragment_shader": "a6fadb1f35aad89bc08a64156d48ad021a64d0fc27b00b0a9d7748eac851dd93"
+            },
+            {
+              "ordinal": 30,
+              "relative_begin_ns": 8729427,
+              "duration_ns": 52500,
+              "indices": 2641,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 31,
+              "relative_begin_ns": 8782083,
+              "duration_ns": 51563,
+              "indices": 2601,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 32,
+              "relative_begin_ns": 8833750,
+              "duration_ns": 34323,
+              "indices": 824,
+              "fragment_shader": "41af2755a6b5f50aa5cacd2c563dde5204de218e6884b11ab4ee22257509bd8f"
+            },
+            {
+              "ordinal": 33,
+              "relative_begin_ns": 8868229,
+              "duration_ns": 32448,
+              "indices": 824,
+              "fragment_shader": "41af2755a6b5f50aa5cacd2c563dde5204de218e6884b11ab4ee22257509bd8f"
+            },
+            {
+              "ordinal": 34,
+              "relative_begin_ns": 8900885,
+              "duration_ns": 37813,
+              "indices": 1845,
+              "fragment_shader": "a6fadb1f35aad89bc08a64156d48ad021a64d0fc27b00b0a9d7748eac851dd93"
+            },
+            {
+              "ordinal": 35,
+              "relative_begin_ns": 8938854,
+              "duration_ns": 18177,
+              "indices": 682,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 36,
+              "relative_begin_ns": 8957187,
+              "duration_ns": 19948,
+              "indices": 213,
+              "fragment_shader": "41af2755a6b5f50aa5cacd2c563dde5204de218e6884b11ab4ee22257509bd8f"
+            },
+            {
+              "ordinal": 37,
+              "relative_begin_ns": 8977343,
+              "duration_ns": 18594,
+              "indices": 718,
+              "fragment_shader": "41af2755a6b5f50aa5cacd2c563dde5204de218e6884b11ab4ee22257509bd8f"
+            },
+            {
+              "ordinal": 38,
+              "relative_begin_ns": 8996041,
+              "duration_ns": 27552,
+              "indices": 1359,
+              "fragment_shader": "a6fadb1f35aad89bc08a64156d48ad021a64d0fc27b00b0a9d7748eac851dd93"
+            },
+            {
+              "ordinal": 39,
+              "relative_begin_ns": 9023750,
+              "duration_ns": 15156,
+              "indices": 69,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 40,
+              "relative_begin_ns": 9039062,
+              "duration_ns": 19063,
+              "indices": 1670,
+              "fragment_shader": "41af2755a6b5f50aa5cacd2c563dde5204de218e6884b11ab4ee22257509bd8f"
+            },
+            {
+              "ordinal": 41,
+              "relative_begin_ns": 9058281,
+              "duration_ns": 17656,
+              "indices": 67,
+              "fragment_shader": "41af2755a6b5f50aa5cacd2c563dde5204de218e6884b11ab4ee22257509bd8f"
+            },
+            {
+              "ordinal": 42,
+              "relative_begin_ns": 9076093,
+              "duration_ns": 811771,
+              "indices": 40580,
+              "fragment_shader": "b97823bc97f6466f5597bedbbb72d79c7401850130075d42f32d9688605c7c23"
+            },
+            {
+              "ordinal": 43,
+              "relative_begin_ns": 9888021,
+              "duration_ns": 290572,
+              "indices": 2557,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 44,
+              "relative_begin_ns": 10178802,
+              "duration_ns": 82656,
+              "indices": 824,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 45,
+              "relative_begin_ns": 10261614,
+              "duration_ns": 223542,
+              "indices": 2557,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 46,
+              "relative_begin_ns": 10485312,
+              "duration_ns": 223698,
+              "indices": 3192,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 47,
+              "relative_begin_ns": 10709166,
+              "duration_ns": 442032,
+              "indices": 10643,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 48,
+              "relative_begin_ns": 11151354,
+              "duration_ns": 18542,
+              "indices": 778,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 49,
+              "relative_begin_ns": 11170052,
+              "duration_ns": 137135,
+              "indices": 824,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 50,
+              "relative_begin_ns": 11307343,
+              "duration_ns": 23438,
+              "indices": 824,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 51,
+              "relative_begin_ns": 11330937,
+              "duration_ns": 83229,
+              "indices": 824,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 52,
+              "relative_begin_ns": 11414323,
+              "duration_ns": 131250,
+              "indices": 824,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 53,
+              "relative_begin_ns": 11545729,
+              "duration_ns": 20052,
+              "indices": 824,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 54,
+              "relative_begin_ns": 11565937,
+              "duration_ns": 73750,
+              "indices": 824,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 55,
+              "relative_begin_ns": 11639843,
+              "duration_ns": 123282,
+              "indices": 824,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 56,
+              "relative_begin_ns": 11763281,
+              "duration_ns": 21979,
+              "indices": 824,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 57,
+              "relative_begin_ns": 11785416,
+              "duration_ns": 69323,
+              "indices": 824,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 58,
+              "relative_begin_ns": 11854948,
+              "duration_ns": 141770,
+              "indices": 676,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 59,
+              "relative_begin_ns": 11996927,
+              "duration_ns": 276146,
+              "indices": 718,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 60,
+              "relative_begin_ns": 12273281,
+              "duration_ns": 313958,
+              "indices": 718,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 61,
+              "relative_begin_ns": 12587396,
+              "duration_ns": 82708,
+              "indices": 718,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 62,
+              "relative_begin_ns": 12670260,
+              "duration_ns": 233229,
+              "indices": 718,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 63,
+              "relative_begin_ns": 12903698,
+              "duration_ns": 303698,
+              "indices": 718,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 64,
+              "relative_begin_ns": 13207552,
+              "duration_ns": 67916,
+              "indices": 718,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 65,
+              "relative_begin_ns": 13275625,
+              "duration_ns": 226666,
+              "indices": 718,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 66,
+              "relative_begin_ns": 13502448,
+              "duration_ns": 228020,
+              "indices": 718,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 67,
+              "relative_begin_ns": 13730625,
+              "duration_ns": 67187,
+              "indices": 718,
+              "fragment_shader": "312012eb165aa198feb879902e758087551d1b12555495c315535875988dc6b9"
+            },
+            {
+              "ordinal": 68,
+              "relative_begin_ns": 13797968,
+              "duration_ns": 144115,
+              "indices": 643,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 69,
+              "relative_begin_ns": 13942239,
+              "duration_ns": 102709,
+              "indices": 680,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 70,
+              "relative_begin_ns": 14045052,
+              "duration_ns": 475104,
+              "indices": 10640,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 71,
+              "relative_begin_ns": 14520364,
+              "duration_ns": 512813,
+              "indices": 10643,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 72,
+              "relative_begin_ns": 15033333,
+              "duration_ns": 399792,
+              "indices": 11475,
+              "fragment_shader": "41af2755a6b5f50aa5cacd2c563dde5204de218e6884b11ab4ee22257509bd8f"
+            },
+            {
+              "ordinal": 73,
+              "relative_begin_ns": 15433333,
+              "duration_ns": 48646,
+              "indices": 2683,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 74,
+              "relative_begin_ns": 15482135,
+              "duration_ns": 56146,
+              "indices": 3247,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 75,
+              "relative_begin_ns": 15538437,
+              "duration_ns": 47240,
+              "indices": 2641,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 76,
+              "relative_begin_ns": 15585833,
+              "duration_ns": 2234375,
+              "indices": 18346,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 77,
+              "relative_begin_ns": 17820416,
+              "duration_ns": 439219,
+              "indices": 6502,
+              "fragment_shader": "41af2755a6b5f50aa5cacd2c563dde5204de218e6884b11ab4ee22257509bd8f"
+            },
+            {
+              "ordinal": 78,
+              "relative_begin_ns": 18259791,
+              "duration_ns": 650938,
+              "indices": 10076,
+              "fragment_shader": "41af2755a6b5f50aa5cacd2c563dde5204de218e6884b11ab4ee22257509bd8f"
+            },
+            {
+              "ordinal": 79,
+              "relative_begin_ns": 18910937,
+              "duration_ns": 126979,
+              "indices": 3180,
+              "fragment_shader": "a6fadb1f35aad89bc08a64156d48ad021a64d0fc27b00b0a9d7748eac851dd93"
+            },
+            {
+              "ordinal": 80,
+              "relative_begin_ns": 19038125,
+              "duration_ns": 135677,
+              "indices": 3188,
+              "fragment_shader": "a6fadb1f35aad89bc08a64156d48ad021a64d0fc27b00b0a9d7748eac851dd93"
+            },
+            {
+              "ordinal": 81,
+              "relative_begin_ns": 19173958,
+              "duration_ns": 47917,
+              "indices": 2637,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 82,
+              "relative_begin_ns": 19222135,
+              "duration_ns": 58333,
+              "indices": 3199,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 83,
+              "relative_begin_ns": 19280625,
+              "duration_ns": 33489,
+              "indices": 824,
+              "fragment_shader": "41af2755a6b5f50aa5cacd2c563dde5204de218e6884b11ab4ee22257509bd8f"
+            },
+            {
+              "ordinal": 84,
+              "relative_begin_ns": 19314271,
+              "duration_ns": 32864,
+              "indices": 2425,
+              "fragment_shader": "41af2755a6b5f50aa5cacd2c563dde5204de218e6884b11ab4ee22257509bd8f"
+            },
+            {
+              "ordinal": 85,
+              "relative_begin_ns": 19347291,
+              "duration_ns": 37448,
+              "indices": 1848,
+              "fragment_shader": "a6fadb1f35aad89bc08a64156d48ad021a64d0fc27b00b0a9d7748eac851dd93"
+            },
+            {
+              "ordinal": 86,
+              "relative_begin_ns": 19384896,
+              "duration_ns": 17708,
+              "indices": 682,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 87,
+              "relative_begin_ns": 19402760,
+              "duration_ns": 19427,
+              "indices": 213,
+              "fragment_shader": "41af2755a6b5f50aa5cacd2c563dde5204de218e6884b11ab4ee22257509bd8f"
+            },
+            {
+              "ordinal": 88,
+              "relative_begin_ns": 19422343,
+              "duration_ns": 18282,
+              "indices": 718,
+              "fragment_shader": "41af2755a6b5f50aa5cacd2c563dde5204de218e6884b11ab4ee22257509bd8f"
+            },
+            {
+              "ordinal": 89,
+              "relative_begin_ns": 19440781,
+              "duration_ns": 25000,
+              "indices": 1354,
+              "fragment_shader": "a6fadb1f35aad89bc08a64156d48ad021a64d0fc27b00b0a9d7748eac851dd93"
+            },
+            {
+              "ordinal": 90,
+              "relative_begin_ns": 19465937,
+              "duration_ns": 15677,
+              "indices": 194,
+              "fragment_shader": "4fc9a62457d358bfab06e2af62692befb103a75772179b9b2ac9156218697d1f"
+            },
+            {
+              "ordinal": 91,
+              "relative_begin_ns": 19481771,
+              "duration_ns": 15416,
+              "indices": 1666,
+              "fragment_shader": "41af2755a6b5f50aa5cacd2c563dde5204de218e6884b11ab4ee22257509bd8f"
+            },
+            {
+              "ordinal": 92,
+              "relative_begin_ns": 19497396,
+              "duration_ns": 15989,
+              "indices": 27,
+              "fragment_shader": "41af2755a6b5f50aa5cacd2c563dde5204de218e6884b11ab4ee22257509bd8f"
+            }
+          ]
+        },
+        "validation": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "kernel_gpu_faults": 0
+      },
+      "gmem": {
+        "selected_frames": 421,
+        "traced_frames": 421,
+        "pass_configurations": [
+          {
+            "width": 1920,
+            "height": 3664,
+            "ubwc": "y|y",
+            "attachments": 2,
+            "load_cpp": 0,
+            "store_cpp": 4,
+            "tiled": "true",
+            "lrz_status": "DISABLED",
+            "frames": 421
+          }
+        ],
+        "per_frame_median_ms": {
+          "binning_ib": 0.732448,
+          "draw_ib_gmem": 27.703853,
+          "render_pass": 28.555312
+        },
+        "per_fragment_shader": {},
+        "representative_frame": {
+          "frame_id": 499,
+          "stage_ns": {
+            "render_pass": 28555312,
+            "binning_ib": 730000,
+            "draw_ib_gmem": 27706719
+          },
+          "draws": []
+        },
+        "validation": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "kernel_gpu_faults": 0
+      }
+    },
+    "openxr-files": {
+      "sysmem": {
+        "selected_frames": 4009,
+        "traced_frames": 4009,
+        "pass_configurations": [
+          {
+            "width": 1920,
+            "height": 3664,
+            "ubwc": "y|y",
+            "attachments": 2,
+            "load_cpp": 0,
+            "store_cpp": 4,
+            "tiled": "false",
+            "lrz_status": "DISABLED",
+            "frames": 4009
+          }
+        ],
+        "per_frame_median_ms": {
+          "draw": 13.622917,
+          "draw_ib_sysmem": 15.129375,
+          "render_pass": 15.176406
+        },
+        "per_fragment_shader": {
+          "2dbfbe4ab22171f859d3eb29ce20c4e86da122c140b4ad01bd39180cf154dd61": {
+            "frames": 4009,
+            "median_sum_ms_when_present": 13.622917
+          }
+        },
+        "representative_frame": {
+          "frame_id": 1327,
+          "stage_ns": {
+            "render_pass": 15176406,
+            "draw_ib_sysmem": 15130364,
+            "draw": 13626146
+          },
+          "draws": [
+            {
+              "ordinal": 0,
+              "relative_begin_ns": 0,
+              "duration_ns": 6807292,
+              "indices": 40580,
+              "fragment_shader": "2dbfbe4ab22171f859d3eb29ce20c4e86da122c140b4ad01bd39180cf154dd61"
+            },
+            {
+              "ordinal": 1,
+              "relative_begin_ns": 6807448,
+              "duration_ns": 6818854,
+              "indices": 40580,
+              "fragment_shader": "2dbfbe4ab22171f859d3eb29ce20c4e86da122c140b4ad01bd39180cf154dd61"
+            }
+          ]
+        },
+        "validation": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "kernel_gpu_faults": 0
+      },
+      "gmem": {
+        "selected_frames": 3693,
+        "traced_frames": 3693,
+        "pass_configurations": [
+          {
+            "width": 1920,
+            "height": 3664,
+            "ubwc": "y|y",
+            "attachments": 2,
+            "load_cpp": 0,
+            "store_cpp": 4,
+            "tiled": "true",
+            "lrz_status": "DISABLED",
+            "frames": 3693
+          }
+        ],
+        "per_frame_median_ms": {
+          "binning_ib": 0.201198,
+          "draw_ib_gmem": 16.368072,
+          "render_pass": 16.665313
+        },
+        "per_fragment_shader": {},
+        "representative_frame": {
+          "frame_id": 3681,
+          "stage_ns": {
+            "render_pass": 16665313,
+            "binning_ib": 196667,
+            "draw_ib_gmem": 16370469
+          },
+          "draws": []
+        },
+        "validation": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "kernel_gpu_faults": 0
+      }
+    },
+    "fullscreen-files": {
+      "sysmem": {
+        "selected_frames": 4701,
+        "traced_frames": 4701,
+        "pass_configurations": [
+          {
+            "width": 1920,
+            "height": 3664,
+            "ubwc": "y|y",
+            "attachments": 2,
+            "load_cpp": 0,
+            "store_cpp": 4,
+            "tiled": "false",
+            "lrz_status": "DISABLED",
+            "frames": 4701
+          }
+        ],
+        "per_frame_median_ms": {
+          "draw": 10.999687,
+          "draw_ib_sysmem": 12.505729,
+          "render_pass": 12.552291
+        },
+        "per_fragment_shader": {
+          "c341c08beaa3a0fb488628f683ff0b983a291b522cf5afea39b2366f67dd3fb1": {
+            "frames": 34,
+            "median_sum_ms_when_present": 5.413073
+          },
+          "41af2755a6b5f50aa5cacd2c563dde5204de218e6884b11ab4ee22257509bd8f": {
+            "frames": 692,
+            "median_sum_ms_when_present": 10.9728125
+          },
+          "b97823bc97f6466f5597bedbbb72d79c7401850130075d42f32d9688605c7c23": {
+            "frames": 658,
+            "median_sum_ms_when_present": 1.555052
+          },
+          "79a126be152140c74b559638629daf6325e23b242d69897a56044448fe89bb44": {
+            "frames": 4009,
+            "median_sum_ms_when_present": 10.998384
+          }
+        },
+        "representative_frame": {
+          "frame_id": 1427,
+          "stage_ns": {
+            "render_pass": 12552291,
+            "draw_ib_sysmem": 12508177,
+            "draw": 11003697
+          },
+          "draws": [
+            {
+              "ordinal": 0,
+              "relative_begin_ns": 0,
+              "duration_ns": 5504270,
+              "indices": 40580,
+              "fragment_shader": "79a126be152140c74b559638629daf6325e23b242d69897a56044448fe89bb44"
+            },
+            {
+              "ordinal": 1,
+              "relative_begin_ns": 5504739,
+              "duration_ns": 5499427,
+              "indices": 40580,
+              "fragment_shader": "79a126be152140c74b559638629daf6325e23b242d69897a56044448fe89bb44"
+            }
+          ]
+        },
+        "validation": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "kernel_gpu_faults": 0
+      },
+      "gmem": {
+        "selected_frames": 4115,
+        "traced_frames": 4115,
+        "pass_configurations": [
+          {
+            "width": 1920,
+            "height": 3664,
+            "ubwc": "y|y",
+            "attachments": 2,
+            "load_cpp": 0,
+            "store_cpp": 4,
+            "tiled": "true",
+            "lrz_status": "DISABLED",
+            "frames": 4115
+          }
+        ],
+        "per_frame_median_ms": {
+          "binning_ib": 0.210782,
+          "draw_ib_gmem": 14.381202,
+          "render_pass": 15.042396
+        },
+        "per_fragment_shader": {},
+        "representative_frame": {
+          "frame_id": 4032,
+          "stage_ns": {
+            "render_pass": 15042396,
+            "binning_ib": 551145,
+            "draw_ib_gmem": 14381202
+          },
+          "draws": []
+        },
+        "validation": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "kernel_gpu_faults": 0
+      }
+    },
+    "fullscreen-initial-fade-six": {
+      "sysmem": {
+        "selected_frames": 6,
+        "traced_frames": 6,
+        "pass_configurations": [
+          {
+            "width": 1920,
+            "height": 3664,
+            "ubwc": "y|y",
+            "attachments": 2,
+            "load_cpp": 0,
+            "store_cpp": 4,
+            "tiled": "false",
+            "lrz_status": "DISABLED",
+            "frames": 6
+          }
+        ],
+        "per_frame_median_ms": {
+          "draw": 16.3867195,
+          "draw_ib_sysmem": 17.892605,
+          "render_pass": 17.9390885
+        },
+        "per_fragment_shader": {
+          "c341c08beaa3a0fb488628f683ff0b983a291b522cf5afea39b2366f67dd3fb1": {
+            "frames": 6,
+            "median_sum_ms_when_present": 5.41763
+          },
+          "41af2755a6b5f50aa5cacd2c563dde5204de218e6884b11ab4ee22257509bd8f": {
+            "frames": 6,
+            "median_sum_ms_when_present": 10.964714
+          }
+        },
+        "representative_frame": {
+          "frame_id": 703,
+          "stage_ns": {
+            "render_pass": 17938229,
+            "draw_ib_sysmem": 17888438,
+            "draw": 16383490
+          },
+          "draws": [
+            {
+              "ordinal": 0,
+              "relative_begin_ns": 0,
+              "duration_ns": 2665781,
+              "indices": 40580,
+              "fragment_shader": "c341c08beaa3a0fb488628f683ff0b983a291b522cf5afea39b2366f67dd3fb1"
+            },
+            {
+              "ordinal": 1,
+              "relative_begin_ns": 2666041,
+              "duration_ns": 5482865,
+              "indices": 40222,
+              "fragment_shader": "41af2755a6b5f50aa5cacd2c563dde5204de218e6884b11ab4ee22257509bd8f"
+            },
+            {
+              "ordinal": 2,
+              "relative_begin_ns": 8149114,
+              "duration_ns": 2753594,
+              "indices": 40580,
+              "fragment_shader": "c341c08beaa3a0fb488628f683ff0b983a291b522cf5afea39b2366f67dd3fb1"
+            },
+            {
+              "ordinal": 3,
+              "relative_begin_ns": 10902916,
+              "duration_ns": 5481250,
+              "indices": 40222,
+              "fragment_shader": "41af2755a6b5f50aa5cacd2c563dde5204de218e6884b11ab4ee22257509bd8f"
+            }
+          ]
+        },
+        "validation": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "kernel_gpu_faults": 0
+      },
+      "gmem": {
+        "selected_frames": 6,
+        "traced_frames": 6,
+        "pass_configurations": [
+          {
+            "width": 1920,
+            "height": 3664,
+            "ubwc": "y|y",
+            "attachments": 2,
+            "load_cpp": 0,
+            "store_cpp": 4,
+            "tiled": "true",
+            "lrz_status": "DISABLED",
+            "frames": 6
+          }
+        ],
+        "per_frame_median_ms": {
+          "binning_ib": 0.201432,
+          "draw_ib_gmem": 16.4352605,
+          "render_pass": 16.733724
+        },
+        "per_fragment_shader": {},
+        "representative_frame": {
+          "frame_id": 712,
+          "stage_ns": {
+            "render_pass": 17242969,
+            "binning_ib": 201458,
+            "draw_ib_gmem": 16944010
+          },
+          "draws": []
+        },
+        "validation": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "kernel_gpu_faults": 0
+      }
+    },
+    "qsp1-72-visible-fresh": {
+      "sysmem": {
+        "selected_frames": 939,
+        "traced_frames": 939,
+        "pass_configurations": [
+          {
+            "width": 1920,
+            "height": 3664,
+            "ubwc": "y|y",
+            "attachments": 2,
+            "load_cpp": 0,
+            "store_cpp": 4,
+            "tiled": "false",
+            "lrz_status": "DISABLED",
+            "frames": 939
+          }
+        ],
+        "per_frame_median_ms": {
+          "draw": 10.099687,
+          "draw_ib_sysmem": 11.606302,
+          "render_pass": 11.670365
+        },
+        "per_fragment_shader": {
+          "f0825a82fc7ce0a8352b3add299c171626fd80857621a95d4097deb5a95dea29": {
+            "frames": 939,
+            "median_sum_ms_when_present": 2.286407
+          },
+          "41af2755a6b5f50aa5cacd2c563dde5204de218e6884b11ab4ee22257509bd8f": {
+            "frames": 939,
+            "median_sum_ms_when_present": 7.828281
+          }
+        },
+        "representative_frame": {
+          "frame_id": 1064,
+          "stage_ns": {
+            "render_pass": 11670365,
+            "draw_ib_sysmem": 11609271,
+            "draw": 10103019
+          },
+          "draws": [
+            {
+              "ordinal": 0,
+              "relative_begin_ns": 0,
+              "duration_ns": 1210416,
+              "indices": 40580,
+              "fragment_shader": "f0825a82fc7ce0a8352b3add299c171626fd80857621a95d4097deb5a95dea29"
+            },
+            {
+              "ordinal": 1,
+              "relative_begin_ns": 1210781,
+              "duration_ns": 3895156,
+              "indices": 28116,
+              "fragment_shader": "41af2755a6b5f50aa5cacd2c563dde5204de218e6884b11ab4ee22257509bd8f"
+            },
+            {
+              "ordinal": 2,
+              "relative_begin_ns": 5106146,
+              "duration_ns": 1160208,
+              "indices": 40580,
+              "fragment_shader": "f0825a82fc7ce0a8352b3add299c171626fd80857621a95d4097deb5a95dea29"
+            },
+            {
+              "ordinal": 3,
+              "relative_begin_ns": 6266875,
+              "duration_ns": 3837239,
+              "indices": 28116,
+              "fragment_shader": "41af2755a6b5f50aa5cacd2c563dde5204de218e6884b11ab4ee22257509bd8f"
+            }
+          ]
+        },
+        "validation": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "kernel_gpu_faults": 0
+      },
+      "gmem": {
+        "selected_frames": 848,
+        "traced_frames": 848,
+        "pass_configurations": [
+          {
+            "width": 1920,
+            "height": 3664,
+            "ubwc": "y|y",
+            "attachments": 2,
+            "load_cpp": 0,
+            "store_cpp": 4,
+            "tiled": "true",
+            "lrz_status": "DISABLED",
+            "frames": 848
+          }
+        ],
+        "per_frame_median_ms": {
+          "binning_ib": 0.485156,
+          "draw_ib_gmem": 13.615493,
+          "render_pass": 14.220495
+        },
+        "per_fragment_shader": {},
+        "representative_frame": {
+          "frame_id": 506,
+          "stage_ns": {
+            "render_pass": 14220469,
+            "binning_ib": 489375,
+            "draw_ib_gmem": 13612343
+          },
+          "draws": []
+        },
+        "validation": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "kernel_gpu_faults": 0
+      }
+    }
+  }
+}

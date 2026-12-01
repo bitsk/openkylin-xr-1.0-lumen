@@ -1,0 +1,403 @@
+{
+  "before_control": {
+    "shell": {
+      "anon_inode:sync_file": 1,
+      "card": 1,
+      "dma-buf": 3,
+      "other": 1,
+      "renderD": 3,
+      "socket": 5,
+      "trial-file": 3
+    },
+    "provider": {
+      "anon_inode:[eventfd]": 2,
+      "anon_inode:[eventpoll]": 1,
+      "other": 3,
+      "renderD": 1,
+      "socket": 2,
+      "trial-file": 3
+    }
+  },
+  "cycles": [
+    {
+      "mapped": {
+        "shell": {
+          "anon_inode:sync_file": 1,
+          "anon_inode:syncobj_file": 2,
+          "card": 1,
+          "dma-buf": 4,
+          "other": 1,
+          "renderD": 3,
+          "socket": 7,
+          "trial-file": 3
+        },
+        "provider": {
+          "anon_inode:[eventfd]": 4,
+          "anon_inode:[eventpoll]": 1,
+          "anon_inode:syncobj_file": 8,
+          "dma-buf": 4,
+          "other": 3,
+          "renderD": 1,
+          "socket": 3,
+          "trial-file": 3
+        }
+      },
+      "immediate_close": {
+        "shell": {
+          "anon_inode:sync_file": 1,
+          "card": 1,
+          "dma-buf": 3,
+          "other": 1,
+          "renderD": 3,
+          "socket": 6,
+          "trial-file": 3
+        },
+        "provider": {
+          "anon_inode:[eventfd]": 2,
+          "anon_inode:[eventpoll]": 1,
+          "other": 3,
+          "renderD": 1,
+          "socket": 2,
+          "trial-file": 3
+        }
+      },
+      "settled": {
+        "shell": {
+          "anon_inode:sync_file": 1,
+          "card": 1,
+          "dma-buf": 3,
+          "other": 1,
+          "renderD": 3,
+          "socket": 5,
+          "trial-file": 3
+        },
+        "provider": {
+          "anon_inode:[eventfd]": 2,
+          "anon_inode:[eventpoll]": 1,
+          "other": 3,
+          "renderD": 1,
+          "socket": 2,
+          "trial-file": 3
+        }
+      }
+    },
+    {
+      "mapped": {
+        "shell": {
+          "anon_inode:sync_file": 1,
+          "anon_inode:syncobj_file": 2,
+          "card": 1,
+          "dma-buf": 4,
+          "other": 1,
+          "renderD": 3,
+          "socket": 7,
+          "trial-file": 3
+        },
+        "provider": {
+          "anon_inode:[eventfd]": 3,
+          "anon_inode:[eventpoll]": 1,
+          "anon_inode:syncobj_file": 8,
+          "dma-buf": 4,
+          "other": 3,
+          "renderD": 1,
+          "socket": 3,
+          "trial-file": 3
+        }
+      },
+      "immediate_close": {
+        "shell": {
+          "anon_inode:sync_file": 1,
+          "card": 1,
+          "dma-buf": 3,
+          "other": 1,
+          "renderD": 3,
+          "socket": 6,
+          "trial-file": 3
+        },
+        "provider": {
+          "anon_inode:[eventfd]": 2,
+          "anon_inode:[eventpoll]": 1,
+          "other": 3,
+          "renderD": 1,
+          "socket": 2,
+          "trial-file": 3
+        }
+      },
+      "settled": {
+        "shell": {
+          "anon_inode:sync_file": 1,
+          "card": 1,
+          "dma-buf": 3,
+          "other": 1,
+          "renderD": 3,
+          "socket": 5,
+          "trial-file": 3
+        },
+        "provider": {
+          "anon_inode:[eventfd]": 2,
+          "anon_inode:[eventpoll]": 1,
+          "other": 3,
+          "renderD": 1,
+          "socket": 2,
+          "trial-file": 3
+        }
+      }
+    },
+    {
+      "mapped": {
+        "shell": {
+          "anon_inode:sync_file": 1,
+          "anon_inode:syncobj_file": 2,
+          "card": 1,
+          "dma-buf": 4,
+          "other": 1,
+          "renderD": 3,
+          "socket": 7,
+          "trial-file": 3
+        },
+        "provider": {
+          "anon_inode:[eventfd]": 3,
+          "anon_inode:[eventpoll]": 1,
+          "anon_inode:syncobj_file": 8,
+          "dma-buf": 4,
+          "other": 3,
+          "renderD": 1,
+          "socket": 3,
+          "trial-file": 3
+        }
+      },
+      "immediate_close": {
+        "shell": {
+          "anon_inode:sync_file": 1,
+          "card": 1,
+          "dma-buf": 3,
+          "other": 1,
+          "renderD": 3,
+          "socket": 6,
+          "trial-file": 3
+        },
+        "provider": {
+          "anon_inode:[eventfd]": 2,
+          "anon_inode:[eventpoll]": 1,
+          "other": 3,
+          "renderD": 1,
+          "socket": 2,
+          "trial-file": 3
+        }
+      },
+      "settled": {
+        "shell": {
+          "anon_inode:sync_file": 1,
+          "card": 1,
+          "dma-buf": 3,
+          "other": 1,
+          "renderD": 3,
+          "socket": 5,
+          "trial-file": 3
+        },
+        "provider": {
+          "anon_inode:[eventfd]": 2,
+          "anon_inode:[eventpoll]": 1,
+          "other": 3,
+          "renderD": 1,
+          "socket": 2,
+          "trial-file": 3
+        }
+      }
+    },
+    {
+      "mapped": {
+        "shell": {
+          "anon_inode:sync_file": 1,
+          "anon_inode:syncobj_file": 2,
+          "card": 1,
+          "dma-buf": 4,
+          "other": 1,
+          "renderD": 3,
+          "socket": 7,
+          "trial-file": 3
+        },
+        "provider": {
+          "anon_inode:[eventfd]": 3,
+          "anon_inode:[eventpoll]": 1,
+          "anon_inode:syncobj_file": 8,
+          "dma-buf": 4,
+          "other": 3,
+          "renderD": 1,
+          "socket": 3,
+          "trial-file": 3
+        }
+      },
+      "immediate_close": {
+        "shell": {
+          "anon_inode:sync_file": 1,
+          "card": 1,
+          "dma-buf": 3,
+          "other": 1,
+          "renderD": 3,
+          "socket": 6,
+          "trial-file": 3
+        },
+        "provider": {
+          "anon_inode:[eventfd]": 2,
+          "anon_inode:[eventpoll]": 1,
+          "other": 3,
+          "renderD": 1,
+          "socket": 2,
+          "trial-file": 3
+        }
+      },
+      "settled": {
+        "shell": {
+          "anon_inode:sync_file": 1,
+          "card": 1,
+          "dma-buf": 3,
+          "other": 1,
+          "renderD": 3,
+          "socket": 5,
+          "trial-file": 3
+        },
+        "provider": {
+          "anon_inode:[eventfd]": 2,
+          "anon_inode:[eventpoll]": 1,
+          "other": 3,
+          "renderD": 1,
+          "socket": 2,
+          "trial-file": 3
+        }
+      }
+    },
+    {
+      "mapped": {
+        "shell": {
+          "anon_inode:sync_file": 1,
+          "anon_inode:syncobj_file": 2,
+          "card": 1,
+          "dma-buf": 4,
+          "other": 1,
+          "renderD": 3,
+          "socket": 7,
+          "trial-file": 3
+        },
+        "provider": {
+          "anon_inode:[eventfd]": 3,
+          "anon_inode:[eventpoll]": 1,
+          "anon_inode:syncobj_file": 8,
+          "dma-buf": 4,
+          "other": 3,
+          "renderD": 1,
+          "socket": 3,
+          "trial-file": 3
+        }
+      },
+      "immediate_close": {
+        "shell": {
+          "anon_inode:sync_file": 1,
+          "card": 1,
+          "dma-buf": 3,
+          "other": 1,
+          "renderD": 3,
+          "socket": 6,
+          "trial-file": 3
+        },
+        "provider": {
+          "anon_inode:[eventfd]": 2,
+          "anon_inode:[eventpoll]": 1,
+          "other": 3,
+          "renderD": 1,
+          "socket": 2,
+          "trial-file": 3
+        }
+      },
+      "settled": {
+        "shell": {
+          "anon_inode:sync_file": 1,
+          "card": 1,
+          "dma-buf": 3,
+          "other": 1,
+          "renderD": 3,
+          "socket": 5,
+          "trial-file": 3
+        },
+        "provider": {
+          "anon_inode:[eventfd]": 2,
+          "anon_inode:[eventpoll]": 1,
+          "other": 3,
+          "renderD": 1,
+          "socket": 2,
+          "trial-file": 3
+        }
+      }
+    }
+  ],
+  "after_control": {
+    "shell": {
+      "anon_inode:sync_file": 1,
+      "card": 1,
+      "dma-buf": 3,
+      "other": 1,
+      "renderD": 3,
+      "socket": 6,
+      "trial-file": 3
+    },
+    "provider": {
+      "anon_inode:[eventfd]": 2,
+      "anon_inode:[eventpoll]": 1,
+      "other": 3,
+      "renderD": 1,
+      "socket": 2,
+      "trial-file": 3
+    }
+  },
+  "control_settled": {
+    "shell": {
+      "anon_inode:sync_file": 1,
+      "card": 1,
+      "dma-buf": 3,
+      "other": 1,
+      "renderD": 3,
+      "socket": 5,
+      "trial-file": 3
+    },
+    "provider": {
+      "anon_inode:[eventfd]": 2,
+      "anon_inode:[eventpoll]": 1,
+      "other": 3,
+      "renderD": 1,
+      "socket": 2,
+      "trial-file": 3
+    }
+  },
+  "settle_interval_seconds": 0.5,
+  "close_request": "WindowIntent close / xdg_toplevel.close",
+  "binary": {
+    "shell": "6c50a66c405406a769827eda363b4f819ed05ea67bb9ed4b801f2cd1ab021c7a",
+    "runtime": [
+      "c2defe747e0b1b1eea28d8f754528a3ae70e52df31ba328a43102c89c8e69b15"
+    ],
+    "provider": "29fac996a4e7c0ae2ecc6dcf8508da252192380b67bb1fda17dfaba42704e2df"
+  },
+  "retired": {
+    "graphics_processes": [],
+    "active_session_sockets": [],
+    "process_held_candidate_dmabufs": 0,
+    "tracking_pass": true,
+    "process_held_fastrpc_objects": 0,
+    "process_held_fastrpc_bytes": 0,
+    "still_open_cdsp_fds": 0,
+    "global_kernel_reclamation_checked": false,
+    "validation": [
+      {
+        "errors": 0,
+        "warnings": 0
+      }
+    ]
+  },
+  "separate_sigterm_files_restart": {
+    "first_client": "SIGTERM",
+    "retry": "same runtime and control socket",
+    "result": "ECONNREFUSED",
+    "status": "open",
+    "stock_session_restored": true
+  }
+}
