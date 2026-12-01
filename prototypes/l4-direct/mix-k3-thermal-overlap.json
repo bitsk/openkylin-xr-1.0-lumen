@@ -1,0 +1,73 @@
+{
+  "scope": "Motion compares the final M8 black-background single window to both L3 A legs. Files compares the final F4 1600x900 workload to L3 active Files; F4 also cycles Aether. Require consecutive samples to share exactly the same frequency and GPU top temperature at both ends. Intervals here have bounded endpoints; temperature between them is uninstrumented. Unique images count changes in app frame ID on L3 and in physical presentation ID on L4.",
+  "whole_window_sensors": {
+    "l3a": {
+      "gpu_top_C_range": [
+        51.5,
+        53.1
+      ],
+      "observed_hz": {
+        "587000000": 60
+      },
+      "thermal_samples": 60
+    },
+    "m8": {
+      "gpu_top_C_range": [
+        47.300000000000004,
+        48.0
+      ],
+      "observed_hz": {
+        "587000000": 60
+      },
+      "thermal_samples": 60
+    },
+    "l3b": {
+      "gpu_top_C_range": [
+        50.800000000000004,
+        52.300000000000004
+      ],
+      "observed_hz": {
+        "587000000": 60
+      },
+      "thermal_samples": 60
+    },
+    "l3files": {
+      "gpu_top_C_range": [
+        55.0,
+        59.7
+      ],
+      "observed_hz": {
+        "587000000": 62
+      },
+      "thermal_samples": 62
+    },
+    "f4": {
+      "gpu_top_C_range": [
+        51.5,
+        62.800000000000004
+      ],
+      "observed_hz": {
+        "587000000": 62
+      },
+      "thermal_samples": 62
+    }
+  },
+  "pairs": [
+    {
+      "target": "m8",
+      "comparison": "l3a",
+      "overlapping_temperatures_and_clock": []
+    },
+    {
+      "target": "m8",
+      "comparison": "l3b",
+      "overlapping_temperatures_and_clock": []
+    },
+    {
+      "target": "f4",
+      "comparison": "l3files",
+      "overlapping_temperatures_and_clock": []
+    }
+  ],
+  "energy_and_gpu_scope": "The historical energy and per-client DRM counters were saved as whole-window means, not as a time series. Per-temperature GPU ms/s and net discharge W cannot be derived from these records. External input power was not measured."
+}
