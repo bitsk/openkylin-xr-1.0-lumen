@@ -1,0 +1,89 @@
+{
+  "xr_shell_commit": "761e78604a6f7a953f801c977514cec546300bc4",
+  "running_arm64_shell_build_sha256": "46500327f6d8b151a76ce7b36913ac49914eb130fc828163a12b98db98f8c52c",
+  "source_binding": "All six uninstrumented production SPIR-V modules are present byte-for-byte exactly once in the release ARM64 ELF. The three count variants leave the sampled RGBA result unchanged and separately encode window descriptor order per channel.",
+  "spirv_sha256": {
+    "fixture/nearest-production/raycast.vert.spv": "d0e42c1296c47744d77e1389601776b166d76eac090ebfbabd94ca2f642fae50",
+    "fixture/single-production/raycast.frag.spv": "1688f4a427ffc106b095095d8c5fbf0b0db9e44a78b81dc085ce073df39f512a",
+    "fixture/ordered-production/raycast.frag.spv": "a3dc4191302ac29ca21b0d497ab8f8b79d6d122ca4b845f490b773295f3f87e3",
+    "fixture/nearest-production/raycast.frag.spv": "5539d6574f1ed1f74a3cf3a8c3fadd0c53f716bc2379959a28f03a61396faa65",
+    "mtf/plane/raycast.vert.spv": "5fdd80122f3edae887a382e6fd51a1568f6751be0cd31f6e1a498d041029a4c6",
+    "mtf/plane/raycast.frag.spv": "172af522f2c14b6520d11657661f84259c1773d6dfe5aa6f9fe19729734e1520",
+    "fixture/nearest-count/raycast.frag.spv": "78608d72ba95145098143076bcb9dd3135e6bff7e77a4d2db8ce0ab75b2420ed",
+    "fixture/single-count/raycast.frag.spv": "dba110dd050a9644539e50292cee027ddd9f9f70ccacb357e37e1b95f29c6296",
+    "fixture/ordered-count/raycast.frag.spv": "4b2e78ae0da94754fbdd1eb8811fbda0d20547b378d59e169921bd9a8a791f4d"
+  },
+  "arm64_ubwc_test_bundle_sha256": "f168693761a2843d28fefab4eca76cd803aa268d470d33f5c243938f901b9f78",
+  "reference": "rgb-alpha-readback.json",
+  "scope": "Readback regression of fourteen source fixtures and the fixed slanted-edge/1-pixel chart. The unadorned island partition and full multiwindow performance are exercised separately.",
+  "devices": {
+    "intel": {
+      "device": "Intel(R) UHD Graphics 770 (ADL-S GT1)",
+      "source_domain": "local Vulkan image",
+      "complete_production_to_metered_rgba_matches": 14,
+      "identical_reference_eye_images_and_sample_word_images": 62,
+      "identical_two_eye_rgb_mtf_reports": [
+        "l3",
+        "generic",
+        "plane"
+      ],
+      "independent_oracle_channels_checked": 17657762,
+      "oracle_failures": 0,
+      "validated_draws": 32,
+      "validation_errors": 0,
+      "validation_warnings": 0,
+      "two_eye_wayland_red_over_blue_rgba": [
+        [
+          188,
+          0,
+          187,
+          255
+        ],
+        [
+          188,
+          0,
+          187,
+          255
+        ]
+      ],
+      "existing_image_archive": "raw/rgb-alpha-intel.tar.gz",
+      "existing_archive_sha256": "2ddcf1b562dc298d8028efc1d0d84ff6e4c5ce0a16d9d2121bd022e26e1e5e50",
+      "new_hash_and_validation_receipt": "raw/rgb-islands-intel-hashes.jsonl.gz",
+      "receipt_sha256": "891b592523f8e30f3766d4b7a2a291fc3e66a70a6faea3c5c1815a37d26b2880"
+    },
+    "lvp": {
+      "device": "llvmpipe (LLVM 21.1.8, 256 bits)",
+      "source_domain": "local Vulkan image",
+      "complete_production_to_metered_rgba_matches": 14,
+      "identical_reference_eye_images_and_sample_word_images": 62,
+      "identical_two_eye_rgb_mtf_reports": [
+        "l3",
+        "generic",
+        "plane"
+      ],
+      "independent_oracle_channels_checked": 17657760,
+      "oracle_failures": 0,
+      "validated_draws": 32,
+      "validation_errors": 0,
+      "validation_warnings": 0,
+      "two_eye_wayland_red_over_blue_rgba": [
+        [
+          188,
+          0,
+          187,
+          255
+        ],
+        [
+          188,
+          0,
+          187,
+          255
+        ]
+      ],
+      "existing_image_archive": "raw/rgb-alpha-lvp.tar.gz",
+      "existing_archive_sha256": "d01cce2bee4da983a40afa09c58722a3aedc3c4b23858de397c6a072907497ba",
+      "new_hash_and_validation_receipt": "raw/rgb-islands-lvp-hashes.jsonl.gz",
+      "receipt_sha256": "284fbcc1acec1a11e105075fead099f57451372e75c86c725195169a3e11f71f"
+    }
+  }
+}
