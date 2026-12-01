@@ -612,7 +612,8 @@
             "physical_source": "9a5ecc6cad053cae3a2c3030e7966b2e6bd348bd",
             "test_only_successor": "5683c657efb10fc2ffd057180ab2238f4e522f9c",
             "arm64_test_suite": "prototypes/l3-native/release-arm-suite.json"
-          }
+          },
+          "graphics_release": "prototypes/l3-native/graphics-release-host-arm.json"
         },
         "L3.2": {
           "status": "in_progress",
@@ -641,8 +642,8 @@
         },
         "L3.4": {
           "status": "in_progress",
-          "verified": "VR700 direct-display target runs one fused compute distortion/timewarp dispatch. Default eye resolution measured 6.958 ms median; matched SteamVR extent measured 7.547 ms. No separate clear, copy or intermediate dispatch in these windows. A two-slot renderer and feedback pacer use completed GPU work, direct-display vblank, FIFO present IDs and per-image fences. VR700 independent CRTC median is 11.112 ms. The first two-slot default motion workload reached 78.30 compositor submissions/s and 64.38 application frames/s. Default active Files reached 49.69 compositor submissions/s and 41.21 application frames/s. Subsequent cold starts exclude the 4.48-second warm idle. The 1,200-frame minimal stereo client ran at 89.81/89.88 Hz with two/three images. Same-resolution A/B/A motion measured 487.507/763.198/489.325 GPU ms/s and 2.815/3.055/3.141 W net discharge. The native leg observed all 5,226 present IDs and latched 5,046 distinct application frames. The Steam legs recorded 5,396 and 5,405 OpenVR frames.",
-          "pending": "Matching GPU thermal trajectories and application throughput across window loads; GPU and net power acceptance. Presentation prediction and display queue latency are checked separately against present-ID bounds and CRTC observations.",
+          "verified": "MIX A081 ran the Adreno 650 direct-display graphics backend on its 1920x3664 panel. Window motion on the initial graphics release reached 89.97 distinct Shell frames/s with 5399 completed present IDs. The subsequent release compressed all 800 tested eye scratch passes and all 1204 output passes, with both Vulkan endpoints clean. Full-size projection plus Quad consumed 6.825/6.938/7.001 ms of GPU time (P50/P95/P99). The original VR700 compute trials are retained independently.",
+          "pending": "Matched GPU temperatures and whole-system watts for the physical A/B/A. VR700 graphics measurements, default-resolution application cadence, and optical wearer observations remain open.",
           "resources": "prototypes/l3-native/native-performance.json",
           "service_metrics": "prototypes/l3-native/native-compositor-metrics.json",
           "frame_fence_followup": "prototypes/l3-native/frame-fence-performance.json",
@@ -926,8 +927,10 @@
             "dual_validation_errors_warnings": [
               0,
               0
-            ]
-          }
+            ],
+            "host_arm": "prototypes/l3-native/graphics-release-host-arm.json"
+          },
+          "vr700_early_compute_measurements": "VR700 direct-display target runs one fused compute distortion/timewarp dispatch. Default eye resolution measured 6.958 ms median; matched SteamVR extent measured 7.547 ms. No separate clear, copy or intermediate dispatch in these windows. A two-slot renderer and feedback pacer use completed GPU work, direct-display vblank, FIFO present IDs and per-image fences. VR700 independent CRTC median is 11.112 ms. The first two-slot default motion workload reached 78.30 compositor submissions/s and 64.38 application frames/s. Default active Files reached 49.69 compositor submissions/s and 41.21 application frames/s. Subsequent cold starts exclude the 4.48-second warm idle. The 1,200-frame minimal stereo client ran at 89.81/89.88 Hz with two/three images. Same-resolution A/B/A motion measured 487.507/763.198/489.325 GPU ms/s and 2.815/3.055/3.141 W net discharge. The native leg observed all 5,226 present IDs and latched 5,046 distinct application frames. The Steam legs recorded 5,396 and 5,405 OpenVR frames."
         },
         "L3.5": {
           "status": "in_progress",

@@ -1,0 +1,68 @@
+{
+  "formal_branch": "lumen/l3-native-xrt",
+  "evidence_branch": "lumen/l3-graphics-scratch",
+  "source": "f799514ed27fa5fb079d4382f2281a65d81a5be3",
+  "base": "ea3cb56d9868fe982809df571c76f04816b446c0",
+  "production_tree": "f030bec111df3286b8ee6fa41557951273521828",
+  "tests_tree": "2e1636b206be9fe74f020e174c85ce42e1916623",
+  "host": {
+    "renderer": "Mesa llvmpipe, XCB, simulated HMD",
+    "artifacts": {
+      "src/xrt/targets/service/monado-service": "0526c4e45ea2c3be37f28451e550c7dedf9d255bc9a4dfdfe6b2d6c6873fe23b",
+      "src/xrt/targets/service/libmonado-service.so.1": "b48c7906c080814efb17cc11a38e4530d919abe73eed99d11f6bb951457ae7e6",
+      "src/xrt/targets/openxr/libopenxr_monado.so": "0fb1d91d5b6fb4c70f587779164812a5bdb32c2a45e41d7fb04d0648d4696ac0",
+      "openxr_monado-dev.json": "778dc6a9251fcc19e0d99e17cc0930c57c97f698b2d5521f2baba4d0539447f7"
+    },
+    "tests": {
+      "registered_executables": 26,
+      "ctest_passed": 26,
+      "explicit_hidden_vulkan_client": {
+        "filter": "[needgpu]",
+        "passed_cases": 1,
+        "passed_assertions": 2,
+        "log_sha256": "732484811460347643481a3259579a4799453e879a9aedcd761ca4f223da780f"
+      },
+      "total_cases_including_hidden": 55,
+      "total_assertions_including_hidden": 4285,
+      "ctest_summary_sha256": "00d219c22d90a2f4fa0e0c2df3fffc82844299ca5740f3fce88d1869ef74992d",
+      "full_ctest_log_sha256": "b7296e487ad9360da96de607cfd2362267d944d3470ea3d18e2ec54f64d9cea8"
+    }
+  },
+  "arm64": {
+    "release": {
+      "source": "f799514ed27fa5fb079d4382f2281a65d81a5be3",
+      "archive_sha256": "0ce94264e770bb4e9cad4fea94e4f9ea7d23b1b0af4563b7df48c6abf788b97e",
+      "members": {
+        "usr/bin/monado-service": "9576e4311b50a054999a54b383b00be65d6232f6d2cbb90b584339be9652c147",
+        "usr/lib/aarch64-linux-gnu/libmonado-service.so.1": "34480f29a6e5934a87b1b6f8480fde056bed04f6c1778532cf7f402c0d0d0230",
+        "usr/lib/aarch64-linux-gnu/libmonado.so": "55d68c389195ff8a98caf4482f7558dd373e963e42a7d592178fa7d6c16e2029",
+        "usr/lib/aarch64-linux-gnu/libmonado.so.25": "55d68c389195ff8a98caf4482f7558dd373e963e42a7d592178fa7d6c16e2029",
+        "usr/lib/aarch64-linux-gnu/libmonado.so.25.1.0": "55d68c389195ff8a98caf4482f7558dd373e963e42a7d592178fa7d6c16e2029",
+        "usr/lib/aarch64-linux-gnu/libopenxr_monado.so": "f63a11b47a05d14fdb1815ea23e4a39cd11a0f77ec053b9574ca54dbad66e1c9",
+        "usr/share/openxr/1/openxr_monado.json": "f04143bdf4425ebe0ac15d31b1c0eb335bd013419384bd2a6e95e0302a0375d1"
+      }
+    },
+    "test_runtime": "QEMU AArch64 user mode with ARM64 openKylin libraries and Mesa llvmpipe",
+    "tests": {
+      "registered_executables": 26,
+      "ctest_passed": 26,
+      "explicit_hidden_vulkan_client": {
+        "filter": "[needgpu]",
+        "passed_cases": 1,
+        "passed_assertions": 2,
+        "log_sha256": "a567787e0d1cb0dc7f1ac2a03539516986d7965a0b19c59874a3fc89c1c65a65"
+      },
+      "total_cases_including_hidden": 55,
+      "total_assertions_including_hidden": 4285,
+      "ctest_summary_sha256": "45cda0cd95acf4a3430423acd72c0cc2644a03c78471ab21d0fe6af0b21c09c3",
+      "full_ctest_log_sha256": "c041a6080bfb8248af9047648793d6202ea4cb0cfdde19867d2921599e6895e6"
+    }
+  },
+  "real_headset": {
+    "model": "MIX A081",
+    "driver": "Turnip",
+    "comparison": "scratch-device.public.json",
+    "sha256": "1f7c028427827b00c842a652cdc6f5d52efb1bccdaa12e2fd61af37aec0d45dc"
+  },
+  "test_build_scope": "Suite builds enable upstream compositor mock for its existing Vulkan client test. Both architectures ran the hidden Vulkan client separately. All builds use the same committed source and test trees."
+}
