@@ -1,0 +1,55 @@
+{
+  "device": "MIX / Adreno 650",
+  "first_offscreen": {
+    "validation_start": "VK_ERROR_LAYER_NOT_PRESENT before vkCreateInstance; no rendering.",
+    "independent_retry": "Explicit Turnip ICD and validated layer profile; all fourteen independent sources and three MTF readbacks completed."
+  },
+  "first_external_capture": {
+    "observer": "Unmodified Mesa screenshot layer, linear UNORM8 via a blit of the sRGB display image.",
+    "evidence": "mix-rgb1-alpha.json",
+    "shell": {
+      "shell": "85f433572b83065f4e07de5afb5d516aa6d3df42dd6f4be5d1a54b4960e18e9e",
+      "direct_libraries": [
+        "faf738393473e8e12608f4d9a1c3a54826c23ac7fec6aaf7052b3024021b2c93"
+      ]
+    },
+    "direct_validation": {
+      "errors": 10,
+      "warnings": 0,
+      "message": "VUID-vkDestroySemaphore-semaphore-05149 at screenshot QueuePresent -> DestroySemaphore."
+    },
+    "capture_vulkan_calls": "Mesa screenshot.cpp destroys its private capture semaphore immediately after vkQueuePresentKHR returns.",
+    "scope": "Synchronous observation of colors succeeded. The instrumented exit returned 1."
+  },
+  "first_dual_instrumentation": {
+    "shell": {
+      "shell": "85f433572b83065f4e07de5afb5d516aa6d3df42dd6f4be5d1a54b4960e18e9e",
+      "direct_libraries": [
+        "faf738393473e8e12608f4d9a1c3a54826c23ac7fec6aaf7052b3024021b2c93"
+      ]
+    },
+    "scope": "The compositor alone loaded both the image creation observer and the Turnip render_pass trace. Capture layer disabled.",
+    "before_reset": {
+      "last_direct_frame": 345,
+      "traced_turnip_frames": 346,
+      "traced_data": "raw/rgbt-before-device-loss.jsonl.gz"
+    },
+    "failure": "VK_ERROR_DEVICE_LOST (vkWaitForFences for final acquire); kernel adreno ring 0 GPU fault and hangcheck recovery. One WSI image release before failure.",
+    "direct_validation": {
+      "errors": 0,
+      "warnings": 2
+    },
+    "original_session": {
+      "stock_units": {
+        "qiyu-openkylin-xr": "active",
+        "qiyu-openkylin-xr-tracking": "active",
+        "qiyu-openkylin-xr-boot": "active",
+        "lightdm": "inactive"
+      },
+      "stock_scene_ready": true,
+      "first_head_packet": true,
+      "stock_pose_socket_live": true
+    }
+  },
+  "power_preflight_performed": false
+}

@@ -1,0 +1,752 @@
+{
+  "device": "MIX, Adreno 650, Turnip display KMS",
+  "panel_pixels": [
+    1920,
+    3664
+  ],
+  "scene": "Independent Vulkan Wayland producer processes, each allocating its own hardware WSI texture. All geometry comes from live window placement.",
+  "mapped_elf": {
+    "shell": "85f433572b83065f4e07de5afb5d516aa6d3df42dd6f4be5d1a54b4960e18e9e",
+    "direct_libraries": [
+      "faf738393473e8e12608f4d9a1c3a54826c23ac7fec6aaf7052b3024021b2c93"
+    ]
+  },
+  "measurement_software": {
+    "calibration_arm64_sha256": "fefb84ab2967e261b87c8d631a436332ed33eac113e5067f1a5299a0fa514321",
+    "screenshot_layer_sha256": "4e71501a1ca419b38d50f7756feda4e6ea9e3685ac0862f383042fa4b699e852",
+    "capture_layer": "Mesa Screenshot queries the real pre-present KMS image. This isolated measurement requests TRANSFER_SRC and copies the image for PNG output. Performance and single-pass tracing use independent sessions."
+  },
+  "live_clients": [
+    {
+      "title": "back-blue",
+      "wsi": "CALIBRATION_WSI title=back-blue premul_rgba=0000ffff pattern=flat composite_mode=1 format=44 feedback=1 explicit_sync=1",
+      "validation": "CALIBRATION_VALIDATION errors=0 warnings=0"
+    },
+    {
+      "title": "fourth-yellow",
+      "wsi": "CALIBRATION_WSI title=fourth-yellow premul_rgba=ffff00ff pattern=flat composite_mode=1 format=44 feedback=1 explicit_sync=1",
+      "validation": "CALIBRATION_VALIDATION errors=0 warnings=0"
+    },
+    {
+      "title": "front-red",
+      "wsi": "CALIBRATION_WSI title=front-red premul_rgba=80000080 pattern=stripes composite_mode=2 format=44 feedback=1 explicit_sync=1",
+      "validation": "CALIBRATION_VALIDATION errors=0 warnings=0"
+    },
+    {
+      "title": "mid-gray",
+      "wsi": "CALIBRATION_WSI title=mid-gray premul_rgba=808080ff pattern=flat composite_mode=1 format=44 feedback=1 explicit_sync=1",
+      "validation": "CALIBRATION_VALIDATION errors=0 warnings=0"
+    },
+    {
+      "title": "middle-green",
+      "wsi": "CALIBRATION_WSI title=middle-green premul_rgba=00800080 pattern=flat composite_mode=2 format=44 feedback=1 explicit_sync=1",
+      "validation": "CALIBRATION_VALIDATION errors=0 warnings=0"
+    },
+    {
+      "title": "near-covered",
+      "wsi": "CALIBRATION_WSI title=near-covered premul_rgba=fefe00fe pattern=flat composite_mode=2 format=44 feedback=1 explicit_sync=1",
+      "validation": "CALIBRATION_VALIDATION errors=0 warnings=0"
+    },
+    {
+      "title": "opaque-line-chart",
+      "wsi": "CALIBRATION_WSI title=opaque-line-chart premul_rgba=000000ff pattern=grid composite_mode=1 format=44 feedback=1 explicit_sync=1",
+      "validation": "CALIBRATION_VALIDATION errors=0 warnings=0"
+    },
+    {
+      "title": "red-alone",
+      "wsi": "CALIBRATION_WSI title=red-alone premul_rgba=80000080 pattern=stripes composite_mode=2 format=44 feedback=1 explicit_sync=1",
+      "validation": "CALIBRATION_VALIDATION errors=0 warnings=0"
+    },
+    {
+      "title": "third-blue",
+      "wsi": "CALIBRATION_WSI title=third-blue premul_rgba=00008080 pattern=flat composite_mode=2 format=44 feedback=1 explicit_sync=1",
+      "validation": "CALIBRATION_VALIDATION errors=0 warnings=0"
+    }
+  ],
+  "independent_surface_ids": [
+    "window:1:1",
+    "window:1:2",
+    "window:1:3",
+    "window:1:4",
+    "window:1:5",
+    "window:1:6",
+    "window:1:7",
+    "window:1:8",
+    "window:1:9"
+  ],
+  "imports": [
+    {
+      "panel": "window:1:1",
+      "fd": "17",
+      "fourcc": "0x34325258",
+      "modifier": "0x500000000000001",
+      "planes": "1",
+      "acquire": "1",
+      "release": "1"
+    },
+    {
+      "panel": "window:1:2",
+      "fd": "17",
+      "fourcc": "0x34325258",
+      "modifier": "0x500000000000001",
+      "planes": "1",
+      "acquire": "1",
+      "release": "1"
+    },
+    {
+      "panel": "window:1:3",
+      "fd": "17",
+      "fourcc": "0x34325241",
+      "modifier": "0x500000000000001",
+      "planes": "1",
+      "acquire": "1",
+      "release": "1"
+    },
+    {
+      "panel": "window:1:4",
+      "fd": "17",
+      "fourcc": "0x34325258",
+      "modifier": "0x500000000000001",
+      "planes": "1",
+      "acquire": "1",
+      "release": "1"
+    },
+    {
+      "panel": "window:1:5",
+      "fd": "20",
+      "fourcc": "0x34325241",
+      "modifier": "0x500000000000001",
+      "planes": "1",
+      "acquire": "1",
+      "release": "1"
+    },
+    {
+      "panel": "window:1:6",
+      "fd": "24",
+      "fourcc": "0x34325241",
+      "modifier": "0x500000000000001",
+      "planes": "1",
+      "acquire": "1",
+      "release": "1"
+    },
+    {
+      "panel": "window:1:7",
+      "fd": "17",
+      "fourcc": "0x34325241",
+      "modifier": "0x500000000000001",
+      "planes": "1",
+      "acquire": "1",
+      "release": "1"
+    },
+    {
+      "panel": "window:1:8",
+      "fd": "27",
+      "fourcc": "0x34325258",
+      "modifier": "0x500000000000001",
+      "planes": "1",
+      "acquire": "1",
+      "release": "1"
+    },
+    {
+      "panel": "window:1:9",
+      "fd": "30",
+      "fourcc": "0x34325241",
+      "modifier": "0x500000000000001",
+      "planes": "1",
+      "acquire": "1",
+      "release": "1"
+    }
+  ],
+  "wayland_release": "XR_WAYLAND_SUMMARY snapshots=0 releases=9",
+  "direct_validation": [
+    "DIRECT_VALIDATION errors=10 warnings=0"
+  ],
+  "wayland_cleanup": true,
+  "final_stats": {
+    "buffer_releases": 0,
+    "cancellations": 0,
+    "connections": 55,
+    "disconnects": 55,
+    "dmabuf_commits": 9,
+    "focus_changes": 13,
+    "input_events": 0,
+    "protocol_errors": 0,
+    "scene_transactions": 0,
+    "shm_commits": 0
+  },
+  "initial_fds": {
+    "shell": {
+      "total": 17,
+      "dmabuf": 3
+    },
+    "provider": {
+      "total": 12,
+      "dmabuf": 0
+    }
+  },
+  "after_closing_all_fds": {
+    "shell": {
+      "total": 18,
+      "dmabuf": 3
+    },
+    "provider": {
+      "total": 12,
+      "dmabuf": 0
+    }
+  },
+  "retired": {
+    "graphics_processes": [],
+    "active_session_sockets": [],
+    "process_held_candidate_dmabufs": 0,
+    "tracking_pass": true,
+    "process_held_fastrpc_objects": 0,
+    "process_held_fastrpc_bytes": 0,
+    "still_open_cdsp_fds": 0,
+    "global_kernel_reclamation_checked": false,
+    "khronos_clean": false
+  },
+  "retired_original_session": {
+    "stock_units": {
+      "qiyu-openkylin-xr": "active",
+      "qiyu-openkylin-xr-tracking": "active",
+      "qiyu-openkylin-xr-boot": "active",
+      "lightdm": "inactive"
+    },
+    "stock_scene_ready": true,
+    "first_head_packet": true,
+    "stock_pose_socket_live": true
+  },
+  "captures": [
+    {
+      "capture": "sky.png",
+      "windows": [],
+      "stats": {
+        "buffer_releases": 0,
+        "cancellations": 0,
+        "connections": 2,
+        "disconnects": 0,
+        "focus_changes": 0,
+        "input_events": 0,
+        "protocol_errors": 0,
+        "scene_transactions": 0,
+        "shm_commits": 0
+      }
+    },
+    {
+      "capture": "neutral-transfer-reference.png",
+      "windows": [
+        "mid-gray"
+      ],
+      "stats": {
+        "buffer_releases": 0,
+        "cancellations": 0,
+        "connections": 6,
+        "disconnects": 4,
+        "dmabuf_commits": 1,
+        "focus_changes": 1,
+        "input_events": 0,
+        "protocol_errors": 0,
+        "scene_transactions": 0,
+        "shm_commits": 0
+      }
+    },
+    {
+      "capture": "single-rgb-lines.png",
+      "windows": [
+        "opaque-line-chart"
+      ],
+      "stats": {
+        "buffer_releases": 0,
+        "cancellations": 0,
+        "connections": 12,
+        "disconnects": 10,
+        "dmabuf_commits": 2,
+        "focus_changes": 3,
+        "input_events": 0,
+        "protocol_errors": 0,
+        "scene_transactions": 0,
+        "shm_commits": 0
+      }
+    },
+    {
+      "capture": "single-translucent.png",
+      "windows": [
+        "red-alone"
+      ],
+      "stats": {
+        "buffer_releases": 0,
+        "cancellations": 0,
+        "connections": 18,
+        "disconnects": 16,
+        "dmabuf_commits": 3,
+        "focus_changes": 5,
+        "input_events": 0,
+        "protocol_errors": 0,
+        "scene_transactions": 0,
+        "shm_commits": 0
+      }
+    },
+    {
+      "capture": "opaque-blue.png",
+      "windows": [
+        "back-blue"
+      ],
+      "stats": {
+        "buffer_releases": 0,
+        "cancellations": 0,
+        "connections": 24,
+        "disconnects": 22,
+        "dmabuf_commits": 4,
+        "focus_changes": 7,
+        "input_events": 0,
+        "protocol_errors": 0,
+        "scene_transactions": 0,
+        "shm_commits": 0
+      }
+    },
+    {
+      "capture": "red-over-blue.png",
+      "windows": [
+        "back-blue",
+        "front-red"
+      ],
+      "stats": {
+        "buffer_releases": 0,
+        "cancellations": 0,
+        "connections": 28,
+        "disconnects": 26,
+        "dmabuf_commits": 5,
+        "focus_changes": 8,
+        "input_events": 0,
+        "protocol_errors": 0,
+        "scene_transactions": 0,
+        "shm_commits": 0
+      }
+    },
+    {
+      "capture": "red-green-over-blue.png",
+      "windows": [
+        "back-blue",
+        "front-red",
+        "middle-green"
+      ],
+      "stats": {
+        "buffer_releases": 0,
+        "cancellations": 0,
+        "connections": 32,
+        "disconnects": 30,
+        "dmabuf_commits": 6,
+        "focus_changes": 9,
+        "input_events": 0,
+        "protocol_errors": 0,
+        "scene_transactions": 0,
+        "shm_commits": 0
+      }
+    },
+    {
+      "capture": "red-green-over-sky.png",
+      "windows": [
+        "front-red",
+        "middle-green"
+      ],
+      "stats": {
+        "buffer_releases": 0,
+        "cancellations": 0,
+        "connections": 35,
+        "disconnects": 33,
+        "dmabuf_commits": 6,
+        "focus_changes": 9,
+        "input_events": 0,
+        "protocol_errors": 0,
+        "scene_transactions": 0,
+        "shm_commits": 0
+      }
+    },
+    {
+      "capture": "three-over-sky.png",
+      "windows": [
+        "front-red",
+        "middle-green",
+        "third-blue"
+      ],
+      "stats": {
+        "buffer_releases": 0,
+        "cancellations": 0,
+        "connections": 38,
+        "disconnects": 36,
+        "dmabuf_commits": 7,
+        "focus_changes": 10,
+        "input_events": 0,
+        "protocol_errors": 0,
+        "scene_transactions": 0,
+        "shm_commits": 0
+      }
+    },
+    {
+      "capture": "fourth-capped.png",
+      "windows": [
+        "front-red",
+        "middle-green",
+        "third-blue",
+        "fourth-yellow"
+      ],
+      "stats": {
+        "buffer_releases": 0,
+        "cancellations": 0,
+        "connections": 41,
+        "disconnects": 39,
+        "dmabuf_commits": 8,
+        "focus_changes": 11,
+        "input_events": 0,
+        "protocol_errors": 0,
+        "scene_transactions": 0,
+        "shm_commits": 0
+      }
+    },
+    {
+      "capture": "almost-opaque.png",
+      "windows": [
+        "front-red",
+        "middle-green",
+        "third-blue",
+        "fourth-yellow",
+        "near-covered"
+      ],
+      "stats": {
+        "buffer_releases": 0,
+        "cancellations": 0,
+        "connections": 44,
+        "disconnects": 42,
+        "dmabuf_commits": 9,
+        "focus_changes": 12,
+        "input_events": 0,
+        "protocol_errors": 0,
+        "scene_transactions": 0,
+        "shm_commits": 0
+      }
+    },
+    {
+      "capture": "restored-sky.png",
+      "windows": [],
+      "stats": {
+        "buffer_releases": 0,
+        "cancellations": 0,
+        "connections": 55,
+        "disconnects": 53,
+        "dmabuf_commits": 9,
+        "focus_changes": 13,
+        "input_events": 0,
+        "protocol_errors": 0,
+        "scene_transactions": 0,
+        "shm_commits": 0
+      }
+    }
+  ],
+  "panel_capture_archive": "raw/rgb1-kms-panels.tar.gz",
+  "linear_light_measurement": {
+    "eyes": {
+      "left": {
+        "center_panel_xy": [
+          987,
+          932
+        ],
+        "independent_opaque_blue_area_pixels": 605189,
+        "reference_gray_code": [
+          55.0,
+          55.0,
+          55.0
+        ],
+        "cases": {
+          "opaque-blue": {
+            "expected_linear_unorm8": [
+              0.0,
+              0.0,
+              255.0
+            ],
+            "actual_linear_unorm8": [
+              0.0,
+              0.0,
+              255.0
+            ],
+            "absolute_error_max": 0.0,
+            "absolute_error_p99": 0.0,
+            "sample_pixels": 81,
+            "within_one_storage_code": true
+          },
+          "red-over-blue": {
+            "expected_linear_unorm8": [
+              128.0,
+              0.0,
+              127.0
+            ],
+            "actual_linear_unorm8": [
+              128.0,
+              0.0,
+              127.0
+            ],
+            "absolute_error_max": 0.0,
+            "absolute_error_p99": 0.0,
+            "sample_pixels": 81,
+            "within_one_storage_code": true
+          },
+          "red-green-over-blue": {
+            "expected_linear_unorm8": [
+              128.0,
+              63.74901960784314,
+              63.25098039215687
+            ],
+            "actual_linear_unorm8": [
+              128.0,
+              64.0,
+              63.0
+            ],
+            "absolute_error_max": 0.25098039215686896,
+            "absolute_error_p99": 0.25098039215686896,
+            "sample_pixels": 81,
+            "within_one_storage_code": true
+          },
+          "single-translucent": {
+            "expected_linear_unorm8": [
+              235.078431372549,
+              114.05098039215686,
+              119.52941176470588
+            ],
+            "actual_linear_unorm8": [
+              236.0,
+              113.0,
+              119.0
+            ],
+            "absolute_error_max": 1.050980392156859,
+            "absolute_error_p99": 1.050980392156859,
+            "sample_pixels": 81,
+            "within_one_storage_code": false
+          },
+          "red-green-over-sky": {
+            "expected_linear_unorm8": [
+              181.32925797770088,
+              120.55088043060363,
+              59.530334486735875
+            ],
+            "actual_linear_unorm8": [
+              181.0,
+              121.0,
+              59.0
+            ],
+            "absolute_error_max": 0.5303344867358746,
+            "absolute_error_p99": 0.5303344867358746,
+            "sample_pixels": 81,
+            "within_one_storage_code": true
+          },
+          "three-over-sky": {
+            "expected_linear_unorm8": [
+              154.56006181634515,
+              92.03857382153168,
+              61.39795282357464
+            ],
+            "actual_linear_unorm8": [
+              155.0,
+              92.0,
+              61.0
+            ],
+            "absolute_error_max": 0.4399381836548457,
+            "absolute_error_p99": 0.4399381836548457,
+            "sample_pixels": 81,
+            "within_one_storage_code": true
+          },
+          "fourth-capped": {
+            "expected_linear_unorm8": [
+              154.56006181634515,
+              92.03857382153168,
+              61.39795282357464
+            ],
+            "actual_linear_unorm8": [
+              155.0,
+              92.0,
+              61.0
+            ],
+            "absolute_error_max": 0.4399381836548457,
+            "absolute_error_p99": 0.4399381836548457,
+            "sample_pixels": 81,
+            "within_one_storage_code": true
+          },
+          "almost-opaque": {
+            "expected_linear_unorm8": [
+              254.0,
+              254.0,
+              0.0
+            ],
+            "actual_linear_unorm8": [
+              255.0,
+              255.0,
+              0.0
+            ],
+            "absolute_error_max": 1.0,
+            "absolute_error_p99": 1.0,
+            "sample_pixels": 81,
+            "within_one_storage_code": true
+          }
+        }
+      },
+      "right": {
+        "center_panel_xy": [
+          987,
+          2733
+        ],
+        "independent_opaque_blue_area_pixels": 605210,
+        "reference_gray_code": [
+          55.0,
+          55.0,
+          55.0
+        ],
+        "cases": {
+          "opaque-blue": {
+            "expected_linear_unorm8": [
+              0.0,
+              0.0,
+              255.0
+            ],
+            "actual_linear_unorm8": [
+              0.0,
+              0.0,
+              255.0
+            ],
+            "absolute_error_max": 0.0,
+            "absolute_error_p99": 0.0,
+            "sample_pixels": 81,
+            "within_one_storage_code": true
+          },
+          "red-over-blue": {
+            "expected_linear_unorm8": [
+              128.0,
+              0.0,
+              127.0
+            ],
+            "actual_linear_unorm8": [
+              128.0,
+              0.0,
+              127.0
+            ],
+            "absolute_error_max": 0.0,
+            "absolute_error_p99": 0.0,
+            "sample_pixels": 81,
+            "within_one_storage_code": true
+          },
+          "red-green-over-blue": {
+            "expected_linear_unorm8": [
+              128.0,
+              63.74901960784314,
+              63.25098039215687
+            ],
+            "actual_linear_unorm8": [
+              128.0,
+              64.0,
+              63.0
+            ],
+            "absolute_error_max": 0.25098039215686896,
+            "absolute_error_p99": 0.25098039215686896,
+            "sample_pixels": 81,
+            "within_one_storage_code": true
+          },
+          "single-translucent": {
+            "expected_linear_unorm8": [
+              235.078431372549,
+              114.05098039215686,
+              119.52941176470588
+            ],
+            "actual_linear_unorm8": [
+              236.0,
+              113.0,
+              119.0
+            ],
+            "absolute_error_max": 1.050980392156859,
+            "absolute_error_p99": 1.050980392156859,
+            "sample_pixels": 81,
+            "within_one_storage_code": false
+          },
+          "red-green-over-sky": {
+            "expected_linear_unorm8": [
+              181.32925797770088,
+              120.55088043060363,
+              59.530334486735875
+            ],
+            "actual_linear_unorm8": [
+              181.0,
+              121.0,
+              59.0
+            ],
+            "absolute_error_max": 0.8253440984236704,
+            "absolute_error_p99": 0.8253440984236704,
+            "sample_pixels": 81,
+            "within_one_storage_code": true
+          },
+          "three-over-sky": {
+            "expected_linear_unorm8": [
+              154.56006181634515,
+              92.03857382153168,
+              61.39795282357464
+            ],
+            "actual_linear_unorm8": [
+              155.0,
+              92.0,
+              61.0
+            ],
+            "absolute_error_max": 0.6020471764253585,
+            "absolute_error_p99": 0.6020471764253585,
+            "sample_pixels": 81,
+            "within_one_storage_code": true
+          },
+          "fourth-capped": {
+            "expected_linear_unorm8": [
+              154.56006181634515,
+              92.03857382153168,
+              61.39795282357464
+            ],
+            "actual_linear_unorm8": [
+              155.0,
+              92.0,
+              61.0
+            ],
+            "absolute_error_max": 0.6020471764253585,
+            "absolute_error_p99": 0.6020471764253585,
+            "sample_pixels": 81,
+            "within_one_storage_code": true
+          },
+          "almost-opaque": {
+            "expected_linear_unorm8": [
+              254.0,
+              254.0,
+              0.0
+            ],
+            "actual_linear_unorm8": [
+              255.0,
+              255.0,
+              0.0
+            ],
+            "absolute_error_max": 1.0,
+            "absolute_error_p99": 1.0,
+            "sample_pixels": 81,
+            "within_one_storage_code": true
+          }
+        }
+      }
+    },
+    "scope": "Patches use a 9x9 center chosen solely from the connected foreground in the independent full-opacity blue-window capture. Production screenshot-layer nearest blit converts SRGB panel storage to linear UNORM8. The opaque gray reference verifies this transfer separately per eye. Per-channel source-over and sky are calculated directly in linear light.",
+    "image_sha256": {
+      "almost-opaque": "7ebb4652ea7472f320c31cd8d8dfff8bd639c74721edce1317b1b3942380a075",
+      "fourth-capped": "852924b3d523a0ee9c5eb176bcfe3940f65fa3ab6d81dade712ec40851da454a",
+      "neutral-transfer-reference": "e63f894316115706dafe6f1edcc18323f7eaa833e18a412d7ef66b4fa92114ef",
+      "opaque-blue": "3c04d3df6591a7cf7ef724e50f86b759c2be38ff8b9180844c03a92cd1eed664",
+      "red-green-over-blue": "3c99460142a804636c2559144fb8dae8cee3c650c877f7be3bc6e0890244f620",
+      "red-green-over-sky": "917816668252937a48ced6cbd7c00dd581b53c8af830d9dc4ace420ecba81385",
+      "red-over-blue": "ad09efed2b346817cc218f9aad36658c429a507762d6e92d7ba1afa9275f1999",
+      "restored-sky": "215fc7006be9ffe7d127dc0c596355aee695062353959476a62db1c8a093ea57",
+      "single-rgb-lines": "823e5335919007912e0736379e455efef9b9c8de0b8c1829ad8fa5166abc37c6",
+      "single-translucent": "8b39832ca6568965b2e436a0956d063f6c4f1880e03323f5e3010e7434a5954f",
+      "sky": "d6a7fef28cdcb98e1204609d71b332c88440e115426095c296818227cbf0e82e",
+      "three-over-sky": "66eebe79378661c514b63116d1e97e6caf142d90244d68f9892f6af860bcecdc"
+    },
+    "all_eye_patches_within_one_storage_code": false
+  },
+  "observer_outcome": "All independent clients submitted real buffers; the unmodified Mesa screenshot observer produced 10 semaphore validation errors. The central sky case exceeded 1 linear UNORM8 code.",
+  "scope": "Historical first readback. Fresh production shader evidence uses separate instrumented and uninstrumented sessions."
+}
