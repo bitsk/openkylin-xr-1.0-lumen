@@ -1,0 +1,47 @@
+{
+  "target": "host Xvfb XCB / llvmpipe / simulated stereo head",
+  "integration_base": "a1ddfd5060271cd64c9932cd0974d99406412036",
+  "source": "Vulkan graphics optical tile candidate",
+  "wayland_clients": 2,
+  "component_counts": {
+    "three-islands": {
+      "surface_provider": 0,
+      "system_ui": 31,
+      "dock": 19
+    },
+    "launcher": {
+      "surface_provider": 0,
+      "system_ui": 31,
+      "dock": 48
+    },
+    "keyboard": {
+      "surface_provider": 0,
+      "system_ui": 81,
+      "dock": 48
+    }
+  },
+  "peak_visible_surfaces": 144,
+  "final_scene": {
+    "nodes": {},
+    "windows": 0,
+    "stats": {
+      "buffer_releases": 2,
+      "cancellations": 0,
+      "connections": 10,
+      "disconnects": 9,
+      "focus_changes": 3,
+      "input_events": 0,
+      "protocol_errors": 0,
+      "scene_transactions": 5,
+      "shm_commits": 2,
+      "superseded_focus_acks": 1
+    }
+  },
+  "validation": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "popup_control": "production system.v1 ComponentIntent show",
+  "hardware_input": false,
+  "reproduce": "host-multiscene.py --shell SHELL --output NEW_PRIVATE_DIRECTORY"
+}

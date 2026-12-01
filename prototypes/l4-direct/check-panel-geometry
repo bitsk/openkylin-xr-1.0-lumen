@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+if [ "$#" != 2 ]; then
+    echo "usage: check-panel-geometry xr-shell-worktree calibrated-mesh-prefix" >&2
+    exit 2
+fi
+: "${LUMEN_BUILD_ROOT:?set the persistent build directory}"
+root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+shell=$(CDPATH= cd -- "$1" && pwd)
+mesh=$(realpath -m -- "$2")
+out="$LUMEN_BUILD_ROOT/l4-geometry-readback"
+export CARGO_HOME="$LUMEN_BUILD_ROOT/cargo-home" CARGO_TARGET_DIR="$out/target" RUSTFLAGS="-D warnings"
+export GLSLANG_VALIDATOR="$LUMEN_BUILD_ROOT/host/bin/glslangValidator"
+mkdir -p "$out"
+c++ -std=c++20 -O2 -Wall -Wextra -Werror "$root/panel-readback.cpp" -lvulkan -o "$out/panel-readback"
+gzip -cd "$root/chart.rgba.gz" > "$out/chart.rgba"
+"$GLSLANG_VALIDATOR" -V --target-env vulkan1.1 -o "$out/raycast.vert.spv" "$shell/vultra-backend-direct/shaders/mesh.vert"
+"$GLSLANG_VALIDATOR" -V --target-env vulkan1.1 -o "$out/raycast.frag.spv" "$shell/vultra-backend-direct/tests/geometry-readback.frag"
+cargo build --manifest-path "$shell/Cargo.toml" --offline --locked -p vultra-backend-direct --example compare-geometry
+for curve in 0 2; do
+    "$out/panel-readback" direct "$out" "$mesh" "$out/chart.rgba" "$out/geometry-$curve.rgba" local "$curve"
+    "$CARGO_TARGET_DIR/debug/examples/compare-geometry" "$mesh" "$out/geometry-$curve.rgba" "$curve"
+done

@@ -1,0 +1,34 @@
+{
+  "target": "host llvmpipe (LLVM 21.1.8, 256 bits)",
+  "panel_extent": [
+    1920,
+    3664
+  ],
+  "input_extent": [
+    1600,
+    900
+  ],
+  "old_shader": "a08fc1730faf41e920ecf21b259b072846ee8fa3",
+  "fixed_shader": "903712bfb3b799acb67b827439145a5a9f86e613",
+  "input": "Calibrated stereo mesh. Foreground samples the same RGBA fixture at a different position and distance: left half transparent; third quarter red; final quarter blue. The underlay is blue at the binocular center.",
+  "validation_per_run": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "eyes": [
+    {
+      "eye": 0,
+      "restored_blue": 725213,
+      "red_foreground": 132544,
+      "center_equal_pixels": 4096
+    },
+    {
+      "eye": 1,
+      "restored_blue": 736248,
+      "red_foreground": 248308,
+      "center_equal_pixels": 4096
+    }
+  ],
+  "scope": "The filter footprint must fit within cells whose source alpha is known to be zero. A partially occupied cell does not qualify. Fractional alpha in two independently sampled windows needs both source colors.",
+  "reproduce": "check-transparent-ui XR_SHELL_WORKTREE A081_MESH_PREFIX"
+}

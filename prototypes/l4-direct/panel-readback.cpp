@@ -2,6 +2,7 @@
 // Headless optical measurement. Vulkan setup adapted from xr-monado tests/a081_optics_readback.cpp.
 #include <algorithm>
 #include <array>
+#include <bit>
 #include <cmath>
 #include <cstring>
 #include <filesystem>
@@ -69,19 +70,22 @@ struct DirectBlock {
 };
 
 int main(int argc, char **argv) try {
-    if (argc != 7 && argc != 8)
+    if (argc < 7 || argc > 9)
         throw runtime_error(
-            "usage: panel-readback two-pass|direct shader-dir mesh-prefix source.rgba panel.rgba local|ubwc [direct_curve_m]");
+            "usage: panel-readback two-pass|direct|direct-trim|underlay|transparent-ui shader-dir mesh-prefix source.rgba panel.rgba local|ubwc [direct_curve_m [aether-uniform.bin]]");
     std::string domain = argv[6];
     if (domain != "ubwc" && domain != "local")
         throw runtime_error("unknown input memory domain");
     const bool ubwc = domain == "ubwc";
     const std::string mode = argv[1];
-    if (mode != "two-pass" && mode != "direct")
+    const bool trimmed = mode == "direct-trim";
+    const bool overlay = mode == "transparent-ui";
+    const bool underlay = mode == "underlay";
+    if (mode != "two-pass" && mode != "direct" && !underlay && !overlay && !trimmed)
         throw runtime_error("unknown mode");
-    bool direct = mode == "direct";
-    if (!direct && argc == 8) throw runtime_error("curve applies to direct geometry only");
-    const float curve = argc == 8 ? stof(argv[7]) : 0.f;
+    bool direct = mode != "two-pass";
+    if (!direct && argc >= 8) throw runtime_error("curve applies to direct geometry only");
+    const float curve = argc >= 8 ? stof(argv[7]) : 0.f;
     const path shaders = argv[2];
     const string prefix = argv[3];
     ApplicationInfo ai("lumen-panel-readback", 1, "", 1, VK_API_VERSION_1_2);
@@ -185,8 +189,14 @@ int main(int argc, char **argv) try {
         const auto resultbuf = buffer(W * H * 8, BufferUsageFlagBits::eTransferDst);
         const auto vertices = load((prefix + ".vertices").c_str()),
                    indices = load((prefix + ".indices").c_str());
-        if (vertices.size() != 2 * 165 * 165 * 8 || indices.size() != 2 * 164 * (2 * 165 + 2))
-            throw runtime_error("expected the production 164-cell two-eye mesh");
+        constexpr uint32_t eye_count = 164 * (2 * 165 + 2);
+        vector<uint32_t> ranges{0, eye_count, eye_count, eye_count};
+        if (trimmed)
+            ranges = load((prefix + ".ranges").c_str());
+        if (vertices.size() != 2 * 165 * 165 * 8 || ranges.size() != 4 ||
+            ranges[0] != 0 || ranges[1] == 0 || ranges[2] != ranges[1] || ranges[3] == 0 ||
+            uint64_t(ranges[2]) + ranges[3] != indices.size())
+            throw runtime_error("unexpected calibrated stereo mesh range");
         const auto vb = buffer(4 * vertices.size(), BufferUsageFlagBits::eVertexBuffer);
         const auto ib = buffer(4 * indices.size(), BufferUsageFlagBits::eIndexBuffer);
         std::memcpy(vb.map, vertices.data(), vertices.size() * 4);
@@ -249,7 +259,12 @@ int main(int argc, char **argv) try {
         auto framebuffer = [&](const ImageRes &i) {
             return dev->createFramebufferUnique(FramebufferCreateInfo({}, *rp, *i.view, i.w, i.h, 1));
         };
+        auto times = dev->createQueryPoolUnique(QueryPoolCreateInfo({}, QueryType::eTimestamp, 2));
         auto beginPass = [&](Framebuffer fb, uint32_t w, uint32_t h) {
+            if (w == W && h == 2 * H) {
+                c.resetQueryPool(*times, 0, 2);
+                c.writeTimestamp(PipelineStageFlagBits::eTopOfPipe, *times, 0);
+            }
             ClearValue clear(ClearColorValue(array<float, 4>{0, 0, 0, 1}));
             c.beginRenderPass(RenderPassBeginInfo(*rp, fb, Rect2D({0, 0}, {w, h}), clear),
                               SubpassContents::eInline);
@@ -311,12 +326,22 @@ int main(int argc, char **argv) try {
         };
         auto finishPanel = [&]() {
             c.endRenderPass();
+            c.writeTimestamp(PipelineStageFlagBits::eBottomOfPipe, *times, 1);
             transition(*panel.image, ImageLayout::eColorAttachmentOptimal, ImageLayout::eTransferSrcOptimal,
                        AccessFlagBits::eColorAttachmentWrite, AccessFlagBits::eTransferRead,
                        PipelineStageFlagBits::eColorAttachmentOutput, PipelineStageFlagBits::eTransfer);
             c.copyImageToBuffer(*panel.image, ImageLayout::eTransferSrcOptimal, *resultbuf.buf,
                                 region(W, 2 * H));
             flush();
+            uint64_t stamps[2];
+            if (vkGetQueryPoolResults(*dev, *times, 0, 2, sizeof(stamps), stamps, sizeof(uint64_t),
+                                      VK_QUERY_RESULT_64_BIT) != VK_SUCCESS)
+                throw runtime_error("completed panel timestamps unavailable");
+            const auto bits = phys.getQueueFamilyProperties().at(qf).timestampValidBits;
+            if (!bits) throw runtime_error("graphics queue has no valid timestamp bits");
+            const auto mask = UINT64_MAX >> (64 - bits);
+            std::cout << "panel_gpu_ns=" << uint64_t(((stamps[1] - stamps[0]) & mask) *
+                                      double(phys.getProperties().limits.timestampPeriod)) << '\n';
             std::ofstream out;
             out.exceptions(std::ios::failbit | std::ios::badbit);
             out.open(argv[5], std::ios::binary);
@@ -326,7 +351,7 @@ int main(int argc, char **argv) try {
             viewport(eye * H, W, H);
             c.bindVertexBuffers(0, *vb.buf, DeviceSize(0));
             c.bindIndexBuffer(*ib.buf, 0, IndexType::eUint32);
-            c.drawIndexed(uint32_t(indices.size() / 2), 1, uint32_t(eye * indices.size() / 2), 0, 0);
+            c.drawIndexed(ranges[2 * eye + 1], 1, ranges[2 * eye], 0, 0);
         };
         auto descriptor = [](Sampler sampler, ImageView view) {
             return DescriptorImageInfo(sampler, view, ImageLayout::eShaderReadOnlyOptimal);
@@ -428,9 +453,30 @@ int main(int argc, char **argv) try {
             auto pipe = createPipeline(*pl, RenderKind::Direct);
             auto ds = setFor(*dl);
             DirectBlock block{};
+            if (argc == 9) {
+                const auto bytes = load(argv[8]);
+                if (bytes.size() * sizeof(uint32_t) != offsetof(DirectBlock, settings))
+                    throw runtime_error("Aether uniform extent differs from shader layout");
+                std::memcpy(&block, bytes.data(), offsetof(DirectBlock, settings));
+            }
             block.settings = {1, 0, 0, 0};
             block.shapes[0] = {{0, 0, -1, curve},     {1, 0, 0, 1.8f}, {0, -1, 0, 1.0125f},
                                {1600, 900, 0, 0}, {0, 0, 0, 0},    {1, 1, 1, 1}};
+            if (underlay || overlay) {
+                block.shapes[0].centre = {-.8f, 0, -1, 0};
+                block.shapes[0].right[3] = 2.4f;
+                if (overlay) {
+                    block.settings[0] = 2;
+                    block.shapes[1] = block.shapes[0];
+                    auto &ui = block.shapes[0];
+                    ui.centre = {.4f, 0, -.5f, 0};
+                    ui.right[3] = 1.4f;
+                    ui.pixels[3] = 1.f / SH;
+                    // Fixture contains exactly four empty columns per eight-cell row.
+                    const float empty = std::bit_cast<float>(0x0f0f0f0fu);
+                    ui.material = {1, 0, empty, empty};
+                }
+            }
             auto u = buffer(sizeof(block), BufferUsageFlagBits::eUniformBuffer);
             memcpy(u.map, &block, sizeof(block));
             DescriptorBufferInfo buf(*u.buf, 0, sizeof(block));

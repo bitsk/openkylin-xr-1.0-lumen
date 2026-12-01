@@ -1,0 +1,15 @@
+{
+  "target": "host llvmpipe, calibrated MIX 164-cell stereo mesh",
+  "renderer": "5810f9b07cdb57d76fcfeb37c6ef2dea13bb884a",
+  "original_indices": 108896,
+  "trimmed_indices": 80904,
+  "per_eye_trimmed_index_count": [40452, 40452],
+  "per_eye_skipped_nondegenerate_triangles": [14090, 14090],
+  "panel_readback_bytes": 28139520,
+  "exact_equal": {
+    "chart_black_sky": "887b74ea0e01200c3c95309937aa70ae2873fa30505dfb8a1a2bf8e89860ed0d",
+    "chart_bright_sky": "951602b6e596ddcde8fe59bcc30bd55e7c971097c84a1eab25df40e35da8be12"
+  },
+  "validation_per_run": {"errors": 0, "warnings": 0},
+  "reproduce": "check-mesh-trim XR_SHELL_WORKTREE A081_MESH_PREFIX"
+}

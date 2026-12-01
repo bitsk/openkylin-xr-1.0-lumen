@@ -1,0 +1,53 @@
+{
+  "scope": "host_llvmpipe",
+  "gpu": "llvmpipe (LLVM 21.1.8, 256 bits)",
+  "panel": [
+    1920,
+    3664
+  ],
+  "source": [
+    1600,
+    900
+  ],
+  "optical_mesh_cells": [
+    164,
+    164
+  ],
+  "method": "Shared GLSL analytic intersections encoded as two 16-bit coordinates through the real stereo sRGB render pass; compare directly against hyperspace_scene::spatial::Frame::project at panel pixel centers.",
+  "coverage": "Both retained hits and silhouette disagreements are tested. Every disagreement must be within 0.5 source pixel of a geometric boundary or optical cutoff.",
+  "validation_per_run": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "results": [
+    {
+      "eye": 0,
+      "curve_m": 0,
+      "compared_pixels": 1704248,
+      "coverage_mismatches": 0,
+      "max_source_pixel_error": 0.014263434
+    },
+    {
+      "eye": 1,
+      "curve_m": 0,
+      "compared_pixels": 1704249,
+      "coverage_mismatches": 0,
+      "max_source_pixel_error": 0.014555189
+    },
+    {
+      "eye": 0,
+      "curve_m": 2,
+      "compared_pixels": 1911480,
+      "coverage_mismatches": 1,
+      "max_source_pixel_error": 0.016472207
+    },
+    {
+      "eye": 1,
+      "curve_m": 2,
+      "compared_pixels": 1911480,
+      "coverage_mismatches": 2,
+      "max_source_pixel_error": 0.016770346
+    }
+  ],
+  "reproduce": "check-panel-geometry XR_SHELL_WORKTREE A081_MESH_PREFIX"
+}

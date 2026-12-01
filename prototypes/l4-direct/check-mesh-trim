@@ -1,0 +1,33 @@
+#!/bin/sh
+set -eu
+if [ "$#" != 2 ]; then
+    echo "usage: check-mesh-trim xr-shell-worktree calibrated-mesh-prefix" >&2
+    exit 2
+fi
+: "${LUMEN_BUILD_ROOT:?set the persistent build directory}"
+root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+source=$(CDPATH= cd -- "$1" && pwd)
+mesh=$(realpath -m -- "$2")
+out="$LUMEN_BUILD_ROOT/l4-mesh-trim"
+export CARGO_HOME="$LUMEN_BUILD_ROOT/cargo-home" CARGO_TARGET_DIR="$out/target" RUSTFLAGS="-D warnings"
+export GLSLANG_VALIDATOR="$LUMEN_BUILD_ROOT/host/bin/glslangValidator"
+mkdir -p "$out"
+cargo run --manifest-path "$source/Cargo.toml" --example trim-indices -p vultra-backend-direct \
+    --offline --locked -- "$mesh" "$out/trimmed"
+c++ -std=c++20 -O2 -Wall -Wextra -Werror "$root/panel-readback.cpp" -lvulkan -o "$out/panel-readback"
+gzip -cd "$root/chart.rgba.gz" > "$out/chart.rgba"
+"$GLSLANG_VALIDATOR" -V --target-env vulkan1.1 -o "$out/raycast.vert.spv" "$source/vultra-backend-direct/shaders/mesh.vert"
+"$GLSLANG_VALIDATOR" -V --target-env vulkan1.1 -DHAS_TEXTURES=1 -DSINGLE_WINDOW=1 -o "$out/raycast.frag.spv" "$source/vultra-backend-direct/shaders/raycast.frag"
+python3 - "$out/sky.bin" <<'PY'
+import struct,sys
+from pathlib import Path
+Path(sys.argv[1]).write_bytes(struct.pack('28f', *([.18,.5,.8,1]+[.9,.6,.2,1]+[.04,.26,.42,1]+[.1,.2,.4,.68]+[1,1,1,1]+[1,1,1,1]+[45,56,.32,0])))
+PY
+for backdrop in normal bright; do
+    set --
+    if [ "$backdrop" = bright ]; then set -- 0 "$out/sky.bin"; fi
+    "$out/panel-readback" direct "$out" "$mesh" "$out/chart.rgba" "$out/full-$backdrop.rgba" local "$@"
+    "$out/panel-readback" direct-trim "$out" "$out/trimmed" "$out/chart.rgba" "$out/trim-$backdrop.rgba" local "$@"
+    cmp "$out/full-$backdrop.rgba" "$out/trim-$backdrop.rgba"
+    sha256sum "$out/trim-$backdrop.rgba"
+done
