@@ -29,3 +29,5 @@ python3 check-wayland-alpha.py "$PANEL_DIRECTORY" result.json --capture-format s
 ```
 
 The earlier unmodified Mesa screenshot layer blitted the sRGB image into linear UNORM8. Use `--capture-format linear-unorm-blit` with those archived images. Both observers use the same 9×9 patch per eye, chosen from the opaque blue reference alone. Each RGB channel is checked against premultiplied source-over in linear light with a maximum difference of one stored code.
+
+The corrected Mesa observer is packaged separately with its ARM64 build and presentation-fence regression. On MIX the collector verifies the mapped library digest before opening the first Wayland window. [Mesa panel capture](mesa-panel-capture/README.md)

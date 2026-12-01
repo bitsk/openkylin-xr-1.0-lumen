@@ -51,5 +51,20 @@
       "stock_pose_socket_live": true
     }
   },
-  "power_preflight_performed": false
+  "power_preflight_performed": false,
+  "second_capture_attempt": {
+    "shell_sha256": "46500327f6d8b151a76ce7b36913ac49914eb130fc828163a12b98db98f8c52c",
+    "staged_observer_sha256": "e0448ad29543260a45d1bfe18579fce629e8070caf950c1aa627b3fc19211876",
+    "actual_gray_code": [
+      55,
+      55,
+      55
+    ],
+    "validation": {
+      "errors": 10,
+      "warnings": 0
+    },
+    "mechanism": "The manifest used a bare shared object basename, allowing the loader to resolve the installed layer. The observer fingerprint and semaphore VUID match the stock layer. The process mappings were not captured during this failed attempt."
+  },
+  "corrected_capture": "mix-rgbp2-alpha.json"
 }

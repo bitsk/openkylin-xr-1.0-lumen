@@ -1,0 +1,236 @@
+{
+  "scope": "Actual independent Vulkan Wayland producers under the final KMS executable. No screenshot, Turnip trace or image audit was enabled. Khronos validation remained enabled.",
+  "shell_source": "761e78604a6f7a953f801c977514cec546300bc4",
+  "mapped_elf": {
+    "shell": "46500327f6d8b151a76ce7b36913ac49914eb130fc828163a12b98db98f8c52c",
+    "direct_libraries": [
+      "faf738393473e8e12608f4d9a1c3a54826c23ac7fec6aaf7052b3024021b2c93"
+    ]
+  },
+  "case_and_windows": [
+    {
+      "case": "sky",
+      "windows": [],
+      "direct_frame": {
+        "frame_id": 319,
+        "pose_flags": 63,
+        "visible": 0,
+        "draws": 2,
+        "submitted_indices": 81160,
+        "busiest_region": 0
+      }
+    },
+    {
+      "case": "neutral-transfer-reference",
+      "windows": [
+        "mid-gray"
+      ],
+      "direct_frame": {
+        "frame_id": 359,
+        "pose_flags": 63,
+        "visible": 8,
+        "draws": 98,
+        "submitted_indices": 95081,
+        "busiest_region": 3
+      }
+    },
+    {
+      "case": "single-rgb-lines",
+      "windows": [
+        "opaque-line-chart"
+      ],
+      "direct_frame": {
+        "frame_id": 404,
+        "pose_flags": 63,
+        "visible": 8,
+        "draws": 98,
+        "submitted_indices": 95081,
+        "busiest_region": 3
+      }
+    },
+    {
+      "case": "single-translucent",
+      "windows": [
+        "red-alone"
+      ],
+      "direct_frame": {
+        "frame_id": 446,
+        "pose_flags": 63,
+        "visible": 8,
+        "draws": 104,
+        "submitted_indices": 95493,
+        "busiest_region": 3
+      }
+    },
+    {
+      "case": "opaque-blue",
+      "windows": [
+        "back-blue"
+      ],
+      "direct_frame": {
+        "frame_id": 495,
+        "pose_flags": 63,
+        "visible": 8,
+        "draws": 77,
+        "submitted_indices": 92735,
+        "busiest_region": 3
+      }
+    },
+    {
+      "case": "red-over-blue",
+      "windows": [
+        "back-blue",
+        "front-red"
+      ],
+      "direct_frame": {
+        "frame_id": 519,
+        "pose_flags": 63,
+        "visible": 13,
+        "draws": 155,
+        "submitted_indices": 101902,
+        "busiest_region": 5
+      }
+    },
+    {
+      "case": "red-green-over-blue",
+      "windows": [
+        "back-blue",
+        "front-red",
+        "middle-green"
+      ],
+      "direct_frame": {
+        "frame_id": 532,
+        "pose_flags": 63,
+        "visible": 18,
+        "draws": 185,
+        "submitted_indices": 104517,
+        "busiest_region": 8
+      }
+    },
+    {
+      "case": "red-green-over-sky",
+      "windows": [
+        "front-red",
+        "middle-green"
+      ],
+      "direct_frame": {
+        "frame_id": 549,
+        "pose_flags": 63,
+        "visible": 13,
+        "draws": 182,
+        "submitted_indices": 104376,
+        "busiest_region": 6
+      }
+    },
+    {
+      "case": "three-over-sky",
+      "windows": [
+        "front-red",
+        "middle-green",
+        "third-blue"
+      ],
+      "direct_frame": {
+        "frame_id": 562,
+        "pose_flags": 63,
+        "visible": 18,
+        "draws": 176,
+        "submitted_indices": 103964,
+        "busiest_region": 9
+      }
+    },
+    {
+      "case": "fourth-capped",
+      "windows": [
+        "front-red",
+        "middle-green",
+        "third-blue",
+        "fourth-yellow"
+      ],
+      "direct_frame": {
+        "frame_id": 575,
+        "pose_flags": 63,
+        "visible": 23,
+        "draws": 179,
+        "submitted_indices": 104105,
+        "busiest_region": 11
+      }
+    },
+    {
+      "case": "almost-opaque",
+      "windows": [
+        "front-red",
+        "middle-green",
+        "third-blue",
+        "fourth-yellow",
+        "near-covered"
+      ],
+      "direct_frame": {
+        "frame_id": 591,
+        "pose_flags": 63,
+        "visible": 28,
+        "draws": 191,
+        "submitted_indices": 104679,
+        "busiest_region": 11
+      }
+    },
+    {
+      "case": "restored-sky",
+      "windows": [],
+      "direct_frame": {
+        "frame_id": 712,
+        "pose_flags": 63,
+        "visible": 0,
+        "draws": 2,
+        "submitted_indices": 81160,
+        "busiest_region": 0
+      }
+    }
+  ],
+  "imports": 9,
+  "validation": [
+    "DIRECT_VALIDATION errors=0 warnings=0"
+  ],
+  "provider": "XR_WAYLAND_SUMMARY snapshots=0 releases=9",
+  "after_all_windows_close_fds": {
+    "shell": {
+      "total": 17,
+      "dmabuf": 3
+    },
+    "provider": {
+      "total": 12,
+      "dmabuf": 0
+    }
+  },
+  "retired": {
+    "graphics_processes": [],
+    "active_session_sockets": [],
+    "process_held_candidate_dmabufs": 0,
+    "tracking_pass": true,
+    "process_held_fastrpc_objects": 0,
+    "process_held_fastrpc_bytes": 0,
+    "still_open_cdsp_fds": 0,
+    "global_kernel_reclamation_checked": false,
+    "khronos_clean": true
+  },
+  "original_session": {
+    "stock_units": {
+      "qiyu-openkylin-xr": "active",
+      "qiyu-openkylin-xr-tracking": "active",
+      "qiyu-openkylin-xr-boot": "active",
+      "lightdm": "inactive"
+    },
+    "stock_scene_ready": true,
+    "first_head_packet": true,
+    "stock_pose_socket_live": true
+  },
+  "before_opening_windows_fds": {
+    "shell": {
+      "total": 16,
+      "dmabuf": 3
+    },
+    "provider": {
+      "total": 12,
+      "dmabuf": 0
+    }
+  }
+}
