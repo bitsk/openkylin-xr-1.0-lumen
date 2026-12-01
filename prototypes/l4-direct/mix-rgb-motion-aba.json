@@ -1,0 +1,572 @@
+{
+  "device": "MIX A081, Turnip Adreno 650, direct FIFO",
+  "order": [
+    "L3.4 A1",
+    "L4 B",
+    "L3.4 A2"
+  ],
+  "recipe": "Three isolated display sessions in order; identical 90 s moving preheat, 30 s settling, 60 s / 100 moves, frozen 320x240 SHM source, solid black background in all arms. Khronos enabled. The system returned to stock at every boundary. Every graphics client is included in the DRM totals.",
+  "legs": [
+    {
+      "run": "rgbla2",
+      "implementation": "L3.4 two-pass native",
+      "elapsed_s": 60.000444916,
+      "source": "mix-rgbla2-motion.json",
+      "eyes": [
+        1532,
+        1604
+      ],
+      "panel": [
+        1920,
+        3664
+      ],
+      "client_size": [
+        320,
+        240
+      ],
+      "window_updates": 100,
+      "client_commits": {
+        "shm_commits": 0,
+        "dmabuf_commits": 0,
+        "buffer_releases": 0,
+        "protocol_errors": 0
+      },
+      "gpu_ms_per_s": 338.12149222196825,
+      "net_discharge_w": 0.13923730550728222,
+      "net_input_w": null,
+      "display_submit_hz": 89.999333,
+      "crtc_hz": 89.982666,
+      "latch_interval_ms": {
+        "p50": 11.124509,
+        "p95": 12.602433999999999,
+        "p99": 13.215228
+      },
+      "distinct_scene_hz": 69.366152,
+      "completed_present_ids": 5400,
+      "gpu_frequency_samples": {
+        "587000000": 60
+      },
+      "gpu_top_C": [
+        52.300000000000004,
+        54.300000000000004
+      ],
+      "gpu_bottom_C": [
+        51.9,
+        53.4
+      ],
+      "validation": {
+        "service_validation": [
+          0,
+          0
+        ],
+        "shell_validation": [
+          0,
+          0
+        ]
+      },
+      "temperature_percentiles_C": {
+        "gpu-top-thermal": {
+          "p5": 52.7,
+          "p50": 53.5,
+          "p95": 53.919999999999995
+        },
+        "gpu-bottom-thermal": {
+          "p5": 52.28,
+          "p50": 52.300000000000004,
+          "p95": 52.6
+        }
+      },
+      "loaded_implementation": {
+        "vulkan_validation": {
+          "application": [
+            0,
+            0
+          ],
+          "runtime": [
+            0,
+            0
+          ]
+        },
+        "source": "f799514ed27fa5fb079d4382f2281a65d81a5be3",
+        "gpu_ms_per_s": 338.12149222196825,
+        "gpu_breakdown": {
+          "runtime": 159.56227764797652,
+          "shell": 178.55921457399174,
+          "provider": 0
+        },
+        "presents_matched": 5400
+      }
+    },
+    {
+      "run": "rgbm",
+      "implementation": "L4 Vultra-Direct",
+      "elapsed_s": 60.003688278,
+      "source": "mix-rgbm-motion.json",
+      "eyes": null,
+      "panel": [
+        1920,
+        3664
+      ],
+      "client_size": [
+        320,
+        240
+      ],
+      "window_updates": 100,
+      "client_commits": {
+        "dmabuf_commits": 0,
+        "shm_commits": 0,
+        "buffer_releases": 0,
+        "protocol_errors": 0
+      },
+      "gpu_ms_per_s": 297.36712848173164,
+      "net_discharge_w": 0.020665403570941068,
+      "net_input_w": null,
+      "display_submit_hz": 89.9888148265103,
+      "crtc_hz": 89.98803199693224,
+      "latch_interval_ms": {
+        "p50": 11.169665,
+        "p95": 11.2877029,
+        "p99": 11.433294239999992
+      },
+      "distinct_scene_hz": 89.9888148265103,
+      "completed_present_ids": 5400,
+      "gpu_frequency_samples": {
+        "587000000": 60
+      },
+      "gpu_top_C": [
+        48.800000000000004,
+        50.4
+      ],
+      "gpu_bottom_C": [
+        48.4,
+        49.2
+      ],
+      "validation": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "temperature_percentiles_C": {
+        "gpu-top-thermal": {
+          "p5": 48.800000000000004,
+          "p50": 49.6,
+          "p95": 50.019999999999996
+        },
+        "gpu-bottom-thermal": {
+          "p5": 48.4,
+          "p50": 48.800000000000004,
+          "p95": 49.2
+        }
+      },
+      "loaded_implementation": {
+        "vulkan_validation": [
+          "DIRECT_VALIDATION errors=0 warnings=0"
+        ],
+        "source": "e1c5eb1dc8fd2f4fd2cab7ec867fcec9129c1ae0",
+        "gpu_ms_per_s": 297.36712848173164,
+        "gpu_breakdown": [
+          {
+            "client_id": 3885,
+            "device": "3d00000.gpu",
+            "gpu_ms_per_s": 0.0
+          },
+          {
+            "client_id": 3887,
+            "device": "3d00000.gpu",
+            "gpu_ms_per_s": 297.36712848173164
+          },
+          {
+            "client_id": 3888,
+            "device": "3d00000.gpu",
+            "gpu_ms_per_s": 0.0
+          }
+        ],
+        "presents_matched": 5400
+      }
+    },
+    {
+      "run": "rgblb",
+      "implementation": "L3.4 two-pass native",
+      "elapsed_s": 60.000821832,
+      "source": "mix-rgblb-motion.json",
+      "eyes": [
+        1532,
+        1604
+      ],
+      "panel": [
+        1920,
+        3664
+      ],
+      "client_size": [
+        320,
+        240
+      ],
+      "window_updates": 100,
+      "client_commits": {
+        "shm_commits": 0,
+        "dmabuf_commits": 0,
+        "buffer_releases": 0,
+        "protocol_errors": 0
+      },
+      "gpu_ms_per_s": 349.1450451870048,
+      "net_discharge_w": 0.25528088484672584,
+      "net_input_w": null,
+      "display_submit_hz": 89.982101,
+      "crtc_hz": 89.982101,
+      "latch_interval_ms": {
+        "p50": 11.127531,
+        "p95": 12.406191,
+        "p99": 12.998776999999999
+      },
+      "distinct_scene_hz": 74.315649,
+      "completed_present_ids": 5399,
+      "gpu_frequency_samples": {
+        "587000000": 60
+      },
+      "gpu_top_C": [
+        51.9,
+        55.800000000000004
+      ],
+      "gpu_bottom_C": [
+        51.1,
+        55.7
+      ],
+      "validation": {
+        "service_validation": [
+          0,
+          0
+        ],
+        "shell_validation": [
+          0,
+          0
+        ]
+      },
+      "temperature_percentiles_C": {
+        "gpu-top-thermal": {
+          "p5": 51.9,
+          "p50": 53.9,
+          "p95": 55.019999999999996
+        },
+        "gpu-bottom-thermal": {
+          "p5": 51.1,
+          "p50": 53.0,
+          "p95": 55.300000000000004
+        }
+      },
+      "loaded_implementation": {
+        "vulkan_validation": {
+          "application": [
+            0,
+            0
+          ],
+          "runtime": [
+            0,
+            0
+          ]
+        },
+        "source": "f799514ed27fa5fb079d4382f2281a65d81a5be3",
+        "gpu_ms_per_s": 349.1450451870048,
+        "gpu_breakdown": {
+          "runtime": 159.66804654730763,
+          "shell": 189.4769986396972,
+          "provider": 0
+        },
+        "presents_matched": 5399
+      }
+    }
+  ],
+  "common_gpu_top_range_C": null,
+  "reduction_vs_bracketing_mean_percent": 13.463812859907431,
+  "mean_bracketing_gpu_ms_per_s": 343.63326870448657,
+  "power_scope": "Signed net battery power while externally connected. Input power unmetered.",
+  "thermal_note": "GPU frequency is verified every second. Reported temperature ranges cover the complete measured windows. Workload preconditioning is identical; temperature readings and any cross-run intersection are recorded explicitly.",
+  "same_temperature_drm": {
+    "method": "Consecutive measured endpoints at the same GPU-top sensor reading and 587 MHz, with stable per-device DRM client IDs. GPU engine deltas are divided by monotonic elapsed time. Signed battery power is trapezoid-integrated. External power unmetered.",
+    "arms": {
+      "rgbla2": {
+        "run": "L3 A1",
+        "resource_samples": "raw/rgbla2-resource-samples.jsonl.gz",
+        "count": 60,
+        "all_top_samples_c": [
+          52.3,
+          52.7,
+          53.1,
+          53.5,
+          53.9,
+          54.3
+        ],
+        "by_fixed_top_millicelsius": {
+          "53100": {
+            "intervals": 4,
+            "measured_seconds": 4.005756629,
+            "per_role_gpu_ms_per_second": {
+              "shell": 174.18179051336466,
+              "runtime": 159.3590180638006
+            },
+            "total_gpu_ms_per_second": 333.54080857716525,
+            "net_battery_w": 0.12449347491480839
+          },
+          "53500": {
+            "intervals": 8,
+            "measured_seconds": 8.019140724000001,
+            "per_role_gpu_ms_per_second": {
+              "shell": 178.47470162440308,
+              "runtime": 159.2116083184475
+            },
+            "total_gpu_ms_per_second": 337.6863099428506,
+            "net_battery_w": 0.12011146073410585
+          },
+          "53900": {
+            "intervals": 3,
+            "measured_seconds": 3.005409544,
+            "per_role_gpu_ms_per_second": {
+              "shell": 179.68837960141911,
+              "runtime": 159.31278848697232
+            },
+            "total_gpu_ms_per_second": 339.0011680883914,
+            "net_battery_w": 0.18008691749371117
+          }
+        }
+      },
+      "rgbm": {
+        "run": "L4 B",
+        "resource_samples": "raw/rgbm-resource-samples.jsonl.gz",
+        "count": 60,
+        "all_top_samples_c": [
+          48.8,
+          49.2,
+          49.6,
+          50.0,
+          50.4
+        ],
+        "by_fixed_top_millicelsius": {
+          "48800": {
+            "intervals": 3,
+            "measured_seconds": 3.001842044,
+            "per_role_gpu_ms_per_second": {
+              "direct": 293.40492973653613
+            },
+            "total_gpu_ms_per_second": 293.40492973653613,
+            "net_battery_w": 0.02190143987246704
+          },
+          "49200": {
+            "intervals": 7,
+            "measured_seconds": 7.005000489,
+            "per_role_gpu_ms_per_second": {
+              "direct": 301.94800661633474
+            },
+            "total_gpu_ms_per_second": 301.94800661633474,
+            "net_battery_w": 0.019366508308715957
+          },
+          "49600": {
+            "intervals": 8,
+            "measured_seconds": 7.9969385729999996,
+            "per_role_gpu_ms_per_second": {
+              "direct": 290.8665463372942
+            },
+            "total_gpu_ms_per_second": 290.8665463372942,
+            "net_battery_w": 0.01850992519980379
+          },
+          "50000": {
+            "intervals": 10,
+            "measured_seconds": 10.006171816999998,
+            "per_role_gpu_ms_per_second": {
+              "direct": 298.9133919246192
+            },
+            "total_gpu_ms_per_second": 298.9133919246192,
+            "net_battery_w": 0.025541271718888724
+          }
+        }
+      },
+      "rgblb": {
+        "run": "L3 A2",
+        "resource_samples": "raw/rgblb-resource-samples.jsonl.gz",
+        "count": 60,
+        "all_top_samples_c": [
+          51.9,
+          52.3,
+          52.7,
+          53.1,
+          53.5,
+          53.9,
+          54.3,
+          54.6,
+          55.0,
+          55.4,
+          55.8
+        ],
+        "by_fixed_top_millicelsius": {
+          "51900": {
+            "intervals": 1,
+            "measured_seconds": 0.995167927,
+            "per_role_gpu_ms_per_second": {
+              "shell": 177.5238301063133,
+              "runtime": 158.64736565208858
+            },
+            "total_gpu_ms_per_second": 336.1711957584019,
+            "net_battery_w": 0.1447736380065
+          },
+          "52300": {
+            "intervals": 1,
+            "measured_seconds": 0.9997433640000001,
+            "per_role_gpu_ms_per_second": {
+              "shell": 184.8251707925315,
+              "runtime": 159.7237818724846
+            },
+            "total_gpu_ms_per_second": 344.54895266501615,
+            "net_battery_w": 0.1125208053055
+          },
+          "53500": {
+            "intervals": 3,
+            "measured_seconds": 2.993085292,
+            "per_role_gpu_ms_per_second": {
+              "shell": 183.0236119445673,
+              "runtime": 158.87121702511106
+            },
+            "total_gpu_ms_per_second": 341.8948289696784,
+            "net_battery_w": 0.14343559645373044
+          },
+          "53900": {
+            "intervals": 1,
+            "measured_seconds": 0.9912527360000001,
+            "per_role_gpu_ms_per_second": {
+              "shell": 185.66396673229457,
+              "runtime": 159.30261099425604
+            },
+            "total_gpu_ms_per_second": 344.9665777265506,
+            "net_battery_w": 0.261162045364
+          },
+          "54300": {
+            "intervals": 2,
+            "measured_seconds": 2.0011757990000003,
+            "per_role_gpu_ms_per_second": {
+              "shell": 196.2564229470776,
+              "runtime": 158.80063368685575
+            },
+            "total_gpu_ms_per_second": 355.05705663393337,
+            "net_battery_w": 0.2803273155358205
+          },
+          "55000": {
+            "intervals": 1,
+            "measured_seconds": 1.005922975,
+            "per_role_gpu_ms_per_second": {
+              "shell": 210.13597785655506,
+              "runtime": 160.55232061878294
+            },
+            "total_gpu_ms_per_second": 370.688298475338,
+            "net_battery_w": 0.477904969944
+          }
+        }
+      },
+      "rgbf": {
+        "run": "L4 active Files",
+        "resource_samples": "raw/rgbf-resource-samples.jsonl.gz",
+        "count": 62,
+        "all_top_samples_c": [
+          50.8,
+          51.2,
+          55.0,
+          55.4,
+          55.8,
+          56.2,
+          56.6,
+          57.0,
+          57.4
+        ],
+        "by_fixed_top_millicelsius": {
+          "55000": {
+            "intervals": 2,
+            "measured_seconds": 2.000056141,
+            "per_role_gpu_ms_per_second": {
+              "direct": 966.9230619861885,
+              "files": 20.129366958604784
+            },
+            "total_gpu_ms_per_second": 987.0524289447933,
+            "net_battery_w": 0.06202720332270248
+          },
+          "55800": {
+            "intervals": 1,
+            "measured_seconds": 0.999246637,
+            "per_role_gpu_ms_per_second": {
+              "direct": 961.8425385803924,
+              "files": 19.644365338004135
+            },
+            "total_gpu_ms_per_second": 981.4869039183966,
+            "net_battery_w": 0.063592056716
+          },
+          "56200": {
+            "intervals": 3,
+            "measured_seconds": 3.002615549,
+            "per_role_gpu_ms_per_second": {
+              "direct": 967.9787014251552,
+              "files": 20.08061638796236
+            },
+            "total_gpu_ms_per_second": 988.0593178131176,
+            "net_battery_w": 0.061846258330584845
+          },
+          "56600": {
+            "intervals": 9,
+            "measured_seconds": 8.992432330000002,
+            "per_role_gpu_ms_per_second": {
+              "direct": 967.087706624977,
+              "files": 20.190066084155898
+            },
+            "total_gpu_ms_per_second": 987.2777727091329,
+            "net_battery_w": 0.08009027921735976
+          },
+          "57000": {
+            "intervals": 4,
+            "measured_seconds": 3.9960159140000004,
+            "per_role_gpu_ms_per_second": {
+              "direct": 967.8702891171719,
+              "files": 20.140707077274165
+            },
+            "total_gpu_ms_per_second": 988.0109961944461,
+            "net_battery_w": 0.07715870241969383
+          }
+        }
+      }
+    },
+    "shared_millicelsius": []
+  },
+  "common_latch_reduction": {
+    "method": "Adjacent latch differences; linear interpolation at (n - 1) * p/100.",
+    "runs": {
+      "rgbla2-latches.jsonl.gz": {
+        "frames": 5400,
+        "intervals": 5399,
+        "interval_rate_hz": 89.98753546627908,
+        "interval_ms": {
+          "p50": 11.124509,
+          "p95": 12.598777300000002,
+          "p99": 13.202927040000006
+        }
+      },
+      "rgbm-frames.jsonl.gz": {
+        "frames": 5400,
+        "intervals": 5399,
+        "interval_rate_hz": 89.9888148265103,
+        "interval_ms": {
+          "p50": 11.169665,
+          "p95": 11.287702900000001,
+          "p99": 11.433294240000007
+        }
+      },
+      "rgblb-latches.jsonl.gz": {
+        "frames": 5399,
+        "intervals": 5398,
+        "interval_rate_hz": 89.98678673132382,
+        "interval_ms": {
+          "p50": 11.127661,
+          "p95": 12.4053053,
+          "p99": 12.993775679999997
+        }
+      }
+    }
+  },
+  "discarded_trial": {
+    "label": "rgbla",
+    "completed": true,
+    "resource_samples": 60,
+    "excluded_reason": "The observer started after this session exited and could not query live mapped ELF or validation-layer hashes. A1 was repeated in full using in-session mapping capture."
+  }
+}
