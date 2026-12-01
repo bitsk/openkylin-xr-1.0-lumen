@@ -82,5 +82,110 @@
     "releases": 1,
     "session_sockets_after_exit": 0,
     "guest_log_sha256": "2dc81a6566f27e4c2b6583d8d41ef7bde448bc5320b1bc7e39b66466a637f925"
+  },
+  "rgb_release_cold_start": {
+    "original_shell": "7038c8beca15152f254bcbaf1331314bbace7107",
+    "candidate_shell": "e1c5eb1dc8fd2f4fd2cab7ec867fcec9129c1ae0",
+    "candidate_elf_sha256": "08f52e4a051d9d12d581352ca50d21968d2f02b3c7a2660dbeb73310ebba43a6",
+    "cold_guest_initrd_sha256": "0658f2e525e1198b00fe237f7d0352ee0d1197b8349338cf93ecdbf7649d5195",
+    "guest": "AArch64 TCG, XCB Xwayland on nested Weston, simulated HMD, llvmpipe Khronos validation; original 5 s IPC handshake and original single-window acceptance script.",
+    "diagnosis": {
+      "original": "First IPC tick finished in 1.27 ms. First mesh recording handled zero surfaces. The shell entered native queue submission/presentation and did not return to its next IPC tick before the client's 5 s handshake deadline. Timing brackets submission/presentation, including JIT and execution; it does not partition their individual costs.",
+      "sky_only": "The provider handshake completed. The frame prior to receiving the focus acknowledgement generated 14 geometries, 8 visible surfaces and 68 draws for a transient decorated desktop. Its native submit/present took 29.894 s. The next frame already contained just one selected planar window and missed the unchanged client-presentation deadline.",
+      "combined": "In explicit single-window mode the selected flat top-level gets its final window decoration immediately. Actual OpenXR quad promotion still requires focus acknowledgement. A second window or popup retains decorations. Empty regions directly interpolate three calibrated sky channels and apply each channel optical bounds."
+    },
+    "runs": {
+      "original": {
+        "path": "raw/qemu-rgb-original.log.gz",
+        "uncompressed_sha256": "00828e1aaa76b9653e8d0182c6e64c3b919e8488ba6c5cbd9424ba2052f4fd5e",
+        "exit": 4
+      },
+      "initial-trace": {
+        "path": "raw/qemu-rgb-initial-trace.log.gz",
+        "uncompressed_sha256": "7383db2383a94d27e37df15fbe56c673fed2cf1e45dd8bee9e1273531d1558c1",
+        "exit": 4
+      },
+      "sky-only": {
+        "path": "raw/qemu-rgb-sky-only.log.gz",
+        "uncompressed_sha256": "fef530ce971c5d47879c65ab15a42b5d3b26d605688f25aa8bb4698c0046198e",
+        "exit": 5
+      },
+      "decorations-trace": {
+        "path": "raw/qemu-rgb-decorations-trace.log.gz",
+        "uncompressed_sha256": "c3fb850e9e19942bc9836d2096867f3a08c326cfe722e3e6d4a8ec4abba5ce74",
+        "exit": 5
+      },
+      "accepted": {
+        "path": "raw/qemu-rgb-accepted.log.gz",
+        "uncompressed_sha256": "ab585c0bc2c23b7fc4972d5262115f25301be18de68fa3f5455f3eb7294b3448",
+        "exit": 0
+      },
+      "repeat": {
+        "path": "raw/qemu-rgb-repeat.log.gz",
+        "uncompressed_sha256": "78206a7600c8c999fc00741344477a5bc26298975ccf4951657adb0b0d2f4ffc",
+        "exit": 0
+      }
+    },
+    "accepted_per_cold_boot": {
+      "tracked_window": 1,
+      "window_source_upload_bytes": 307200,
+      "copy_regions": 1,
+      "draws": 2,
+      "shm_snapshots": 1,
+      "releases": 1,
+      "protocol_errors": 0,
+      "validation_errors": 0,
+      "validation_warnings": 0,
+      "socket_cleanup": 1
+    },
+    "host_calibrated_sky": {
+      "environment": "Host llvmpipe, full 1920x3664 MIX optical mesh, zero surfaces and no panorama, same Aether uniforms. Four-byte RGBA comparison covers both eyes, inside and outside the optical boundary. GPU timestamps describe one cold offscreen draw per pipeline and theme.",
+      "results": [
+        {
+          "theme": "qingkong",
+          "both_panel_rgba_sha256": "e60acce2ea80cb89fadafbfb4bf1babb2042bc3755cd57a2f368168e05336e30",
+          "generic_first_draw_gpu_ns": 362923773,
+          "sky_first_draw_gpu_ns": 89024262,
+          "validation_errors": [
+            0,
+            0
+          ],
+          "validation_warnings": [
+            0,
+            0
+          ]
+        },
+        {
+          "theme": "liuxia",
+          "both_panel_rgba_sha256": "f87e2cfb5c8fb7331e42371a655b85821f4c1742fe7a8c27d15dcc9bdcc0ca27",
+          "generic_first_draw_gpu_ns": 365658693,
+          "sky_first_draw_gpu_ns": 80548220,
+          "validation_errors": [
+            0,
+            0
+          ],
+          "validation_warnings": [
+            0,
+            0
+          ]
+        },
+        {
+          "theme": "xingye",
+          "both_panel_rgba_sha256": "6d56e66f684266dd8ec318dea070dc3197efe08f2eb1bc36254530e5b6e7d5cd",
+          "generic_first_draw_gpu_ns": 366933202,
+          "sky_first_draw_gpu_ns": 83690884,
+          "validation_errors": [
+            0,
+            0
+          ],
+          "validation_warnings": [
+            0,
+            0
+          ]
+        }
+      ],
+      "reproduce": "check-plane-sampling.py XR_SHELL_TREE MIX_MESH_PREFIX --check-empty-sky --preset NAME"
+    },
+    "spirv_inventory": "rgb-sky-spirv.json"
   }
 }

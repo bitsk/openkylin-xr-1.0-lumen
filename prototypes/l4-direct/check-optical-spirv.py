@@ -62,6 +62,11 @@ def audit(name, assembly):
             for colour in colours:
                 require(re.search(r'(%\w+) = OpFunctionCall %v3float %plane_hit_[^\n]+\n\s+OpStore %'+colour+r'_hit \1',main),
                         'missing per-colour projective hit')
+    if name=='sky':
+        require(main.count('OpFunctionCall %bool %inside_lens_')==3 and
+                'OpLoopMerge' not in main and 'OpImage' not in main and not binding,
+                'empty sky must only use each channel optical mask and interpolated radiance')
+        return {'sample_instructions_in_module':len(grad),'sampled_image_bindings':resources}
     if name.endswith('vertex') or name=='mesh':
         return {'sample_instructions_in_module':len(grad),'sampled_image_bindings':resources}
     planar = name=='plane-fragment'
@@ -143,7 +148,12 @@ def main():
     rodata=exe[offset:offset+size]
     report={}
     with tempfile.TemporaryDirectory(dir=args.shader_outputs) as scratch:
-        for name,(input_name,defines) in MODULES.items():
+        modules = dict(MODULES)
+        recipe = (args.source/'vultra-backend-direct/build.rs').read_text()
+        if '"sky.spv"' in recipe:
+            modules['sky'] = ('sky.frag', [])
+        require(set(re.findall(r'"([\w-]+)\.spv"',recipe)) == set(modules),'unrecognized release shader outputs')
+        for name,(input_name,defines) in modules.items():
             binary=args.shader_outputs/(name+'.spv')
             code=binary.read_bytes()
             output=Path(scratch)/(name+'.spv')

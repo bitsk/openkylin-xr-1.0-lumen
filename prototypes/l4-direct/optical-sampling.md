@@ -2,6 +2,8 @@
 
 核验对象是 `xr-shell@7038c8beca15152f254bcbaf1331314bbace7107`，ARM64 发布 ELF 的 SHA-256 为 `85f433572b83065f4e07de5afb5d516aa6d3df42dd6f4be5d1a54b4960e18e9e`。逐一按生产 glslang 16.2.0、Vulkan 1.1 和 Cargo 宏重编八个模块，每个 SPIR-V 都通过校验，且与 ELF 的 `.rodata` 中唯一的一份完整字节序列相同。[编译宏、摘要与 ELF 偏移](rgb-optical-spirv.json)
 
+随后发布的 `e1c5eb1dc8fd2f4fd2cab7ec867fcec9129c1ae0` 保留了以上八个模块的全部字节，并为无表面、无全景的区域加入第九个片元模块 `sky.spv`。此模块无描述符、无采样、无循环，只按每色光学边界选取对应的插值天空分量。最终发布 ELF 的 SHA-256 为 `1b4a3f65bd68fc6536a81cc63c51b0ba4858c15bd1a1893fbc4c28c1d41c346b`；在下方复算命令中改用此提交及 `releases/rgb-desktop/xr-shell-direct` 即可核对九个模块。三种主题的空场景整板读回与通用着色器逐字节相同，ARM64 全系统两次独立冷启动通过。[最终 ELF 清单](rgb-sky-spirv.json) · [冷启动日志与双眼天空读回](qemu-desktop.json)
+
 ## 三条校正光线
 
 两个顶点程序从 164×164 逐眼校准网格的 `position_red.zw`、`green_blue.xy`、`green_blue.zw` 分别生成红、绿、蓝视线。通用程序插值世界视线，单平面程序插值三组平面命中的齐次分子和分母。每个片元通道使用自己的光学边界、射线或齐次坐标、屏幕导数、UV 和反走样覆盖率。为三色分别求交时，圆柱法线、玻璃高光、场景次序和全景经度也随该通道的命中改变。两个顶点程序的纹理指令均为零。片元的采样图像来自窗口和全景，光学网格插值不读取逐像素畸变 LUT。[光学几何的双眼逐通道读回](rgb-geometry.json)

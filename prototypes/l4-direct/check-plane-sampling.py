@@ -2,6 +2,7 @@
 """Compare projective planar sampling and sky interpolation on the selected Vulkan ICD."""
 import argparse
 import gzip
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -14,6 +15,8 @@ parser = argparse.ArgumentParser()
 parser.add_argument("shell", type=Path)
 parser.add_argument("mesh", type=Path)
 parser.add_argument("--preset", choices=["qingkong", "liuxia", "xingye"], default="qingkong")
+parser.add_argument("--check-empty-sky", action="store_true",
+                    help="Compare the zero-surface pipeline with generic procedural geometry")
 args = parser.parse_args()
 root = Path(__file__).resolve().parent
 out = Path(os.environ["LUMEN_BUILD_ROOT"]) / "l4-plane-readback" / args.preset
@@ -100,4 +103,23 @@ for label, vert, frag, flags in [
             raise ValueError(f"{label} alpha {a} centre readback {rgb}, expected {expected}")
         cutoff[label].append({"source_alpha_unorm8":a, "expected":expected, "eyes_rgb":rgb})
 record["opacity_cutoff"] = cutoff
+if args.check_empty_sky:
+    scene = out / "empty-scene.bin"
+    scene.write_bytes((out/"aether.bin").read_bytes()+bytes(16+12*96+12*16))
+    unused_images = out / "empty-source.rgba"
+    unused_images.write_bytes(bytes(64*64*4*5))
+    image_hashes = []
+    for frag in ("raycast.frag", "sky.frag"):
+        for file, ext in [("mesh.vert", "vert"), (frag, "frag")]:
+            subprocess.run([compiler, "-V", "--target-env", "vulkan1.1", shaders/file,
+                            "-o", out/f"raycast.{ext}.spv"], check=True)
+        panel = out / "empty-panel.rgba"
+        log = subprocess.check_output([out/"panel-readback","layers",out,args.mesh.resolve(),
+                                       unused_images,panel,"local",scene,"-"], text=True,stderr=subprocess.STDOUT)
+        if "validation_errors=0 validation_warnings=0" not in log:
+            raise ValueError("missing empty-region validation summary")
+        image_hashes.append(hashlib.sha256(panel.read_bytes()).hexdigest())
+    if image_hashes[0]!=image_hashes[1]:
+        raise ValueError("empty-region pipeline differs from the procedural reference")
+    record["empty_stereo_panel_sha256"] = image_hashes[0]
 print(json.dumps(record, indent=2))
