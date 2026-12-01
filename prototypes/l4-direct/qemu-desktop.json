@@ -67,5 +67,20 @@
       "log_sha256": "3985ff1e68f8d652cf90fe87d71524c94efb49283fc21cdb4c26619700829e05",
       "scope": "TCG guest ran concurrently with two clean cross-package builds and a second ARM64 guest. The component listens after GPU initialization. A frame can still outlast the 5 s IPC deadline under emulation; the controlled isolated run used exactly the same binary and deadlines."
     }
+  },
+  "scan_phase_integration": {
+    "xr_shell": "7bfb614baf7a3f24676ab3c6e50ca427d74066dd",
+    "xr_monado": "4f107103ca6baa4df28d85c0bdc3f896bb6ca351",
+    "qemu_provider_sha256": "a7f54e09067f0de2c125908434268c06f7c2ec76b9898f2b26f904ad5cf760a1",
+    "mapped_frame": "DIRECT_FRAME frame_id=4 image=0 predicted_ns=28722813174 period_ns=13233332804 latch_ns=28687254739 pose_flags=19 visible=1 panel_upload_bytes=391168 copy_regions=7 sky_upload_bytes=0 joined_static=0 draws=2 ordered_draws=0 submitted_indices=10 busiest_region=1 transition_ms=18055",
+    "guest_exit": 0,
+    "khronos": [
+      0,
+      0
+    ],
+    "snapshots": 1,
+    "releases": 1,
+    "session_sockets_after_exit": 0,
+    "guest_log_sha256": "2dc81a6566f27e4c2b6583d8d41ef7bde448bc5320b1bc7e39b66466a637f925"
   }
 }

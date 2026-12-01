@@ -23,6 +23,12 @@ cargo build --manifest-path "$SHELL_TREE/Cargo.toml" --workspace --release --off
 ./build-direct-deb "$SHELL_TREE" "$SPATIAL_KIT_TREE" "$TARGET_SYSROOT" "$TARGET_SHLIBS" "$LUMEN_BUILD_ROOT/l4-package-second"
 ```
 
+在已锁定的 ARM64 CMake 构建目录上复现配套直显库的独立软件包，可运行
+
+```sh
+./build-monado-direct-deb "$MONADO_TREE" "$MONADO_ARM_BUILD" "$TARGET_SHLIBS" "$OUTPUT_DIR" "$TARGET_LIBRARY_DIR" "$VULKAN_LIBRARY_DIR"
+```
+
 同一张终端和细线图用于两条硬件路径。图像、测量脚本和 MTF 定义见[光学复测说明](optical-readback.md)。`check-panel-geometry` 将 Intel 与 llvmpipe 的真实 Vulkan 回读逐像素对照 WM 拾取。核对的是共同绿色光线的 UV。独立的红蓝误差按参考眼图像素计。[宿主与 ARM64 回读](host-gpu-checks.json) · [共用 UV 的色差](chromatic-mix.json)
 
 ```sh
@@ -47,7 +53,7 @@ qemu-system-aarch64 -M virt,accel=tcg -cpu max -m 3072 -smp 4 -nographic -no-reb
 [实机命令与采集口径](board-verification.md)记录完整 profile、同频预热配方、逐帧 present ID、Khronos 回调与退出后的资源和原会话交还。每个汇总文件均指向本目录的脱敏原始数据。
 
 - [同机黑底移窗 A/B/A](mix-motion-aba.json) 与[完整晴空单窗](mix-m5-motion.json)保留两种可见内容的实际成本。
-- [合流版 Files 与四个静态主题区间](mix-f3-ubwc.json)记录实际呈现、2,426 次客户端内容更新和 2,428 次缓冲释放。独立主题区间分别核对窗口重绘、窗口纹理与天空纹理上传。
+- [最终直显库的 Files 与四个静态主题区间](mix-f4-ubwc.json)记录实际呈现、2,426 次客户端内容更新和 2,428 次缓冲释放。独立主题区间分别核对窗口重绘、窗口纹理与天空纹理上传。
 - [147 表面多窗实测](mix-multiscene-comparison.json)按照相同 GPU 频率、温度、可见表面及 draw 数比较着色器。[单通道追踪](mix-t6-trace.json)与[图像创建清单](mix-image-inventory.json)分别核对 GPU 绘制与图像分配。局部 12 个候选面的预算、透视/投影图层所有权与透明叠窗的能力范围见[场景来源](scene-inputs.md)。
 
 对两套桌面使用同一种线性插值算法复算 P50/P95/P99，可运行 `python3 compare-latches.py raw/l3a-latches.jsonl.gz raw/m6-frames.jsonl.gz raw/l3b-latches.jsonl.gz`。原生 Monado 工具自身的上取整分位数仍留在各段原始汇总内。

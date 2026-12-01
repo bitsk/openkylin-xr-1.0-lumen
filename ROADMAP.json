@@ -1104,7 +1104,7 @@
           "native_isolated_verified": true,
           "device": "MIX A081 / Adreno 650",
           "components": {
-            "xr-monado": "e5c256c366a6493064d86974232f70803b97357b",
+            "xr-monado": "4f107103ca6baa4df28d85c0bdc3f896bb6ca351",
             "xr-session-manager": "3690ffe3c997aacc3cca831544e36c0cd82ab832",
             "endurance_candidate_xr_shell": "f8c6be1c4452fcace2bd1049ce2c9ec01c4d20cc",
             "xr-shell": "7bfb614baf7a3f24676ab3c6e50ca427d74066dd"
@@ -1151,8 +1151,8 @@
           "evidence": [
             "prototypes/l4-direct/native-provider.json",
             "prototypes/l4-direct/mix-i4-image-inventory.json",
-            "prototypes/l4-direct/mix-t6-trace.json",
-            "prototypes/l4-direct/mix-c4-close.json",
+            "prototypes/l4-direct/mix-k3t-trace.json",
+            "prototypes/l4-direct/mix-k3c2-close.json",
             "prototypes/l4-direct/mix-final-handoff.json",
             "prototypes/l4-direct/qemu-desktop.json"
           ],
@@ -1169,10 +1169,21 @@
           },
           "scheduler": {
             "fifo_in_isolated_session": "EPERM",
-            "candidate_phase_promoted": false,
-            "matched_id_latch_to_crtc_p50_ms": 21.995,
-            "scope": "Stable M6 scanout. Absolute emission and visual tearing require optical or wearer acceptance.",
-            "evidence": "prototypes/l4-direct/native-provider.json"
+            "production_strategy": "Use observed scanout phase, acquire and prepare the image, then read the actual head pose before recording. Skip the final wait when the measured workload exceeds the display budget.",
+            "hardware_latch_to_matched_crtc_ms": {
+              "motion_p50_p95_p99": [
+                14.8434,
+                15.4711,
+                15.7494
+              ],
+              "active_files_p50_p95_p99": [
+                17.1834,
+                17.9262,
+                19.0262
+              ]
+            },
+            "scope": "Time from the real pose latch to the kernel edge for the matched present ID. Absolute panel emission remains unmeasured.",
+            "evidence": "prototypes/l4-direct/mix-scan-phase-diagnosis.json"
           }
         },
         "L4.2": {
@@ -1192,34 +1203,42 @@
             "max_grid_cells_per_axis": 64,
             "measured_scene_surfaces": 147,
             "over_budget_behavior": "Subdivide using calibrated warped bounds. Exact static coplanar rectangular patches can merge. Exceeding the smallest tile limit reports an error.",
-            "real_desktop_unique_hz": 23.1991,
-            "real_desktop_pass_p50_ms": 43.058,
-            "closest_pair_comparison": "prototypes/l4-direct/mix-multiscene-comparison.json"
+            "closest_pair_comparison": "prototypes/l4-direct/mix-multiscene-comparison.json",
+            "previous_multiscene_unique_hz": 23.1991,
+            "previous_multiscene_pass_p50_ms": 43.058,
+            "real_desktop_unique_hz": 24.6994,
+            "real_desktop_gpu_p50_ms": 40.4077,
+            "heavy_frames_with_zero_final_wait": 371
           },
           "same_frequency_motion_comparison_complete": true,
           "isothermal_system_energy_comparison_complete": false,
           "workloads": {
             "equal_image_90hz": "prototypes/l4-direct/mix-motion-aba.json",
             "full_sky_90hz": "prototypes/l4-direct/mix-m5-motion.json",
-            "active_files_with_sky": "prototypes/l4-direct/mix-f3-ubwc.json",
-            "two_windows_and_shell_chrome": "prototypes/l4-direct/mix-t6-trace.json",
-            "final_black_motion_repeat": "prototypes/l4-direct/mix-m7-motion.json",
-            "thermal_overlap": "prototypes/l4-direct/mix-final-thermal-overlap.json"
+            "active_files_with_sky": "prototypes/l4-direct/mix-f4-ubwc.json",
+            "two_windows_and_shell_chrome": "prototypes/l4-direct/mix-k3t-trace.json",
+            "thermal_overlap": "prototypes/l4-direct/mix-k3-thermal-overlap.json",
+            "motion_before_two_stage_latch": "prototypes/l4-direct/mix-m7-motion.json",
+            "final_black_motion_repeat": "prototypes/l4-direct/mix-m8-motion.json"
           },
           "optics": "prototypes/l4-direct/mix-final-optical-readback.json",
           "host_and_guest": "prototypes/l4-direct/host-gpu-checks.json",
           "scene_source_ownership": "prototypes/l4-direct/scene-inputs.md",
           "remaining": [
-            "最终黑底移窗实机复测满足 latch P99 < 11.5 ms",
             "复杂多窗达到实时帧预算",
             "分别含分数 alpha 的独立前后窗合色与全景遮挡",
             "外部输入功率与严格同温能效",
             "佩戴确认边缘色差、文字闪烁与天象玻璃观感"
           ],
           "geometry": "prototypes/l4-direct/mix-geometry-readback.json",
-          "final_motion_latch_p99_below_11_5_ms": false,
+          "final_motion_latch_p99_below_11_5_ms": true,
           "device_ab_verified": false,
-          "wearer_accepted": false
+          "wearer_accepted": false,
+          "texture_filtering": {
+            "direct_window": "Uses optical UV gradients and anisotropic sampling of the imported image. The measured UBWC client supplied one mip level.",
+            "panels_and_panorama": "SHM and panorama images have mip chains.",
+            "motion_stability_wearer_accepted": false
+          }
         },
         "L4.3": {
           "status": "planned",

@@ -170,11 +170,11 @@ L4.1 与 L4.2 进行中。L3 的佩戴、快转、旧 Gamescope 退场与等热�
 
 MIX 的直显进程在实际三图 FIFO 显示面板上通过 Khronos 0/0。双窗、Dock、应用库和键盘共 147 面时，每个稳态帧只写一次 1920×3664 sRGB UBWC 图形附件。API 审计看到了 163 次应用图像创建，未畸变眼图创建与渲染各为 0。来源和真实控制实验见[直显验收](prototypes/l4-direct/README.md)。
 
-同机同频黑底移窗 A/B/A 的 GPU 为 372.507 / 134.467 / 372.652 ms/s，每段完成 5,399 次呈现和 100 次位移，客户端新增重绘为 0。B 的 latch P99 为 11.357 ms，GPU 下降 63.91%。合流着色器独立复测得到 134.511 ms/s，5,399/5,399 次呈现完成，latch P99 为 12.642 ms，严格 <11.5 ms 门限仍开放。三段温区不交叠且外部输入功率缺测，严格等温整机能效门禁仍开放。完整晴空单窗独立测得 372.696 ms/s。合流版的 1600×900 UBWC Files 完成 2,426 次内容更新，5,579 次呈现全部完成，桌面合成 89.982 Hz，GPU 400.888 ms/s，latch P99 为 13.120 ms。单独切换天象的 247 个连续帧中，客户重绘、窗口和天空上传、GPU 拷贝增量均为 0。[逐段原始数据与复测命令](prototypes/l4-direct/board-verification.md)
+同机同频黑底移窗 A/B/A 的 GPU 为 372.507 / 134.467 / 372.652 ms/s，B 较两个 A 的均值低 63.91%。合流版曾复现 GPU 收益但 latch P99 为 12.642 ms。将图像准备与提交前真实取姿分开后，M8 在 60 s 内完成 100 次移窗、5,399/5,399 次呈现，客户端零重绘，达到 89.989 Hz、133.818 GPU ms/s、latch P99 11.395 ms。F4 中 1600×900 UBWC Files 主动更新 2,426 次，5,579/5,579 次呈现完成，达到 89.981 Hz、400.808 GPU ms/s、latch P99 11.449 ms。两个正式负载的渲染主线程分别占用单核的 21.69% 和 26.24%。F4 的独立天象过渡区间包含 246 个连续帧，客户重绘、窗口及天空上传、拷贝均为零。整段温区与外部输入功率不足以核定严格等温整机能效。[移窗](prototypes/l4-direct/mix-m8-motion.json) · [活动 Files](prototypes/l4-direct/mix-f4-ubwc.json) · [原始同轮 A/B/A](prototypes/l4-direct/mix-motion-aba.json)
 
-在 1,800 s 连续运行中，静态 Files 窗口叠加 4096×2048 全景，全部 155,546 次带跟踪姿态的呈现均完成，内核 CRTC 计数连续，验证 0/0。桌面独立提交为 86.415 Hz，物理扫描为 89.988 Hz。147 表面的双窗、Dock 与双弹窗场景经裁剪与排序达到 23.20 Hz，单遍 GPU 中位耗时 43.06 ms。两项重负载仍超出全帧预算。[长跑逐帧数据](prototypes/l4-direct/mix-endurance.json) · [同温多窗对照](prototypes/l4-direct/mix-multiscene-comparison.json)
+在 1,800 s 连续运行中，静态 Files 窗口叠加 4096×2048 全景，全部 155,546 次带跟踪姿态的呈现均完成，内核 CRTC 计数连续，验证 0/0。桌面独立提交为 86.415 Hz，物理扫描为 89.988 Hz。147 表面的双窗、Dock 与双弹窗在最终组合上达到 24.70 Hz。371 个重载帧的 GPU 中位耗时 40.408 ms，全部在资源就绪时立即取姿，附加等待为 0。两项重负载仍超出全帧预算。[长跑逐帧数据](prototypes/l4-direct/mix-endurance.json) · [同温多窗对照](prototypes/l4-direct/mix-multiscene-comparison.json)
 
-最新 xr-shell 修复了共面静态窗口透明处漏绘底窗的问题，图形管线初始化完成后才开放组件握手。生产入口的五轮 Files 测试完成 385 次导入与释放，退出后候选进程、socket、DMA-BUF、FastRPC 与 CDSP 持有均为 0，原系统服务、场景和首包头姿已确认。[关闭计数](prototypes/l4-direct/mix-c4-close.json) · [交还回执](prototypes/l4-direct/mix-final-handoff.json)
+最新 xr-shell 修复了共面静态窗口透明处漏绘底窗的问题，图形管线初始化完成后才开放组件握手。生产入口的五轮 Files 测试完成 385 次导入与释放，退出后候选进程、socket、DMA-BUF、FastRPC 与 CDSP 持有均为 0，原系统服务、场景和首包头姿已确认。[最终组合关闭计数](prototypes/l4-direct/mix-k3c2-close.json) · [交还回执](prototypes/l4-direct/mix-final-handoff.json)
 
 单遍读取中心 1 px 线对的左右眼对比度为 0.906 / 0.897，原双遍为 0.605 / 0.637。共同绿色 UV 的几何回读与 WM 拾取最大差 0.019 个源像素以内；红、蓝边缘色差另计。复杂弹窗场景、绝对发光时序和佩戴验收独立追踪。L4.3 与 L4.5 可以开始隔离开发，实景/立体来源与目标显示硬件仍各需独立验收。
 
