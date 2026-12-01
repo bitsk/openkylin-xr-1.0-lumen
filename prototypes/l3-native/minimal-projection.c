@@ -155,9 +155,10 @@ static int record_depth_atlas(VkDevice device, VkImage image, const XrSwapchainC
 
 int main(int argc, char **argv) {
     const int layers_test = argc == 2 && strcmp(argv[1], "--layer-sequence") == 0;
-    const int depth_test = argc == 2 && strcmp(argv[1], "--depth-alpha") == 0;
+    const int sustained = argc == 2 && strcmp(argv[1], "--depth-alpha-sustained") == 0;
+    const int depth_test = sustained || (argc == 2 && strcmp(argv[1], "--depth-alpha") == 0);
     if (argc != 1 && !layers_test && !depth_test) {
-        fprintf(stderr, "Usage: %s [--layer-sequence|--depth-alpha]\n", argv[0]);
+        fprintf(stderr, "Usage: %s [--layer-sequence|--depth-alpha|--depth-alpha-sustained]\n", argv[0]);
         return 1;
     }
     const char *ext[] = {"XR_KHR_vulkan_enable2", XR_KHR_COMPOSITION_LAYER_DEPTH_EXTENSION_NAME};
@@ -449,7 +450,13 @@ int main(int argc, char **argv) {
     }
     unsigned layer_frames[3] = {0};
     unsigned sent = 0;
-    for (unsigned attempts = 0; attempts < 2400 && sent < 1200; attempts++) {
+    const unsigned attempt_limit = sustained ? 12000 : 2400;
+    const int64_t min_duration_ns = sustained ? INT64_C(62000000000) : 0;
+    int64_t first_frame_ns = -1;
+    int64_t elapsed_ns = 0;
+    for (unsigned attempts = 0;
+         attempts < attempt_limit && (sent < 1200 || elapsed_ns < min_duration_ns);
+         attempts++) {
         XrEventDataBuffer pump = {.type = XR_TYPE_EVENT_DATA_BUFFER};
         XrResult evr;
         while ((evr = xrPollEvent(x, &pump)) == XR_SUCCESS) {
@@ -483,13 +490,18 @@ int main(int argc, char **argv) {
             perror("clock_gettime");
             return 1;
         }
-        if (fs.shouldRender)
+        if (fs.shouldRender) {
+            const int64_t frame_ns = (int64_t)now.tv_sec * 1000000000 + now.tv_nsec;
+            if (!sent)
+                first_frame_ns = frame_ns;
+            elapsed_ns = frame_ns - first_frame_ns;
             printf("frame_time_monotonic_ns=%lld predicted=%lld period=%lld loc_flags=%u "
                    "q=%.8g,%.8g,%.8g,%.8g\n",
-                   (long long)now.tv_sec * 1000000000 + now.tv_nsec, (long long)fs.predictedDisplayTime,
+                   (long long)frame_ns, (long long)fs.predictedDisplayTime,
                    (long long)fs.predictedDisplayPeriod, (unsigned)vs.viewStateFlags,
                    coords[0].pose.orientation.x, coords[0].pose.orientation.y,
                    coords[0].pose.orientation.z, coords[0].pose.orientation.w);
+        }
         unsigned layer_count = 1;
         if (layers_test && sent >= 400)
             layer_count = sent < 800 ? 2 : 0;
@@ -553,5 +565,9 @@ int main(int argc, char **argv) {
            layers_test ? "layer_sequence" : (depth_test ? "stereo_depth_alpha" : "stereo_projection"));
     if (layers_test && (layer_frames[0] != 400 || layer_frames[1] != 400 || layer_frames[2] != 400))
         return 2;
+    if (sustained) {
+        printf("sustained_projection_frames=%u duration_ns=%lld\n", sent, (long long)elapsed_ns);
+        return (errors || warnings || sent < 1200 || elapsed_ns < min_duration_ns) ? 2 : 0;
+    }
     return (errors || warnings || sent != 1200) ? 2 : 0;
 }
