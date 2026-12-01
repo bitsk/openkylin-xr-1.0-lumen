@@ -538,6 +538,31 @@
         "production_promoted": false,
         "raw": "l4-direct-board/trials/p3/control/native-0.log",
         "kernel_edges": "l4-direct-board/trials/p3/measure/crtc.log"
+      },
+      "source_and_reproduction": {
+        "base": "e5c256c366a6493064d86974232f70803b97357b",
+        "p4_branch": "lumen/l4-present-phase",
+        "p4_commit": "0d0ad69c07b5ebadc6c56227e5d82e185b98ddc5",
+        "reproduction": "Applied each trial\u2019s source changes to the locked baseline, recompiled the differing C translation units with the locked ARM64 flags and linked each shared object in a separate directory. Every file SHA-256 equals the corresponding device candidate.",
+        "private_patch_directory": "$LUMEN_BUILD_ROOT/l4-present-phase/patches",
+        "host_ctest": {
+          "passed": 27,
+          "failed": 0
+        },
+        "qemu_aarch64_ctest": {
+          "passed": 26,
+          "failed": 0
+        },
+        "xcb_lifecycle": {
+          "assertions": 514,
+          "errors": 0,
+          "warnings": 0,
+          "notes": "The five reopenings use one persistent private Xvfb server (-noreset). Without that option an earlier second connection failed during X server reset."
+        },
+        "p1_patch_sha256": "e4453f8de36bb665c5b0afb0a3a9cb2b4e7897adb6ec654ed8dfb25306b9dc32",
+        "p2_patch_sha256": "31cb6de5ccae402411eb6ac3821ab85b778fa3b7671aeed87993740a2a95dafa",
+        "p3_patch_sha256": "571cd7d71391b4fc5e3cabb21ebcc9ddfb39e9984342ee233981db1765c1cf8b",
+        "p4_patch_sha256": "3b3360b29b3e5e778eae4f1a7619539c992a65aa4af95f1b379c85cd26bbfc5a"
       }
     },
     "public_reproduce": "python3 check-present-phase.py raw/*-phase.json.gz",
