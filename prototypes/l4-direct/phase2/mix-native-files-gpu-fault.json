@@ -47,6 +47,14 @@
     "msm_gpu_fault_ring_0": true,
     "msm_hangcheck_recovered": true,
     "offending_task_xr_shell_direct": true,
-    "renderer_error": "VK_ERROR_DEVICE_LOST"
+    "renderer_error": "VK_ERROR_DEVICE_LOST",
+    "last_confirmed_present_id": 445,
+    "unretired_final_frame_ids": [
+      446,
+      447
+    ],
+    "prior_timeline_waits_over_100_ms": 318,
+    "interpretable_fault_address_reported": false,
+    "causal_attribution": "The msm recovery reports the submitting task and a ring hang. No failing resource or cause was identified."
   }
 }

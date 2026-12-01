@@ -1,0 +1,125 @@
+{
+  "device": "MIX A081 / Adreno 650 Turnip",
+  "binary": {
+    "xr-shell-direct": "478ce1012f15b36943feedfece3b310aa02b487eab7b136428d36036af73bb4e",
+    "libvultra-direct.so": "b0d2bb8e196f7f9353f6acc043bc7654ae8e0f84ad46061ffaa114ef0079a6b4",
+    "libopenxr_monado.so": "62bf46f1f103cf3439e5ff534046802d364386af15484cf192fcd69a269e6a49"
+  },
+  "native_source": "11d1db871775b5302f94051d3e74f4695a7c8647",
+  "shell_source": "559b788e09aa8f14f6384976db918ee58677b4f9",
+  "fixture_source": "a48c1fe",
+  "exit_code": 0,
+  "layer_payload": "distinct stereo color and D32 subimages, KHR composition depth and straight alpha",
+  "wayland_client": "static Wayland surface and post-exit remap",
+  "confirmed_present_count": 2873,
+  "confirmed_projection_present_count": 2447,
+  "confirmed_projection_present_with_visible_desktop_geometry": 684,
+  "mixed_gpu_p50_ms": 182.934474,
+  "client_lifecycle": [
+    {
+      "exit_case": "natural",
+      "client_frame_lines": 1200,
+      "stderr_validation_diagnostics": 0,
+      "validation": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "workload": "stereo_depth_alpha",
+      "result": 0,
+      "projected_frames": 2442,
+      "unix_runtime_present": true,
+      "before": {
+        "shell": {
+          "count": 18,
+          "dma_buf": 3
+        },
+        "provider": {
+          "count": 14,
+          "dma_buf": 0
+        }
+      },
+      "after": {
+        "shell": {
+          "count": 18,
+          "dma_buf": 3
+        },
+        "provider": {
+          "count": 14,
+          "dma_buf": 0
+        }
+      },
+      "visual_at_exit_trial_start": {
+        "frame_id": 112,
+        "visible": 8,
+        "pose_flags": 27
+      }
+    },
+    {
+      "exit_case": "signal",
+      "client_frame_lines": 0,
+      "stderr_validation_diagnostics": 0,
+      "result": -9,
+      "projected_frames": 4,
+      "unix_runtime_present": true,
+      "before": {
+        "shell": {
+          "count": 18,
+          "dma_buf": 3
+        },
+        "provider": {
+          "count": 14,
+          "dma_buf": 0
+        }
+      },
+      "after": {
+        "shell": {
+          "count": 18,
+          "dma_buf": 3
+        },
+        "provider": {
+          "count": 14,
+          "dma_buf": 0
+        }
+      },
+      "visual_at_exit_trial_start": {
+        "frame_id": 2641,
+        "visible": 0,
+        "pose_flags": 27
+      }
+    }
+  ],
+  "next_wayland": {
+    "wayland_window_remapped": true,
+    "wayland_frame_received": true
+  },
+  "retired": {
+    "graphics_processes": [],
+    "active_session_sockets": [],
+    "process_held_candidate_dmabufs": 0,
+    "tracking_pass": true,
+    "process_held_fastrpc_objects": 0,
+    "process_held_fastrpc_bytes": 0,
+    "still_open_cdsp_fds": 0,
+    "global_kernel_reclamation_checked": false
+  },
+  "stock_after": {
+    "stock_units": {
+      "qiyu-openkylin-xr": "active",
+      "qiyu-openkylin-xr-tracking": "active",
+      "qiyu-openkylin-xr-boot": "active",
+      "lightdm": "inactive"
+    },
+    "stock_scene_ready": true,
+    "first_head_packet": true,
+    "stock_pose_socket_live": true
+  },
+  "direct_validation": [
+    {
+      "errors": 0,
+      "warnings": 0
+    }
+  ],
+  "wayland_cleanup_reported": true,
+  "stderr_split_projection_records_reconstructed": 1,
+  "raw": "raw/p2x4-projection-frames.csv.gz"
+}

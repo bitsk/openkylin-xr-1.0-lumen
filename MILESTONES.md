@@ -224,11 +224,15 @@ MIX 首轮 OpenXR 独立客户端的 2,419 个投影帧已全部关联实际呈�
 
 增加外部 GPU 同步准入后，MIX 的实际立体应用与活动 Files 完成 245 个同场呈现帧，混排 GPU 中位耗时 226.71 ms。随后内核记录 Adreno ring 0 fault 和 hangcheck 恢复，直显返回 `VK_ERROR_DEVICE_LOST`；验证层记录两条设备丢失警告。原会话及头追已恢复。真实活跃窗口的长稳门禁开放，GPU fault 根因仍待定位。[并发故障、相对逐帧数据与交还](prototypes/l4-direct/phase2/mix-native-files-gpu-fault.json)
 
+同一显式同步运行时的静态 Wayland 对照完成了 1,200 个应用帧并正常退出，独立重启后的立体客户端实际提交图层后做了 SIGKILL。两次退场前后的 shell 与 Wayland 服务 FD、DMA-BUF 计数逐项相同，随后 Wayland 窗口重开且收到图像。2,447 个实际呈现帧含立体投影，其中 684 个同时绘制桌面几何。自然退出时双端验证 0/0，强杀阶段无新增验证诊断，隔离会话最终无候选资源残留。活跃 Files 的故障继续独立追踪。[静态窗口、两种退场与重开](prototypes/l4-direct/phase2/mix-native-external-sync.json)
+
 QSP1 首次实机读取确认了环槽预分配文件的全零头会随真实采集发布为合法 QSP1。消费端按大小和全零头识别这项生产者状态，其余畸形头继续传播错误。专用主组试验已证实同 UID 的普通桌面应用对相机目录的读取及遍历失败。[帧头与访问实测](prototypes/l4-direct/phase2/mix-qsp1-ring-startup.json)
 
 修复后 72 Hz 物理模式下的纯透视完成 1,062/1,062 次实际呈现，稳定区间 68.48 Hz、latch P99 27.22 ms。与 Files 混排的五轮完成 60 次 DMA-BUF 提交和零 SHM，独立采样为 9.44–12.03 Hz、latch P99 112.65–124.97 ms。普通应用无法打开合成器内存或解析相机描述符。暂时独占两个眼的六个环槽约 420 ms 时有八帧关闭透视且继续绘制桌面，随后恢复，同时记录首次熔断相对封锁的实际延迟。五次关闭均已释放相机请求，盘点候选进程、socket、DMA-BUF 与 FastRPC/CDSP 退出引用为零，Vulkan 校验 0/0。72 Hz 时序与物理佩戴门禁保持开放。[双目、权限、超时与交还数据](prototypes/l4-direct/phase2/mix-qsp1-device.json)
 
 单窗专用路径在同一 72 Hz 模式达 22.30–26.30 Hz。相机滤波固定在双线性单级图像的 LOD 0 后，72 Hz 模式的五轮混排达 48.78–52.06 Hz，latch P99 为 28.99–59.26 ms。90 Hz 物理模式的五轮为 50.08–54.09 Hz，latch P99 为 24.44–25.41 ms。90 Hz 模式下暂封快照约 420 ms，首个熄灭帧在封锁后 128.34 ms，26 帧期间保持桌面绘制，解锁后恢复实际双目。各轮真实 Files、验证层与退场状态分别计入原始对照。[同机各阶段结果](prototypes/l4-direct/phase2/mix-qsp1-device.json) · [双宿主 LOD 0 图卡](prototypes/l4-direct/phase2/raw/qsp1-lod0-host.json.gz)
+
+MIX 的隔离服务与数据已清理，原会话场景和头追首包已复核。L4.5 可使用冻结的后端边界开始隔离开发。L5 的正式放行仍依赖 L4 的设备性能与长稳门禁。[交还和存储回执](prototypes/l4-direct/phase2/mix-final-handoff.json)
 
 **阶段目标**：将桌面场景图与最终光学畸变合成合二为一，彻底消灭“未畸变双眼投影中间缓冲”的全屏离片读写与双重重采样模糊，实现 2D Wayland 窗口与 3D OpenXR 应用同场 72/90 Hz 单遍直出。
 
