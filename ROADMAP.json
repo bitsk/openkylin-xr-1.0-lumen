@@ -593,8 +593,8 @@
           "optical_upload_error_paths": {
             "source": "79d9c4eb71c00e28013d7060b3522b8a33190ed6",
             "verified": "Native host Vulkan initialization failures from second-eye lookup, partial LUT creation and upload submission reach the session owner. The ordinary WSI resize path also passed validation.",
-            "upstream_open_issue": "The shared Vulkan immediate-submit helper can free a submitted command buffer and fence after its finite fence waits expire without confirmed completion. It needs a lifecycle fix across callers.",
-            "evidence": "prototypes/l3-native/distortion-resource-errors.json"
+            "evidence": "prototypes/l3-native/distortion-resource-errors.json",
+            "immediate_submit_retirement": "prototypes/l3-native/immediate-submit-retirement.json"
           },
           "current_release": {
             "artifacts": "prototypes/l3-native/release-artifacts.json",
@@ -818,7 +818,9 @@
               ],
               "retained_in_native": false
             }
-          }
+          },
+          "graphics_host": "prototypes/l3-native/graphics-host-layers.json",
+          "source_sampling_density": "prototypes/l3-native/optical-sampling-density.json"
         },
         "L3.5": {
           "status": "in_progress",
@@ -846,7 +848,9 @@
           "distortion_init_error_propagation": "79d9c4eb71c00e28013d7060b3522b8a33190ed6",
           "phase_feedback": "26b9b9e4a2a906781f502b65c7503c618a6a0491",
           "physical_release": "9a5ecc6cad053cae3a2c3030e7966b2e6bd348bd",
-          "production_src_tree": "81df82055c1dd678a2be26a60d22b00e39f3fe85"
+          "production_src_tree": "81df82055c1dd678a2be26a60d22b00e39f3fe85",
+          "lumen/l3-immediate-submit": "d6e04ef54238c099236735edf73e2df68f6698dd",
+          "graphics_renderer": "12082c8cd843efe791a3d09aa07acbffaeaf2190"
         },
         "xr-session-manager": {
           "locked_base": "73f778a99ee7030f2ecb230bf6690832d42282f2",

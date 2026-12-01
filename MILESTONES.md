@@ -134,6 +134,10 @@ VR700 采用同一份 `xr-shell@dd0180f` ARM64 二进制切换投影与单 Quad�
 
 最终原生发行二进制在 VR700 上完成已知像素最小客户端的 1,200 次双眼提交，应用 89.95 Hz；同一套运行时搭配最新仲裁器又完成五次往返和 30.070 秒窗口验证。该窗口有 2,438 次 `xrEndFrame` 完成，最后一轮原生接收端左右手各收到 1,718 包。佩戴者尚未操作，四组 grip/aim 位姿有效帧数均为零。[最小客户端与逐帧时刻](prototypes/l3-native/release-min-client.json) · [逐轮退出、FD 与输入](prototypes/l3-native/release-handoffs.json)
 
+共享 Vulkan 提交助手保留十秒等待期限。超时后记录错误并持有命令缓冲及其引用，等 GPU 完成或设备丢失后再清理。真实 timeline 阻塞队列的回归在主机和 QEMU ARM64 均通过。两套离线测试各执行 26 个程序、55 个用例、4,285 个断言。[生命周期回归](prototypes/l3-native/immediate-submit-retirement.json)
+
+图形网格路径已通过主机 llvmpipe 的裁剪双眼投影、投影叠加 Quad、空图层各 400 帧。双端 Vulkan validation 为 0 错误、0 警告。单投影直接画入 sRGB 目标；多层先分别合成两眼，再由一次网格 pass 同时输出双眼。[逐眼颜色计数与分阶段时间戳](prototypes/l3-native/graphics-host-layers.json)
+
 [原生复现入口](prototypes/l3-native/README.md) · [最终源与产物](prototypes/l3-native/artifacts.json) · [五轮交接及退出盘点](prototypes/l3-native/five-handoffs.json) · [逐帧记录](prototypes/l3-native/per-frame/index.json) · [最终 60 秒](prototypes/l3-native/final-motion.json) · [调度根因](prototypes/l3-native/cadence-diagnosis.json) · [完整性能样本](prototypes/l3-native/native-performance.json) · [姿态来源](prototypes/l3-native/pose-source.json) · [原生实际样本](prototypes/l3-native/pose-sample.json) · [Xwayland 完整闭环](prototypes/l3-native/xwayland-glx.json) · [直启草案](prototypes/l3-native/appliance-draft.json)
 
 ---

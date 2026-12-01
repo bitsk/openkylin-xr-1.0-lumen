@@ -1,0 +1,35 @@
+{
+  "source": "d6e04ef54238c099236735edf73e2df68f6698dd",
+  "test": "tests_vk_immediate_submit",
+  "deadline_ns": 10000000000,
+  "submission": "A real queue waits on a host-signalled timeline. The bounded fence wait is shortened to zero by the test. The test observes VK_NOT_READY before releasing the timeline, then verifies that the GPU set its completion event and the original VK_TIMEOUT reached the caller.",
+  "fast_path": "Successful immediate submissions use one wait on their own fence. After a failed wait ownership stays with the helper until the fence signals or the device is lost. Permanent non-retirement can block the caller.",
+  "build_flags": [
+    "-Werror"
+  ],
+  "regression_assertions": 11,
+  "host": {
+    "driver": "llvmpipe",
+    "validation_layer": "VK_LAYER_KHRONOS_validation",
+    "sync_validation": true,
+    "validation_errors": 0,
+    "validation_warnings": 0,
+    "log_sha256": "11f8d9fecb0eae464e32e9242ff98bd9ba3367599e43bdd7e7fbb9c9e6c90f08",
+    "suite": {
+      "executables": 26,
+      "cases": 55,
+      "assertions": 4285,
+      "failed": 0
+    }
+  },
+  "arm64": {
+    "execution": "QEMU user-mode with ARM64 llvmpipe and locked distribution libraries",
+    "log_sha256": "09bc50f9fcf8f5083574510c0826cf80a4829905c34da0a915550e8e6d899256",
+    "suite": {
+      "executables": 26,
+      "cases": 55,
+      "assertions": 4285,
+      "failed": 0
+    }
+  }
+}

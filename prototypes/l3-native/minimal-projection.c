@@ -43,7 +43,65 @@ static VkBool32 VKAPI_CALL debug(VkDebugUtilsMessageSeverityFlagBitsEXT severity
     fprintf(stderr, "phase=%s validation=%s\n", atomic_load(&phase), d->pMessage);
     return VK_FALSE;
 }
-int main(void) {
+// Each layer samples its own rectangle. The magenta gutter exposes accidental sampling
+// outside the submitted subimage on either the direct or the composited path.
+static const XrRect2Di atlas_rects[] = {
+    {{8, 8}, {120, 280}}, {{140, 8}, {120, 280}}, {{272, 60}, {120, 180}},
+};
+
+struct atlas_target {
+    VkImageView view;
+    VkRenderPass pass;
+    VkFramebuffer framebuffer;
+};
+
+static int record_atlas(VkDevice device, VkImage image, VkFormat format, uint32_t width, uint32_t height,
+                        VkCommandBuffer cmd, struct atlas_target *target) {
+    VkImageViewCreateInfo view = {.sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO,
+                                  .image = image, .viewType = VK_IMAGE_VIEW_TYPE_2D, .format = format,
+                                  .subresourceRange = {.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT,
+                                                       .levelCount = 1, .layerCount = 1}};
+    VK(vkCreateImageView(device, &view, NULL, &target->view));
+    VkAttachmentDescription attachment = {.format = format, .samples = VK_SAMPLE_COUNT_1_BIT,
+                                           .loadOp = VK_ATTACHMENT_LOAD_OP_CLEAR,
+                                           .storeOp = VK_ATTACHMENT_STORE_OP_STORE,
+                                           .stencilLoadOp = VK_ATTACHMENT_LOAD_OP_DONT_CARE,
+                                           .stencilStoreOp = VK_ATTACHMENT_STORE_OP_DONT_CARE,
+                                           .initialLayout = VK_IMAGE_LAYOUT_UNDEFINED,
+                                           .finalLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL};
+    VkAttachmentReference color = {.attachment = 0, .layout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL};
+    VkSubpassDescription subpass = {.pipelineBindPoint = VK_PIPELINE_BIND_POINT_GRAPHICS,
+                                    .colorAttachmentCount = 1, .pColorAttachments = &color};
+    VkRenderPassCreateInfo pass = {.sType = VK_STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO,
+                                   .attachmentCount = 1, .pAttachments = &attachment,
+                                   .subpassCount = 1, .pSubpasses = &subpass};
+    VK(vkCreateRenderPass(device, &pass, NULL, &target->pass));
+    VkFramebufferCreateInfo fb = {.sType = VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO,
+                                  .renderPass = target->pass, .attachmentCount = 1,
+                                  .pAttachments = &target->view, .width = width, .height = height, .layers = 1};
+    VK(vkCreateFramebuffer(device, &fb, NULL, &target->framebuffer));
+    const VkClearValue gutter = {.color.float32 = {1, 0, 1, 1}};
+    VkRenderPassBeginInfo begin = {.sType = VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO,
+                                   .renderPass = target->pass, .framebuffer = target->framebuffer,
+                                   .renderArea.extent = {width, height}, .clearValueCount = 1, .pClearValues = &gutter};
+    vkCmdBeginRenderPass(cmd, &begin, VK_SUBPASS_CONTENTS_INLINE);
+    for (unsigned i = 0; i < 3; ++i) {
+        const XrRect2Di r = atlas_rects[i];
+        VkClearRect rect = {.rect = {{r.offset.x, r.offset.y}, {r.extent.width, r.extent.height}}, .layerCount = 1};
+        VkClearAttachment fill = {.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT, .clearValue.color.float32 = {0, 0, 0, 1}};
+        fill.clearValue.color.float32[i] = 1;
+        vkCmdClearAttachments(cmd, 1, &fill, 1, &rect);
+    }
+    vkCmdEndRenderPass(cmd);
+    return 0;
+}
+
+int main(int argc, char **argv) {
+    const int layers_test = argc == 2 && strcmp(argv[1], "--layer-sequence") == 0;
+    if (argc != 1 && !layers_test) {
+        fprintf(stderr, "Usage: %s [--layer-sequence]\n", argv[0]);
+        return 1;
+    }
     const char *ext[] = {"XR_KHR_vulkan_enable2"};
     XrInstanceCreateInfo info = {.type = XR_TYPE_INSTANCE_CREATE_INFO,
                                  .applicationInfo = {.applicationName = "OpenXR session validation",
@@ -212,28 +270,34 @@ int main(void) {
     VK(vkAllocateCommandBuffers(vd, &ai, &cmd));
     VkCommandBufferBeginInfo bi = {.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
     VK(vkBeginCommandBuffer(cmd, &bi));
-    VkImageMemoryBarrier bar = {.sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER,
-                                .oldLayout = VK_IMAGE_LAYOUT_UNDEFINED,
-                                .newLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
-                                .dstAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT,
-                                .srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
-                                .dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
-                                .image = images[image_index].image,
-                                .subresourceRange = {.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT,
-                                                     .levelCount = 1,
-                                                     .layerCount = 1}};
-    phase = "initialize static projection color";
-    vkCmdPipelineBarrier(cmd, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0,
-                         NULL, 0, NULL, 1, &bar);
-    const VkClearColorValue color = {.float32 = {0.03f, 0.18f, 0.34f, 1.0f}};
-    vkCmdClearColorImage(cmd, bar.image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, &color, 1,
-                         &bar.subresourceRange);
-    bar.srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
-    bar.dstAccessMask = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
-    bar.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
-    bar.newLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
-    vkCmdPipelineBarrier(cmd, VK_PIPELINE_STAGE_TRANSFER_BIT,
-                         VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, 0, 0, NULL, 0, NULL, 1, &bar);
+    struct atlas_target atlas = {0};
+    if (layers_test) {
+        if (record_atlas(vd, images[image_index].image, (VkFormat)sc.format, sc.width, sc.height, cmd, &atlas))
+            return 1;
+    } else {
+        VkImageMemoryBarrier bar = {.sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER,
+                                    .oldLayout = VK_IMAGE_LAYOUT_UNDEFINED,
+                                    .newLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
+                                    .dstAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT,
+                                    .srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
+                                    .dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
+                                    .image = images[image_index].image,
+                                    .subresourceRange = {.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT,
+                                                         .levelCount = 1,
+                                                         .layerCount = 1}};
+        phase = "initialize static projection color";
+        vkCmdPipelineBarrier(cmd, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0,
+                             NULL, 0, NULL, 1, &bar);
+        const VkClearColorValue color = {.float32 = {0.03f, 0.18f, 0.34f, 1.0f}};
+        vkCmdClearColorImage(cmd, bar.image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, &color, 1,
+                             &bar.subresourceRange);
+        bar.srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
+        bar.dstAccessMask = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
+        bar.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+        bar.newLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
+        vkCmdPipelineBarrier(cmd, VK_PIPELINE_STAGE_TRANSFER_BIT,
+                             VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, 0, 0, NULL, 0, NULL, 1, &bar);
+    }
     VK(vkEndCommandBuffer(cmd));
     VkQueue queue;
     vkGetDeviceQueue(vd, family, 0, &queue);
@@ -244,6 +308,11 @@ int main(void) {
         .sType = VK_STRUCTURE_TYPE_SUBMIT_INFO, .commandBufferCount = 1, .pCommandBuffers = &cmd};
     VK(vkQueueSubmit(queue, 1, &sub, fence));
     VK(vkWaitForFences(vd, 1, &fence, VK_TRUE, UINT64_MAX));
+    if (layers_test) {
+        vkDestroyFramebuffer(vd, atlas.framebuffer, NULL);
+        vkDestroyRenderPass(vd, atlas.pass, NULL);
+        vkDestroyImageView(vd, atlas.view, NULL);
+    }
     vkDestroyFence(vd, fence, NULL);
     vkDestroyCommandPool(vd, pool, NULL);
     free(images);
@@ -256,7 +325,18 @@ int main(void) {
          .subImage = {.swapchain = chain, .imageRect.extent = {400, 300}}}};
     XrCompositionLayerProjection proj = {
         .type = XR_TYPE_COMPOSITION_LAYER_PROJECTION, .space = view, .viewCount = 2, .views = eyes};
-    const XrCompositionLayerBaseHeader *projection = (const XrCompositionLayerBaseHeader *)&proj;
+    XrCompositionLayerQuad quad = {.type = XR_TYPE_COMPOSITION_LAYER_QUAD, .space = view,
+                                   .eyeVisibility = XR_EYE_VISIBILITY_BOTH,
+                                   .subImage = {.swapchain = chain, .imageRect = atlas_rects[2]},
+                                   .pose = {.orientation.w = 1, .position.z = -1.5f},
+                                   .size = {.width = 0.60f, .height = 0.45f}};
+    const XrCompositionLayerBaseHeader *layers[] = {(const XrCompositionLayerBaseHeader *)&proj,
+                                                    (const XrCompositionLayerBaseHeader *)&quad};
+    if (layers_test) {
+        eyes[0].subImage.imageRect = atlas_rects[0];
+        eyes[1].subImage.imageRect = atlas_rects[1];
+    }
+    unsigned layer_frames[3] = {0};
     unsigned sent = 0;
     for (unsigned attempts = 0; attempts < 2400 && sent < 1200; attempts++) {
         XrEventDataBuffer pump = {.type = XR_TYPE_EVENT_DATA_BUFFER};
@@ -299,17 +379,26 @@ int main(void) {
                    (long long)fs.predictedDisplayPeriod, (unsigned)vs.viewStateFlags,
                    coords[0].pose.orientation.x, coords[0].pose.orientation.y,
                    coords[0].pose.orientation.z, coords[0].pose.orientation.w);
+        unsigned layer_count = 1;
+        if (layers_test && sent >= 400)
+            layer_count = sent < 800 ? 2 : 0;
         XrFrameEndInfo fe = {.type = XR_TYPE_FRAME_END_INFO,
                              .displayTime = fs.predictedDisplayTime,
                              .environmentBlendMode = XR_ENVIRONMENT_BLEND_MODE_OPAQUE,
-                             .layerCount = fs.shouldRender ? 1 : 0,
-                             .layers = fs.shouldRender ? &projection : NULL};
+                             .layerCount = fs.shouldRender ? layer_count : 0,
+                             .layers = fs.shouldRender && layer_count ? layers : NULL};
         phase = "xrEndFrame projection";
         XR(xrEndFrame(session, &fe));
-        if (fs.shouldRender)
+        if (fs.shouldRender) {
+            ++layer_frames[layer_count];
             sent++;
+        }
     }
-    printf("submitted_projection_frames=%u swapchains=1 application_shaders=0 application_semaphores=0 "
+    if (layers_test) {
+        printf("projection=%u projection_plus_quad=%u no_layers=%u static_image_releases=1\n",
+               layer_frames[1], layer_frames[2], layer_frames[0]);
+    } else
+        printf("submitted_projection_frames=%u swapchains=1 application_shaders=0 application_semaphores=0 "
            "application_image_allocations=0\n",
            sent);
     phase = "xrRequestExitSession";
@@ -347,7 +436,9 @@ int main(void) {
     del(vi, messenger, NULL);
     vkDestroyInstance(vi, NULL);
     XR(xrDestroyInstance(x));
-    printf("validation_errors=%u validation_warnings=%u workload=stereo_projection\n", errors,
-           warnings);
+    printf("validation_errors=%u validation_warnings=%u workload=%s\n", errors, warnings,
+           layers_test ? "layer_sequence" : "stereo_projection");
+    if (layers_test && (layer_frames[0] != 400 || layer_frames[1] != 400 || layer_frames[2] != 400))
+        return 2;
     return (errors || warnings || sent != 1200) ? 2 : 0;
 }

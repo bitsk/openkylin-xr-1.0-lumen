@@ -152,6 +152,12 @@ observer=$!
 wait "$observer"
 ```
 
+在同一隔离会话运行 `./minimal-projection --layer-sequence` 可检查图形路径。程序只上传一次静态图集。左眼取红色子矩形，右眼取绿色子矩形，蓝色子矩形用于双眼可见的 Quad，图集间隙为品红。先提交 400 帧投影，再提交 400 帧投影加 Quad，最后提交 400 帧空图层。按服务端实际记录的 `mesh_projection`、`squash_eye`、`mesh_after_layers` 与 `clear` 核对 GPU 工作，并分别检查两端的 Vulkan 校验计数。[主机逐眼回读与 GPU 时间戳](graphics-host-layers.json)
+
+按实际负载窗口运行 `python3 graphics-pass-times.py service.log passes.ndjson.gz --bench bench.json` 可导出每帧的完整 GPU 时间与各 pass 的时间戳区间。省略 `--bench` 会导出整个会话。
+
+在支持 u_trace 的 Turnip 版本上，将 `capture` 指向已创建的本次采集目录，在单独的服务进程中设置 `MESA_GPU_TRACES=print_json` 和 `MESA_GPU_TRACEFILE="$capture/turnip.json"`。运行上述客户端并正常退出服务后，按实际呈现尺寸匹配同一 render pass 的开始与结束事件。`ubwc` 逐附件标明是否启用压缩，`tiledRender` 标明该 pass 选择 GMEM 还是系统内存。性能采样另起会话。
+
 原始 `epoch-2` 和 `epoch-3` 冷启动测试只初始化了静态交换链布局，逐帧记录适用于调度测量。它们分别以 89.81 与 89.88 Hz 提交。帧标志和应用回调时刻保存在 `per-frame/*-projection.ndjson.gz`；对应的 `*-timing.json` 给出独立的系统锁存时间及完成的 present ID。
 
 最终发行二进制的实机记录和实验版本按精确源码区分。[发行产物](release-artifacts.json)对应 1,200 帧[最小投影](release-min-client.json)及[五轮切换和手柄窗口](release-handoffs.json)。这两个原始包分别为 `$LUMEN_BUILD_ROOT/l3-two-replay/raw/fc.tgz` 与 `fw.tgz`。独立调度试验在同一目录的 `pk.tgz`。完整停止后的系统服务、双眼首帧及追踪首包见[最终交接](r32-handoff.json)。测试专用后继提交只同步了 Vulkan 单测调用的设备能力参数，与实机发行版本的生产源码树相同。[ARM64 回归清单](release-arm-suite.json)

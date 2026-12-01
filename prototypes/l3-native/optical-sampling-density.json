@@ -1,0 +1,97 @@
+{
+  "method": "At the optical axis the radial factor is one. Green source texels per upright panel pixel along each axis equal source_extent / (panel_extent * mesh_position_scale). Full subimages, matching view FOV and identity timewarp.",
+  "optical_model_revision": "5683c657efb10fc2ffd057180ab2238f4e522f9c",
+  "headsets": {
+    "vr700": {
+      "upright_panel_pixels_per_eye": [
+        1832,
+        1920
+      ],
+      "center_one_to_one_axis_scale": [
+        1.28735639701435,
+        1.2283525621511922
+      ],
+      "sizes": [
+        {
+          "source_pixels_per_eye": [
+            1552,
+            1628
+          ],
+          "area_relative_to_panel": 0.71832,
+          "green_source_texels_per_center_panel_pixel": [
+            0.65806,
+            0.69029
+          ]
+        },
+        {
+          "source_pixels_per_eye": [
+            1832,
+            1920
+          ],
+          "area_relative_to_panel": 1.0,
+          "green_source_texels_per_center_panel_pixel": [
+            0.77679,
+            0.8141
+          ]
+        },
+        {
+          "source_pixels_per_eye": [
+            2564,
+            2688
+          ],
+          "area_relative_to_panel": 1.95939,
+          "green_source_texels_per_center_panel_pixel": [
+            1.08716,
+            1.13974
+          ]
+        }
+      ]
+    },
+    "a081": {
+      "upright_panel_pixels_per_eye": [
+        1832,
+        1920
+      ],
+      "center_one_to_one_axis_scale": [
+        1.3691983543033375,
+        1.452308472856418
+      ],
+      "sizes": [
+        {
+          "source_pixels_per_eye": [
+            1552,
+            1628
+          ],
+          "area_relative_to_panel": 0.71832,
+          "green_source_texels_per_center_panel_pixel": [
+            0.61873,
+            0.58384
+          ]
+        },
+        {
+          "source_pixels_per_eye": [
+            1832,
+            1920
+          ],
+          "area_relative_to_panel": 1.0,
+          "green_source_texels_per_center_panel_pixel": [
+            0.73035,
+            0.68856
+          ]
+        },
+        {
+          "source_pixels_per_eye": [
+            2564,
+            2688
+          ],
+          "area_relative_to_panel": 1.95939,
+          "green_source_texels_per_center_panel_pixel": [
+            1.02218,
+            0.96398
+          ]
+        }
+      ]
+    }
+  },
+  "scope": "The 140 percent setting increases source area. Edge MTF, GPU time and wearer acceptance require separate measurement."
+}
