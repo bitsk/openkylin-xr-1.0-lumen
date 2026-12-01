@@ -1,0 +1,284 @@
+{
+  "source": {
+    "phase_2": "f21f19f92fdb46c7cb831928edefe7f86a03852c",
+    "phase_3": "ece31b2af6df2d267533d42022eaa2adc31b1249"
+  },
+  "target": {
+    "extent": [
+      1920,
+      3664
+    ],
+    "format": "R8G8B8A8_SRGB",
+    "scanout": false
+  },
+  "intel_uhd_770": {
+    "validation": [
+      0,
+      0
+    ],
+    "scenes": [
+      {
+        "case": "two",
+        "gpu_ns": [
+          78403539,
+          121601872
+        ],
+        "per_eye_max_code_delta": [
+          1,
+          1
+        ],
+        "per_eye_pixels_over_one": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "glass",
+        "gpu_ns": [
+          88428956,
+          137516975
+        ],
+        "per_eye_max_code_delta": [
+          1,
+          1
+        ],
+        "per_eye_pixels_over_one": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "crossing",
+        "gpu_ns": [
+          132390621,
+          301852857
+        ],
+        "per_eye_max_code_delta": [
+          1,
+          1
+        ],
+        "per_eye_pixels_over_one": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "chromatic-edge",
+        "gpu_ns": [
+          53404477,
+          130517236
+        ],
+        "per_eye_max_code_delta": [
+          1,
+          1
+        ],
+        "per_eye_pixels_over_one": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "chart",
+        "gpu_ns": [
+          14519739,
+          19625364
+        ],
+        "per_eye_max_code_delta": [
+          0,
+          0
+        ],
+        "per_eye_pixels_over_one": [
+          0,
+          0
+        ],
+        "mtf50": [
+          [
+            0.32405313918674017,
+            0.32524014187914574
+          ],
+          [
+            0.32405313918674017,
+            0.32524014187914574
+          ]
+        ]
+      }
+    ],
+    "scope": "Offscreen sRGB attachment from dual-source and archived single-write blending, both with calibration mesh."
+  },
+  "llvmpipe": {
+    "validation": [
+      0,
+      0
+    ],
+    "scenes": [
+      {
+        "case": "two",
+        "gpu_ns": [
+          1010181458,
+          522304295
+        ],
+        "per_eye_max_code_delta": [
+          1,
+          1
+        ],
+        "per_eye_pixels_over_one": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "glass",
+        "gpu_ns": [
+          1000717395,
+          731515269
+        ],
+        "per_eye_max_code_delta": [
+          1,
+          1
+        ],
+        "per_eye_pixels_over_one": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "crossing",
+        "gpu_ns": [
+          1097949166,
+          851223700
+        ],
+        "per_eye_max_code_delta": [
+          1,
+          1
+        ],
+        "per_eye_pixels_over_one": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "chromatic-edge",
+        "gpu_ns": [
+          913440977,
+          525597508
+        ],
+        "per_eye_max_code_delta": [
+          1,
+          1
+        ],
+        "per_eye_pixels_over_one": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "chart",
+        "gpu_ns": [
+          173419441,
+          148722257
+        ],
+        "per_eye_max_code_delta": [
+          0,
+          0
+        ],
+        "per_eye_pixels_over_one": [
+          0,
+          0
+        ],
+        "mtf50": [
+          [
+            0.3238632535624596,
+            0.32516845563635965
+          ],
+          [
+            0.3238632535624596,
+            0.32516845563635965
+          ]
+        ]
+      }
+    ],
+    "scope": "Offscreen sRGB attachment from dual-source and archived single-write blending, both with calibration mesh."
+  },
+  "intel_panorama_only": {
+    "fixture": "Two calibrated eyes, neutral head orientation, fixed Qingkong panorama, no window draw",
+    "asset_sha256": "73ad1ce4490fb17505c5ed7c62986a6321de00cf0d736f2864903e418d7f96e8",
+    "validation": [
+      0,
+      0
+    ],
+    "blend_cases": {
+      "0.05": {
+        "max_delta": [
+          1,
+          1
+        ],
+        "pixels_above_one": [
+          0,
+          0
+        ],
+        "gpu_ns": [
+          19922395,
+          14311197
+        ],
+        "per_eye_rgba_sha256": [
+          [
+            "db840e0c5813054aa8bd7d57232440a510143576aae25435ea4462a6e53295af",
+            "db840e0c5813054aa8bd7d57232440a510143576aae25435ea4462a6e53295af"
+          ],
+          [
+            "7535a3a72c6a306b766cc6fc80d9f723407de0e226eebd329346a845943ce1e9",
+            "1f3c4da97e5abe65608b3c969df1117718e9629d4a5c04b95ac7d48ae8a122ed"
+          ]
+        ]
+      },
+      "0.5": {
+        "max_delta": [
+          1,
+          1
+        ],
+        "pixels_above_one": [
+          0,
+          0
+        ],
+        "gpu_ns": [
+          19459687,
+          11500103
+        ],
+        "per_eye_rgba_sha256": [
+          [
+            "f1e1c3784470b7cd77bf2ed9e5633c53d6461ba26edabb23e2159be4050fc472",
+            "f1e1c3784470b7cd77bf2ed9e5633c53d6461ba26edabb23e2159be4050fc472"
+          ],
+          [
+            "beee68b777ec6f6ae115c581469cfcb4264a8160e6aee1522ca7bc9410212edf",
+            "de5d9b8fbeaddbdc7693e436ffad894d693a4b12109b45608f3e94886d4e236e"
+          ]
+        ]
+      },
+      "0.95": {
+        "max_delta": [
+          1,
+          1
+        ],
+        "pixels_above_one": [
+          0,
+          0
+        ],
+        "gpu_ns": [
+          18987291,
+          13035885
+        ],
+        "per_eye_rgba_sha256": [
+          [
+            "77707a0103c25fba15d3107ae8fd42dbda075630decdd5e4e6e18b76a94e8633",
+            "77707a0103c25fba15d3107ae8fd42dbda075630decdd5e4e6e18b76a94e8633"
+          ],
+          [
+            "a366e766219ec1b926181b0784dab8df50e99b9b5c36af89b5b3e39964b32ce3",
+            "009230fc0d520b21f6723dece831160396989e0cb3271dd98a61fc793f7aec8c"
+          ]
+        ]
+      }
+    }
+  }
+}

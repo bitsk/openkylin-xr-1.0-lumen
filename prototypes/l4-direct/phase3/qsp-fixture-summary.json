@@ -1,0 +1,543 @@
+{
+  "scope": "CPU NumPy projection oracle on actual MIX display optical mesh and public stereo camera fixture. Actual MIX QSP1 camera coefficients and captured poses were unavailable to the offline metrology. No physical camera or headset motion was exercised.",
+  "shader_commits": {
+    "phase2": "559b788e09aa8f14f6384976db918ee58677b4f9",
+    "phase3": "ece31b2af6df2d267533d42022eaa2adc31b1249"
+  },
+  "public_fixture": {
+    "repo": "UZ-SLAMLab/ORB_SLAM3",
+    "commit": "4452a3c4ab75b1cde34e5505a36ec3f9edcdc4c4",
+    "url": "https://github.com/UZ-SLAMLab/ORB_SLAM3/blob/4452a3c4ab75b1cde34e5505a36ec3f9edcdc4c4/Examples/Stereo-Inertial/TUM-VI_far.yaml",
+    "sha256": "23d9290f7c9dcf212980cd8ce425f429beff19a1189031be6407a740161499d1"
+  },
+  "mesh": "MIX physical stereo 164\u00d7164-cell RGB panel distortion",
+  "panel_pixel_centers_per_eye": 3517440,
+  "comparison": "Phase 2 applies the equidistant polynomial to the barycentrically interpolated three optical rays. Phase 3 interpolates the camera projections of those same rays at triangle vertices. The separate exact optical polynomial comparison also replaces the mesh ray. Errors include only RGB samples visible in both compared variants.",
+  "fixture_1728px_scope": "Uniformly rescaled public 512\u00d7512 intrinsics to the 1728\u00d71728 mixed-reality camera extent reported in prior ring metadata. Synthetic relative yaw angles use the fixture left-camera coordinate frame and measured public right-camera relative rotation.",
+  "static_optical_reference_budget_source_px": 0.5,
+  "public_fixture_within_reference_budget": true,
+  "mix_qsp1_per_unit_calibration_verified": false,
+  "source_reproduce": "python3 check-qsp-interpolation.py a081-optics-samples-output-prefix TUM-VI_far.yaml",
+  "results": [
+    {
+      "yaw_degrees": 0.0,
+      "eye": 0,
+      "sensor_size": [
+        512,
+        512
+      ],
+      "common_visible_camera_samples_by_rgb": [
+        3060552,
+        3052306,
+        3042518
+      ],
+      "phase2_vs_phase3_worst_channel": {
+        "rms_px": 0.004382185,
+        "p99_px": 0.013108402,
+        "max_px": 0.020889021
+      },
+      "phase3_vs_optical_polynomial_worst_channel": {
+        "rms_px": 0.001768459,
+        "p99_px": 0.00519855,
+        "max_px": 0.007245907
+      },
+      "camera_mask_black_added": 0,
+      "camera_mask_black_removed": 0,
+      "max_camera_edge_disagreement_px": 0.0
+    },
+    {
+      "yaw_degrees": 0.0,
+      "eye": 0,
+      "sensor_size": [
+        1728,
+        1728
+      ],
+      "common_visible_camera_samples_by_rgb": [
+        3060552,
+        3052306,
+        3042518
+      ],
+      "phase2_vs_phase3_worst_channel": {
+        "rms_px": 0.014789875,
+        "p99_px": 0.044240857,
+        "max_px": 0.070500447
+      },
+      "phase3_vs_optical_polynomial_worst_channel": {
+        "rms_px": 0.005968548,
+        "p99_px": 0.017545105,
+        "max_px": 0.024454935
+      },
+      "camera_mask_black_added": 0,
+      "camera_mask_black_removed": 0,
+      "max_camera_edge_disagreement_px": 0.0
+    },
+    {
+      "yaw_degrees": 0.0,
+      "eye": 1,
+      "sensor_size": [
+        512,
+        512
+      ],
+      "common_visible_camera_samples_by_rgb": [
+        3060552,
+        3052306,
+        3042518
+      ],
+      "phase2_vs_phase3_worst_channel": {
+        "rms_px": 0.004368321,
+        "p99_px": 0.013071672,
+        "max_px": 0.020878999
+      },
+      "phase3_vs_optical_polynomial_worst_channel": {
+        "rms_px": 0.001774478,
+        "p99_px": 0.005211988,
+        "max_px": 0.007275701
+      },
+      "camera_mask_black_added": 0,
+      "camera_mask_black_removed": 0,
+      "max_camera_edge_disagreement_px": 0.0
+    },
+    {
+      "yaw_degrees": 0.0,
+      "eye": 1,
+      "sensor_size": [
+        1728,
+        1728
+      ],
+      "common_visible_camera_samples_by_rgb": [
+        3060552,
+        3052306,
+        3042518
+      ],
+      "phase2_vs_phase3_worst_channel": {
+        "rms_px": 0.014743083,
+        "p99_px": 0.044116894,
+        "max_px": 0.07046662
+      },
+      "phase3_vs_optical_polynomial_worst_channel": {
+        "rms_px": 0.005988864,
+        "p99_px": 0.017590458,
+        "max_px": 0.024555489
+      },
+      "camera_mask_black_added": 0,
+      "camera_mask_black_removed": 0,
+      "max_camera_edge_disagreement_px": 0.0
+    },
+    {
+      "yaw_degrees": -15.0,
+      "eye": 0,
+      "sensor_size": [
+        512,
+        512
+      ],
+      "common_visible_camera_samples_by_rgb": [
+        3060552,
+        3052306,
+        3042518
+      ],
+      "phase2_vs_phase3_worst_channel": {
+        "rms_px": 0.004457521,
+        "p99_px": 0.013263593,
+        "max_px": 0.021323998
+      },
+      "phase3_vs_optical_polynomial_worst_channel": {
+        "rms_px": 0.001864833,
+        "p99_px": 0.005331422,
+        "max_px": 0.007451075
+      },
+      "camera_mask_black_added": 0,
+      "camera_mask_black_removed": 0,
+      "max_camera_edge_disagreement_px": 0.0
+    },
+    {
+      "yaw_degrees": -15.0,
+      "eye": 0,
+      "sensor_size": [
+        1728,
+        1728
+      ],
+      "common_visible_camera_samples_by_rgb": [
+        3060552,
+        3052306,
+        3042518
+      ],
+      "phase2_vs_phase3_worst_channel": {
+        "rms_px": 0.015044132,
+        "p99_px": 0.044764627,
+        "max_px": 0.071968492
+      },
+      "phase3_vs_optical_polynomial_worst_channel": {
+        "rms_px": 0.006293811,
+        "p99_px": 0.01799355,
+        "max_px": 0.025147377
+      },
+      "camera_mask_black_added": 0,
+      "camera_mask_black_removed": 0,
+      "max_camera_edge_disagreement_px": 0.0
+    },
+    {
+      "yaw_degrees": -15.0,
+      "eye": 1,
+      "sensor_size": [
+        512,
+        512
+      ],
+      "common_visible_camera_samples_by_rgb": [
+        3060552,
+        3052306,
+        3042518
+      ],
+      "phase2_vs_phase3_worst_channel": {
+        "rms_px": 0.004431382,
+        "p99_px": 0.013205311,
+        "max_px": 0.021264676
+      },
+      "phase3_vs_optical_polynomial_worst_channel": {
+        "rms_px": 0.001840518,
+        "p99_px": 0.005268362,
+        "max_px": 0.007388345
+      },
+      "camera_mask_black_added": 0,
+      "camera_mask_black_removed": 0,
+      "max_camera_edge_disagreement_px": 0.0
+    },
+    {
+      "yaw_degrees": -15.0,
+      "eye": 1,
+      "sensor_size": [
+        1728,
+        1728
+      ],
+      "common_visible_camera_samples_by_rgb": [
+        3060552,
+        3052306,
+        3042518
+      ],
+      "phase2_vs_phase3_worst_channel": {
+        "rms_px": 0.014955915,
+        "p99_px": 0.044567924,
+        "max_px": 0.071768282
+      },
+      "phase3_vs_optical_polynomial_worst_channel": {
+        "rms_px": 0.006211749,
+        "p99_px": 0.017780721,
+        "max_px": 0.024935663
+      },
+      "camera_mask_black_added": 0,
+      "camera_mask_black_removed": 0,
+      "max_camera_edge_disagreement_px": 0.0
+    },
+    {
+      "yaw_degrees": 15.0,
+      "eye": 0,
+      "sensor_size": [
+        512,
+        512
+      ],
+      "common_visible_camera_samples_by_rgb": [
+        3060552,
+        3052306,
+        3042518
+      ],
+      "phase2_vs_phase3_worst_channel": {
+        "rms_px": 0.004457521,
+        "p99_px": 0.013263669,
+        "max_px": 0.021323729
+      },
+      "phase3_vs_optical_polynomial_worst_channel": {
+        "rms_px": 0.001864901,
+        "p99_px": 0.005331117,
+        "max_px": 0.007447075
+      },
+      "camera_mask_black_added": 0,
+      "camera_mask_black_removed": 0,
+      "max_camera_edge_disagreement_px": 0.0
+    },
+    {
+      "yaw_degrees": 15.0,
+      "eye": 0,
+      "sensor_size": [
+        1728,
+        1728
+      ],
+      "common_visible_camera_samples_by_rgb": [
+        3060552,
+        3052306,
+        3042518
+      ],
+      "phase2_vs_phase3_worst_channel": {
+        "rms_px": 0.015044132,
+        "p99_px": 0.044764883,
+        "max_px": 0.071967586
+      },
+      "phase3_vs_optical_polynomial_worst_channel": {
+        "rms_px": 0.006294042,
+        "p99_px": 0.017992518,
+        "max_px": 0.025133878
+      },
+      "camera_mask_black_added": 0,
+      "camera_mask_black_removed": 0,
+      "max_camera_edge_disagreement_px": 0.0
+    },
+    {
+      "yaw_degrees": 15.0,
+      "eye": 1,
+      "sensor_size": [
+        512,
+        512
+      ],
+      "common_visible_camera_samples_by_rgb": [
+        3060552,
+        3052306,
+        3042518
+      ],
+      "phase2_vs_phase3_worst_channel": {
+        "rms_px": 0.004456642,
+        "p99_px": 0.013250845,
+        "max_px": 0.021313803
+      },
+      "phase3_vs_optical_polynomial_worst_channel": {
+        "rms_px": 0.001896818,
+        "p99_px": 0.005411398,
+        "max_px": 0.007516407
+      },
+      "camera_mask_black_added": 0,
+      "camera_mask_black_removed": 0,
+      "max_camera_edge_disagreement_px": 0.0
+    },
+    {
+      "yaw_degrees": 15.0,
+      "eye": 1,
+      "sensor_size": [
+        1728,
+        1728
+      ],
+      "common_visible_camera_samples_by_rgb": [
+        3060552,
+        3052306,
+        3042518
+      ],
+      "phase2_vs_phase3_worst_channel": {
+        "rms_px": 0.015041168,
+        "p99_px": 0.044721603,
+        "max_px": 0.071934086
+      },
+      "phase3_vs_optical_polynomial_worst_channel": {
+        "rms_px": 0.006401759,
+        "p99_px": 0.018263468,
+        "max_px": 0.025367873
+      },
+      "camera_mask_black_added": 0,
+      "camera_mask_black_removed": 0,
+      "max_camera_edge_disagreement_px": 0.0
+    },
+    {
+      "yaw_degrees": -30.0,
+      "eye": 0,
+      "sensor_size": [
+        512,
+        512
+      ],
+      "common_visible_camera_samples_by_rgb": [
+        3060552,
+        3052306,
+        3042518
+      ],
+      "phase2_vs_phase3_worst_channel": {
+        "rms_px": 0.004694934,
+        "p99_px": 0.013737003,
+        "max_px": 0.022205619
+      },
+      "phase3_vs_optical_polynomial_worst_channel": {
+        "rms_px": 0.002179773,
+        "p99_px": 0.005795506,
+        "max_px": 0.008118436
+      },
+      "camera_mask_black_added": 0,
+      "camera_mask_black_removed": 0,
+      "max_camera_edge_disagreement_px": 0.0
+    },
+    {
+      "yaw_degrees": -30.0,
+      "eye": 0,
+      "sensor_size": [
+        1728,
+        1728
+      ],
+      "common_visible_camera_samples_by_rgb": [
+        3060552,
+        3052306,
+        3042518
+      ],
+      "phase2_vs_phase3_worst_channel": {
+        "rms_px": 0.015845402,
+        "p99_px": 0.046362384,
+        "max_px": 0.074943965
+      },
+      "phase3_vs_optical_polynomial_worst_channel": {
+        "rms_px": 0.007356734,
+        "p99_px": 0.019559832,
+        "max_px": 0.027399721
+      },
+      "camera_mask_black_added": 0,
+      "camera_mask_black_removed": 0,
+      "max_camera_edge_disagreement_px": 0.0
+    },
+    {
+      "yaw_degrees": -30.0,
+      "eye": 1,
+      "sensor_size": [
+        512,
+        512
+      ],
+      "common_visible_camera_samples_by_rgb": [
+        3060552,
+        3052306,
+        3042518
+      ],
+      "phase2_vs_phase3_worst_channel": {
+        "rms_px": 0.004654526,
+        "p99_px": 0.013650528,
+        "max_px": 0.022017792
+      },
+      "phase3_vs_optical_polynomial_worst_channel": {
+        "rms_px": 0.002126898,
+        "p99_px": 0.005658038,
+        "max_px": 0.007863188
+      },
+      "camera_mask_black_added": 0,
+      "camera_mask_black_removed": 0,
+      "max_camera_edge_disagreement_px": 0.0
+    },
+    {
+      "yaw_degrees": -30.0,
+      "eye": 1,
+      "sensor_size": [
+        1728,
+        1728
+      ],
+      "common_visible_camera_samples_by_rgb": [
+        3060552,
+        3052306,
+        3042518
+      ],
+      "phase2_vs_phase3_worst_channel": {
+        "rms_px": 0.015709027,
+        "p99_px": 0.046070531,
+        "max_px": 0.074310048
+      },
+      "phase3_vs_optical_polynomial_worst_channel": {
+        "rms_px": 0.00717828,
+        "p99_px": 0.019095878,
+        "max_px": 0.02653826
+      },
+      "camera_mask_black_added": 0,
+      "camera_mask_black_removed": 0,
+      "max_camera_edge_disagreement_px": 0.0
+    },
+    {
+      "yaw_degrees": 30.0,
+      "eye": 0,
+      "sensor_size": [
+        512,
+        512
+      ],
+      "common_visible_camera_samples_by_rgb": [
+        3060552,
+        3052250,
+        3042442
+      ],
+      "phase2_vs_phase3_worst_channel": {
+        "rms_px": 0.004694948,
+        "p99_px": 0.013736959,
+        "max_px": 0.022205358
+      },
+      "phase3_vs_optical_polynomial_worst_channel": {
+        "rms_px": 0.002179896,
+        "p99_px": 0.005795329,
+        "max_px": 0.008116704
+      },
+      "camera_mask_black_added": 0,
+      "camera_mask_black_removed": 0,
+      "max_camera_edge_disagreement_px": 0.0
+    },
+    {
+      "yaw_degrees": 30.0,
+      "eye": 0,
+      "sensor_size": [
+        1728,
+        1728
+      ],
+      "common_visible_camera_samples_by_rgb": [
+        3060552,
+        3052306,
+        3042518
+      ],
+      "phase2_vs_phase3_worst_channel": {
+        "rms_px": 0.015845403,
+        "p99_px": 0.046361837,
+        "max_px": 0.074943085
+      },
+      "phase3_vs_optical_polynomial_worst_channel": {
+        "rms_px": 0.00735715,
+        "p99_px": 0.019559237,
+        "max_px": 0.027393877
+      },
+      "camera_mask_black_added": 0,
+      "camera_mask_black_removed": 0,
+      "max_camera_edge_disagreement_px": 0.0
+    },
+    {
+      "yaw_degrees": 30.0,
+      "eye": 1,
+      "sensor_size": [
+        512,
+        512
+      ],
+      "common_visible_camera_samples_by_rgb": [
+        3057980,
+        3049560,
+        3039767
+      ],
+      "phase2_vs_phase3_worst_channel": {
+        "rms_px": 0.004708912,
+        "p99_px": 0.013758927,
+        "max_px": 0.022260975
+      },
+      "phase3_vs_optical_polynomial_worst_channel": {
+        "rms_px": 0.002231247,
+        "p99_px": 0.005936331,
+        "max_px": 0.008377326
+      },
+      "camera_mask_black_added": 0,
+      "camera_mask_black_removed": 17,
+      "max_camera_edge_disagreement_px": 0.004077269
+    },
+    {
+      "yaw_degrees": 30.0,
+      "eye": 1,
+      "sensor_size": [
+        1728,
+        1728
+      ],
+      "common_visible_camera_samples_by_rgb": [
+        3058522,
+        3050187,
+        3040381
+      ],
+      "phase2_vs_phase3_worst_channel": {
+        "rms_px": 0.015892191,
+        "p99_px": 0.046434698,
+        "max_px": 0.075130791
+      },
+      "phase3_vs_optical_polynomial_worst_channel": {
+        "rms_px": 0.007529909,
+        "p99_px": 0.020034825,
+        "max_px": 0.028273474
+      },
+      "camera_mask_black_added": 0,
+      "camera_mask_black_removed": 19,
+      "max_camera_edge_disagreement_px": 0.0130392
+    }
+  ]
+}

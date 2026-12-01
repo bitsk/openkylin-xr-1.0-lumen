@@ -1125,6 +1125,54 @@
           "xr-session-manager/lumen/l4-passthrough-multitask": "ce550359966df353df49cc04c7fde28132a5216a"
         }
       },
+      "phase_3": {
+        "task_ids": [
+          "L4.2",
+          "L4.3",
+          "L4.5"
+        ],
+        "status": "in_progress",
+        "render_contract": "单一 1920×3664 UBWC 图形 Pass。每色独立光学校正，硬件双源预乘。可证明顺序的层按远到近提交，像素深度顺序可能反转的层只在相交组内判定。",
+        "branches": {
+          "xr-shell/lumen/l4-multidraw": "2103fe7b430ea4bb854dbe58394f50b9e9099202",
+          "xr-monado/lumen/l4-multidraw": "0394f51e2ed8a715d91521a5c7775a8d062f62f2",
+          "xr-shell/lumen/l4-multi-form-factors": "0a58db95870ae5e5a7355d971aa894dfb34ade06",
+          "xr-shell/lumen/l4-spatial-pointer": "514184db96c9f900829bef8e910776490900e162",
+          "xr-monado/lumen/l4-spatial-pointer": "98389f7f9d1d16ae41584265141ba31e95f04e7b"
+        },
+        "evidence": {
+          "host_optics": "prototypes/l4-direct/phase3/host-optics.json",
+          "mix_optics": "prototypes/l4-direct/phase3/mix-optics.json",
+          "mix_qsp1_72_90_hz": "prototypes/l4-direct/phase3/mix-qsp1.json",
+          "camera_fixture": "prototypes/l4-direct/phase3/qsp-fixture-summary.json",
+          "startup_and_renderpass": "prototypes/l4-direct/phase3/mix-direct-initial.json",
+          "diagnostics": "prototypes/l4-direct/phase3/mix-multidraw-diagnostics.json",
+          "complex_desktop": "prototypes/l4-direct/phase3/mix-complex-desktop.json",
+          "fullscreen_files_and_panorama": "prototypes/l4-direct/phase3/mix-fullscreen-files.json",
+          "openxr_mixed_lifecycle": "prototypes/l4-direct/phase3/mix-third-party-openxr.json",
+          "stock_handoff": "prototypes/l4-direct/phase3/mix-final-handoff.json",
+          "storage_and_isolation": "prototypes/l4-direct/phase3/storage-and-isolation.json"
+        },
+        "gates": {
+          "single_panel_renderpass": true,
+          "complex_desktop_90_hz": false,
+          "fullscreen_files_90_hz": false,
+          "panorama_transition_no_texture_reupload": true,
+          "panorama_initial_six_below_10_ms": false,
+          "panorama_each_eye_within_one_srgb_code": false,
+          "mixed_openxr_wayland_survived_60s_1000_presents": true,
+          "mixed_lifecycle_source": "65e1184fb314538ca3d77ee73efcfc9543790709",
+          "mixed_planar_depth_short_source": "2103fe7b430ea4bb854dbe58394f50b9e9099202",
+          "mixed_openxr_wayland_realtime": false,
+          "qsp1_72_hz_p99_below_13_89_ms": false,
+          "qsp1_90_hz_realtime": false,
+          "qsp1_permission_expiry_and_five_releases_verified": true,
+          "qsp1_calibration_verified_on_actual_camera": false,
+          "wivrn_quest_streaming_verified": false,
+          "ar_dp_glasses_scanout_verified": false,
+          "l5_ready": false
+        }
+      },
       "progress": {
         "L4.1": {
           "status": "in_progress",
@@ -1349,15 +1397,19 @@
           "device_openxr_static_lifecycle_verified": true,
           "device_openxr_static_natural_client_frames": 1200,
           "device_openxr_static_forced_exit_verified": true,
-          "device_openxr_files_long_run_passed": false,
-          "device_openxr_files_failure": "MIX msm Adreno ring 0 fault and Vulkan VK_ERROR_DEVICE_LOST after 245 presented mixed frames",
+          "device_openxr_files_long_run_passed": true,
+          "device_openxr_files_realtime_passed": false,
+          "phase_2_device_openxr_files_failure": "MIX msm Adreno ring 0 fault and Vulkan VK_ERROR_DEVICE_LOST after 245 presented mixed frames",
           "wearer_accepted": false,
           "required": "Timestamped calibrated stereo camera operation and expiry, target cadence, stereo projection swapchains, depth/alpha ordering, joint Wayland/OpenXR lifecycle and simultaneous native client acceptance."
         },
         "L4.5": {
-          "status": "planned",
+          "status": "in_progress",
           "ready_for_isolated_development": true,
           "device_gate_open": true,
+          "host_wivrn_sbs_dmabuf_fences_validation_zero": true,
+          "dp_sbs_drm_lease_plan_unit_verified": true,
+          "spatial_pointer_xcb_capture_window_arbitration_verified": true,
           "required": "Actual encoder and remote receiver, or DRM lease, DP optics and HID input on the target device."
         }
       }
@@ -1400,6 +1452,7 @@
     "L4.1",
     "L4.2",
     "L4.3",
+    "L4.5",
     "L3.2",
     "L3.3",
     "L3.4",
