@@ -470,5 +470,325 @@
     "private_bundle": "$LUMEN_BUILD_ROOT/l4-direct/gpu-ablation/offscreen-compare.tar.gz",
     "raw_log_dir": "$LUMEN_BUILD_ROOT/l4-direct-board/trials/a2",
     "conclusion": "With identical constant color, the original mesh costs 0.95\u20130.99 ms more than two covering triangles. The production plane costs 2.64 ms more than the gradient on the same original mesh. Removing the calibrated mesh is a diagnostic probe and would remove lens correction."
+  },
+  "controlled_multilayer_profile": {
+    "scope": "MIX Turnip offscreen full-panel test using the exported MIX optical mesh and a real imported UBWC input. Controlled overlapping scenes; the real Dock/keyboard scene uses T2/T3/T5 device traces.",
+    "method": "One graphics pass, two indexed eye draws, same projection and shader per variant regardless of surface count. Four GPU times on each of two reversed runs; omit the first warm shader dispatch and the fourth counter-instrumented pass from the timing summary. The fourth pass records IA primitives, vertex invocations and fragment invocations. Compiler statistics are read from the actual driver if supported.",
+    "shaders": {
+      "t2": "a08fc1730faf41e920ecf21b259b072846ee8fa3",
+      "t3": "f8c6be1c4452fcace2bd1049ce2c9ec01c4d20cc",
+      "certified": "../l4-direct/ordered-depth.json"
+    },
+    "fixture": "Crossing planes and cylinders. Six and twelve surfaces each include two textured layers with a transparent half and analytical rounded glass. For isolated ordered-vs-nearest test, use a separate twelve-surface orderable depth stack comprising nine sparse color and three analytical glass sources.",
+    "result": {
+      "t2-6": {
+        "gpu_p50_ms": 49.9787,
+        "per_run_middle_ms": [
+          [
+            49.9708,
+            49.9772
+          ],
+          [
+            49.9821,
+            49.9802
+          ]
+        ],
+        "actual_counters": {
+          "assembled_primitives": 108892,
+          "vertex_shader_invocations": 108242,
+          "fragment_shader_invocations": 9339052
+        },
+        "compiled_stages": [
+          "VS",
+          "FS",
+          "Binning VS"
+        ],
+        "shader_spirv_sha256": "5bf202c9f932ce530acd28f7d373aa53eeab3ad71eeb77b4a61bffef2c7bf375",
+        "panel_readback_sha256": "d085a1e0fa4af239f2206944ce2667b95974d19c71baf1978f83a356a7ba982f",
+        "validation_errors": 0,
+        "validation_warnings": 0,
+        "raw_log_sha256": [
+          "f22346adbeff6c61760d77cf9808e0a1a48b7195a7dbe12bdbda245af0fb665c",
+          "d24c71af0cdf7c43a424e423d71ce23e81614c1aa52d65cc06f6aa24f173d7e4"
+        ],
+        "compiler_statistics_supported": true,
+        "fragment_compiler_statistics": {
+          "Instruction Count": 1650,
+          "Registers used": 21,
+          "Max Waves Per Core": 6,
+          "STP Count": 0,
+          "LDP Count": 0,
+          "Loops": 2
+        },
+        "frequency_hz": [
+          587000000
+        ]
+      },
+      "t3-6": {
+        "gpu_p50_ms": 52.6723,
+        "per_run_middle_ms": [
+          [
+            52.6835,
+            52.6702
+          ],
+          [
+            52.6596,
+            52.6743
+          ]
+        ],
+        "actual_counters": {
+          "assembled_primitives": 108892,
+          "vertex_shader_invocations": 108242,
+          "fragment_shader_invocations": 9339052
+        },
+        "compiled_stages": [
+          "VS",
+          "FS",
+          "Binning VS"
+        ],
+        "shader_spirv_sha256": "8498b6257fd3dc2b2825d058e81f3dcd9ae3b4311aa3189406593461130fd822",
+        "panel_readback_sha256": "48d14d798ffe144c4ac5b57142988339dee60b870cc1e1466657d5d1c45fae85",
+        "validation_errors": 0,
+        "validation_warnings": 0,
+        "raw_log_sha256": [
+          "58bb2a3b2535bb4bfeb2edd16cf0c06ce3c261dc82b7a466506728eddfdde026",
+          "d55e32c6b1544d1eae62719eac0e42240ebbc1c23c72a0d1324bf75955b33f2f"
+        ],
+        "compiler_statistics_supported": true,
+        "fragment_compiler_statistics": {
+          "Instruction Count": 1795,
+          "Registers used": 21,
+          "Max Waves Per Core": 6,
+          "STP Count": 0,
+          "LDP Count": 0,
+          "Loops": 3
+        },
+        "frequency_hz": [
+          587000000
+        ]
+      },
+      "t2-12": {
+        "gpu_p50_ms": 122.6899,
+        "per_run_middle_ms": [
+          [
+            122.6963,
+            122.6908
+          ],
+          [
+            122.6735,
+            122.689
+          ]
+        ],
+        "actual_counters": {
+          "assembled_primitives": 108892,
+          "vertex_shader_invocations": 108242,
+          "fragment_shader_invocations": 9339052
+        },
+        "compiled_stages": [
+          "VS",
+          "FS",
+          "Binning VS"
+        ],
+        "shader_spirv_sha256": "5bf202c9f932ce530acd28f7d373aa53eeab3ad71eeb77b4a61bffef2c7bf375",
+        "panel_readback_sha256": "e5ff8b322e4628fc0dbbee26d985ed2af6cfa531c8a89ad21e9b23564d5f62b5",
+        "validation_errors": 0,
+        "validation_warnings": 0,
+        "raw_log_sha256": [
+          "a63842019929165f280ce5dae672eb755d0f41e419dd1309cdfac1ad67f10df3",
+          "73c3e0b2d0aaf6d8f6180ba01e94f5b2019fcf8d8d537cb04c032196f0250b2b"
+        ],
+        "compiler_statistics_supported": true,
+        "fragment_compiler_statistics": {
+          "Instruction Count": 1650,
+          "Registers used": 21,
+          "Max Waves Per Core": 6,
+          "STP Count": 0,
+          "LDP Count": 0,
+          "Loops": 2
+        },
+        "frequency_hz": [
+          587000000
+        ]
+      },
+      "t3-12": {
+        "gpu_p50_ms": 127.091,
+        "per_run_middle_ms": [
+          [
+            127.0885,
+            127.0936
+          ],
+          [
+            127.082,
+            127.0948
+          ]
+        ],
+        "actual_counters": {
+          "assembled_primitives": 108892,
+          "vertex_shader_invocations": 108242,
+          "fragment_shader_invocations": 9339052
+        },
+        "compiled_stages": [
+          "VS",
+          "FS",
+          "Binning VS"
+        ],
+        "shader_spirv_sha256": "8498b6257fd3dc2b2825d058e81f3dcd9ae3b4311aa3189406593461130fd822",
+        "panel_readback_sha256": "9c995be955e3b0dd342845031f77dc36683e55c4091ab2625cb9daf2965ee022",
+        "validation_errors": 0,
+        "validation_warnings": 0,
+        "raw_log_sha256": [
+          "d6f9dbec2fff88d68160e101b78f576d37dfdb108e62f7d2a042a50de601f595",
+          "bf7a2d0962be58bd63aebe8088a73952766fa32867c26c7a47812eefb7ee42d2"
+        ],
+        "compiler_statistics_supported": true,
+        "fragment_compiler_statistics": {
+          "Instruction Count": 1795,
+          "Registers used": 21,
+          "Max Waves Per Core": 6,
+          "STP Count": 0,
+          "LDP Count": 0,
+          "Loops": 3
+        },
+        "frequency_hz": [
+          587000000
+        ]
+      },
+      "certified-nearest": {
+        "gpu_p50_ms": 86.8251,
+        "per_run_middle_ms": [
+          [
+            86.8634,
+            86.841
+          ],
+          [
+            86.8093,
+            86.7995
+          ]
+        ],
+        "actual_counters": {
+          "assembled_primitives": 108892,
+          "vertex_shader_invocations": 108242,
+          "fragment_shader_invocations": 9339052
+        },
+        "compiled_stages": [
+          "VS",
+          "FS",
+          "Binning VS"
+        ],
+        "shader_spirv_sha256": "514260a9f3f85c1054d6066a0976e394220cdf16d1a10350ea8d99506b3e7eab",
+        "panel_readback_sha256": "43c66049ae0767d6c86e8d123a7bcc768e870031563fa9ba32c0203a3f04f823",
+        "validation_errors": 0,
+        "validation_warnings": 0,
+        "raw_log_sha256": [
+          "d2df2450a2e1ed4cc0c51b710887b7bfb190ec1c458d404cf6ab22059edafb8a",
+          "3637041674fbee20b2875ccd32c67f15c332cbda8620c04dc012cb9e29606ba2"
+        ],
+        "compiler_statistics_supported": true,
+        "fragment_compiler_statistics": {
+          "Instruction Count": 1795,
+          "Registers used": 21,
+          "Max Waves Per Core": 6,
+          "STP Count": 0,
+          "LDP Count": 0,
+          "Loops": 3
+        },
+        "frequency_hz": [
+          587000000
+        ]
+      },
+      "certified-ordered": {
+        "gpu_p50_ms": 53.7034,
+        "per_run_middle_ms": [
+          [
+            53.7016,
+            53.6943
+          ],
+          [
+            53.7118,
+            53.7052
+          ]
+        ],
+        "actual_counters": {
+          "assembled_primitives": 108892,
+          "vertex_shader_invocations": 108242,
+          "fragment_shader_invocations": 9339052
+        },
+        "compiled_stages": [
+          "VS",
+          "FS",
+          "Binning VS"
+        ],
+        "shader_spirv_sha256": "60a7c38e6bc9fa03f2ff8f7ade537000c8c17ea8636ad260ad4226ecd568cd8f",
+        "panel_readback_sha256": "43c66049ae0767d6c86e8d123a7bcc768e870031563fa9ba32c0203a3f04f823",
+        "validation_errors": 0,
+        "validation_warnings": 0,
+        "raw_log_sha256": [
+          "e22a48c3739e079feb7ab3e98df308d3171de3607d8085b19b699a4f924a0114",
+          "b3bc3e27fa1f305011ffbf21741173bfcce0a588319a4cdf397de3417d5cd24c"
+        ],
+        "compiler_statistics_supported": true,
+        "fragment_compiler_statistics": {
+          "Instruction Count": 1695,
+          "Registers used": 16,
+          "Max Waves Per Core": 8,
+          "STP Count": 0,
+          "LDP Count": 0,
+          "Loops": 2
+        },
+        "frequency_hz": [
+          587000000
+        ]
+      }
+    },
+    "all_raw_timestamps_counts_and_compiler_stats": "raw/mix-multilayer-gpu-profile.json.gz",
+    "bundle_sha256": "9a3f42f1cd1f58489ea32932c77d08aabf4fc1debba53a79db51d3d581d323f2",
+    "raw_run": "$LUMEN_BUILD_ROOT/l4-direct-board/trials/a3",
+    "host_llvmpipe": {
+      "t2-6": {
+        "sha256": "f459261da807933750d986f06e31d05616cab729a9fa431d6dc8ff9f030931f6",
+        "counters": "108892,71892,7034880"
+      },
+      "t3-6": {
+        "sha256": "a53988e55716d4e2e0152a7c14425ac0f11fb55f0e493b0bbd7124244e653e8d",
+        "counters": "108892,71892,7034880"
+      },
+      "t2-12": {
+        "sha256": "392fc293bbf2e2f110b33dd22ff5bb1ea3c77de5b7bdc1f077113985340dd5c1",
+        "counters": "108892,71892,7034880"
+      },
+      "t3-12": {
+        "sha256": "10bbaae53d210324ea9d455b2bdb03dc7b9bea4061884a7173afacf9645b1940",
+        "counters": "108892,71892,7034880"
+      },
+      "certified-nearest": {
+        "sha256": "66e305b55073497e6aeb2b8c6f2484fa5f693a7c7ea03b073c1a9a8b54602b4c",
+        "counters": "108892,71892,7034880"
+      },
+      "certified-ordered": {
+        "sha256": "66e305b55073497e6aeb2b8c6f2484fa5f693a7c7ea03b073c1a9a8b54602b4c",
+        "counters": "108892,71892,7034880"
+      }
+    },
+    "host_llvmpipe_scope": "All six modes supplied a 28,139,520-byte physical-panel-sized output and used identical invocation counts on the host. Certified nearest and certified ordered match bit-for-bit on the host. Output content can differ between other shader generations.",
+    "observations": [
+      "Every fixture ran the same number of input primitives and fragment invocations. At 587 MHz the elapsed time more than doubled when the intersecting surface count doubled.",
+      "Replacing repeated nearest-hit traversal with certified depth order reduced the median from 86.8251 to 53.7034 ms on the separate orderable twelve-layer fixture. Both orderings produced the same bytes across the entire panel in both runs.",
+      "The driver reported six versus eight maximum waves per core and 21 versus 16 fragment registers for nearest versus ordered. Pipeline statistics count invocations; the clocked times span the draw, not individual ALU or texture units. The static STP/LDP counts in all six compiled fragment shaders were zero."
+    ],
+    "retirement": {
+      "status": 0,
+      "concurrent_graphics_processes": 0,
+      "stock": {
+        "stock_units": {
+          "qiyu-openkylin-xr": "active",
+          "qiyu-openkylin-xr-tracking": "active",
+          "qiyu-openkylin-xr-boot": "active",
+          "lightdm": "inactive"
+        },
+        "stock_scene_ready": true,
+        "first_head_packet": true,
+        "stock_pose_socket_live": true
+      }
+    }
   }
 }
