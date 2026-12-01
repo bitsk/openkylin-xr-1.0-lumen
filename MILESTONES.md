@@ -156,6 +156,8 @@ MIX 的 Turnip 跟踪记录了 1,206 次最终面板绘制，全部启用 UBWC�
 
 正式版在默认每眼 2564×2688 的 Files 场景中运行 62 秒。1600×900 窗口新增 2,426 次压缩 DMA-BUF 提交，同窗 SHM 提交与协议错误均为零。合成 89.98 Hz，实际锁存 3,706 个不同 Shell 帧，达到 59.77 Hz。同机旧 compute 为 40.92 Hz。关窗后 Shell 与窗口服务持有的窗口 DMA-BUF 和 SHM 快照均为零。[正式 Files 资源与分帧数据](prototypes/l3-native/mix-final-files.json)
 
+MIX 对修复版 Gamescope 单元隔离提供 pixman 0.46.4 后，实测首轮完成左右眼各 48 帧、48 个有效头姿。SteamVR 合成器在一次 GPU fence 报错后意外断开，vrserver 发出 Quit，约 5.006 秒后向场景和 Gamescope 发出 SIGKILL。PID 1 确认 Gamescope 由信号终止，原生桌面自动恢复。该修复版的 MIX 五轮门禁为 0/5。合成器退出码与 fence 报错的因果关系仍未知。Gamescope 输出记录 9 错误/4 警告，SteamVR 服务输出记录 40/10。VR700 R3.2 的 SIGSEGV 保持独立待验。[逐进程退出与校验回执](prototypes/l3-native/mix-gamescope-handoff.json)
+
 [原生复现入口](prototypes/l3-native/README.md) · [最终源与产物](prototypes/l3-native/artifacts.json) · [五轮交接及退出盘点](prototypes/l3-native/five-handoffs.json) · [逐帧记录](prototypes/l3-native/per-frame/index.json) · [最终 60 秒](prototypes/l3-native/final-motion.json) · [调度根因](prototypes/l3-native/cadence-diagnosis.json) · [完整性能样本](prototypes/l3-native/native-performance.json) · [姿态来源](prototypes/l3-native/pose-source.json) · [原生实际样本](prototypes/l3-native/pose-sample.json) · [Xwayland 完整闭环](prototypes/l3-native/xwayland-glx.json) · [直启草案](prototypes/l3-native/appliance-draft.json)
 
 ---

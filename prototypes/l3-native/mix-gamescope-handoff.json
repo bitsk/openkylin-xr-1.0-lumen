@@ -1,0 +1,244 @@
+{
+  "device": "MIX A081",
+  "native_source": "f799514ed27fa5fb079d4382f2281a65d81a5be3",
+  "gamescope_source": "b10133a7fa61a850a86ec572168d25d56f54373a",
+  "gamescope_expected_elf_sha256": "c9bc6445cd0b59343a396530e06365fedcf5212f624f3412ce05d9507e255865",
+  "native_loaded": {
+    "service": {
+      "library": "libmonado-service.so.1",
+      "library_sha256": "34480f29a6e5934a87b1b6f8480fde056bed04f6c1778532cf7f402c0d0d0230",
+      "executable": "monado-service",
+      "executable_sha256": "9576e4311b50a054999a54b383b00be65d6232f6d2cbb90b584339be9652c147"
+    },
+    "shell": {
+      "library": "libopenxr_monado.so",
+      "library_sha256": "f63a11b47a05d14fdb1815ea23e4a39cd11a0f77ec053b9574ca54dbad66e1c9",
+      "executable": "xr-shell-final",
+      "executable_sha256": "2ff5b24d12798c9865efa53d3b42f126a322df713a4c61dd2d5635198c328c3c"
+    }
+  },
+  "manager": "71dbe8f25b99fb55a35458d36ce420972814a04b",
+  "isolated_library": {
+    "name": "libpixman-1.so.0",
+    "upstream_version": "0.46.4 (identical Frame SDK ELF libpixman-1.so.0.46.4)",
+    "source": "VR700 R3.2 accepted-stage runtime package, real ARM64 ELF exports pixman_region32_empty",
+    "sha256": "05e250b3e17be804bc4b237eb32d08b3ef7d38590bf035f8c433cdf6bf6996c1",
+    "scope": "read-only systemd mount in the candidate Steam graphics unit"
+  },
+  "m6_previous_diagnostics": {
+    "completed_rounds": 0,
+    "graphics_main_wait": {
+      "result": "exit-code",
+      "code": "exited",
+      "status": "127"
+    },
+    "loader_error": "undefined symbol: pixman_region32_empty",
+    "original_owner_returned": true
+  },
+  "observed_rounds": [
+    {
+      "cycle": 1,
+      "observed_phases": [
+        "native",
+        "closed",
+        "steamvr"
+      ],
+      "native_window": {
+        "windows": 1,
+        "dma": 2,
+        "shm": 0
+      },
+      "native_after_window_close": {
+        "runtime": {
+          "total": 33,
+          "dmabuf": 17,
+          "snapshot": 0
+        },
+        "shell": {
+          "total": 11,
+          "dmabuf": 0,
+          "snapshot": 0
+        },
+        "provider": {
+          "total": 19,
+          "dmabuf": 0,
+          "snapshot": 0
+        }
+      },
+      "actual_live_elf_sha256": "c9bc6445cd0b59343a396530e06365fedcf5212f624f3412ce05d9507e255865",
+      "gamescope_live_fds": 157,
+      "main_wait": {
+        "result": "signal",
+        "code": "killed",
+        "status": "KILL"
+      },
+      "main_pid_gone": null,
+      "mapped": {
+        "pixman": [
+          "05e250b3e17be804bc4b237eb32d08b3ef7d38590bf035f8c433cdf6bf6996c1"
+        ],
+        "khronos": [
+          "d811086b9fd4977c047ba86abb86c1f7ba43dfa7e7d688274ae8af1bb5e2558d"
+        ]
+      },
+      "steam_validation": {
+        "cycle": 1,
+        "layers": "VK_LAYER_KHRONOS_validation",
+        "layer_path_set": true,
+        "retained_graphics_logs": {
+          "native-shutdown.log": {
+            "lines": 11,
+            "raw_sha256": "f29c4ec73a68a4b046b3dcf0d5569b117e07daf551ad6cdbca2470ac598d8919",
+            "errors": 0,
+            "warnings": 0,
+            "unclassified": 0,
+            "identifiers": []
+          },
+          "gamescope-stdout.log": {
+            "lines": 241,
+            "raw_sha256": "f341674bee7bd445ccd08092996875165ac5e9e7a8c18674581ea092323674a1",
+            "errors": 9,
+            "warnings": 4,
+            "unclassified": 9,
+            "identifiers": [
+              "VUID-VkDeviceCreateInfo-pNext-pNext",
+              "VUID-VkMemoryAllocateInfo-pNext-pNext"
+            ]
+          }
+        },
+        "gameplay_logs_recorded": true
+      },
+      "application_submits": {
+        "frames": 48,
+        "left": 48,
+        "right": 48,
+        "valid_pose_frames": 48
+      },
+      "application_exit": -9,
+      "arbiter_restored_native_after_failure": true,
+      "steam_native_shutdown_json_present": false
+    }
+  ],
+  "waits_in_full_run": [
+    {
+      "result": "signal",
+      "code": "killed",
+      "status": "KILL"
+    }
+  ],
+  "verified_clean_main_exits": 0,
+  "full_handoff_rounds": 0,
+  "empty_scene_fd_snapshots": [
+    {
+      "runtime": {
+        "total": 33,
+        "dmabuf": 17,
+        "snapshot": 0
+      },
+      "shell": {
+        "total": 11,
+        "dmabuf": 0,
+        "snapshot": 0
+      },
+      "provider": {
+        "total": 19,
+        "dmabuf": 0,
+        "snapshot": 0
+      }
+    }
+  ],
+  "native_validation_log_scan": {
+    "service": {
+      "lines_with_error_or_vuid": 0,
+      "lines_with_validation_warning": 0
+    },
+    "shell": {
+      "lines_with_error_or_vuid": 0,
+      "lines_with_validation_warning": 0
+    },
+    "provider": {
+      "lines_with_error_or_vuid": 0,
+      "lines_with_validation_warning": 0
+    }
+  },
+  "native_khronos_mapping": {
+    "service": {
+      "layer": "VK_LAYER_KHRONOS_validation",
+      "actual_mapping": [
+        "current.so"
+      ],
+      "mapped_library_sha256": [
+        "d811086b9fd4977c047ba86abb86c1f7ba43dfa7e7d688274ae8af1bb5e2558d"
+      ],
+      "application": "monado-service"
+    },
+    "shell": {
+      "layer": "VK_LAYER_KHRONOS_validation",
+      "actual_mapping": [
+        "current.so"
+      ],
+      "mapped_library_sha256": [
+        "d811086b9fd4977c047ba86abb86c1f7ba43dfa7e7d688274ae8af1bb5e2558d"
+      ],
+      "application": "xr-shell-final"
+    },
+    "provider": {
+      "layer": "VK_LAYER_KHRONOS_validation",
+      "actual_mapping": [],
+      "mapped_library_sha256": [],
+      "application": "xr-window-server-soak"
+    }
+  },
+  "original_owner_after_handoffs": {
+    "stock_ready": true,
+    "stock_head_socket": true,
+    "stock_shell": true,
+    "stock_vrcompositor": true,
+    "stock_tracking": true
+  },
+  "private_archive": "mix-m7.tgz",
+  "private_archive_sha256": "b609935717bc128425fb225e4f8ea6fb66a2a9ed20919fcfc52121020f6f4882",
+  "diagnosis": {
+    "actor": "SteamVR vrserver",
+    "sequence": [
+      "SteamVR vrcompositor disconnected unexpectedly",
+      "vrserver sent Quit to registered clients",
+      "vrserver reported killing live Gamescope, pose-watch and game-scene after its five-second client quit deadline",
+      "PID 1 reaped Gamescope as SIGKILL",
+      "arbiter recorded application exit -9 and re-established native desktop"
+    ],
+    "steamvr_shutdown_to_kill_approximately_s": 5.006,
+    "last_vrcompositor_log": "Failed to signal gpu fence 1!",
+    "compositor_exit_status": null,
+    "compositor_core_present": false,
+    "kernel_or_systemd_oomd_kill_record_in_window": false,
+    "systemd_stop_timeout_s": 150,
+    "systemd_kill_mode": "mixed",
+    "gamescope_stdout": {
+      "validation_error_messages": 9,
+      "validation_warning_messages": 4,
+      "vuid": [
+        "VUID-VkDeviceCreateInfo-pNext-pNext",
+        "VUID-VkMemoryAllocateInfo-pNext-pNext"
+      ],
+      "raw_sha256": "f341674bee7bd445ccd08092996875165ac5e9e7a8c18674581ea092323674a1"
+    },
+    "steamvr_server_output": {
+      "validation_error_messages": 40,
+      "validation_warning_messages": 10,
+      "vuid": [
+        "VUID-VkAcquireNextImageInfoKHR-pNext-pNext",
+        "VUID-VkAcquireNextImageInfoKHR-semaphore-01781",
+        "VUID-VkDeviceCreateInfo-pNext-02830",
+        "VUID-VkGraphicsPipelineCreateInfo-layout-07991",
+        "VUID-VkMemoryGetFdInfoKHR-handleType-00671",
+        "VUID-VkPresentInfoKHR-pNext-pNext",
+        "VUID-vkCreateDevice-ppEnabledExtensionNames-01387"
+      ],
+      "raw_sha256": "de8a4d1766c5ba837abb93851359a7f7da9ddb9284a0d8cf342b960a5026837e"
+    },
+    "steamvr_server_log_sha256": "9927760af86c39031279f4dd3592dce5473f7375a4ad2745b127bdc7614352b4",
+    "compositor_log_sha256": "49834fdb97d3634f7216d24a8cc27448a4ad9229483af646c04c23c3ecbe4e67",
+    "causality_limit": "SteamVR logged an unexpected compositor disconnect. The precise reason for the compositor exit and the relationship to validation messages were not established."
+  }
+}

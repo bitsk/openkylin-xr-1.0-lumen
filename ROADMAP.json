@@ -638,7 +638,27 @@
           "feedback_device_lifecycle": "prototypes/l3-native/feedback-handoffs.json",
           "current_device_evidence": "prototypes/l3-native/release-handoffs.json",
           "stock_gamescope_identity": "prototypes/l3-native/gamescope-exit-identity.json",
-          "repaired_elf_receipts": "prototypes/l3-native/gamescope/historical-parser-check.json"
+          "repaired_elf_receipts": "prototypes/l3-native/gamescope/historical-parser-check.json",
+          "mix_repaired_gamescope": {
+            "evidence": "prototypes/l3-native/mix-gamescope-handoff.json",
+            "attempted_rounds": 1,
+            "required_rounds": 5,
+            "passed_rounds": 0,
+            "main_process_exit": "SIGKILL",
+            "application_frames_per_eye": 48,
+            "application_valid_head_poses": 48,
+            "quit_sender": "vrserver",
+            "trip_blocker": "SteamVR compositor disconnected unexpectedly; vrserver killed scene and Gamescope after the quit deadline. No reliable compositor exit status.",
+            "native_restored": true,
+            "gamescope_log_validation_errors_warnings": [
+              9,
+              4
+            ],
+            "steamvr_server_output_validation_errors_warnings": [
+              40,
+              10
+            ]
+          }
         },
         "L3.4": {
           "status": "in_progress",
