@@ -1,0 +1,474 @@
+{
+  "device": "MIX A081, Turnip Adreno 650",
+  "timing_scope": "Diagnostic trace GPU event times include trace overhead. The end-to-end steady-state values below use DRM and production timestamp counters.",
+  "native_input_mesh": {
+    "cells_per_eye": [
+      164,
+      164
+    ],
+    "vertex_stride_bytes": 32,
+    "vertices": 54450,
+    "indices": 108896,
+    "topology": "Index triangle strip with degenerate row joins. Both use HOST_VISIBLE|HOST_COHERENT VBO/IBO, one sample, no depth, no blending, the same device-provided mesh and rotation plus the same Monado target render pass.",
+    "rasterization": "L3 back-face culls clockwise-front original strips. L4 keeps both windings, because an optical sub-strip can start on either triangle parity.",
+    "winding_readback": {
+      "gpu": "llvmpipe, physical MIX optical mesh",
+      "variants": [
+        "reference two-pass with culling disabled",
+        "two-pass with L3 mesh BACK and CLOCKWISE front faces"
+      ],
+      "compared_bytes": 28139520,
+      "both_sha256": "1fb2119c6f0963e19e11716e85fbaf6b84141b297f8aa5f873fb715ae7f8b7fb",
+      "validation_errors": 0,
+      "validation_warnings": 0,
+      "log": "$LUMEN_BUILD_ROOT/l4-direct/gpu-ablation/l3-winding.log"
+    }
+  },
+  "traces": {
+    "l3_final_trace": {
+      "raw": "$LUMEN_BUILD_ROOT/l3-gfx-board/raw/tx/tx/native/turnip-trace.ndjson",
+      "raw_sha256": "087fd6693188902b79476b7929d446001006f94d45c9acabac63084009d83ac4",
+      "surface": {
+        "extent": [
+          1920,
+          3664
+        ],
+        "attachments": 1,
+        "ubwc": "y",
+        "load_cpp": 0,
+        "clear_cpp": 4,
+        "store_cpp": 4,
+        "depth": false,
+        "bins": 25
+      },
+      "samples": [
+        {
+          "draws": 0,
+          "tiled": false,
+          "count": 404,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.499739,
+            "draw_ib_sysmem": 0.501719,
+            "render_pass": 0.547031
+          }
+        },
+        {
+          "draws": 2,
+          "tiled": false,
+          "count": 800,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.500573,
+            "draw_ib_sysmem": 3.157579,
+            "render_pass": 3.205469
+          }
+        }
+      ]
+    },
+    "l4_multiwindow_trace": {
+      "raw": "$LUMEN_BUILD_ROOT/l4-direct-board/trials/t2/trace.json.gz",
+      "raw_sha256": "0056ad3f0d9bf8869e9f2dd1b695f5181df7edfe91fa030e48b2b95f2b2aff6d",
+      "surface": {
+        "extent": [
+          1920,
+          3664
+        ],
+        "attachments": 1,
+        "ubwc": "y",
+        "load_cpp": 0,
+        "clear_cpp": 4,
+        "store_cpp": 4,
+        "depth": false,
+        "bins": 25
+      },
+      "samples": [
+        {
+          "draws": 0,
+          "tiled": false,
+          "count": 185,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.49974,
+            "draw_ib_sysmem": 0.501667,
+            "render_pass": 0.545156
+          }
+        },
+        {
+          "draws": 2,
+          "tiled": false,
+          "count": 32,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.499792,
+            "draw_ib_sysmem": 5.9525,
+            "render_pass": 6.001563
+          }
+        },
+        {
+          "draws": 74,
+          "tiled": false,
+          "count": 1,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.500417,
+            "draw_ib_sysmem": 13.84099,
+            "render_pass": 13.893802
+          }
+        },
+        {
+          "draws": 80,
+          "tiled": false,
+          "count": 1,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.499688,
+            "draw_ib_sysmem": 13.992708,
+            "render_pass": 14.039166
+          }
+        },
+        {
+          "draws": 128,
+          "tiled": false,
+          "count": 1,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.499948,
+            "draw_ib_sysmem": 17.441354,
+            "render_pass": 17.487448
+          }
+        },
+        {
+          "draws": 128,
+          "tiled": true,
+          "count": 2,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.0,
+            "render_pass": 22.40164,
+            "binning_ib": 1.129193
+          }
+        },
+        {
+          "draws": 164,
+          "tiled": true,
+          "count": 6,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.0,
+            "render_pass": 17.598593,
+            "binning_ib": 1.314661
+          }
+        },
+        {
+          "draws": 218,
+          "tiled": true,
+          "count": 2,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.0,
+            "render_pass": 32.547526,
+            "binning_ib": 1.518541
+          }
+        },
+        {
+          "draws": 239,
+          "tiled": true,
+          "count": 17,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.0,
+            "render_pass": 36.258646,
+            "binning_ib": 1.556458
+          }
+        },
+        {
+          "draws": 242,
+          "tiled": true,
+          "count": 1,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.0,
+            "render_pass": 36.799896,
+            "binning_ib": 1.557552
+          }
+        },
+        {
+          "draws": 254,
+          "tiled": true,
+          "count": 2,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.0,
+            "render_pass": 45.891693,
+            "binning_ib": 1.578568
+          }
+        },
+        {
+          "draws": 260,
+          "tiled": true,
+          "count": 1,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.0,
+            "render_pass": 46.446198,
+            "binning_ib": 1.585885
+          }
+        },
+        {
+          "draws": 269,
+          "tiled": true,
+          "count": 1,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.0,
+            "render_pass": 53.433281,
+            "binning_ib": 1.697084
+          }
+        },
+        {
+          "draws": 272,
+          "tiled": true,
+          "count": 1,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.0,
+            "render_pass": 54.114583,
+            "binning_ib": 1.70401
+          }
+        },
+        {
+          "draws": 293,
+          "tiled": true,
+          "count": 62,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.0,
+            "render_pass": 61.240105,
+            "binning_ib": 1.764037
+          }
+        }
+      ]
+    },
+    "l4_multiwindow_t3": {
+      "raw": "$LUMEN_BUILD_ROOT/l4-direct-board/trials/t3/trace.json.gz",
+      "raw_sha256": "0e7560055dfef5cae1a0ea5d2e200c96393a438a4cdf5d3005a2235cf500066f",
+      "surface": {
+        "extent": [
+          1920,
+          3664
+        ],
+        "attachments": 1,
+        "ubwc": "y",
+        "load_cpp": 0,
+        "clear_cpp": 4,
+        "store_cpp": 4,
+        "depth": false,
+        "bins": 25
+      },
+      "samples": [
+        {
+          "draws": 0,
+          "tiled": false,
+          "count": 216,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.49974,
+            "draw_ib_sysmem": 0.501667,
+            "render_pass": 0.545183
+          }
+        },
+        {
+          "draws": 2,
+          "tiled": false,
+          "count": 24,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.499791,
+            "draw_ib_sysmem": 4.134323,
+            "render_pass": 4.180782
+          }
+        },
+        {
+          "draws": 74,
+          "tiled": false,
+          "count": 2,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.499974,
+            "draw_ib_sysmem": 16.940911,
+            "render_pass": 16.98974
+          }
+        },
+        {
+          "draws": 116,
+          "tiled": false,
+          "count": 1,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.499792,
+            "draw_ib_sysmem": 22.338645,
+            "render_pass": 22.383229
+          }
+        },
+        {
+          "draws": 116,
+          "tiled": true,
+          "count": 3,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.0,
+            "render_pass": 27.66573,
+            "binning_ib": 0.292865
+          }
+        },
+        {
+          "draws": 164,
+          "tiled": true,
+          "count": 2,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.0,
+            "render_pass": 23.122734,
+            "binning_ib": 0.441511
+          }
+        },
+        {
+          "draws": 206,
+          "tiled": true,
+          "count": 2,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.0,
+            "render_pass": 43.522553,
+            "binning_ib": 0.500911
+          }
+        },
+        {
+          "draws": 239,
+          "tiled": true,
+          "count": 12,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.0,
+            "render_pass": 57.646406,
+            "binning_ib": 0.605052
+          }
+        },
+        {
+          "draws": 242,
+          "tiled": true,
+          "count": 1,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.0,
+            "render_pass": 58.67375,
+            "binning_ib": 0.604844
+          }
+        },
+        {
+          "draws": 248,
+          "tiled": true,
+          "count": 2,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.0,
+            "render_pass": 73.552135,
+            "binning_ib": 0.606953
+          }
+        },
+        {
+          "draws": 254,
+          "tiled": true,
+          "count": 1,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.0,
+            "render_pass": 74.810729,
+            "binning_ib": 0.617396
+          }
+        },
+        {
+          "draws": 266,
+          "tiled": true,
+          "count": 2,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.0,
+            "render_pass": 81.867109,
+            "binning_ib": 0.603333
+          }
+        },
+        {
+          "draws": 293,
+          "tiled": true,
+          "count": 29,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.0,
+            "render_pass": 95.306355,
+            "binning_ib": 0.683073
+          }
+        },
+        {
+          "draws": 296,
+          "tiled": true,
+          "count": 13,
+          "gpu_ms_p50": {
+            "sysmem_clear": 0.0,
+            "render_pass": 95.823854,
+            "binning_ib": 0.687761
+          }
+        }
+      ]
+    }
+  },
+  "historical_motion_content": {
+    "l3": "xr-shell f436a8e --single-window=projection selects DrawPass::Window. Renderer::record_eye clears the eyes to RGBA (0,0,0,0) and skips the DrawPass::All sky draw.",
+    "l4": "M3 and M4 rendered the procedural Aether sky behind the moving SHM window. The two measurements exercise different background and attachment content.",
+    "l3_gpu_ms_per_s": 375.112965,
+    "l3_distortion_gpu_ms": 1.769218,
+    "l4_m4_gpu_ms_per_s": 426.931747,
+    "l4_m4_frame_gpu_ms": 4.736406,
+    "l4_clock_hz_all_60_samples": 587000000,
+    "l3_reference": "../l3-native/mix-graphics-motion-aba.json",
+    "l4_reference": "mix-m4-motion.json",
+    "matched_clear_motion": {
+      "reference": "mix-m6-motion.json",
+      "clear_background": true,
+      "draw_bounds": "optical footprint of the moving window",
+      "gpu_ms_per_s": 134.466903,
+      "gpu_frame_p50_ms": 1.479374,
+      "latch_p99_ms": 11.356834,
+      "hz": 89.98771,
+      "vs_m5_note": "M5 also trimmed provably black optical border triangles but retained the procedural sky. M6 removes the background and restricts drawing to the window footprint, matching L3 DrawPass::Window."
+    }
+  },
+  "single_pass_multiwindow": "At 293 draws within a single graphics pass, T2 selected GMEM. The associated 61.24 ms median is recorded separately from the motion workload at two draws per pass.",
+  "offscreen_ablation": {
+    "device": "MIX Turnip, KMS owners stopped, original services restored after measurement.",
+    "target": "Two 1920x1832 eye viewports in a single 1920x3664 offscreen sRGB attachment. The chart source uses an imported UBWC DMA-BUF. The target was offscreen and has no scanout claim.",
+    "variants": {
+      "mesh": "Full untrimmed 164x164 calibrated optical grid; 108896 indices for both eyes.",
+      "tri": "One covering triangle per eye using gl_VertexIndex.",
+      "constant": "Constant nonblack RGBA output.",
+      "gradient": "RGB gradient computed from panel coordinates.",
+      "production-plane": "Shipping interpolated single-window plane program sampling the source image."
+    },
+    "order": [
+      "mesh-constant",
+      "tri-constant",
+      "mesh-gradient",
+      "tri-gradient",
+      "production-plane",
+      "production-plane",
+      "tri-gradient",
+      "mesh-gradient",
+      "tri-constant",
+      "mesh-constant"
+    ],
+    "samples_per_run": 64,
+    "initial_samples_excluded_from_summary": 8,
+    "summary_p50_ms": {
+      "mesh-constant": [
+        1.99448,
+        1.95755
+      ],
+      "tri-constant": [
+        1.0074,
+        1.00745
+      ],
+      "mesh-gradient": [
+        2.12487,
+        2.12536
+      ],
+      "tri-gradient": [
+        1.50687,
+        1.50687
+      ],
+      "production-plane": [
+        4.76177,
+        4.76185
+      ]
+    },
+    "all_20_frequency_samples_hz": 587000000,
+    "khronos_runs": 10,
+    "validation_errors": 0,
+    "validation_warnings": 0,
+    "raw_gpu_ns": "raw/a2-mesh-fragment-gpu.json.gz",
+    "bundle_sha256": "b55a327fd002b8b7c0a00ce6395f7a46679194609a885acbc944eb1cd8f80331",
+    "private_bundle": "$LUMEN_BUILD_ROOT/l4-direct/gpu-ablation/offscreen-compare.tar.gz",
+    "raw_log_dir": "$LUMEN_BUILD_ROOT/l4-direct-board/trials/a2",
+    "conclusion": "With identical constant color, the original mesh costs 0.95\u20130.99 ms more than two covering triangles. The production plane costs 2.64 ms more than the gradient on the same original mesh. Removing the calibrated mesh is a diagnostic probe and would remove lens correction."
+  }
+}

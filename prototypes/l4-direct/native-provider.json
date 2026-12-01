@@ -1,0 +1,547 @@
+{
+  "schema": "lumen.direct-provider-evidence.v1",
+  "sources": {
+    "xr_monado": "e5c256c366a6493064d86974232f70803b97357b",
+    "implementation": "dd43558953080b58f5164b844deba0660681a47d",
+    "native_base": "f799514ed27fa5fb079d4382f2281a65d81a5be3",
+    "branch": "lumen/l4-direct-kms"
+  },
+  "build": {
+    "flags": "-Werror",
+    "cargo_offline": true,
+    "host_ctest": {
+      "passed": 27,
+      "failed": 0,
+      "log": "l4-direct/host-suite-final.log"
+    },
+    "qemu_aarch64_ctest": {
+      "passed": 26,
+      "failed": 0,
+      "scope": "non-display unit cases using the locked target libraries",
+      "log": "l4-direct/arm-tests-suite3.log"
+    },
+    "arm_library_sha256": "94244f3930ea8f6527382aaa8ca0ec3d4690a3b7ca9dd59e013c141f5d1927b7",
+    "deb": {
+      "filename": "xr-monado-direct_25.0.0+xr32~lumen1_arm64.deb",
+      "sha256": "1698fca7107296998af550147c6ba1a1a02f82d2ed3aff4fbecf774327e23218",
+      "component": "VultraDirect",
+      "payload": [
+        "usr/include/xrt/vultra_direct.h",
+        "usr/lib/aarch64-linux-gnu/libvultra-direct.so",
+        "usr/share/doc/xr-monado-direct/"
+      ],
+      "depends": "libc6 (>= 2.43), libgcc-s1, libstdc++6, libvulkan1 (>= 1.4.341.0)",
+      "runtime_manifest_entries": 0
+    }
+  },
+  "host_lifecycle": {
+    "target": "XCB FIFO on isolated Xvfb and llvmpipe",
+    "driver": "simulated stereo HMD",
+    "validation": "VK_LAYER_KHRONOS_validation",
+    "format": "VK_FORMAT_B8G8R8A8_SRGB",
+    "extent_px": [
+      1280,
+      720
+    ],
+    "image_usage_hex": "0x10",
+    "images": 3,
+    "slots": 2,
+    "loops": 5,
+    "begun": 60,
+    "presented": 58,
+    "teardowns_after_acquire_before_queue_submit": 2,
+    "warnings": 0,
+    "errors": 0,
+    "test": "tests_vultra_direct [needgpu]",
+    "assertions": 514,
+    "recipe": "Select the llvmpipe ICD and a private XCB display, set SIMULATED_ENABLE=1, run the needgpu test on the host binary.",
+    "logs": [
+      "l4-direct/lifecycle-lvp/result.log",
+      "l4-direct/direct-catch-lvp/result.log",
+      "l4-direct/fds-lvp/result.log"
+    ],
+    "negative_no_vulkan_icd": {
+      "open_result": -3,
+      "observed": "missing required instance extensions; process reports initialization failure and closes the instance"
+    },
+    "fd_before_after_each_close": [
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  "intel_x11": {
+    "hardware": "Intel UHD Graphics 770",
+    "mesa_package": "mesa-vulkan-drivers 26.0.3-1ubuntu1",
+    "xwayland_package": "2:24.1.10-1",
+    "mutter_package": "50.1-0ubuntu2.1",
+    "context": "Isolated Mutter headless virtual monitor with Xwayland, direct provider test records only a clear.",
+    "present_mode": "FIFO",
+    "first_observed_failure": "vkWaitForPresentKHR(swapchain, 1, 0) returned VK_ERROR_DEVICE_LOST",
+    "queue_priority": "MEDIUM; earlier unrelated REALTIME and HIGH attempts were removed for direct scenes.",
+    "prior_native_observed_same_error": true,
+    "prior_log": "l3-graphics/intel-private/service.log",
+    "raw_log": "l4-direct/intel-native.log",
+    "wire_gpu_without_wsi": "separate offscreen renderer evidence",
+    "package_code": "Mesa x11_wait_for_present compares the return from u_cnd_monotonic_timedwait to POSIX ETIMEDOUT. When the semaphore is satisfied but the X Present completion has not arrived, the C11 timeout can become VK_ERROR_DEVICE_LOST.",
+    "upstream_urls": [
+      "https://gitlab.freedesktop.org/mesa/mesa/-/blob/mesa-26.0.3/src/vulkan/wsi/wsi_common_x11.c#L2493",
+      "https://gitlab.freedesktop.org/mesa/mesa/-/blob/mesa-26.0.3/src/util/cnd_monotonic.c#L111",
+      "https://gitlab.freedesktop.org/mesa/mesa/-/commit/e102ea9fc07b5e1e762acf9099b69769764269e4",
+      "https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/45426"
+    ],
+    "wrapper_test": {
+      "compiled": "Mesa cnd_monotonic.c on Linux with its bundled C11 threading implementation",
+      "expired_deadline_return": 1,
+      "thrd_timedout": 1,
+      "ETIMEDOUT": 110
+    },
+    "candidate": {
+      "branch": "lumen/l4-host-mesa-wsi",
+      "base": "6a15f899c8457914d97ec0dd2619ac2ce360a4f1",
+      "sha": "74e4023dd4f22eff432291d06487b7f942d551e2",
+      "change": "Compare the condition wait return to thrd_timedout.",
+      "full_icd_build": "blocked in offline Meson configuration; no host LLVMSPIRVLib and no system mesa_clc were found.",
+      "candidate_icd_tested": false,
+      "system_packages_replaced": 0
+    },
+    "upstream_fix": "e102ea9fc07b5e1e762acf9099b69769764269e4"
+  },
+  "mix_single_window_phase": {
+    "raw_sha256": "055d905b2da0a79b8fb6d1bba89ab21d262ee40ac06b4ca245a66e5ebd2ce25d",
+    "join": "Matching frame IDs across DIRECT_FRAME, A081_COMP_SLOT and COMP_PRESENT_OBSERVED. Accept a FIRST_PIXEL_OUT host observation only when exactly one event falls inside that same ID completion bracket and bracket width is less than one display period.",
+    "present_to_display_offset_ms": 4.0,
+    "optical_photon_time_measured": false,
+    "raw_log": "l4-direct-board/trials/m3/control/native-0.log",
+    "visibility": "single",
+    "frames": 16204,
+    "completed_present_ids": 16204,
+    "vblank_observations": 16433,
+    "uniquely_matched_ids": 11829,
+    "quantiles": [
+      "p50",
+      "p95",
+      "p99"
+    ],
+    "ms": {
+      "latch_to_submit": [
+        0.2034,
+        0.5109,
+        0.5906
+      ],
+      "submit_to_gpu_fence": [
+        4.9075,
+        4.9824,
+        5.0896
+      ],
+      "gpu_fence_to_first_pixel_event": [
+        11.6089,
+        11.7863,
+        12.0026
+      ],
+      "latch_to_first_pixel_event": [
+        16.7224,
+        17.0345,
+        17.1782
+      ],
+      "latch_to_predicted": [
+        20.7065,
+        21.0225,
+        21.1467
+      ],
+      "predicted_minus_first_pixel_event": [
+        3.9997,
+        4.0768,
+        4.1714
+      ],
+      "predicted_minus_event_and_configured_4ms": [
+        -0.0003,
+        0.0768,
+        0.1714
+      ],
+      "present_completion_bracket_width": [
+        10.9666,
+        11.0882,
+        11.1067
+      ],
+      "gpu_timestamps": [
+        4.7431,
+        4.7441,
+        4.7449
+      ]
+    },
+    "bracket_ms": [
+      [
+        11.6193,
+        12.263,
+        12.6073
+      ],
+      [
+        22.6535,
+        23.2008,
+        23.3754
+      ]
+    ],
+    "interpretation": "A roughly one-period FIFO delay separates GPU completion and observed scanout. The prediction includes this delay and the configured present-to-display offset. The headset driver independently caps pose extrapolation at two real display periods.",
+    "kernel_crtc_60s": {
+      "source": "DRM_CRTC_QUEUE_SEQUENCE monotonic event_ns, same present ID and interval/uniqueness rule",
+      "m3": {
+        "present_ids_in_trace": 5399,
+        "unique_same_id_joins": 3963,
+        "percentiles": [
+          "p50",
+          "p95",
+          "p99"
+        ],
+        "ms": {
+          "latch_to_crtc": [
+            16.7211,
+            17.0194,
+            17.16
+          ],
+          "gpu_complete_to_crtc": [
+            11.5621,
+            11.7576,
+            11.9983
+          ],
+          "submit_to_gpu_complete": [
+            4.9136,
+            4.9914,
+            5.1256
+          ],
+          "latch_to_submit": [
+            0.2181,
+            0.5289,
+            0.6229
+          ],
+          "predicted_minus_crtc": [
+            4.0274,
+            4.1163,
+            4.2336
+          ],
+          "predicted_minus_crtc_and_model_4ms": [
+            0.0274,
+            0.1163,
+            0.2336
+          ]
+        },
+        "first_pixel_vs_crtc_samples": 3963,
+        "first_pixel_host_observation_minus_kernel_crtc_ms": [
+          0.0237,
+          0.1111,
+          0.2085
+        ]
+      },
+      "m4": {
+        "present_ids_in_trace": 5399,
+        "unique_same_id_joins": 3957,
+        "percentiles": [
+          "p50",
+          "p95",
+          "p99"
+        ],
+        "ms": {
+          "latch_to_crtc": [
+            16.7356,
+            17.003,
+            17.1088
+          ],
+          "gpu_complete_to_crtc": [
+            11.5712,
+            11.7585,
+            11.945
+          ],
+          "submit_to_gpu_complete": [
+            4.9017,
+            4.9758,
+            5.0578
+          ],
+          "latch_to_submit": [
+            0.2186,
+            0.5264,
+            0.6023
+          ],
+          "predicted_minus_crtc": [
+            4.0164,
+            4.1031,
+            4.1954
+          ],
+          "predicted_minus_crtc_and_model_4ms": [
+            0.0164,
+            0.1031,
+            0.1954
+          ]
+        },
+        "first_pixel_vs_crtc_samples": 3957,
+        "first_pixel_host_observation_minus_kernel_crtc_ms": [
+          0.0141,
+          0.0946,
+          0.1739
+        ]
+      },
+      "f1_ubwc": {
+        "present_ids_in_trace": 5396,
+        "unique_same_id_joins": 3999,
+        "percentiles": [
+          "p50",
+          "p95",
+          "p99"
+        ],
+        "ms": {
+          "latch_to_crtc": [
+            16.7146,
+            17.0099,
+            17.493
+          ],
+          "gpu_complete_to_crtc": [
+            11.5552,
+            11.7169,
+            11.9215
+          ],
+          "submit_to_gpu_complete": [
+            4.947,
+            5.0282,
+            5.267
+          ],
+          "latch_to_submit": [
+            0.1982,
+            0.4739,
+            0.5855
+          ],
+          "predicted_minus_crtc": [
+            4.0216,
+            4.1026,
+            4.1964
+          ],
+          "predicted_minus_crtc_and_model_4ms": [
+            0.0216,
+            0.1026,
+            0.1964
+          ]
+        },
+        "first_pixel_vs_crtc_samples": 3997,
+        "first_pixel_host_observation_minus_kernel_crtc_ms": [
+          0.0196,
+          0.0951,
+          0.1717
+        ]
+      },
+      "m6_clear_window": {
+        "present_ids_in_trace": 5398,
+        "unique_same_id_joins": 3907,
+        "percentiles": [
+          "p50",
+          "p95",
+          "p99"
+        ],
+        "ms": {
+          "latch_to_crtc": [
+            21.9951,
+            22.0979,
+            22.1145
+          ],
+          "gpu_complete_to_crtc": [
+            19.8239,
+            20.3023,
+            20.3461
+          ],
+          "submit_to_gpu_complete": [
+            1.6703,
+            1.8135,
+            1.8903
+          ],
+          "latch_to_submit": [
+            0.5094,
+            0.8227,
+            0.8949
+          ],
+          "predicted_minus_crtc": [
+            4.0296,
+            4.1399,
+            4.2142
+          ],
+          "predicted_minus_crtc_and_model_4ms": [
+            0.0296,
+            0.1399,
+            0.2142
+          ]
+        },
+        "first_pixel_vs_crtc_samples": 3905,
+        "first_pixel_host_observation_minus_kernel_crtc_ms": [
+          0.0224,
+          0.1311,
+          0.1855
+        ]
+      }
+    },
+    "latency_experiments": {
+      "p1": {
+        "initial_modeset": "Wait for the previously submitted FIFO ID before another direct frame, with a three-refresh timeout.",
+        "elf_sha256": "7164a67c51597accca726b69295b8778b1c17ebc28b704243b56ca91072718dc",
+        "raw": "l4-direct-board/trials/p1/control/native-0.log",
+        "raw_sha256": "39331c67d6a58c52e132785a5c9d9a5a21736527daf7d0bc0db7739d470291a8",
+        "submitted_frames": 1,
+        "vk_result": "VK_TIMEOUT",
+        "validation_errors": 0,
+        "validation_warnings": 0,
+        "startup_comparison": "In normal M3 the first reused acquire waited 857.6 ms for the initial modeset. ID 1 was never independently observed before it was reused.",
+        "production_promoted": false
+      },
+      "p2": {
+        "gate": "Wait for the previous FIFO present after an observed KMS present has completed the initial modeset.",
+        "elf_sha256": "f0f6fd564ab938471d50eb1abe8ef734d926e4dbdb86751be387fc67cefad700",
+        "workload": "8 s isolated single window at 90 Hz scanout",
+        "complete_frame_sample": 672,
+        "crtc_samples": 721,
+        "latch_interval_ms_p50_p95_p99": [
+          11.1356,
+          21.8176,
+          22.1055
+        ],
+        "new_frames_hz_within_first_and_last_latch": 84.09,
+        "intervals_over_15ms": 47,
+        "feedback": {
+          "present_ids_in_trace": 671,
+          "unique_same_id_joins": 624,
+          "percentiles": [
+            "p50",
+            "p95",
+            "p99"
+          ],
+          "ms": {
+            "latch_to_crtc": [
+              5.2613,
+              5.6999,
+              5.8448
+            ],
+            "gpu_complete_to_crtc": [
+              0.5448,
+              1.0527,
+              1.2533
+            ],
+            "submit_to_gpu_complete": [
+              4.3055,
+              4.3809,
+              4.4825
+            ],
+            "latch_to_submit": [
+              0.2636,
+              0.6162,
+              0.7858
+            ],
+            "predicted_minus_crtc": [
+              4.0007,
+              4.0227,
+              4.0397
+            ],
+            "predicted_minus_crtc_and_model_4ms": [
+              0.0007,
+              0.0227,
+              0.0397
+            ]
+          },
+          "first_pixel_vs_crtc_samples": 611,
+          "first_pixel_host_observation_minus_kernel_crtc_ms": [
+            0.0243,
+            0.057,
+            0.0733
+          ]
+        },
+        "analysis": "All 47 missed intervals finished near or after the requested scan edge. The median GPU headroom for misses was between -0.08 and -0.05 ms versus +0.545 ms on time.",
+        "validations": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "raw": "l4-direct-board/trials/p2/control/native-0.log",
+        "kernel_edges": "l4-direct-board/trials/p2/measure/crtc.log",
+        "production_promoted": false
+      },
+      "p3": {
+        "gate": "Same full procedural-sky motion scene as P2. Direct wake is moved to the second-highest of the past 64 wake-to-GPU-complete observations, excluding waits for older slots/images.",
+        "elf_sha256": "43b1e3db665819ef72975abc395f8b9af043c24c72d268d060531fc71ff94cba",
+        "workload": "8 s isolated full-sky single window, 90 Hz scanout",
+        "complete_frame_sample": 710,
+        "new_frames_hz_within_first_and_last_latch": 88.847,
+        "latch_interval_ms_p50_p95_p99": [
+          11.1117,
+          11.366,
+          21.3896
+        ],
+        "missed_scans": 9,
+        "feedback": {
+          "present_ids_in_trace": 710,
+          "unique_same_id_joins": 701,
+          "percentiles": [
+            "p50",
+            "p95",
+            "p99"
+          ],
+          "ms": {
+            "latch_to_crtc": [
+              5.846,
+              6.1434,
+              6.4043
+            ],
+            "gpu_complete_to_crtc": [
+              1.2121,
+              1.4889,
+              1.9108
+            ],
+            "submit_to_gpu_complete": [
+              4.3373,
+              4.4619,
+              4.5384
+            ],
+            "latch_to_submit": [
+              0.2906,
+              0.792,
+              0.8742
+            ],
+            "predicted_minus_crtc": [
+              4.0007,
+              4.0323,
+              4.0582
+            ],
+            "predicted_minus_crtc_and_model_4ms": [
+              0.0007,
+              0.0323,
+              0.0582
+            ]
+          },
+          "first_pixel_vs_crtc_samples": 682,
+          "first_pixel_host_observation_minus_kernel_crtc_ms": [
+            0.0354,
+            0.0699,
+            0.1519
+          ]
+        },
+        "analysis": "The nine misses had median completion 0.093 ms after the targeted kernel edge. The on-time frames had median completion 1.2121 ms before the edge.",
+        "validation_errors": 0,
+        "validation_warnings": 0,
+        "production_promoted": false,
+        "raw": "l4-direct-board/trials/p3/control/native-0.log",
+        "kernel_edges": "l4-direct-board/trials/p3/measure/crtc.log"
+      }
+    },
+    "public_reproduce": "python3 check-present-phase.py raw/*-phase.json.gz",
+    "public_scope": "Same-ID timestamps and completion brackets as received from Vulkan, kernel CRTC event times and FIRST_PIXEL_OUT observation times. The monotonic times are relative to the first kernel event of each segment."
+  },
+  "log_path_base": "LUMEN_BUILD_ROOT"
+}
