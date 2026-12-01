@@ -6,7 +6,7 @@
     "zh": "澄光",
     "branch_prefix": "lumen/"
   },
-  "status": "l3_in_progress",
+  "status": "l4_in_progress",
   "baseline_0_x_reference": {
     "description": "MIX (SM8250 / Adreno 650) 0.x Alpha measured production path via SteamVR vrcompositor",
     "opaque_desktop_75s_gpu_active_ms_per_s": {
@@ -1078,7 +1078,7 @@
         "L2",
         "L3"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "acceptance_level": "wearer_accepted",
       "tasks": [
         "L4.1",
@@ -1086,7 +1086,17 @@
         "L4.3",
         "L4.4",
         "L4.5"
-      ]
+      ],
+      "phase_1": {
+        "task_ids": [
+          "L4.1",
+          "L4.2"
+        ],
+        "shell_base": "f436a8e7d610e4bd07092c420f7c38c31003e321",
+        "monado_base": "f799514ed27fa5fb079d4382f2281a65d81a5be3",
+        "authorization": "L3 佩戴、快转、SteamVR 退场与等热功耗继续独立登记。",
+        "sample_policy": "绿色校正视线选择最近表面及共用 UV，每像素对窗口纹理做一次各向异性 RGB 采样，另测红蓝边缘偏差。"
+      }
     },
     {
       "id": "L5",
@@ -1123,6 +1133,8 @@
     }
   ],
   "next_task_ids": [
+    "L4.1",
+    "L4.2",
     "L3.2",
     "L3.3",
     "L3.4",

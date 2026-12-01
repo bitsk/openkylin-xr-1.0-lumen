@@ -117,7 +117,7 @@ VR700 采用同一份 `xr-shell@dd0180f` ARM64 二进制切换投影与单 Quad�
 | L3.1 | Linux 原生 OpenXR 与 service-lib 已分包，使用系统 Turnip 的真实 VK_KHR_display。最小客户端进入 FOCUSED 并提交 32 帧双眼投影。最终版本实机五轮完整原生生命周期 validation 均为 0/0；UBWC Files 正常恢复。父会话退出后所属 DMA-BUF/SHM、FastRPC/CDSP 引用归零。 | 原生隔离运行门禁通过；光学目视与等吞吐性能分别归 L3.2/L3.4。 |
 | L3.2 | 按实际显示模式将单次预测限制在两个周期，VR700 为 22.226 ms。头显预测通过主机及 ARM64 QEMU 的 46 项断言。连续接收器使用真实 SOCK_SEQPACKET 接收两手各 350 包，覆盖前台未轮询、订阅端主动停止和远端断连。原生双手柄读取 R3.2 的 SDK 数据与 grip/aim 标定，模型角度独立。 | 原生双手柄实机动作、逐台眼位外参与快速转头急停待验。30 秒采集入口已就绪。 |
 | L3.3 | 最终版本五轮往返均恢复原生桌面及 DMA-BUF Files，五个 OpenVR 客户端各提交双眼 48 帧，原生关闭无 validation 诊断，每轮 shell/provider 都回到 11/19 FD。 | R3.2 Gamescope 第 1、2 轮正常退出，第 3、4、5 轮在退出时收到 SIGSEGV。五轮退出后 Steam 均无进程残留；R3.2 的 ELF 缺少此前在后端销毁前释放直显帧缓冲的修复。本轮无可用栈，退出门禁重新开放。[二进制比对](prototypes/l3-native/gamescope-exit-identity.json) |
-| L3.4 | MIX 的 Adreno 图形网格在实际直显中启用最终附件与两眼中间附件 UBWC。完整投影加 Quad 的 GPU P99 为 7.001 ms，实机双端 Vulkan 校验 0/0。 | 正式等热功耗门禁开放，默认分辨率活跃 Files 的应用帧率仍低于 90 Hz。VR700 目前保留已有的 compute 基线。L4 保持计划状态。 |
+| L3.4 | MIX 的 Adreno 图形网格在实际直显中启用最终附件与两眼中间附件 UBWC。完整投影加 Quad 的 GPU P99 为 7.001 ms，实机双端 Vulkan 校验 0/0。 | 正式等热功耗门禁开放，默认分辨率活跃 Files 的应用帧率仍低于 90 Hz。VR700 目前保留已有的 compute 基线。L4 Phase 1 已获授权启动。 |
 | L3.5 | ARM64 全系统 QEMU 的真实 seat0、PAM 与 polkitd 通过请求绑定及取消负例。VR700 上 Pluma 与 Firefox 通过 SHM 映射和关闭，X11 计算器经 Xwayland 提交 3 次 DMA-BUF、0 次 SHM。 | 上游 Qt 修正后，默认计算器完成 3 次 SHM 提交和归还，Peony 完成 26 次并依次关闭提示框、主窗，均无协议错误。退出盘点中五种应用的窗口消失后，shell 与 provider 均有回到各自基线的记录。Firefox 两次返回状态 11，独立进程跟踪在主程序退出前捕获到空地址 SIGSEGV。浏览器干净退出、硬件加速及空间可信授权待验。 |
 
 在 R3.2 上，1,200 帧最小双眼客户端的冷启动实测为 89.81 Hz（双图像）和 89.88 Hz（三图像）。双图像实际锁存 P50/P95/P99 为 11.119/11.283/11.343 ms。修复前有 4.48 秒暖机空闲被计入帧周期，修复后通告 11.113 ms。
@@ -166,12 +166,14 @@ MIX 对修复版 Gamescope 单元隔离提供 pixman 0.46.4 后，实测首轮�
 
 ## L4：`Vultra-Direct` 单遍畸变光线投射直显引擎与真空间多任务
 
+L4.1 与 L4.2 进行中。L3 的佩戴、快转、旧 Gamescope 退场与等热功耗继续独立登记。
+
 **阶段目标**：将桌面场景图与最终光学畸变合成合二为一，彻底消灭“未畸变双眼投影中间缓冲”的全屏离片读写与双重重采样模糊，实现 2D Wayland 窗口与 3D OpenXR 应用同场 72/90 Hz 单遍直出。
 
 | 任务 ID | 归属目录 / 仓库 (`lumen/*`) | 具体实施内容 | 约束与非目标 | 验收门禁（`wearer_accepted`） |
 | :--- | :--- | :--- | :--- | :--- |
 | **L4.1** | `xr-shell` + `xr-monado` (`lumen/l4-direct-kms`) | 基于 Monado `xrt_device` / `service-lib` 实现 `Vultra-Direct` KMS 直显引擎：直管头显双 DSI 面板原子提交（Atomic KMS），建立硬件 VBlank 锁相环与 `SCHED_FIFO` 合成线程；在距发光前 `2.5~3.0 ms` 直接从 800 Hz 姿态环执行 **Late Latching**，并按实测面板滚动扫描参数插值起止姿态。 | 未取得面板发光脉宽光电实测证据前，不盲写低余晖 DCS 寄存器。 | 连续运行 30 分钟无撕裂、无 KMS flip 超时；应用渲染帧率波动时，晚期锁存依然保持头动平滑补偿。 |
-| **L4.2** | `xr-shell` (`lumen/l4-raycast-warp`) | 实现**单遍畸变光线投射 Shader（Single-Pass Distortion Ray-Cast）**：预计算双目高精度反畸变与 R/G/B 色差分离查找表（LUT）；在最终直写屏幕 Framebuffer 的唯一 Pass 中，逐像素发射 R/G/B 视线射线与活跃平面（Quad）/ 柱面（Cylinder）表面解析求交，**单次各向异性采样原始窗口 `DMA-BUF`**，读取 `AetherUniformBlock` 原位计算光学玻璃 SDF 圆角、单层细边与逐眼 Fresnel 立体高光；背景支持等距柱状全景与程序化大气散射球面场无缝插值。 | 严禁在玻璃 Shader 内跨后方窗口假采样天空盒；活跃表面数超出单遍阈值时按遮挡裁剪或将远景静止层归并降级。 | 彻底省去未畸变双眼投影中间缓冲的写出与读回；天象主题切换 `600ms` 过渡期间 0 次纹理重传；同字号终端文字边缘清晰度（MTF）显著优于双遍重采样基线。 |
+| **L4.2** | `xr-shell` (`lumen/l4-raycast-warp`) | 实现**单遍畸变光线投射 Shader（Single-Pass Distortion Ray-Cast）**：使用 164×164 边缘加密网格插值逐眼 R/G/B 校正视线；绿色视线与平面（Quad）或柱面（Cylinder）的最近交点决定共用 UV，独立记录红蓝边缘偏差，**单次各向异性采样原始窗口 `DMA-BUF`**，读取 `AetherUniformBlock` 原位计算光学玻璃 SDF 圆角、单层细边与逐眼 Fresnel 立体高光；背景支持等距柱状全景与程序化大气散射球面场无缝插值。 | 严禁在玻璃 Shader 内跨后方窗口假采样天空盒；活跃表面数超出单遍阈值时按遮挡裁剪或将远景静止层归并降级。 | 彻底省去未畸变双眼投影中间缓冲的写出与读回；天象主题切换 `600ms` 过渡期间 0 次纹理重传；同字号终端文字边缘清晰度（MTF）显著优于双遍重采样基线。 |
 | **L4.3** | `xr-shell` + `xr-monado` (`lumen/l4-passthrough-multitask`) | 在 `Vultra-Direct` 单遍管线中集成两类混合源：① 实景透视（直接消费 `QSP1` 双目新鲜帧做标定投影与出队时间旋转补偿，超时 `>150 ms` 熔断）；② 第三方原生 OpenXR 客户端（经 Monado `oxr/ipc` 提交的 3D 图层/空间体）与 Wayland 2D 窗口同空间混排。 | 关闭透视后立即停止相机快照读取；不开放普通应用直读原始相机流。 | 实景透视桌面态稳定跑满目标刷新率（72 Hz 下 P99 `< 13.89 ms`）；Godot / 原生 OpenXR 3D 程序可与 Linux 终端窗口同场共存交互并独立退出。 |
 | **L4.4** | 一体机实机佩戴与防抖验收 | 在独立一体机（如 MIX / VR700）执行多窗口办公、快速转头停转、双手抓握搬运缩放与透视切换综合测试。 | 必须包含真人佩戴主观眩晕度、边缘色差与文字锐度核验记录。 | 佩戴无果冻摆动（Swim）与边缘拉扯，GPU 占用、整机功耗与帧间隔 P99 全面达到 1.0 目标门限。 |
 | **L4.5** | `vultra-compositor` + `xr-monado` (`lumen/l4-multi-form-factors`) | 打通多形态呈现与前沿硬件适配：<br>1. **`vultra-backend-wivrn`（独立主机 + WiVRn + Quest/PICO）**：跳过面板反畸变，合成帧经 `DMA-BUF` 零拷贝直喂主机硬编器，接通远端 `ALPHA_BLEND` 彩色透视与主机物理键鼠协同；<br>2. **`vultra-backend-ar-dp`（USB-C DP 光学 AR 眼镜与分体式算力盒 Puck）**：基于 `NON_DESKTOP` + DRM Lease 独占 `90/120 Hz` 输出，接入 USB HID IMU 与可选**电致变色镜片联动**，启用 `aether.jingtou`（晶透）与窄 FOV 轨道构型，支持摘镜转入低功耗无头 DSH 伴侣态；<br>3. **高阶光学与新旗舰预留（Steam Frame / 超薄双 4K Micro-OLED Pancake）**：预留硬件 `eye_gaze` 注视点单遍采样（Foveated Ray-Cast）、Micro-OLED 亚毫米防烧屏微移与 Pancake 边缘平场/反鬼影 Shader 通道。 | 伴侣模式严禁破坏宿主物理显示器现有会话；未实测标定的硬件特性保持能力门控关闭，不凭空伪造眼动或变色开关。 | 1. 主机连 Quest WiVRn 零 CPU 拷贝、全彩透视与物理键鼠跨窗流畅；<br>2. DP 眼镜与分体连接即插即亮、摘镜平滑退入无头态；<br>3. 模拟/实测眼动注视点采样与 Micro-OLED 防烧屏轨道回归通过。 |
