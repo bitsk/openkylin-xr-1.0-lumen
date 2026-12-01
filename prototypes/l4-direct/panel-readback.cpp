@@ -72,16 +72,17 @@ struct DirectBlock {
 int main(int argc, char **argv) try {
     if (argc < 7 || argc > 9)
         throw runtime_error(
-            "usage: panel-readback two-pass|direct|direct-trim|underlay|transparent-ui shader-dir mesh-prefix source.rgba panel.rgba local|ubwc [direct_curve_m [aether-uniform.bin]]");
+            "usage: panel-readback two-pass|direct|direct-trim|direct-tiles|underlay|transparent-ui shader-dir mesh-prefix source.rgba panel.rgba local|ubwc [direct_curve_m [aether-uniform.bin]]");
     std::string domain = argv[6];
     if (domain != "ubwc" && domain != "local")
         throw runtime_error("unknown input memory domain");
     const bool ubwc = domain == "ubwc";
     const std::string mode = argv[1];
     const bool trimmed = mode == "direct-trim";
+    const bool tiled = mode == "direct-tiles";
     const bool overlay = mode == "transparent-ui";
     const bool underlay = mode == "underlay";
-    if (mode != "two-pass" && mode != "direct" && !underlay && !overlay && !trimmed)
+    if (mode != "two-pass" && mode != "direct" && !underlay && !overlay && !trimmed && !tiled)
         throw runtime_error("unknown mode");
     bool direct = mode != "two-pass";
     if (!direct && argc >= 8) throw runtime_error("curve applies to direct geometry only");
@@ -191,11 +192,24 @@ int main(int argc, char **argv) try {
                    indices = load((prefix + ".indices").c_str());
         constexpr uint32_t eye_count = 164 * (2 * 165 + 2);
         vector<uint32_t> ranges{0, eye_count, eye_count, eye_count};
+        vector<uint32_t> draws;
+        if (tiled) {
+            draws = load((prefix + ".draws").c_str());
+            if (draws.empty() || draws.size() % 7)
+                throw runtime_error("expected complete stereo tile commands");
+            for (size_t k = 0; k < draws.size(); k += 7) {
+                if (draws[k] > 1 || draws[k+3] == 0 || draws[k+4] == 0 ||
+                    uint64_t(draws[k+1]) + draws[k+3] > W || draws[k+2] < draws[k]*H ||
+                    uint64_t(draws[k+2]) + draws[k+4] > (draws[k]+1)*H ||
+                    uint64_t(draws[k+5]) + draws[k+6] > indices.size())
+                    throw runtime_error("invalid calibrated optical tile draw");
+            }
+        }
         if (trimmed)
             ranges = load((prefix + ".ranges").c_str());
         if (vertices.size() != 2 * 165 * 165 * 8 || ranges.size() != 4 ||
             ranges[0] != 0 || ranges[1] == 0 || ranges[2] != ranges[1] || ranges[3] == 0 ||
-            uint64_t(ranges[2]) + ranges[3] != indices.size())
+            (!tiled && uint64_t(ranges[2]) + ranges[3] != indices.size()))
             throw runtime_error("unexpected calibrated stereo mesh range");
         const auto vb = buffer(4 * vertices.size(), BufferUsageFlagBits::eVertexBuffer);
         const auto ib = buffer(4 * indices.size(), BufferUsageFlagBits::eIndexBuffer);
@@ -351,7 +365,15 @@ int main(int argc, char **argv) try {
             viewport(eye * H, W, H);
             c.bindVertexBuffers(0, *vb.buf, DeviceSize(0));
             c.bindIndexBuffer(*ib.buf, 0, IndexType::eUint32);
-            c.drawIndexed(ranges[2 * eye + 1], 1, ranges[2 * eye], 0, 0);
+            if (tiled) {
+                for (size_t k = 0; k < draws.size(); k += 7) {
+                    if (draws[k] != eye) continue;
+                    c.setScissor(0, Rect2D({int32_t(draws[k+1]), int32_t(draws[k+2])}, {draws[k+3], draws[k+4]}));
+                    c.drawIndexed(draws[k+6], 1, draws[k+5], 0, 0);
+                }
+            } else {
+                c.drawIndexed(ranges[2 * eye + 1], 1, ranges[2 * eye], 0, 0);
+            }
         };
         auto descriptor = [](Sampler sampler, ImageView view) {
             return DescriptorImageInfo(sampler, view, ImageLayout::eShaderReadOnlyOptimal);

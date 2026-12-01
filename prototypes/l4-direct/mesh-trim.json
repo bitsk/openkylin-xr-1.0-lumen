@@ -3,13 +3,39 @@
   "renderer": "5810f9b07cdb57d76fcfeb37c6ef2dea13bb884a",
   "original_indices": 108896,
   "trimmed_indices": 80904,
-  "per_eye_trimmed_index_count": [40452, 40452],
-  "per_eye_skipped_nondegenerate_triangles": [14090, 14090],
+  "per_eye_trimmed_index_count": [
+    40452,
+    40452
+  ],
+  "per_eye_skipped_nondegenerate_triangles": [
+    14090,
+    14090
+  ],
   "panel_readback_bytes": 28139520,
   "exact_equal": {
     "chart_black_sky": "887b74ea0e01200c3c95309937aa70ae2873fa30505dfb8a1a2bf8e89860ed0d",
     "chart_bright_sky": "951602b6e596ddcde8fe59bcc30bd55e7c971097c84a1eab25df40e35da8be12"
   },
-  "validation_per_run": {"errors": 0, "warnings": 0},
-  "reproduce": "check-mesh-trim XR_SHELL_WORKTREE A081_MESH_PREFIX"
+  "validation_per_run": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "reproduce": "check-mesh-trim XR_SHELL_WORKTREE A081_MESH_PREFIX",
+  "optical_tiles": {
+    "renderer": "61da593b21bca32173b4dd3f8cd7ac36cf2fecf3",
+    "target": "host llvmpipe, same MIX optical mesh",
+    "partition_fixture": "96 rectangular cells arranged in 12 columns by 8 rows across the stereo frustum. The resulting scissors and index commands render the same high-contrast chart.",
+    "draws": 488,
+    "previous_span_indices": 1273332,
+    "submitted_indices": 127050,
+    "resident_index_bytes": 3769904,
+    "bit_equal_to_unsplit_chart": [
+      "chart_black_sky",
+      "chart_bright_sky"
+    ],
+    "validation_per_run": {
+      "errors": 0,
+      "warnings": 0
+    }
+  }
 }
