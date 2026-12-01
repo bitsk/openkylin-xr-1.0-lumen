@@ -1,0 +1,464 @@
+{
+  "phase_black_short_pass": false,
+  "duration_s": 12.003139367000001,
+  "window_operations": 20,
+  "frame_count": 1080,
+  "matching_present_ids": 1080,
+  "crtc_event_count": 1081,
+  "crtc_missing_sequence": 0,
+  "latch_skips_over_one_and_half_periods": 0,
+  "actual_latch_hz": 89.99468087314459,
+  "crtc_hz": 89.98809211573857,
+  "latch_ms": {
+    "p50": 11.143512,
+    "p95": 11.737837699999998,
+    "p99": 12.5239006
+  },
+  "predicted_interval_ms": {
+    "p50": 11.112962999999999,
+    "p95": 11.112962999999999,
+    "p99": 11.14015824
+  },
+  "late_budget_ms": {
+    "p50": 18.9504155,
+    "p95": 19.53117115,
+    "p99": 19.72406862
+  },
+  "gpu_time_ms": {
+    "p50": 1.4803899999999999,
+    "p95": 1.58276,
+    "p99": 1.64507014
+  },
+  "gpu_frequency_hz": {
+    "587000000": 13
+  },
+  "client_commits": {
+    "shm_commits": 0,
+    "protocol_errors": 0
+  },
+  "pose_counts": {
+    "63": 1080
+  },
+  "validation": [
+    {
+      "errors": 0,
+      "warnings": 0
+    }
+  ],
+  "mapped_shell_library": {
+    "shell": "fd252a8e0d49b30939c764b4f5c2a736ba33636950baf1280c05c707803572f7",
+    "direct_libraries": [
+      "2200704857462a09c04a3efcd8bd200958beb04a553d8feabf8618d1d375c1cc"
+    ]
+  },
+  "retired": {
+    "graphics_processes": [],
+    "active_session_sockets": [],
+    "process_held_candidate_dmabufs": 0,
+    "tracking_pass": true,
+    "process_held_fastrpc_objects": 0,
+    "process_held_fastrpc_bytes": 0,
+    "still_open_cdsp_fds": 0,
+    "global_kernel_reclamation_checked": false,
+    "khronos_clean": true
+  },
+  "stock": {
+    "stock_units": {
+      "qiyu-openkylin-xr": "active",
+      "qiyu-openkylin-xr-tracking": "active",
+      "qiyu-openkylin-xr-boot": "active",
+      "lightdm": "inactive"
+    },
+    "stock_scene_ready": true,
+    "first_head_packet": true,
+    "stock_pose_socket_live": true
+  },
+  "raw": [
+    "raw/k1-cadence.jsonl.gz",
+    "raw/k1-crtc.jsonl.gz",
+    "raw/k1-thread-clocks.jsonl.gz"
+  ],
+  "release_for_long_runs": false,
+  "decision": "The latest pose latch missed the existing 11.5 ms P99 threshold. The bounded comparison stopped after the short run and the original session was restored.",
+  "cpu_capture": {
+    "samples": 13,
+    "cpu_frequencies_khz": {
+      "policy4": [
+        2419200
+      ],
+      "policy0": [
+        1804800
+      ],
+      "policy7": [
+        2841600
+      ]
+    },
+    "cpu_governors": {
+      "policy4": [
+        "performance"
+      ],
+      "policy0": [
+        "performance"
+      ],
+      "policy7": [
+        "performance"
+      ]
+    },
+    "threads_start_end": [
+      {
+        "name": "xr-shell-direct",
+        "tid": 403295,
+        "main": true,
+        "scheduler": 0,
+        "rt_priority": 0,
+        "start_allowed_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "end_allowed_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "runtime_ms": 1376.1004229999999,
+        "runqueue_delay_ms": 2.038286,
+        "switches": 1083
+      },
+      {
+        "name": "ctrl-c",
+        "tid": 403296,
+        "main": false,
+        "scheduler": 0,
+        "rt_priority": 0,
+        "start_allowed_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "end_allowed_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "runtime_ms": 0.0,
+        "runqueue_delay_ms": 0.0,
+        "switches": 0
+      },
+      {
+        "name": "xr-shell-direct",
+        "tid": 403297,
+        "main": false,
+        "scheduler": 0,
+        "rt_priority": 0,
+        "start_allowed_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "end_allowed_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "runtime_ms": 252.90636099999998,
+        "runqueue_delay_ms": 15.773988999999998,
+        "switches": 9888
+      },
+      {
+        "name": "xr-shel:disk$0",
+        "tid": 403299,
+        "main": false,
+        "scheduler": 3,
+        "rt_priority": 0,
+        "start_allowed_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "end_allowed_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "runtime_ms": 0.0,
+        "runqueue_delay_ms": 0.0,
+        "switches": 0
+      },
+      {
+        "name": "xr-she:traceq0",
+        "tid": 403301,
+        "main": false,
+        "scheduler": 3,
+        "rt_priority": 0,
+        "start_allowed_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "end_allowed_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "runtime_ms": 0.0,
+        "runqueue_delay_ms": 0.0,
+        "switches": 0
+      },
+      {
+        "name": "VBlank Events",
+        "tid": 403302,
+        "main": false,
+        "scheduler": 0,
+        "rt_priority": 0,
+        "start_allowed_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "end_allowed_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "runtime_ms": 119.04347899999999,
+        "runqueue_delay_ms": 8.358338,
+        "switches": 2246
+      },
+      {
+        "name": "xr-shell-direct",
+        "tid": 403303,
+        "main": false,
+        "scheduler": 0,
+        "rt_priority": 0,
+        "start_allowed_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "end_allowed_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "runtime_ms": 101.733283,
+        "runqueue_delay_ms": 9.685469999999999,
+        "switches": 3237
+      },
+      {
+        "name": "xr-shel:disk$1",
+        "tid": 403309,
+        "main": false,
+        "scheduler": 3,
+        "rt_priority": 0,
+        "start_allowed_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "end_allowed_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "runtime_ms": 0.0,
+        "runqueue_delay_ms": 0.0,
+        "switches": 0
+      },
+      {
+        "name": "xr-shel:disk$2",
+        "tid": 403320,
+        "main": false,
+        "scheduler": 3,
+        "rt_priority": 0,
+        "start_allowed_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "end_allowed_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "runtime_ms": 0.0,
+        "runqueue_delay_ms": 0.0,
+        "switches": 0
+      },
+      {
+        "name": "xr-shel:disk$3",
+        "tid": 403323,
+        "main": false,
+        "scheduler": 3,
+        "rt_priority": 0,
+        "start_allowed_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "end_allowed_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "runtime_ms": 0.0,
+        "runqueue_delay_ms": 0.0,
+        "switches": 0
+      },
+      {
+        "name": "xr-shell-direct",
+        "tid": 403343,
+        "main": false,
+        "scheduler": 0,
+        "rt_priority": 0,
+        "start_allowed_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "end_allowed_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "runtime_ms": 60.390817999999996,
+        "runqueue_delay_ms": 4.425269999999999,
+        "switches": 2168
+      },
+      {
+        "name": "MESA_wsi_displa",
+        "tid": 403344,
+        "main": false,
+        "scheduler": 0,
+        "rt_priority": 0,
+        "start_allowed_cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "end_allowed_cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "runtime_ms": 103.49562499999999,
+        "runqueue_delay_ms": 8.565425,
+        "switches": 1549
+      }
+    ],
+    "scope": "Cumulative per-thread schedstat between beginning and end; once-per-second policies and frequencies do not resolve the cause of each individual latch."
+  },
+  "final_handoff": "mix-final-handoff.json"
+}
