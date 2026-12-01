@@ -5,7 +5,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import shutil
 import struct
 import subprocess
 
@@ -38,7 +37,8 @@ def main():
         raise ValueError("Qingkong panorama digest differs")
     if opt.repeats < 1 or not all(0 < x <= 1 for x in opt.blend):
         raise ValueError("expected positive repeats and blend in (0,1]")
-    shutil.copyfile(here / "panel-readback.cpp", out / "panel-readback.cpp")
+    fixture = "f2d346b81aaa188b45f765b1881891afb4290817:prototypes/l4-direct/panel-readback.cpp"
+    (out / "panel-readback.cpp").write_bytes(run("git", "-C", here, "show", fixture, capture_output=True).stdout)
     run("patch", "--batch", "-p1", "-i", here / "panorama-readback.patch", cwd=out)
     run("c++", "-std=c++20", "-Wall", "-Wextra", "-Werror", "-O2", "-I", here,
         out / "panel-readback.cpp", "-lvulkan", "-o", out / "panel-fade")

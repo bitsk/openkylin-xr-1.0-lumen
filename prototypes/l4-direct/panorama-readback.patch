@@ -1,10 +1,16 @@
 --- a/panel-readback.cpp
 +++ b/panel-readback.cpp
+@@ -97 +97 @@
+-    if (argc < 7 || argc > 9)
++    if (argc < 7 || argc > 11)
 @@ -106 +106,3 @@
 -    const bool skytiles = mode == "window-sky";
 +    const bool fade = mode == "panorama-fade";
 +    if (fade && ubwc) throw runtime_error("offscreen panorama experiment requires local fixture images");
 +    const bool skytiles = fade || mode == "window-sky";
+@@ -110 +112 @@
+-    if (fixture && argc != 9) throw runtime_error("optical fixture requires shape and draw-list files");
++    if (fixture && argc != 9 && !(fade && argc == 11)) throw runtime_error("optical fixture requires shape and draw-list files");
 @@ -188 +190 @@
 -        auto make_image = [&](uint32_t width, uint32_t height, Format format, ImageUsageFlags usage) {
 +        auto make_image = [&](uint32_t width, uint32_t height, Format format, ImageUsageFlags usage, uint32_t levels=1) {
@@ -53,27 +59,58 @@
 @@ -291 +313 @@
 -        if (ubwc) {
 +        if (ubwc || fade) {
-@@ -308,0 +331 @@
-+        if(fade) si.maxAnisotropy=std::min(16.f,prop.limits.maxSamplerAnisotropy);
-@@ -309,0 +333,4 @@
+@@ -308,0 +331,7 @@
++        if(fade) {
++            const float requested = argc == 11 ? stof(argv[9]) : 16.f;
++            if (requested < 1.f || requested > prop.limits.maxSamplerAnisotropy)
++                throw runtime_error("window anisotropy outside supported limits");
++            si.maxAnisotropy = requested;
++            si.anisotropyEnable = requested > 1.f;
++        }
+@@ -309,0 +339,11 @@
 +        auto panoInfo = si;
 +        panoInfo.addressModeU = SamplerAddressMode::eRepeat;
 +        panoInfo.maxLod = 12;
++        if (fade && argc == 11) {
++            const float requested = stof(argv[10]);
++            if (requested < 1.f || requested > prop.limits.maxSamplerAnisotropy)
++                throw runtime_error("panorama anisotropy outside supported limits");
++            panoInfo.maxAnisotropy = requested;
++            panoInfo.anisotropyEnable = requested > 1.f;
++        }
 +        auto panoSampler=dev->createSamplerUnique(panoInfo);
-@@ -529,0 +557 @@
+@@ -431 +471 @@
+-            DescriptorPoolSize(DescriptorType::eCombinedImageSampler, 26),
++            DescriptorPoolSize(DescriptorType::eCombinedImageSampler, 28),
+@@ -518 +558 @@
+-            std::array<DescriptorSetLayoutBinding,3> bindings = {
++            std::array<DescriptorSetLayoutBinding,4> bindings = {
+@@ -520,0 +561 @@
++                DescriptorSetLayoutBinding(3, DescriptorType::eCombinedImageSampler, 1, frag),
+@@ -522 +563 @@
+-            auto dl = dev->createDescriptorSetLayoutUnique(DescriptorSetLayoutCreateInfo({}, measure_counts ? 3u : 2u, bindings.data()));
++            auto dl = dev->createDescriptorSetLayoutUnique(DescriptorSetLayoutCreateInfo({}, measure_counts ? 4u : 3u, bindings.data()));
+@@ -529,0 +571 @@
 +            float panoBlend{};
-@@ -540,0 +569,5 @@
+@@ -540,0 +583,5 @@
 +                if (fade) {
 +                    if (shape.size() != 41) throw runtime_error("panorama blend absent from shape");
 +                    panoBlend = std::bit_cast<float>(shape.back());
 +                    shape.pop_back();
 +                }
-@@ -596,0 +630,5 @@
+@@ -596,0 +644,5 @@
 +            if (fade) {
 +                block.shapes[0].material[1] = 4;
 +                block.settings = {1, panoBlend, 1, 0};
 +                desc[1] = descriptor(*panoSampler, *image_for(1, true).view);
 +            }
-@@ -603 +641 @@
+@@ -603 +655 @@
 -                    block.projected_bounds[i]=projection_bounds(block.shapes[i],offsets[eye]);
 +                    block.projected_bounds[i]=fade ? Vec{0,0,1,1} : projection_bounds(block.shapes[i],offsets[eye]);
+@@ -606 +658 @@
+-                std::array<WriteDescriptorSet, 2> wr = {
++                std::array<WriteDescriptorSet, 3> wr = {
+@@ -608 +660,2 @@
+-                    WriteDescriptorSet(sets[eye], 1, 0, 13, DescriptorType::eCombinedImageSampler, desc.data())};
++                    WriteDescriptorSet(sets[eye], 1, 0, 13, DescriptorType::eCombinedImageSampler, desc.data()),
++                    WriteDescriptorSet(sets[eye], 3, 0, 1, DescriptorType::eCombinedImageSampler, &desc[fade ? 1 : 12])};
