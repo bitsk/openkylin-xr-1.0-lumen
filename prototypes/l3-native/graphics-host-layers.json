@@ -1,17 +1,54 @@
 {
   "scope": "Host llvmpipe, simulated HMD and XCB. The runtime used graphics distortion. Frame submission, GPU pass timestamps and output pixel counts have distinct denominators.",
-  "renderer_source": "12082c8cd843efe791a3d09aa07acbffaeaf2190",
   "client_source": "minimal-projection.c",
   "arguments": [
     "--layer-sequence"
   ],
-  "private_logs_root": "$LUMEN_BUILD_ROOT/l3-graphics/lvp-sequence",
+  "per_frame": "per-frame/graphics-host-layers.ndjson.gz",
+  "renderer_source": "09ca57607264740d04799f0939741b81f1cf1959",
+  "private_logs_root": "$LUMEN_BUILD_ROOT/l3-graphics/final09-lvp",
   "private_sha256": {
-    "client.log": "20eb8ab2f277f4d505157f8ba59f0949397e1a148a7440a89e5fdb6c8c97359b",
-    "service.log": "418ead9f95fa40776edcaf1787aaf1049e7c420af439e396c11e912d9d500fb7",
-    "metrics.pb": "f4b31ce61cb6c64e2b48adfe6bead084215576a974162c5f685a7c8aa4b9b662",
+    "client.log": "761ec79f76d6a47b587b28d0adbb6cd7ef9c15a9a3c26424737eca9fd0ca437d",
+    "service.log": "ba21f393e3ddf342c20b62a6c5723cbcb6d504bf837bfd4139b82b80f8a1ca7c",
+    "metrics.pb": "919a1447af7ab46886bf914d21e8009782bb3dbe5d2a16af52adfed1b9de577b",
     "mesh_projection.png": "15e3964d4d52de8c0c68ce7429b1d81de0406b798bf356c6842b4484ce21f0fe",
-    "mesh_after_layers.png": "a32ee9961ad5d91c39b3197bca03f060bc7fb942f8cf2a5d5206f6a54083569a"
+    "mesh_after_layers.png": "c837c6432b2a03bddb01d9bfc7c3b022edd1a9b5a265b1ea656a90e8156cab9d"
+  },
+  "gpu_timestamps": {
+    "service_log_sha256": "ba21f393e3ddf342c20b62a6c5723cbcb6d504bf837bfd4139b82b80f8a1ca7c",
+    "whole_gpu_frame": {
+      "count": 1199,
+      "p50_ns": 1621019,
+      "p95_ns": 4024948,
+      "p99_ns": 5733166
+    },
+    "passes": {
+      "clear": {
+        "count": 401,
+        "p50_ns": 354410,
+        "p95_ns": 561073,
+        "p99_ns": 716046
+      },
+      "mesh_after_layers": {
+        "count": 399,
+        "p50_ns": 1057904,
+        "p95_ns": 1372408,
+        "p99_ns": 3574154
+      },
+      "mesh_projection": {
+        "count": 399,
+        "p50_ns": 1536424,
+        "p95_ns": 1921312,
+        "p99_ns": 2472470
+      },
+      "squash_eye": {
+        "count": 798,
+        "p50_ns": 1134012,
+        "p95_ns": 1602093,
+        "p99_ns": 3185742
+      }
+    },
+    "quantiles": "nearest rank, nanoseconds"
   },
   "backend": "lvp",
   "screenshots": {
@@ -42,15 +79,15 @@
       ],
       "halves_left_to_right": [
         {
-          "red": 296808,
+          "red": 296727,
           "green": 0,
-          "blue": 10139,
+          "blue": 10137,
           "magenta": 0
         },
         {
           "red": 0,
-          "green": 296791,
-          "blue": 10110,
+          "green": 296766,
+          "blue": 10144,
           "magenta": 0
         }
       ]
@@ -66,42 +103,5 @@
   ],
   "client_counts": [
     "projection=400 projection_plus_quad=400 no_layers=400 static_image_releases=1"
-  ],
-  "gpu_timestamps": {
-    "service_log_sha256": "418ead9f95fa40776edcaf1787aaf1049e7c420af439e396c11e912d9d500fb7",
-    "whole_gpu_frame": {
-      "count": 1208,
-      "p50_ns": 1564369,
-      "p95_ns": 3735461,
-      "p99_ns": 4236162
-    },
-    "passes": {
-      "clear": {
-        "count": 407,
-        "p50_ns": 458677,
-        "p95_ns": 614281,
-        "p99_ns": 706544
-      },
-      "mesh_after_layers": {
-        "count": 402,
-        "p50_ns": 1050736,
-        "p95_ns": 1216683,
-        "p99_ns": 1433231
-      },
-      "mesh_projection": {
-        "count": 399,
-        "p50_ns": 1486695,
-        "p95_ns": 1887701,
-        "p99_ns": 2301932
-      },
-      "squash_eye": {
-        "count": 804,
-        "p50_ns": 1103872,
-        "p95_ns": 1492388,
-        "p99_ns": 1777583
-      }
-    },
-    "quantiles": "nearest rank, nanoseconds"
-  },
-  "per_frame": "per-frame/graphics-host-layers.ndjson.gz"
+  ]
 }

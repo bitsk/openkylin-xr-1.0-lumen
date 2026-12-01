@@ -1,10 +1,11 @@
-"""Export per-frame graphics timestamps from one native compositor session."""
+"""Export per-frame graphics timestamps from one native stereo compositor session."""
 import argparse
 import gzip
 import hashlib
 import json
 import math
 from collections import defaultdict
+from decimal import Decimal
 from pathlib import Path
 
 
@@ -24,7 +25,15 @@ def main():
     parser.add_argument("frames_gz", type=Path)
     parser.add_argument("--bench", type=Path, help="select frame starts in this lumen-bench capture")
     args = parser.parse_args()
-    window = json.loads(args.bench.read_bytes()) if args.bench else None
+    window = None
+    if args.bench is not None:
+        data = json.loads(args.bench.read_bytes(), parse_float=Decimal)
+        if not isinstance(data, dict) or not {"start_mono_s", "end_mono_s"} <= data.keys():
+            raise ValueError("expected lumen-bench start_mono_s and end_mono_s")
+        start, end = data["start_mono_s"], data["end_mono_s"]
+        if not all(type(v) in (int, Decimal) and Decimal(v).is_finite() for v in (start, end)) or end <= start:
+            raise ValueError("expected a finite, strictly increasing lumen-bench capture window")
+        window = (start * 1_000_000_000, end * 1_000_000_000)
     frames = {}
     passes = defaultdict(list)
     digest = hashlib.sha256()
@@ -44,16 +53,34 @@ def main():
                     raise ValueError(f"duplicate compositor frame {frame}")
                 frames[frame] = row
 
+    orphan_passes = passes.keys() - frames.keys()
+    if orphan_passes:
+        raise ValueError(f"pass timestamps without a graphics frame: {sorted(orphan_passes)[:5]}")
+    if window is not None:
+        before = [frame for frame, row in frames.items() if int(row["mono_start_ns"]) <= window[0]]
+        after = [frame for frame, row in frames.items() if int(row["mono_start_ns"]) >= window[1]]
+        if not before or not after:
+            raise ValueError("graphics log does not bracket the entire lumen-bench window")
+        first, last = max(before), min(after)
+        bracket = sorted(frame for frame in frames if first <= frame <= last)
+        if last <= first or len(bracket) != last - first + 1:
+            raise ValueError("incomplete compositor frame IDs across the lumen-bench window")
+        starts = [int(frames[frame]["mono_start_ns"]) for frame in bracket]
+        if any(a >= b for a, b in zip(starts, starts[1:])):
+            raise ValueError("non-monotonic compositor frame starts across the lumen-bench window")
     by_stage = defaultdict(list)
     whole_frame = []
     output = []
     for frame, row in sorted(frames.items()):
         start_ns = int(row["mono_start_ns"])
-        if window and not window["start_mono_s"] <= start_ns / 1e9 < window["end_mono_s"]:
+        if window is not None and not window[0] <= start_ns < window[1]:
             continue
         stages = passes[frame]
-        if int(row["gpu_duration_valid"]) != 1 or not stages:
-            raise ValueError(f"incomplete GPU timestamps for compositor frame {frame}")
+        names = tuple(stage["pass"] for stage in stages)
+        if int(row["gpu_duration_valid"]) != 1 or names not in (
+            ("mesh_projection",), ("squash_eye", "squash_eye", "mesh_after_layers"), ("clear",)
+        ):
+            raise ValueError(f"incomplete stereo GPU timestamps for compositor frame {frame}: {names}")
         elapsed = int(row["gpu_duration_ns"])
         whole_frame.append(elapsed)
         for stage in stages:

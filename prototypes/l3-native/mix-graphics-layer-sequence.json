@@ -1,0 +1,94 @@
+{
+  "board": "MIX A081",
+  "runtime": "09ca57607264740d04799f0939741b81f1cf1959",
+  "payload": "projection, projection+quad, zero layers",
+  "client_exit": 0,
+  "client_validation": "validation_errors=0 validation_warnings=0",
+  "service_requested_layer": "VK_LAYER_KHRONOS_validation",
+  "service_level_counts": {
+    "validation_error_lines": 0,
+    "validation_warning_lines": 0,
+    "all_vuid_count": 0
+  },
+  "view_recommendations": [
+    [
+      2564,
+      2688
+    ],
+    [
+      2564,
+      2688
+    ]
+  ],
+  "target": {
+    "renderer": "graphics",
+    "format": "VK_FORMAT_B8G8R8A8_SRGB",
+    "color_space": "VK_COLOR_SPACE_SRGB_NONLINEAR_KHR",
+    "usage": "0x10",
+    "supported_usage": "0x8009f",
+    "extent": "1920x3664"
+  },
+  "client_submission_lines": [
+    "projection=400 projection_plus_quad=400 no_layers=400 static_image_releases=1"
+  ],
+  "wearer_confirmation": null,
+  "private_archive": "$LUMEN_BUILD_ROOT/l3-gfx-board/raw/mix-gd.tgz",
+  "archive_sha256": "e76ab15ede8828f0a092a58134339ee785bb67309253ff79162d3572ec9cac53",
+  "per_frame": "per-frame/mix-graphics-layer-sequence.ndjson.gz",
+  "gpu_timing": {
+    "service_log_sha256": "c496df2dab5eca4a37aeba88a33e1208a97090e3271959b9b56502fab9936ac4",
+    "whole_gpu_frame": {
+      "count": 1205,
+      "p50_ns": 2845052,
+      "p95_ns": 11191770,
+      "p99_ns": 11343853
+    },
+    "passes": {
+      "clear": {
+        "count": 404,
+        "p50_ns": 503124,
+        "p95_ns": 503541,
+        "p99_ns": 503749
+      },
+      "mesh_after_layers": {
+        "count": 403,
+        "p50_ns": 4717864,
+        "p95_ns": 4944062,
+        "p99_ns": 5082656
+      },
+      "mesh_projection": {
+        "count": 398,
+        "p50_ns": 2843697,
+        "p95_ns": 2847083,
+        "p99_ns": 2851249
+      },
+      "squash_eye": {
+        "count": 806,
+        "p50_ns": 3096510,
+        "p95_ns": 3266614,
+        "p99_ns": 3340156
+      }
+    },
+    "quantiles": "nearest rank, nanoseconds"
+  },
+  "whole_gpu_frame_by_final_pass": {
+    "clear": {
+      "count": 404,
+      "p50_ns": 503958,
+      "p95_ns": 504374,
+      "p99_ns": 504635
+    },
+    "mesh_projection": {
+      "count": 398,
+      "p50_ns": 2845052,
+      "p95_ns": 2848437,
+      "p99_ns": 2852552
+    },
+    "mesh_after_layers": {
+      "count": 403,
+      "p50_ns": 10899843,
+      "p95_ns": 11306614,
+      "p99_ns": 11497812
+    }
+  }
+}

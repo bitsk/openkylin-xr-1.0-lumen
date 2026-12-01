@@ -138,6 +138,10 @@ VR700 采用同一份 `xr-shell@dd0180f` ARM64 二进制切换投影与单 Quad�
 
 图形网格路径已通过主机 llvmpipe 的裁剪双眼投影、投影叠加 Quad、空图层各 400 帧。双端 Vulkan validation 为 0 错误、0 警告。单投影直接画入 sRGB 目标；多层先分别合成两眼，再由一次网格 pass 同时输出双眼。[逐眼颜色计数与分阶段时间戳](prototypes/l3-native/graphics-host-layers.json)
 
+两款头显从各自的 RGB 光学多项式生成每眼 164×164 格、边缘加密的网格。匹配尺寸下左右眼全屏最大坐标误差均为 VR700 0.288 源像素、MIX 0.288 源像素；在 2564×2688 下分别为 0.475、0.483 源像素。Intel GPU 离屏运行 24 组 production shader，校验 0/0，图形路径在打包子矩形中采到邻眼颜色的像素数为零。[逐眼逐色误差与边界](prototypes/l3-native/graphics-optics.json) · [中心采样密度](prototypes/l3-native/optical-sampling-density.json)
+
+MIX 在 1920×3664 内屏运行最终 ARM64 候选。单投影网格 pass 的中位耗时为 2.844 ms；投影加 Quad 时，每眼合成 pass 的中位数为 3.097 ms，最后双眼网格 pass 为 4.718 ms。主机上的独立 Shell 和 Wayland 回归亦达到双端 validation 0/0，关窗后服务、Shell、窗口服务均恢复初始 FD 数。[MIX 原始分帧](prototypes/l3-native/mix-graphics-layer-sequence.json) · [Shell 生命周期](prototypes/l3-native/graphics-shell-host.json)
+
 [原生复现入口](prototypes/l3-native/README.md) · [最终源与产物](prototypes/l3-native/artifacts.json) · [五轮交接及退出盘点](prototypes/l3-native/five-handoffs.json) · [逐帧记录](prototypes/l3-native/per-frame/index.json) · [最终 60 秒](prototypes/l3-native/final-motion.json) · [调度根因](prototypes/l3-native/cadence-diagnosis.json) · [完整性能样本](prototypes/l3-native/native-performance.json) · [姿态来源](prototypes/l3-native/pose-source.json) · [原生实际样本](prototypes/l3-native/pose-sample.json) · [Xwayland 完整闭环](prototypes/l3-native/xwayland-glx.json) · [直启草案](prototypes/l3-native/appliance-draft.json)
 
 ---

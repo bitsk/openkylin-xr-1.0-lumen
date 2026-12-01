@@ -1,0 +1,101 @@
+{
+  "source": "09ca57607264740d04799f0939741b81f1cf1959",
+  "backend": "llvmpipe",
+  "exit": {
+    "service": 0,
+    "shell": 0,
+    "wayland": 0,
+    "app": 0
+  },
+  "fds_after_exit": {
+    "service": false,
+    "shell": false,
+    "wayland": false,
+    "app": false
+  },
+  "stats": {
+    "initial": {
+      "shm_commits": 0,
+      "dmabuf_commits": 0,
+      "protocol_errors": 0
+    },
+    "mapped": {
+      "shm_commits": 1,
+      "dmabuf_commits": 0,
+      "protocol_errors": 0
+    },
+    "stable": {
+      "shm_commits": 1,
+      "dmabuf_commits": 0,
+      "protocol_errors": 0
+    },
+    "closed": {
+      "shm_commits": 1,
+      "dmabuf_commits": 0,
+      "protocol_errors": 0
+    }
+  },
+  "validation": {
+    "service": {
+      "errors": 0,
+      "warnings": 0,
+      "vuid": 0
+    },
+    "shell": {
+      "errors": 0,
+      "warnings": 0,
+      "vuid": 0
+    },
+    "wayland": {
+      "errors": 0,
+      "warnings": 0,
+      "vuid": 0
+    },
+    "app": {
+      "errors": 0,
+      "warnings": 0,
+      "vuid": 0
+    }
+  },
+  "shell_cleanup": [
+    "XR_SHELL_CLEANUP=1 FRAMES=305 EYES=[305, 305] VALIDATION_ERRORS=0"
+  ],
+  "wayland_summary": [
+    "XR_WAYLAND_SUMMARY snapshots=1 releases=1"
+  ],
+  "targets": [
+    " INFO [comp_target_swapchain_create_images] Display target: renderer=graphics format=VK_FORMAT_B8G8R8A8_SRGB color_space=VK_COLOR_SPACE_SRGB_NONLINEAR_KHR image_usage=0x10 supported_usage=0x8009f extent=640x360"
+  ],
+  "bin_sha256": {
+    "service": "67d6043b4ee50d251abbd31388f68282b65308bfd0a3c5f80bc8f8dfc68482e5",
+    "shell": "e250a6c01d7d15f9bcb08c52080a5859d4fe76d4f2e3c7191028fac4cfaab13a",
+    "wayland": "10477d99cb07fca93aaa4f4d68a96e42ad2b021f997ea259b4ca5ad5e1f306bc",
+    "app": "79e93d240db2b66edfba8c3fa6b3cab13f8333bc7a3ca56f0e0f6e4a5ac668ef"
+  },
+  "close_request": "WindowIntent",
+  "fd_totals": {
+    "initial": {
+      "service": 75,
+      "shell": 19,
+      "wayland": 10
+    },
+    "mapped": {
+      "service": 75,
+      "shell": 19,
+      "wayland": 12
+    },
+    "closed": {
+      "service": 75,
+      "shell": 19,
+      "wayland": 10
+    }
+  },
+  "private_root": "$LUMEN_BUILD_ROOT/l3-graphics/final09-shell1",
+  "logs_sha256": {
+    "service.log": "9f53006fb48bd7d24b42be749561c34d14e0fd2c055e71fefa301e85448dd673",
+    "shell.log": "a43b767824b36c269d4f4f3adcf4d743ba235104a904cb829905131e1063d67f",
+    "wayland.log": "74794c45eb6917b785af5bbfe198ce135ec59e5b4a721a83c2239719b0962687",
+    "app.log": "dcf76a28b39bf14a4a82a6a5690ca249dfc6ecfe1c522aa59d1c8840cec44aeb",
+    "metrics.pb": "0b700363510b6b44df24fe734e6997773ee5de6440690ee975d5ae0d873f0f08"
+  }
+}

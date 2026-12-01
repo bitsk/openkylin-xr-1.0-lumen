@@ -1,4 +1,4 @@
-"""Export the measured DRM, power, thermal and frame records from a VR700 trial."""
+"""Export the measured DRM, power, thermal and frame records from a headset trial."""
 import argparse
 import bisect
 import gzip
@@ -13,8 +13,14 @@ from pathlib import Path
 def summarize(archive, workload, steam, destination):
     trial = archive.name.removesuffix(".tgz")
     with tarfile.open(archive) as source:
+        bench_name = f"{workload}-bench.json" if steam else f"{workload}/bench.log"
+        roots = [member.name.removesuffix(bench_name) for member in source.getmembers()
+                 if member.isfile() and (member.name == bench_name or member.name.endswith("/" + bench_name))]
+        if len(roots) != 1:
+            raise ValueError(f"expected one {bench_name} in {archive.name}, found {len(roots)}")
+
         def read(name):
-            return source.extractfile(f"{trial}/{name}").read()
+            return source.extractfile(roots[0] + name).read()
 
         def document(name):
             return json.loads(read(name))

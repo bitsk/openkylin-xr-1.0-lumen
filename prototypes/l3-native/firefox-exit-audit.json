@@ -1,0 +1,49 @@
+{
+  "device": "VR700",
+  "version": "Firefox 146.0.1 ARM64",
+  "scope": "Read-only reinspection of existing physical traces and archive inventories.",
+  "archives": [
+    {
+      "archive": "app-fd.tgz",
+      "sha256": "cc5650db930d42adb042b4209749220474ce9f136f42319b38a67dd0860a35e2",
+      "core_or_minidump_members": 0
+    },
+    {
+      "archive": "app-fd2.tgz",
+      "sha256": "25934ecbe02e3616e8c81c23b8c09ef25ecc2e9b5873b3a530d80bd54954e594",
+      "core_or_minidump_members": 0
+    },
+    {
+      "archive": "ftrace.tgz",
+      "sha256": "765c0bab342926928843367bd99ff093bb8282b3b89c74ad39e18ddbddb92730",
+      "core_or_minidump_members": 0
+    },
+    {
+      "archive": "full-ftrace.tgz",
+      "sha256": "224cb6bea9e431c3340fb1d99abd32bfa6b1f92f61092a82f9d00261011c49c3",
+      "core_or_minidump_members": 0
+    },
+    {
+      "archive": "fxtrace.tgz",
+      "sha256": "2f271c8b87eeb1d4ae997b56bfd8830d91494bf53e30c8ed8329f78a1db3f417",
+      "core_or_minidump_members": 0
+    }
+  ],
+  "fault_sequence": [
+    "execve(firefox-bin) = 0",
+    "SIGSEGV SEGV_MAPERR address 0",
+    "exit_group(11)",
+    "exited with 11"
+  ],
+  "same_run_coredump_entries": {
+    "app-fd": 0,
+    "app-fd2": 0
+  },
+  "symbolized_stack": null,
+  "faulting_module": null,
+  "provider_protocol_errors": 0,
+  "source": "desktop-app-fds.json",
+  "browser_dmabuf_verified": false,
+  "observed_transport": "SHM",
+  "conclusion": "The channel-close messages and address-zero signal do not establish which module caused the fault. The second run returned both live descriptor counts to baseline."
+}
