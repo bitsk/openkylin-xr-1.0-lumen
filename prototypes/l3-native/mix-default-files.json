@@ -96,5 +96,28 @@
     "stock_tracking": true
   },
   "limits": "Content DMA-BUF commits, unique shell images, compositor frames and display refreshes count separate operations. The static client's content was unchanged. The 140% per-axis scale is retained, with source sampling density documented in optical-sampling-density.json.",
-  "provider_release_statistic": "buffer_releases was unchanged during DMA imports; this counter alone does not establish per-buffer timeline completion"
+  "provider_release_statistic": "buffer_releases was unchanged during DMA imports; this counter alone does not establish per-buffer timeline completion",
+  "compute_reference": {
+    "source": "9a5ecc6cad053cae3a2c3030e7966b2e6bd348bd",
+    "timing": "per-frame/mix-cf-ubwc-timing.json",
+    "resources": "per-frame/mix-cf-ubwc-resources.json",
+    "actual_width_height_at_window_boundaries": [
+      [
+        1600,
+        900
+      ],
+      [
+        1600,
+        900
+      ]
+    ],
+    "distinct_shell_hz": 40.919132,
+    "compositor_hz": 89.951122,
+    "repeated_latches": 3040,
+    "completed_present_ids": 5577,
+    "active_dmabuf_content_commits": 2419,
+    "shm_commits_delta": 0,
+    "whole_gpu_p50_ns": 6883124,
+    "total_gpu_ms_per_s": 970.0835282514456
+  }
 }

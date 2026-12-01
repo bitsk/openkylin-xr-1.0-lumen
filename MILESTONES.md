@@ -146,7 +146,7 @@ MIX 每眼 1532×1604、587 MHz、原生 90 Hz 模式下，60 秒移动同一窗
 
 MIX 改用同一块面板的 72 Hz 模式，按同一配方连续实测 SteamVR → 原生 → SteamVR，总 GPU 为 435.249 → 297.687 → 436.582 ms/s。原生较两侧均值降低 31.71%，其中 Shell 为 169.74、Monado 为 127.94 ms/s。三段各移窗 100 次，客户 SHM 新增提交均为零。原生 4,319 个 present ID 全部完成，锁存 4,316 个不同应用帧。电池净放电为 0.277 → 0.025 → 0.260 W。原生与两次 Steam 的 GPU 温区无交集，整机输入功率缺测，L3.4 的等热与整机能耗门禁继续开放。[完整对照与分段原始数据](prototypes/l3-native/mix-graphics-motion-aba.json)
 
-MIX 的 Turnip 跟踪记录了 1,206 次最终面板绘制，全部启用 UBWC，全部由驱动选择 sysmem。806 次中间眼缓冲绘制均在 sysmem，未启用 UBWC。在默认每眼 2564×2688 的 62 秒活跃 Files 窗口中，2,424 次 UBWC DMA-BUF 内容提交、零次 SHM 提交，5,579 个 present ID 完成。合成为 89.98 Hz，实际锁存的不同 Shell 帧为 55.34 Hz。默认缩放保持 140%。[驱动逐附件跟踪](prototypes/l3-native/mix-turnip-renderpasses.json) · [Files 与分帧资源](prototypes/l3-native/mix-default-files.json)
+MIX 的 Turnip 跟踪记录了 1,206 次最终面板绘制，全部启用 UBWC，全部由驱动选择 sysmem。806 次中间眼缓冲绘制均在 sysmem，未启用 UBWC。在默认每眼 2564×2688 的 62 秒活跃 Files 窗口中，2,424 次 UBWC DMA-BUF 内容提交、零次 SHM 提交，5,579 个 present ID 完成。合成为 89.98 Hz，实际锁存的不同 Shell 帧为 55.34 Hz。同机旧 compute 的相同 Files 场景为 40.92 Hz，合成整帧 GPU 中位数从 6.883 降到 2.697 ms。默认缩放保持 140%。[驱动逐附件跟踪](prototypes/l3-native/mix-turnip-renderpasses.json) · [Files 与分帧资源](prototypes/l3-native/mix-default-files.json)
 
 同一 MIX、每眼 1532×1604、90 Hz、100 次移窗，旧 compute 与新 mesh 的合成整帧 GPU 中位数为 6.752 与 1.769 ms，锁存的不同 Shell 帧分别为 86.55 与 89.97 Hz。两段各完成 5,399 个 present ID。独立三色图集在同一 Turnip 跟踪配置中测得，投影加 Quad 的整帧 GPU 中位数从 27.244 降至 10.989 ms，新路径仍有 106/403 帧超过 90 Hz 周期。VR700 的旧 compute 数据与 MIX 的这些结果分案归档。[旧 compute 逐帧](prototypes/l3-native/per-frame/mix-cm-motion-timing.json) · [单层与多层分解](prototypes/l3-native/mix-graphics-compute-layers.json)
 
