@@ -1,0 +1,94 @@
+{
+  "platform": {
+    "arch": "AArch64",
+    "execution": "QEMU user 9.0.2, independent XCB/Xvfb, llvmpipe 26.0.3, simulated HMD"
+  },
+  "branch": "lumen/l4-passthrough-multitask",
+  "commits": {
+    "first_physical_provider": "d39df82d16f3626e75c30c2f851591e5082ef27c",
+    "fence_retirement_and_recorded_views": "e1d56a580820bc7c5d8b253a256b6326acd301b6",
+    "explicit_sync_handshake": "11d1db871775b5302f94051d3e74f4695a7c8647"
+  },
+  "ipc_abi": {
+    "sizeof_info_bytes": 144,
+    "external_sync_capability_offset": 4,
+    "formats_offset": 8,
+    "max_texture_size_offset": 136,
+    "external_loader_api_changed": false
+  },
+  "build": {
+    "slot": "cmake-active/xr-monado",
+    "warnings": 0,
+    "tests_enabled": true,
+    "warning_as_error": true,
+    "test_only_mock_module": "Original tests_comp_client_vulkan links comp_mock"
+  },
+  "observation": {
+    "real_loader_create_get_system_destroy_cycles": 12,
+    "client_connections": 13,
+    "client_disconnects": 13,
+    "provider_validation_errors": 0,
+    "provider_validation_warnings": 0,
+    "graphics_client_without_external_sync": "XR_ERROR_GRAPHICS_DEVICE_INVALID (-38) at xrCreateSession",
+    "presentation_of_3d_frames": 0,
+    "physical_kms": false
+  },
+  "before_explicit_sync": {
+    "first_failed_operation": "xrCreateSwapchain after successful xrCreateSession",
+    "vulkan": "VK_ERROR_OUT_OF_DEVICE_MEMORY in vkAllocateMemory",
+    "size": [
+      400,
+      300
+    ],
+    "udmabuf_control_request": "0x40187542",
+    "udmabuf_bytes": 483328,
+    "host_fd_created": true,
+    "qemu_guest_errno": "ENOTTY (25)",
+    "opaque_fd_caps": "Color/depth import and export are advertised",
+    "sync_fd_fence": false,
+    "opaque_fd_timeline": false
+  },
+  "raw": "raw/native-provider-offline.log",
+  "physical": "mix-native-first-run.json",
+  "reproduce": [
+    "Use the locked offline ARM64 CMake profile with BUILD_TESTING, XRT_MODULE_COMPOSITOR_MOCK and CMAKE_COMPILE_WARNING_AS_ERROR enabled. Build vultra-direct, openxr_monado and the five listed tests in the shared slot. Run each ARM64 executable. Select the existing hidden GPU case with tests_comp_client_vulkan client_compositor.",
+    "Launch the direct provider with --openxr-clients and validation under XCB with the simulated HMD in its own runtime directory. Select its paired ARM64 OpenXR runtime and llvmpipe with explicit loader and driver manifests. Run openxr-reconnect, then the minimal projection client with --depth-alpha. On llvmpipe without external sync the graphics client must fail at session creation."
+  ],
+  "elf_sha256": {
+    "monado-client-retire": {
+      "libopenxr_monado.so": "fdb559a4332a7ffa5f9dd804c87872c423168f3f7d68f89e5b4bf29c0f05b9f6",
+      "libvultra-direct.so": "8470694453bddaf0117ddd975875ea11bffaf8639e97285bec0a30ee288a66c7"
+    },
+    "monado-explicit-sync": {
+      "libopenxr_monado.so": "62bf46f1f103cf3439e5ff534046802d364386af15484cf192fcd69a269e6a49",
+      "libvultra-direct.so": "b0d2bb8e196f7f9353f6acc043bc7654ae8e0f84ad46061ffaa114ef0079a6b4"
+    }
+  },
+  "tests": [
+    {
+      "suite": "tests_history_buf",
+      "assertions": 183,
+      "cases": 4
+    },
+    {
+      "suite": "tests_a081_prediction",
+      "assertions": 46,
+      "cases": 2
+    },
+    {
+      "suite": "tests_comp_layer_image_refs",
+      "assertions": 23,
+      "cases": 1
+    },
+    {
+      "suite": "tests_vk_immediate_submit",
+      "assertions": 11,
+      "cases": 1
+    },
+    {
+      "suite": "tests_comp_client_vulkan",
+      "assertions": 3,
+      "cases": 1
+    }
+  ]
+}

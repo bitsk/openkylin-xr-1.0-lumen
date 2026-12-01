@@ -1,0 +1,46 @@
+ARM64 QEMU unit results
+tests_history_buf All tests passed (183 assertions in 4 test cases)
+tests_a081_prediction All tests passed (46 assertions in 2 test cases)
+tests_comp_layer_image_refs All tests passed (23 assertions in 1 test case)
+tests_vk_immediate_submit All tests passed (11 assertions in 1 test case)
+tests_comp_client_vulkan All tests passed (3 assertions in 1 test case)
+
+Paired direct IPC session qualification
+loader_create_get_system_destroy=12
+INFO [client_connected] Client 1 connected
+INFO [client_disconnected] Client 1 disconnected
+INFO [client_connected] Client 2 connected
+INFO [client_disconnected] Client 2 disconnected
+INFO [client_connected] Client 3 connected
+INFO [client_disconnected] Client 3 disconnected
+INFO [client_connected] Client 4 connected
+INFO [client_disconnected] Client 4 disconnected
+INFO [client_connected] Client 5 connected
+INFO [client_disconnected] Client 5 disconnected
+INFO [client_connected] Client 6 connected
+INFO [client_disconnected] Client 6 disconnected
+INFO [client_connected] Client 7 connected
+INFO [client_disconnected] Client 7 disconnected
+INFO [client_connected] Client 8 connected
+INFO [client_disconnected] Client 8 disconnected
+INFO [client_connected] Client 9 connected
+INFO [client_disconnected] Client 9 disconnected
+INFO [client_connected] Client 10 connected
+INFO [client_disconnected] Client 10 disconnected
+INFO [client_connected] Client 11 connected
+INFO [client_disconnected] Client 11 disconnected
+INFO [client_connected] Client 12 connected
+INFO [client_disconnected] Client 12 disconnected
+INFO [client_connected] Client 13 connected
+INFO [client_disconnected] Client 13 disconnected
+RESULT rc=0 matched=0
+validation=0
+external_fence_fd: false
+external_semaphore_fd: false
+timelineSemaphore: true
+XR_ERROR_GRAPHICS_DEVICE_INVALID in xrCreateSession: Direct display requires an enabled external timeline semaphore or native frame fence
+xrCreateSession(x, &si, &session) = -38
+
+Before explicit sync negotiation: same UDMABUF_CREATE request, host then QEMU ARM64
+UDMABUF_CREATE request=0x40187542 fd_created=1 errno=0 (Success)
+UDMABUF_CREATE request=0x40187542 fd_created=0 errno=25 (Inappropriate ioctl for device)
