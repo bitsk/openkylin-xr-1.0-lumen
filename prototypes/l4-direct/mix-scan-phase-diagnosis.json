@@ -1,0 +1,114 @@
+{
+  "scope": "MIX, repeat 100-move black window and active 1600x900 UBWC Files. CPU wake, acquire, latch and submission are measured in the production path; scanout periods and the independent collector wake time come from the kernel CRTC trace.",
+  "source": "check-scan-phase.py",
+  "additional_timestamps": "raw/mix-scan-phase-stages.json.gz",
+  "public_input": "Same-name raw frame and CRTC archives for M6/M7/F2/F3. Additional fields share the corresponding archive clock origin.",
+  "p99_ms": {
+    "m6": {
+      "predicted_interval": 11.264,
+      "actual_wake_interval": 11.2907,
+      "acquired_interval": 11.3041,
+      "actual_latch_interval": 11.3568,
+      "actual_kernel_crtc_interval": 11.1146,
+      "independent_crtc_reader_wake_lag": 0.1258,
+      "image_acquire_wait": 3.53,
+      "gpu_timestamp": 1.5832
+    },
+    "m7": {
+      "predicted_interval": 12.6725,
+      "actual_wake_interval": 13.0464,
+      "acquired_interval": 12.6266,
+      "actual_latch_interval": 12.6419,
+      "actual_kernel_crtc_interval": 11.1146,
+      "independent_crtc_reader_wake_lag": 1.3316,
+      "image_acquire_wait": 5.8534,
+      "gpu_timestamp": 1.5835
+    },
+    "f2": {
+      "predicted_interval": 11.2648,
+      "actual_wake_interval": 11.3489,
+      "acquired_interval": 11.3469,
+      "actual_latch_interval": 11.4654,
+      "actual_kernel_crtc_interval": 11.1145,
+      "independent_crtc_reader_wake_lag": 0.1417,
+      "image_acquire_wait": 0.1213,
+      "gpu_timestamp": 4.7614
+    },
+    "f3": {
+      "predicted_interval": 12.7111,
+      "actual_wake_interval": 13.0259,
+      "acquired_interval": 13.0348,
+      "actual_latch_interval": 13.12,
+      "actual_kernel_crtc_interval": 11.1145,
+      "independent_crtc_reader_wake_lag": 1.5283,
+      "image_acquire_wait": 0.7062,
+      "gpu_timestamp": 5.5472
+    }
+  },
+  "repeat_analysis": [
+    "M6 and M7 each produced 5399 latches and both requested one period throughout the measured window. In M7, 950 of 5398 latch intervals exceeded 11.5 ms. The correlations of latch interval with completed image-acquisition interval and wake interval were 0.9965 and -0.3207 respectively. In F3 these correlations were 0.9847 and 0.9676. Each correlation pairs adjacent intervals by frame ID.",
+    "The kernel CRTC intervals remained stable, but the independent DRM event collector and the Vulkan FIRST_PIXEL_OUT waiter saw later CPU delivery on both repeated workloads. The WSI returns the FIRST_PIXEL_OUT host observation after the display fence wait. The production pacer uses it as the current scan phase."
+  ],
+  "k1_phase_candidate": {
+    "commit": "81e93dd664678b2cf42d7773d3b8f8359592d7d6",
+    "base": "e5c256c366a6493064d86974232f70803b97357b",
+    "arm64_sha256": "2200704857462a09c04a3efcd8bd200958beb04a553d8feabf8618d1d375c1cc",
+    "host_tests_passed": 27,
+    "qemu_tests_passed": 26,
+    "estimator": "Project real recent host FIRST_PIXEL_OUT observations by whole nominal periods. Take the tightest upper estimate within the previous 32 periods. Actual pose reads and present completion bounds retain their original timestamps.",
+    "offline_replay": "Compare each received event to its nearest kernel CRTC edge. Adjacent phase intervals require consecutive kernel edges. A scan observation with no near neighbor at the archive boundary is omitted.",
+    "estimated_phase_interval_p99_ms": {
+      "m6": {
+        "latest_observation": 11.264,
+        "bounded_history": 11.1149
+      },
+      "m7": {
+        "latest_observation": 12.6726,
+        "bounded_history": 11.1542
+      },
+      "f2": {
+        "latest_observation": 11.2563,
+        "bounded_history": 11.113
+      },
+      "f3": {
+        "latest_observation": 12.7111,
+        "bounded_history": 11.15
+      }
+    },
+    "short_device_run": "k1-black-cadence.json",
+    "result": "1080 completed presents, 89.9947 Hz, actual predicted interval P99 11.1402 ms, actual latch P99 12.5239 ms. The short-run 11.5 ms gate failed.",
+    "stages": "Actual wake/acquired/latch interval P99 were 12.5798/12.5738/12.5239 ms, and image acquire wait P99 was 0.1545 ms. On the 88 intervals above 11.5 ms, the median adjacent change in actual wake time relative to predicted phase was +0.6864 ms, while the WSI wait change was +0.0158 ms.",
+    "promoted": false
+  },
+  "kd_wake_attribution": {
+    "source": "kd-black-cadence.json",
+    "same_frame_deadlines": "raw/kd-wake-timing.jsonl.gz",
+    "independent_analysis": "Each of 1080 main thread wait intervals contained one matching scheduler wakeup and one switch-in. All 1080 entered the wait with more than one millisecond remaining.",
+    "requested_interval_p99_ms": 11.3175,
+    "actual_latch_interval_p99_ms": 12.3488,
+    "requested_to_runnable_ms_p50_p95_p99": [
+      0.102,
+      0.5027,
+      1.4457
+    ],
+    "runnable_to_dispatch_ms_p50_p95_p99": [
+      0.008,
+      0.019,
+      0.034
+    ],
+    "dispatch_to_after_wait_ms_p50_p95_p99": [
+      0.0052,
+      0.0085,
+      0.0112
+    ],
+    "switches_from_idle": 1066,
+    "max_core_frequencies_khz": [
+      1804800,
+      2419200,
+      2841600
+    ],
+    "direct_link": "ARM64 resolves nanosleep@GLIBC_2.17; os_precise_sleeper_nanosleep calls a relative nanosleep on Linux. The wait granularity and kernel interrupt delivery behind scheduler wakeup were not separately instrumented for KD.",
+    "experimental_source": "e20150a98d8e468940b0ba071d75c5416740244b",
+    "arm64_sha256": "08d4b20e3122bc41f6d7625d7c50cd3d1408ea7d1cd627662f32fc4d25fdcbcd"
+  }
+}
