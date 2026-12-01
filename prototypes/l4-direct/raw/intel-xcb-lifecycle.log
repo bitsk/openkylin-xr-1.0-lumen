@@ -1,0 +1,14 @@
+ INFO [create_device] Created device and GRAPHICS queue with QUEUE_GLOBAL_PRIORITY_MEDIUM.
+	name: Intel(R) UHD Graphics 770 (ADL-S GT1)
+	caps.minImageCount: 3
+	minImageCount: 3
+	presentMode: VK_PRESENT_MODE_FIFO_KHR
+ INFO [comp_target_swapchain_create_images] Display target: renderer=graphics format=VK_FORMAT_B8G8R8A8_SRGB color_space=VK_COLOR_SPACE_SRGB_NONLINEAR_KHR image_usage=0x10 supported_usage=0x8009f extent=1280x720
+A081_COMP_SLOT frame=1 slot=0 slots=2 outstanding=1 submit_ns=992222434067719 complete_ns=992222435905730 reuse_wait_ns=0 wsi_wait_ns=40968
+A081_COMP_TIMING frame=1 mono_start_ns=992222433014144 acquire_update_ns=73310 dispatch_ns=2585274 present_call_ns=46005 frame_fence_ns=0 finish_query_ns=0 wait_present_ns=0 total_ns=2704589 gpu_duration_valid=1 gpu_duration_ns=14063 compute=0 calibrated=1 present_wait_supported=1
+ERROR [comp_target_swapchain_update_timings] Polling present ID 1: VK_ERROR_DEVICE_LOST
+  REQUIRE( vultra_direct_present(display.get(), 0, nullptr, 0, nullptr) == 0 )
+  -4 == 0
+  SIGTERM - Termination request signal
+test cases:  1 |  0 passed | 1 failed
+assertions: 23 | 21 passed | 2 failed

@@ -122,7 +122,24 @@
       "candidate_icd_tested": false,
       "system_packages_replaced": 0
     },
-    "upstream_fix": "e102ea9fc07b5e1e762acf9099b69769764269e4"
+    "upstream_fix": "e102ea9fc07b5e1e762acf9099b69769764269e4",
+    "reproduction": "intel-xcb.md",
+    "launcher": "check-intel-xcb",
+    "recorded_excerpts": {
+      "lifecycle": {
+        "excerpt": "raw/intel-xcb-lifecycle.log",
+        "original_sha256": "93c270ddb1fe6fb4ba6f292f415f9d8a766b0924e3cec646ce8a387358e144a2",
+        "test_binary_sha256": "bbe40b19350469d93e0d98ca931248f33c3b7657fef226f8467d063d17a97141"
+      },
+      "l3": {
+        "excerpt": "raw/intel-xcb-l3.log",
+        "original_sha256": "3521440726207aaac7c9059f5468bb984a16dc638d3672f0e5345ba2ec70aa54"
+      },
+      "meson": {
+        "excerpt": "raw/intel-xcb-meson.log",
+        "original_sha256": "c47d6c380592c978d62413927b501a27e8d7f3f3b3b416ebc42fd27004632a51"
+      }
+    }
   },
   "mix_single_window_phase": {
     "raw_sha256": "055d905b2da0a79b8fb6d1bba89ab21d262ee40ac06b4ca245a66e5ebd2ce25d",

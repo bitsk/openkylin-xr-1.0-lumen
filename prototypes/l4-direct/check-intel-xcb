@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Run the direct provider's XCB lifecycle test on a private virtual monitor."""
+import argparse
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("test", type=Path, help="host tests_vultra_direct binary")
+    parser.add_argument("icd", type=Path, help="Intel Vulkan driver manifest to test")
+    args = parser.parse_args()
+    test = args.test.resolve(strict=True)
+    icd = args.icd.resolve(strict=True)
+    output = Path(tempfile.mkdtemp(prefix="intel-xcb-", dir=os.environ["LUMEN_BUILD_ROOT"]))
+    print(f"Private session log: {output / 'session.log'}", flush=True)
+
+    with tempfile.TemporaryDirectory(prefix="intel-xcb-") as runtime:
+        env = os.environ.copy()
+        for name in ("DISPLAY", "WAYLAND_DISPLAY", "XAUTHORITY", "DBUS_SESSION_BUS_ADDRESS"):
+            env.pop(name, None)
+        env.update(
+            XDG_RUNTIME_DIR=runtime,
+            XDG_CACHE_HOME=str(output / "cache"),
+            XDG_CONFIG_HOME=str(output / "config"),
+            XDG_STATE_HOME=str(output / "state"),
+            SIMULATED_ENABLE="1",
+            VK_DRIVER_FILES=str(icd),
+            VK_LAYER_VALIDATE_SYNC="1",
+            XRT_A081_COMPOSITOR_TIMING="1",
+        )
+        command = [
+            "dbus-run-session", "--", "mutter", "--headless", "--wayland",
+            "--virtual-monitor", "1600x1200@60", "--wayland-display", "lumen-intel-validation",
+            "--", "timeout", "-k", "4", "46", str(test), "[needgpu]",
+        ]
+        with (output / "session.log").open("x") as log:
+            result = subprocess.run(command, env=env, stdout=log, stderr=subprocess.STDOUT)
+        return result.returncode
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
