@@ -44,3 +44,9 @@ Files 使用实际 `xr-files --window "$files_dir"`。沿用 L3 的 1600 × 900 
 两组活跃 Files 的客户端内容操作与尺寸一致，L4 F2 同时绘制主题过渡。L3 独立 shell 帧与 L4 完成的直接呈现可代表桌面合成吞吐，Files 应用自身的 2426 次更新另计。MIX 的两组 SteamVR 数据采用 72 Hz，不以它代替 90 Hz 等吞吐基线。L3 原始来源为 [72 Hz 移窗 A/B/A](../l3-native/mix-final-motion-aba.json)、[90 Hz 单窗资源](../l3-native/per-frame/mix-s9-motion-resources.json)、[90 Hz 单窗时序](../l3-native/per-frame/mix-s9-motion-timing.json) 和 [Files 工作负载](../l3-native/mix-final-files.json)。
 
 各项数据记录原分辨率、GPU 时钟和温度、进程和 FD 盘点、验证计数以及原系统返回回执。公开原始帧日志使用相对单调时间。早期 F1 复现窗口关闭期间的视图仍在飞行，`mix-close.json` 记录修复后的五轮独立启动、375 次快速内容切换和关闭。Khronos 计数属于实际开启该层的直显进程。佩戴、镜片成像质量、光电脉宽以及内核全局回收均独立于上述测量。
+
+## 连续呈现与多窗对照
+
+连续呈现使用同一个会话。先五次打开真实 Files，每次执行 75 次视图切换并关闭。再映射第六个 1600 × 900 DMA-BUF 窗口，维持 4096 × 2048 晴空全景显示 1800 s。用 DRM CRTC sequence 记录硬件扫描，用同一个 `frame_id` 关联 `DIRECT_FRAME` 与 `COMP_PRESENT_OBSERVED`。每 30 s 记录进程 FD 数，同时保留逐帧跟踪标志、可见表面、图像索引和窗口及天空纹理累计上传量。物理扫描频率与应用每秒实际提交的不同画面分别计算。
+
+多窗对照保持两个独立 Wayland 窗口、Dock 启动器和系统键盘可见。完成流霞、星野、全景和晴空四次主题切换后，固定晴空再采 15 s，每 500 ms 读取 GPU 频率、上下温度和最新直显帧号。Turnip 每个 Mesa 帧从零计数，直显帧号从一计数。按两者的帧号逐帧匹配 binning、25 个 GMEM bin 和整个 pass 的 GPU 时间。`draw_ib_gmem` 位于 `render_pass` 内，二者的时长不能相加。同频同温对照只纳入两段均出现的频率、表面数与 GPU 顶温组合。
