@@ -295,6 +295,71 @@
         "errors": 0,
         "warnings": 0
       }
+    },
+    "mix-plane": {
+      "readback_sha256": "975cdce23670227e723f631f184d902d273be66da08ed7bae3ceef6fb9b7cccd",
+      "eye_measurements": {
+        "left": {
+          "left": {
+            "bars_p05": 0.09305896284668747,
+            "bars_p95": 0.9046611743911496,
+            "bars_michelson_p05_p95": 0.8134567813689341,
+            "edge_10_90_panel_pixels": 0.8999851756874779,
+            "bars_panel_pixels": 9459,
+            "edge_panel_pixels": 3029
+          },
+          "center": {
+            "bars_p05": 0.046665086336880095,
+            "bars_p95": 0.9473065367331998,
+            "bars_michelson_p05_p95": 0.9061037855532623,
+            "edge_10_90_panel_pixels": 1.529607748306941,
+            "bars_panel_pixels": 17466,
+            "edge_panel_pixels": 5634
+          },
+          "right": {
+            "bars_p05": 0.13563332965520566,
+            "bars_p95": 0.8631572134541023,
+            "bars_michelson_p05_p95": 0.7284048580737074,
+            "edge_10_90_panel_pixels": 0.9924444868357397,
+            "bars_panel_pixels": 8406,
+            "edge_panel_pixels": 2692
+          }
+        },
+        "right": {
+          "left": {
+            "bars_p05": 0.13563332965520566,
+            "bars_p95": 0.8631572134541023,
+            "bars_michelson_p05_p95": 0.7284048580737074,
+            "edge_10_90_panel_pixels": 0.9533951327952365,
+            "bars_panel_pixels": 8405,
+            "edge_panel_pixels": 2692
+          },
+          "center": {
+            "bars_p05": 0.05126945837404324,
+            "bars_p95": 0.9473065367331998,
+            "bars_michelson_p05_p95": 0.897314859108871,
+            "edge_10_90_panel_pixels": 1.4956699697771454,
+            "bars_panel_pixels": 17466,
+            "edge_panel_pixels": 5635
+          },
+          "right": {
+            "bars_p05": 0.09305896284668747,
+            "bars_p95": 0.9046611743911496,
+            "bars_michelson_p05_p95": 0.8134567813689341,
+            "edge_10_90_panel_pixels": 1.0269773605142467,
+            "bars_panel_pixels": 9459,
+            "edge_panel_pixels": 3024
+          }
+        }
+      },
+      "input_domain": "single-plane QCOM_COMPRESSED DMA-BUF, exported and imported via a different VkImage",
+      "validation": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "vertex_spirv_sha256": "bca936cf1c37db07ad6821a9b1296396d453fe732cb2ecd9e6dab416291adf0c",
+      "fragment_spirv_sha256": "a70dc8a27fbc69786eae032062cb388466aded6b3bfe81a06b7c351131f33b8a",
+      "pipeline": "planar graphics specialization"
     }
   }
 }

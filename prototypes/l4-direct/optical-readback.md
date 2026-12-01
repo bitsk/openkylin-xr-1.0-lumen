@@ -32,4 +32,6 @@ python3 "$L4_PROTOTYPE/chart.py" readback a081-0.exact direct.rgba
 python3 "$L4_PROTOTYPE/chart.py" chromatic a081-0.exact
 ```
 
-`a081-optics-samples` 是 xr-monado 的现有测试程序。`ubwc` 明确要求导出、导入和采样 Qualcomm 压缩图像。llvmpipe 测量使用 `local`，对应一张同字节的普通 Vulkan 图像。图卡、两张完整实机面板原始读回和分析结果分别位于 `chart.rgba.gz`、`mix-two-pass.rgba.gz`、`mix-direct.rgba.gz` 和 `panel-readback.json`。使用设备数据运行时需要将已验证的 Turnip ICD 和 Khronos layer 加入测试进程环境。每个程序均检查验证回调及 GPU fence，并以失败状态报告错误。
+`a081-optics-samples` 是 xr-monado 的现有测试程序。`ubwc` 明确要求导出、导入和采样 Qualcomm 压缩图像。llvmpipe 测量使用 `local`，对应一张同字节的普通 Vulkan 图像。图卡、两张完整实机面板原始读回和分析结果分别位于 `chart.rgba.gz`、`mix-two-pass.rgba.gz`、`mix-direct.rgba.gz` 和 `panel-readback.json`。平面特化路径分别以同目录的 `plane.vert`、`plane.frag` 编译为 `raycast.vert.spv`、`raycast.frag.spv`，使用相同命令读回。实机原图在 `mix-plane.rgba.gz`，两眼中心条纹对比度为 0.9061 / 0.8973，边缘宽度为 1.5296 / 1.4957 面板像素。
+
+使用设备数据运行时需要将已验证的 Turnip ICD 和 Khronos layer 加入测试进程环境。每个程序均检查验证回调及 GPU fence，并以失败状态报告错误。
