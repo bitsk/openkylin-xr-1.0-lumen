@@ -1,0 +1,68 @@
+{
+  "renderer_source": "b9e3f4b612218bbd370663744083f4dbf1a02564",
+  "device": "MIX A081, Turnip Adreno 650",
+  "scope": "Offscreen full and disjoint sky/window graphics passes, one QCOM_COMPRESSED imported window and the calibrated stereo mesh. One-shot GPU timestamps describe this fixture. Live Files pacing is reported separately.",
+  "eye_extent": [
+    1920,
+    1832
+  ],
+  "input_kit_sha256": "10eb3a0490f9ad3307c99e87a8cd6977d117607a7dcc6b8fdac889542ec06098",
+  "host_geometry": "host-window-sky.json",
+  "movement_inputs": "host-window-move-input.json",
+  "validation_errors": 0,
+  "validation_warnings": 0,
+  "eye_hash_comparisons": 8,
+  "all_identical": true,
+  "cases": {
+    "files": {
+      "full": [
+        "79332593f8ff4b88238e655f8aa69dfb20e6513d6d5ff23fa8a2f944f331133e",
+        "e6fbf992c8acec9c6ba53c2b74fffc7b5868b3d3e76b2cb4cf91c42bcdab0a07"
+      ],
+      "tiles": [
+        "79332593f8ff4b88238e655f8aa69dfb20e6513d6d5ff23fa8a2f944f331133e",
+        "e6fbf992c8acec9c6ba53c2b74fffc7b5868b3d3e76b2cb4cf91c42bcdab0a07"
+      ],
+      "full_one_shot_gpu_ns": 11445416,
+      "tiles_one_shot_gpu_ns": 6574999
+    },
+    "files-eye-height": {
+      "full": [
+        "a9de77fe5c51c3db93e846a10bf9e69b788e9080f7dd666b5a778793042ba102",
+        "35d22e3dd72b163bd6a51725c4b58128c6de4d41c2b8b0073a809dccb72ac76f"
+      ],
+      "tiles": [
+        "a9de77fe5c51c3db93e846a10bf9e69b788e9080f7dd666b5a778793042ba102",
+        "35d22e3dd72b163bd6a51725c4b58128c6de4d41c2b8b0073a809dccb72ac76f"
+      ],
+      "full_one_shot_gpu_ns": 11456874,
+      "tiles_one_shot_gpu_ns": 9311458
+    },
+    "near": {
+      "full": [
+        "f69b48f51424fc2688a289df14bf391517572d7eb0b1a8bb9da1d115c3ca21bf",
+        "d48513a9d03d7789d91eb5717852e9a9fc9fa0f544820ee84caeba29a86eb974"
+      ],
+      "tiles": [
+        "f69b48f51424fc2688a289df14bf391517572d7eb0b1a8bb9da1d115c3ca21bf",
+        "d48513a9d03d7789d91eb5717852e9a9fc9fa0f544820ee84caeba29a86eb974"
+      ],
+      "full_one_shot_gpu_ns": 11452708,
+      "tiles_one_shot_gpu_ns": 11454635
+    },
+    "move-09": {
+      "full": [
+        "cb1ed2f9f4054b734796f3d26b25b44b829c56196e66a17126ad035ac40c6682",
+        "dbb6149820c023baa99c2e29b5f86d189cec63c0cd5d8e704d10ba6ca8025a44"
+      ],
+      "tiles": [
+        "cb1ed2f9f4054b734796f3d26b25b44b829c56196e66a17126ad035ac40c6682",
+        "dbb6149820c023baa99c2e29b5f86d189cec63c0cd5d8e704d10ba6ca8025a44"
+      ],
+      "full_one_shot_gpu_ns": 11421614,
+      "tiles_one_shot_gpu_ns": 5499531
+    }
+  },
+  "representative_raw": "raw/optmap-move09.rgba.gz",
+  "render_logs": "raw/optmap.log"
+}
