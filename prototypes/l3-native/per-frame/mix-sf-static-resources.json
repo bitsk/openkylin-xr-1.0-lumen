@@ -1,0 +1,183 @@
+{
+  "archive": "mix-sf.tgz",
+  "archive_sha256": "2b42e3a722af7e29f8037310583faf8a6bb0f56c26a021ce7bd433d6f8e443ec",
+  "workload": "static",
+  "start_mono_s": 33593.496931203,
+  "end_mono_s": 33608.497292421,
+  "operations": 25,
+  "drm_clients": [
+    {
+      "roles": [
+        "runtime"
+      ],
+      "drm_client_id": 800,
+      "start_ns": 0,
+      "end_ns": 0,
+      "gpu_ms_per_s": 0.0
+    },
+    {
+      "roles": [
+        "runtime"
+      ],
+      "drm_client_id": 802,
+      "start_ns": 129099378,
+      "end_ns": 3824000648,
+      "gpu_ms_per_s": 246.28466046391117
+    },
+    {
+      "roles": [
+        "shell"
+      ],
+      "drm_client_id": 803,
+      "start_ns": 0,
+      "end_ns": 0,
+      "gpu_ms_per_s": 0.0
+    },
+    {
+      "roles": [
+        "shell"
+      ],
+      "drm_client_id": 804,
+      "start_ns": 56965326,
+      "end_ns": 8025033341,
+      "gpu_ms_per_s": 531.113765220478
+    },
+    {
+      "roles": [
+        "shell"
+      ],
+      "drm_client_id": 805,
+      "start_ns": 0,
+      "end_ns": 0,
+      "gpu_ms_per_s": 0.0
+    }
+  ],
+  "total_gpu_ms_per_s": 777.3984256843892,
+  "net_discharge_w": 0.18744330498830228,
+  "input_w": null,
+  "power_samples": 16,
+  "thermal": [
+    {
+      "mono_ns": 33593502328962,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 52300,
+      "bottom_millicelsius": 49900
+    },
+    {
+      "mono_ns": 33594703567496,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 55800,
+      "bottom_millicelsius": 52600
+    },
+    {
+      "mono_ns": 33595905125809,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 55800,
+      "bottom_millicelsius": 53400
+    },
+    {
+      "mono_ns": 33597106702610,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 56200,
+      "bottom_millicelsius": 53000
+    },
+    {
+      "mono_ns": 33598307238501,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 56200,
+      "bottom_millicelsius": 53000
+    },
+    {
+      "mono_ns": 33599507772567,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 55800,
+      "bottom_millicelsius": 53400
+    },
+    {
+      "mono_ns": 33600708411679,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 55800,
+      "bottom_millicelsius": 53000
+    },
+    {
+      "mono_ns": 33601910060448,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 55400,
+      "bottom_millicelsius": 53000
+    },
+    {
+      "mono_ns": 33603111743275,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 56200,
+      "bottom_millicelsius": 53400
+    },
+    {
+      "mono_ns": 33604313437194,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 55800,
+      "bottom_millicelsius": 53400
+    },
+    {
+      "mono_ns": 33605515172411,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 56600,
+      "bottom_millicelsius": 53400
+    },
+    {
+      "mono_ns": 33606715726254,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 56200,
+      "bottom_millicelsius": 53800
+    },
+    {
+      "mono_ns": 33607916282490,
+      "gpu_hz": 587000000,
+      "top_millicelsius": 56200,
+      "bottom_millicelsius": 53400
+    }
+  ],
+  "window_fd_counts_before": {
+    "runtime": {
+      "total": 33,
+      "dmabuf": 17,
+      "snapshot": 0
+    },
+    "shell": {
+      "total": 12,
+      "dmabuf": 0,
+      "snapshot": 0
+    },
+    "provider": {
+      "total": 19,
+      "dmabuf": 0,
+      "snapshot": 0
+    }
+  },
+  "window_fd_counts_after_close": {
+    "runtime": {
+      "total": 33,
+      "dmabuf": 17,
+      "snapshot": 0
+    },
+    "shell": {
+      "total": 11,
+      "dmabuf": 0,
+      "snapshot": 0
+    },
+    "provider": {
+      "total": 19,
+      "dmabuf": 0,
+      "snapshot": 0
+    }
+  },
+  "crtc_events": 1350,
+  "host_display_event_abs_phase_to_nearest_crtc_ns": {
+    "p50": 74121,
+    "p95": 142433,
+    "p99": 202393,
+    "samples": 1349
+  },
+  "openvr": null,
+  "display_trace": "mix-sf-static-display.ndjson.gz",
+  "display_trace_sha256": "0415d89c8a4d3c065112a0ab71ab837ee3bd2fd96d5e01c333090996715ba282"
+}

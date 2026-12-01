@@ -1,0 +1,121 @@
+{
+  "source": "f799514ed27fa5fb079d4382f2281a65d81a5be3",
+  "payload_manifest": {
+    "archive_sha256": "0ce94264e770bb4e9cad4fea94e4f9ea7d23b1b0af4563b7df48c6abf788b97e",
+    "service_library_sha256": "34480f29a6e5934a87b1b6f8480fde056bed04f6c1778532cf7f402c0d0d0230",
+    "openxr_client_library_sha256": "f63a11b47a05d14fdb1815ea23e4a39cd11a0f77ec053b9574ca54dbad66e1c9"
+  },
+  "running_elf": {
+    "receipt_sha256": "35674018bcc4236e9642104af82026cfbfaa89690fddb4851b2efb785d67c9d3",
+    "service": {
+      "library": "libmonado-service.so.1",
+      "library_sha256": "34480f29a6e5934a87b1b6f8480fde056bed04f6c1778532cf7f402c0d0d0230",
+      "executable": "monado-service",
+      "executable_sha256": "9576e4311b50a054999a54b383b00be65d6232f6d2cbb90b584339be9652c147"
+    },
+    "shell": {
+      "library": "libopenxr_monado.so",
+      "library_sha256": "f63a11b47a05d14fdb1815ea23e4a39cd11a0f77ec053b9574ca54dbad66e1c9",
+      "executable": "xr-shell-final",
+      "executable_sha256": "2ff5b24d12798c9865efa53d3b42f126a322df713a4c61dd2d5635198c328c3c"
+    }
+  },
+  "begin_ns": 33611478688012,
+  "end_ns": 33673478901681,
+  "duration_s": 62.000213669,
+  "bench_sha256": "e3e46857337ae8cfc2ba9f2b6202026ec85c0d7d94c21082b30c59df7992fc17",
+  "raw_pb_sha256": "afa3ee34f3ad2aa5b2e65c44e8dceee88517eade9d292ae52955d4482c7ca9ab",
+  "service_sha256": "84019dd4ac596d449554f8a5d813667fa46fb1bd63ae375b1c26d86433b66bd9",
+  "app": [
+    {
+      "session_id": 0,
+      "latches": 5579,
+      "distinct_app_ids": 3706,
+      "repeated_latches": 1873,
+      "distinct_hz": 59.773988,
+      "latches_hz": 89.983561,
+      "latch_interval": {
+        "p50_ns": 11137434,
+        "p95_ns": 11455654,
+        "p99_ns": 11530026
+      },
+      "distinct_first_latch_interval": {
+        "p50_ns": 21665614,
+        "p95_ns": 22491061,
+        "p99_ns": 22618868
+      },
+      "app_wait_wakes": 3706,
+      "app_wake_hz": 59.773988,
+      "discarded": 0,
+      "app_wake_interval": {
+        "p50_ns": 21544108,
+        "p95_ns": 22606839,
+        "p99_ns": 22892297
+      }
+    }
+  ],
+  "graphics": {
+    "service_log_sha256": "84019dd4ac596d449554f8a5d813667fa46fb1bd63ae375b1c26d86433b66bd9",
+    "whole_gpu_frame": {
+      "count": 5579,
+      "p50_ns": 2711249,
+      "p95_ns": 2732395,
+      "p99_ns": 2738645
+    },
+    "passes": {
+      "mesh_projection": {
+        "count": 5579,
+        "p50_ns": 2709739,
+        "p95_ns": 2730833,
+        "p99_ns": 2736979
+      }
+    },
+    "quantiles": "nearest rank, nanoseconds"
+  },
+  "frame_starts": 5579,
+  "compositor_hz": 89.983561,
+  "crtc_ticks": 5580,
+  "crtc_hz": 89.99969,
+  "crtc_missing_sequence_edges": 0,
+  "crtc_interval": {
+    "p50_ns": 11112592,
+    "p95_ns": 11114145,
+    "p99_ns": 11114518
+  },
+  "observed_present_ids_for_frame_starts": 5579,
+  "wsi_completions_with_upper_bound_in_window": 5580,
+  "known_unobserved_ids_for_starts": 0,
+  "complete_bounds_crtc_edge_counts": {
+    "1": 5576
+  },
+  "single_edge_submit_to_scan": {
+    "p50_ns": 21333732,
+    "p95_ns": 21820935,
+    "p99_ns": 21868090
+  },
+  "single_edge_minus_predicted_display": {
+    "p50_ns": -4049685,
+    "p95_ns": -4014698,
+    "p99_ns": -4008114
+  },
+  "physical_present_info_rows": 0,
+  "latch_definition": "Used records in the resource window by when_ns. Distinct ID rates count different session_frame_id values. Repeated latches reuse an application frame. GPU starts are selected by mono_start_ns. Present completion is bounded by KHR present-wait, separate from the independent CRTC counter. A sole CRTC event in a complete bound is a candidate, not an optical measurement.",
+  "resources": "mix-sf-ubwc-resources.json",
+  "traces": {
+    "runtime": {
+      "file": "mix-sf-ubwc-runtime-frames.ndjson.gz",
+      "sha256": "4589790bd9658b85b998e087f7559fb6d5b5a9024bce77de277323a321b8daef",
+      "rows": 20443
+    },
+    "present": {
+      "file": "mix-sf-ubwc-present-frames.ndjson.gz",
+      "sha256": "323d7ad3f0740ab9cfee23cef6be82481853fb23e799784b0c82344d380df116",
+      "rows": 5579
+    },
+    "graphics": {
+      "file": "mix-sf-ubwc-graphics-frames.ndjson.gz",
+      "sha256": "5ca743599a8227513557efeb6d159835b7d7d632b8eb296ee332ef146b1f3767",
+      "rows": 5579
+    }
+  }
+}

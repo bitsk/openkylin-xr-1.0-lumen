@@ -1,0 +1,246 @@
+{
+  "device": "MIX",
+  "runtime": "f799514ed27fa5fb079d4382f2281a65d81a5be3",
+  "eye_extent": [
+    2564,
+    2688
+  ],
+  "graphics_backend": "Turnip Adreno 650",
+  "producer_export_import": {
+    "frames_seen_in_full_session": 2667,
+    "actual_positive_fd_ranges": [
+      11,
+      15
+    ],
+    "fourcc": [
+      "0x34325241"
+    ],
+    "modifiers": [
+      "0x500000000000001"
+    ],
+    "memory_planes": [
+      1
+    ],
+    "all_frames_carried_acquire_release": true,
+    "acquire_point_range": [
+      1,
+      667
+    ],
+    "release_point_range": [
+      1,
+      667
+    ]
+  },
+  "loads": {
+    "static": {
+      "window_seconds": 15.00256355,
+      "window_size": [
+        320,
+        240
+      ],
+      "client_changes": 0,
+      "stats_delta": {
+        "shm_commits": 0,
+        "dmabuf_commits": 0,
+        "buffer_releases": 0,
+        "protocol_errors": 0
+      },
+      "gpu_ms_per_s": {
+        "runtime": 246.28466046391117,
+        "shell": 531.113765220478
+      },
+      "sum_unique_gpu_ms_per_s": 777.3984256843892,
+      "power": {
+        "mean_battery_net_discharge_w": 0.18744330498830228,
+        "mean_input_w": null,
+        "samples": 16,
+        "window_s": 15.000360125
+      },
+      "fds": {
+        "before": {
+          "runtime": {
+            "total": 33,
+            "dmabuf": 17,
+            "snapshot": 0
+          },
+          "shell": {
+            "total": 12,
+            "dmabuf": 0,
+            "snapshot": 0
+          },
+          "provider": {
+            "total": 19,
+            "dmabuf": 0,
+            "snapshot": 0
+          }
+        },
+        "closed": {
+          "runtime": {
+            "total": 33,
+            "dmabuf": 17,
+            "snapshot": 0
+          },
+          "shell": {
+            "total": 11,
+            "dmabuf": 0,
+            "snapshot": 0
+          },
+          "provider": {
+            "total": 19,
+            "dmabuf": 0,
+            "snapshot": 0
+          }
+        }
+      },
+      "mapped_sizes": [
+        [
+          320,
+          240
+        ]
+      ],
+      "measured_sizes": [
+        [
+          320,
+          240
+        ]
+      ],
+      "timing": "per-frame/mix-sf-static-timing.json",
+      "resources": "per-frame/mix-sf-static-resources.json",
+      "distinct_shell_hz": 89.797838,
+      "actual_latches": 1350,
+      "unique_shell_images": 1347,
+      "compositor_hz": 89.997833,
+      "completed_present_ids": 1350,
+      "compositor_gpu": {
+        "count": 1350,
+        "p50_ns": 2729843,
+        "p95_ns": 2739114,
+        "p99_ns": 2743697
+      }
+    },
+    "ubwc": {
+      "window_seconds": 62.001047187,
+      "window_size": [
+        1600,
+        900
+      ],
+      "client_changes": 2426,
+      "stats_delta": {
+        "shm_commits": 0,
+        "dmabuf_commits": 2426,
+        "buffer_releases": 0,
+        "protocol_errors": 0
+      },
+      "gpu_ms_per_s": {
+        "runtime": 244.04993219489765,
+        "shell": 491.0147697051026,
+        "files": 13.60712130321716
+      },
+      "sum_unique_gpu_ms_per_s": 748.6718232032174,
+      "power": {
+        "mean_battery_net_discharge_w": 0.1834984954330928,
+        "mean_input_w": null,
+        "samples": 63,
+        "window_s": 62.000212784
+      },
+      "fds": {
+        "before": {
+          "runtime": {
+            "total": 33,
+            "dmabuf": 17,
+            "snapshot": 0
+          },
+          "shell": {
+            "total": 12,
+            "dmabuf": 0,
+            "snapshot": 0
+          },
+          "provider": {
+            "total": 19,
+            "dmabuf": 0,
+            "snapshot": 0
+          }
+        },
+        "closed": {
+          "runtime": {
+            "total": 33,
+            "dmabuf": 17,
+            "snapshot": 0
+          },
+          "shell": {
+            "total": 11,
+            "dmabuf": 0,
+            "snapshot": 0
+          },
+          "provider": {
+            "total": 19,
+            "dmabuf": 0,
+            "snapshot": 0
+          }
+        }
+      },
+      "mapped_sizes": [
+        [
+          1600,
+          900
+        ]
+      ],
+      "measured_sizes": [
+        [
+          1600,
+          900
+        ]
+      ],
+      "timing": "per-frame/mix-sf-ubwc-timing.json",
+      "resources": "per-frame/mix-sf-ubwc-resources.json",
+      "distinct_shell_hz": 59.773988,
+      "actual_latches": 5579,
+      "unique_shell_images": 3706,
+      "compositor_hz": 89.983561,
+      "completed_present_ids": 5579,
+      "compositor_gpu": {
+        "count": 5579,
+        "p50_ns": 2711249,
+        "p95_ns": 2732395,
+        "p99_ns": 2738645
+      }
+    }
+  },
+  "shell": {
+    "frames": 5803,
+    "validation_errors": 0,
+    "validation_warnings": 0,
+    "cleanup": {
+      "exit_requested": true,
+      "resources_destroyed": true,
+      "session_begun": true,
+      "session_ended": true
+    },
+    "error": null
+  },
+  "provider_release_statistic": "buffer_releases was unchanged during DMA imports; this counter alone does not establish per-buffer timeline completion",
+  "owner_restored": {
+    "stock_ready": true,
+    "stock_head_socket": true,
+    "stock_shell": true,
+    "stock_vrcompositor": true,
+    "stock_tracking": true
+  },
+  "actual_mapped_libraries": {
+    "service": {
+      "library": "libmonado-service.so.1",
+      "library_sha256": "34480f29a6e5934a87b1b6f8480fde056bed04f6c1778532cf7f402c0d0d0230",
+      "executable": "monado-service",
+      "executable_sha256": "9576e4311b50a054999a54b383b00be65d6232f6d2cbb90b584339be9652c147"
+    },
+    "shell": {
+      "library": "libopenxr_monado.so",
+      "library_sha256": "f63a11b47a05d14fdb1815ea23e4a39cd11a0f77ec053b9574ca54dbad66e1c9",
+      "executable": "xr-shell-final",
+      "executable_sha256": "2ff5b24d12798c9865efa53d3b42f126a322df713a4c61dd2d5635198c328c3c"
+    }
+  },
+  "raw_digest": "2b42e3a722af7e29f8037310583faf8a6bb0f56c26a021ce7bd433d6f8e443ec",
+  "compute_same_board_reference": "mix-default-files.json",
+  "measured_archive": "$LUMEN_BUILD_ROOT/l3-gfx-board/raw/mix-sf.tgz"
+}
