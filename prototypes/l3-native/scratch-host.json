@@ -1,0 +1,122 @@
+{
+  "source": "f799514ed27fa5fb079d4382f2281a65d81a5be3",
+  "base": "ea3cb56d9868fe982809df571c76f04816b446c0",
+  "arm_manifest": {
+    "source": "f799514ed27fa5fb079d4382f2281a65d81a5be3",
+    "archive_sha256": "0ce94264e770bb4e9cad4fea94e4f9ea7d23b1b0af4563b7df48c6abf788b97e",
+    "members": {
+      "usr/bin/monado-service": "9576e4311b50a054999a54b383b00be65d6232f6d2cbb90b584339be9652c147",
+      "usr/lib/aarch64-linux-gnu/libmonado-service.so.1": "34480f29a6e5934a87b1b6f8480fde056bed04f6c1778532cf7f402c0d0d0230",
+      "usr/lib/aarch64-linux-gnu/libmonado.so": "55d68c389195ff8a98caf4482f7558dd373e963e42a7d592178fa7d6c16e2029",
+      "usr/lib/aarch64-linux-gnu/libmonado.so.25": "55d68c389195ff8a98caf4482f7558dd373e963e42a7d592178fa7d6c16e2029",
+      "usr/lib/aarch64-linux-gnu/libmonado.so.25.1.0": "55d68c389195ff8a98caf4482f7558dd373e963e42a7d592178fa7d6c16e2029",
+      "usr/lib/aarch64-linux-gnu/libopenxr_monado.so": "f63a11b47a05d14fdb1815ea23e4a39cd11a0f77ec053b9574ca54dbad66e1c9",
+      "usr/share/openxr/1/openxr_monado.json": "f04143bdf4425ebe0ac15d31b1c0eb335bd013419384bd2a6e95e0302a0375d1"
+    }
+  },
+  "host_renderer": "Mesa llvmpipe, private XCB presentation, simulated HMD; pixels read from X11 output",
+  "gfx_scratch": {
+    "format": "R8G8B8A8_SRGB",
+    "usage": [
+      "COLOR_ATTACHMENT",
+      "SAMPLED",
+      "TRANSFER_SRC"
+    ],
+    "storage_view": false,
+    "external_memory": true
+  },
+  "compute_scratch": {
+    "format": "R8G8B8A8_UNORM",
+    "sample_view": "R8G8B8A8_SRGB",
+    "storage_view": "R8G8B8A8_UNORM",
+    "external_memory": true
+  },
+  "readers": {
+    "distortion": "sample sRGB view",
+    "window_peek": "blit image as transfer source",
+    "debug_mirror": "sample sRGB view with compute; storage destination is a separate bounce image",
+    "native_debug_gui": "export handles and actual base format to ogl_import_from_native; GL texture sampling"
+  },
+  "application_submissions": {
+    "projection": 400,
+    "projection_plus_quad": 400,
+    "zero_layers": 400,
+    "static_image_releases": 1
+  },
+  "graphics_validation": {
+    "service_vk_errors": 0,
+    "service_vk_warnings": 0,
+    "client_vk_errors": 0,
+    "client_vk_warnings": 0
+  },
+  "graphics_pixels": {
+    "mesh_projection": {
+      "extent": [
+        960,
+        640
+      ],
+      "halves_left_to_right": [
+        {
+          "red": 307196,
+          "green": 0,
+          "blue": 0,
+          "magenta": 0
+        },
+        {
+          "red": 0,
+          "green": 307196,
+          "blue": 0,
+          "magenta": 0
+        }
+      ]
+    },
+    "mesh_after_layers": {
+      "extent": [
+        960,
+        640
+      ],
+      "halves_left_to_right": [
+        {
+          "red": 296784,
+          "green": 0,
+          "blue": 10163,
+          "magenta": 0
+        },
+        {
+          "red": 0,
+          "green": 296786,
+          "blue": 10142,
+          "magenta": 0
+        }
+      ]
+    }
+  },
+  "graphics_pass_counts": {
+    "mesh_projection": 399,
+    "squash_eye": 800,
+    "mesh_after_layers": 400,
+    "clear": 401
+  },
+  "graphics_trace_sha256": "e5ff0e80aebb64cbb0d32ca245dae15eaf4b8920431c3668961e772b47c1ff79",
+  "graphics_client_sha256": "6236ca8b49c8d687b6dbc9b91d8e23d61f29d9a6b18aef738733b9910dd71f07",
+  "graphics_images": {
+    "mesh_projection": "15e3964d4d52de8c0c68ce7429b1d81de0406b798bf356c6842b4484ce21f0fe",
+    "mesh_after_layers": "16030465cbd205b63d510f34ae95d7906d0644743d4b26f10575d9d70c75e75d"
+  },
+  "host_ctest": {
+    "passed": 26,
+    "failed": 0
+  },
+  "compute_validation": {
+    "service_vk_errors": 0,
+    "service_vk_warnings": 0,
+    "client_vk_errors": 0,
+    "client_vk_warnings": 0
+  },
+  "compute_color_observation": "Left red, right green, blue quad on each eye. Both compute builds show some mixed red/blue pixels at the subimage boundary. The simulated HMD moves during these captures; they do not establish frame-for-frame pixel equivalence.",
+  "arm_elf_arch": "AArch64",
+  "driver_trace_required": [
+    "scratch attachment UBWC",
+    "render-pass path selected by Turnip autotune"
+  ]
+}

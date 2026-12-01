@@ -1,0 +1,338 @@
+{
+  "tr": {
+    "scratch_renderpasses": [
+      {
+        "ubwc": "n",
+        "tiled_render": "false",
+        "reason": "Autotune selected sysmem",
+        "count": 806
+      }
+    ],
+    "turnip_trace_sha256": "9eb743e4baadfd4883caa09d472b044bed632e47f5ba8509d2bdbb5f4d696f13",
+    "validation": {
+      "service_errors": 0,
+      "service_warnings": 0,
+      "service_vuids": 0,
+      "client_errors": 0,
+      "client_warnings": 0,
+      "client_exit": 0,
+      "service_layer_sha256": "d811086b9fd4977c047ba86abb86c1f7ba43dfa7e7d688274ae8af1bb5e2558d"
+    },
+    "trace_selector": "print_json",
+    "in_workload_gpu_frequency_hz_count": {
+      "587000000": 67
+    },
+    "workload_temperature_millidegrees_celsius": {
+      "gpu-top-thermal": [
+        46500,
+        55000
+      ],
+      "gpu-bottom-thermal": [
+        47300,
+        54900
+      ]
+    },
+    "gpu_sample_log_sha256": "1869fa90ce9d1fa906ceeb5ad040d710f6f14523f1beea1e62595b21f9981e9f",
+    "source": "09ca57607264740d04799f0939741b81f1cf1959",
+    "requested_app_frames": 1200,
+    "source_service_sha256": "19168161dd42836db8a9ccf91df512e04362bbe8fd646a899daa78019e15197c",
+    "source_client_sha256": "dfd1e6a6fe0e6f92bcb6ff393bbf173131e78630a9afc2c2dcdb0979499b9623",
+    "source_metrics_sha256": "d3c76ddb46903623b687af70d9a19d4f46997ee046f1a0a153a4346fe116cb66",
+    "frames": "per-frame/mix-tr-phase-joined.ndjson.gz",
+    "frames_sha256": "50f3e35676bda772b792272b0f6c9b24c426bcaeea168d0fb7b58073987becc8",
+    "phases": {
+      "projection": {
+        "submitted_app_frames": 400,
+        "system_gpu": {
+          "count": 400,
+          "p50_ns": 2890312,
+          "p95_ns": 2893437,
+          "p99_ns": 2899687
+        },
+        "exceeds_90hz_gpu_period": 0,
+        "passes": {
+          "mesh_projection": {
+            "count": 400,
+            "p50_ns": 2888854,
+            "p95_ns": 2891822,
+            "p99_ns": 2898072
+          }
+        },
+        "distinct_latched_app_frames": 399
+      },
+      "projection_plus_quad": {
+        "submitted_app_frames": 400,
+        "system_gpu": {
+          "count": 403,
+          "p50_ns": 10989010,
+          "p95_ns": 11255780,
+          "p99_ns": 11328541
+        },
+        "exceeds_90hz_gpu_period": 106,
+        "passes": {
+          "squash_eye": {
+            "count": 806,
+            "p50_ns": 3096458,
+            "p95_ns": 3244791,
+            "p99_ns": 3323124
+          },
+          "mesh_after_layers": {
+            "count": 403,
+            "p50_ns": 4807395,
+            "p95_ns": 4975885,
+            "p99_ns": 5053385
+          }
+        },
+        "distinct_latched_app_frames": 376
+      },
+      "no_layers": {
+        "submitted_app_frames": 400,
+        "system_gpu": {
+          "count": 398,
+          "p50_ns": 548749,
+          "p95_ns": 550312,
+          "p99_ns": 552083
+        },
+        "exceeds_90hz_gpu_period": 0,
+        "passes": {
+          "clear": {
+            "count": 398,
+            "p50_ns": 547916,
+            "p95_ns": 549479,
+            "p99_ns": 551302
+          }
+        },
+        "distinct_latched_app_frames": null
+      }
+    },
+    "private_raw": "$LUMEN_BUILD_ROOT/l3-gfx-board/raw/mix-tr.tgz",
+    "archive_sha256": "b0ce792f5c6031f3ddba17c19e1fe83e5df6f6ad7de4997859578345c1ec07c5"
+  },
+  "tx": {
+    "scratch_renderpasses": [
+      {
+        "ubwc": "y",
+        "tiled_render": "false",
+        "reason": "Autotune selected sysmem",
+        "count": 800
+      }
+    ],
+    "turnip_trace_sha256": "087fd6693188902b79476b7929d446001006f94d45c9acabac63084009d83ac4",
+    "validation": {
+      "service_errors": 0,
+      "service_warnings": 0,
+      "service_vuids": 0,
+      "client_errors": 0,
+      "client_warnings": 0,
+      "client_exit": 0,
+      "service_layer_sha256": "d811086b9fd4977c047ba86abb86c1f7ba43dfa7e7d688274ae8af1bb5e2558d"
+    },
+    "trace_selector": "print_json",
+    "in_workload_gpu_frequency_hz_count": {
+      "587000000": 67
+    },
+    "workload_temperature_millidegrees_celsius": {
+      "gpu-top-thermal": [
+        46500,
+        53500
+      ],
+      "gpu-bottom-thermal": [
+        46900,
+        52300
+      ]
+    },
+    "gpu_sample_log_sha256": "fb807fcd89237849fc42ce186d00f8284d7981e80e881e29c48eb3738ae18950",
+    "source": "f799514ed27fa5fb079d4382f2281a65d81a5be3",
+    "requested_app_frames": 1200,
+    "source_service_sha256": "9dca794cde6cbcc2fefa31c397915833f3fea534e56e89a81e3c91b3fc15b26d",
+    "source_client_sha256": "e7bc6b0e2891055d4fd9cafea5f5e57d62c6087927b34efeb73abb20921c3289",
+    "source_metrics_sha256": "7e043551e7b11d6925cf757130bb8f9225ba521058f4664661f72886974a82bd",
+    "frames": "per-frame/mix-tx-scratch-phase.ndjson.gz",
+    "frames_sha256": "43529271fdede165d1d90b33a77215fb78d4e9bd4fbe518247c1c19b04b0451d",
+    "phases": {
+      "projection": {
+        "submitted_app_frames": 400,
+        "system_gpu": {
+          "count": 400,
+          "p50_ns": 2889947,
+          "p95_ns": 2893593,
+          "p99_ns": 2898645
+        },
+        "exceeds_90hz_gpu_period": 0,
+        "passes": {
+          "mesh_projection": {
+            "count": 400,
+            "p50_ns": 2888645,
+            "p95_ns": 2892239,
+            "p99_ns": 2897343
+          }
+        },
+        "distinct_latched_app_frames": 399
+      },
+      "projection_plus_quad": {
+        "submitted_app_frames": 400,
+        "system_gpu": {
+          "count": 400,
+          "p50_ns": 6825416,
+          "p95_ns": 6938176,
+          "p99_ns": 7000989
+        },
+        "exceeds_90hz_gpu_period": 0,
+        "passes": {
+          "squash_eye": {
+            "count": 800,
+            "p50_ns": 1561822,
+            "p95_ns": 1567864,
+            "p99_ns": 1570833
+          },
+          "mesh_after_layers": {
+            "count": 400,
+            "p50_ns": 3698749,
+            "p95_ns": 3811458,
+            "p99_ns": 3867916
+          }
+        },
+        "distinct_latched_app_frames": 399
+      },
+      "no_layers": {
+        "submitted_app_frames": 400,
+        "system_gpu": {
+          "count": 399,
+          "p50_ns": 548749,
+          "p95_ns": 550104,
+          "p99_ns": 550677
+        },
+        "exceeds_90hz_gpu_period": 0,
+        "passes": {
+          "clear": {
+            "count": 399,
+            "p50_ns": 547968,
+            "p95_ns": 549270,
+            "p99_ns": 549843
+          }
+        },
+        "distinct_latched_app_frames": null
+      }
+    },
+    "private_raw": "$LUMEN_BUILD_ROOT/l3-gfx-board/raw/mix-tx.tgz",
+    "archive_sha256": "ba7001269d7bbc22f9b8b91ca1c5c34a583f48f4168af2e23907cc15df9ddaad"
+  },
+  "units": "Nearest-rank nanoseconds. Nonempty phases join each of 400 application calls by CLOCK_MONOTONIC during xrBeginFrame/endFrame delivery, then identify every resulting system frame using runtime Used(session, frame_id). Zero-layer calls have no delivered layer to latch. Clear intervals count observed clears whose starts fall between the first and last zero-layer deliveries. An empty-layer call is not an individual presentation receipt.",
+  "board": "MIX A081",
+  "trace_reference": "mix-turnip-renderpasses.json",
+  "candidate_turnip": {
+    "device": "MIX A081, Turnip Adreno 650",
+    "runtime_sha256": "34480f29a6e5934a87b1b6f8480fde056bed04f6c1778532cf7f402c0d0d0230",
+    "client": "known three-color projection, projection plus quad, empty layer sequence",
+    "raw_sha256": "087fd6693188902b79476b7929d446001006f94d45c9acabac63084009d83ac4",
+    "driver_events": {
+      "start_cmd_buffer": 2410,
+      "end_cmd_buffer": 2410,
+      "start_render_pass": 2004,
+      "start_draw_ib_sysmem": 2004,
+      "end_draw_ib_sysmem": 2004,
+      "start_gmem_clear": 2004,
+      "end_gmem_clear": 2004,
+      "start_sysmem_clear": 2004,
+      "end_sysmem_clear": 2004,
+      "end_render_pass": 2004
+    },
+    "render_passes": [
+      {
+        "width": 1920,
+        "height": 3664,
+        "begin_ubwc": "y",
+        "end_tiledRender": "false",
+        "end_sysmemReason": "",
+        "attachments": "1",
+        "count": 1204,
+        "example_fields": {
+          "begin_fields": {
+            "maxSamples": "1",
+            "clearCPP": "4",
+            "loadCPP": "0",
+            "storeCPP": "4",
+            "hasDepth": "false",
+            "ubwc": "y",
+            "msrtss": "false",
+            "cbDisableReason": "",
+            "width": "1920",
+            "height": "3664",
+            "attachment_count": "1",
+            "numberOfBins": "25",
+            "binWidth": "384",
+            "binHeight": "736"
+          },
+          "end_fields": {
+            "tiledRender": "false",
+            "tilingDisableReason": "Autotune selected sysmem",
+            "drawCount": "0",
+            "avgPerSampleBandwidth": "0",
+            "lrz": "false",
+            "lrzDisableReason": "",
+            "lrzDisabledAtDraw": "-1",
+            "lrzWriteDisableReason": "",
+            "lrzWriteDisabledAtDraw": "-1",
+            "lrzStatus": "DISABLED",
+            "binInfo": "binInfo"
+          }
+        }
+      },
+      {
+        "width": 2564,
+        "height": 2688,
+        "begin_ubwc": "y",
+        "end_tiledRender": "false",
+        "end_sysmemReason": "",
+        "attachments": "1",
+        "count": 800,
+        "example_fields": {
+          "begin_fields": {
+            "maxSamples": "1",
+            "clearCPP": "4",
+            "loadCPP": "0",
+            "storeCPP": "4",
+            "hasDepth": "false",
+            "ubwc": "y",
+            "msrtss": "false",
+            "cbDisableReason": "",
+            "width": "2564",
+            "height": "2688",
+            "attachment_count": "1",
+            "numberOfBins": "24",
+            "binWidth": "864",
+            "binHeight": "336"
+          },
+          "end_fields": {
+            "tiledRender": "false",
+            "tilingDisableReason": "Autotune selected sysmem",
+            "drawCount": "2",
+            "avgPerSampleBandwidth": "8",
+            "lrz": "false",
+            "lrzDisableReason": "",
+            "lrzDisabledAtDraw": "-1",
+            "lrzWriteDisableReason": "",
+            "lrzWriteDisabledAtDraw": "-1",
+            "lrzStatus": "DISABLED",
+            "binInfo": "binInfo"
+          }
+        }
+      }
+    ],
+    "gpu_freq_hz": [
+      587000000
+    ],
+    "gpu_samples": 68,
+    "gpu_temperatures_mC": {
+      "gpu-top-thermal": [
+        46500,
+        53500
+      ],
+      "gpu-bottom-thermal": [
+        46500,
+        52300
+      ]
+    }
+  },
+  "candidate_host_and_arm": "scratch-host.json"
+}

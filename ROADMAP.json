@@ -909,6 +909,24 @@
             "compute_window": "prototypes/l3-native/per-frame/mix-cm-motion-timing.json",
             "graphics_window": "prototypes/l3-native/per-frame/mix-mb-motion-timing.json",
             "multiple_layers": "prototypes/l3-native/mix-graphics-compute-layers.json"
+          },
+          "mix_graphics_scratch": {
+            "source": "f799514ed27fa5fb079d4382f2281a65d81a5be3",
+            "paired_trace": "prototypes/l3-native/mix-graphics-scratch.json",
+            "samples_with_compressed_scratch": 800,
+            "scratch_passes": 800,
+            "driver_choice": "sysmem",
+            "multilayer_p50_p95_p99_ms": [
+              6.82542,
+              6.93818,
+              7.00099
+            ],
+            "over_90hz_gpu_budget": 0,
+            "sampled_system_frames": 400,
+            "dual_validation_errors_warnings": [
+              0,
+              0
+            ]
           }
         },
         "L3.5": {
@@ -928,7 +946,7 @@
         "xr-monado": {
           "locked_base": "eff3a08df21a9fc15ab86370f979851f886ce3ed",
           "lumen/l3-pose-predict": "a38392135a5e11f56ca8ca9759b15f47e679c184",
-          "lumen/l3-native-xrt": "ea3cb56d9868fe982809df571c76f04816b446c0",
+          "lumen/l3-native-xrt": "f799514ed27fa5fb079d4382f2281a65d81a5be3",
           "pose_cherry_pick": "1bdedc8bc2a55322b71a25454c234fa70728c32e",
           "lumen/l3-render-fence": "efd77efb9288dde2fc2069d04321b2dc70186289",
           "controller_cherry_pick": "f3334cebf165cf0082c5c837ee00d75eaeb8fa19",
@@ -938,13 +956,15 @@
           "distortion_init_error_propagation": "79d9c4eb71c00e28013d7060b3522b8a33190ed6",
           "phase_feedback": "26b9b9e4a2a906781f502b65c7503c618a6a0491",
           "physical_release": "9a5ecc6cad053cae3a2c3030e7966b2e6bd348bd",
-          "production_src_tree": "97e0ed2432d3701b6f6d01b09765755c7ce0e2ac",
+          "production_src_tree": "f030bec111df3286b8ee6fa41557951273521828",
           "lumen/l3-immediate-submit": "d6e04ef54238c099236735edf73e2df68f6698dd",
           "graphics_renderer": "12082c8cd843efe791a3d09aa07acbffaeaf2190",
           "lumen/l3-a081-meshuv": "0e8f7d40b76278439378dbbc2b0ee1a6fc130c61",
           "graphics_candidate_manifest": "prototypes/l3-native/graphics-candidate.json",
           "a081_mesh_source": "4d7be85cc43af9d782eb871a1006d706a0d44341",
-          "vr700_release_src_tree": "81df82055c1dd678a2be26a60d22b00e39f3fe85"
+          "vr700_release_src_tree": "81df82055c1dd678a2be26a60d22b00e39f3fe85",
+          "lumen/l3-graphics-scratch": "f799514ed27fa5fb079d4382f2281a65d81a5be3",
+          "graphics_scratch_manifest": "prototypes/l3-native/scratch-host.json"
         },
         "xr-session-manager": {
           "locked_base": "73f778a99ee7030f2ecb230bf6690832d42282f2",
