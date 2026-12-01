@@ -62,3 +62,25 @@ I4 为同一 `45ed8e5` 进程记录了全部 163 次图像分配和唯一的 KMS
 多窗对照保持两个独立 Wayland 窗口、Dock 启动器和系统键盘可见。完成流霞、星野、全景和晴空四次主题切换后，固定晴空再采 15 s，每 500 ms 读取 GPU 频率、上下温度和最新直显帧号。Turnip 每个 Mesa 帧从零计数，直显帧号从一计数。按两者的帧号逐帧匹配 binning、25 个 GMEM bin 和整个 pass 的 GPU 时间。`draw_ib_gmem` 位于 `render_pass` 内，二者的时长不能相加。同频同温对照只纳入两段均出现的频率、表面数与 GPU 顶温组合。
 
 147 个真实表面的固定晴空场景中，三个候选分别呈现 11.11、17.52 和 23.20 张不同画面每秒。T5 与 T6 在两段均为 293 次 draw、587 MHz、52.7 °C 的样本中，单 pass GPU 时间中位数从 56.77 ms 降至 43.56 ms。T6 的全部 764 次光学绘制均为单 pass，验证回调为 0/0。该场景距 90 Hz 仍有明显差距。T4 关闭后，原系统第一次恢复头追失败，使用原配置重启一次后重新取得头姿与场景回执。各分段保留首轮结果及交还记录。[相同条件多窗分段](mix-multiscene-comparison.json)
+
+## 第二阶段实景与立体夹具
+
+在 `xr-direct-desktop.v1` 隔离会话把 `--openxr-clients` 加入直显程序，并为外部客户端提供与直显库同一次编译的 OpenXR runtime manifest。先映射一个 Wayland 窗口，再启动双眼深度和半透明夹具。第一轮等待应用正常结束，第二轮在已提交立体内容后对夹具进程发 SIGKILL。核对客户端验证回调、包含两个来源的直显帧、退出后的空投影层以及 2D 窗口后续映射与提交。
+
+```sh
+XR_RUNTIME_JSON="$isolated_manifest" XDG_RUNTIME_DIR="$desktop_runtime" \
+  "$projection_fixture" --depth-alpha
+```
+
+初次定位并发故障使用实际 Files 客户端。将窗口配置为 900×600，沿当前窗面法线向观察者移动 0.33 m。收到首两个立体层后，每 120 ms 交替发送 `workbench` 和 `treemap3d` 的 `set_view`，共十次请求。保留已产生的 DMA-BUF 提交、直显 GPU 时间、应用日志和内核 GPU fault 的相对时序。静态 Wayland 对照保留同一运行时、同一立体夹具和完整 1,200 个应用帧。
+
+透视会话在已锁定设备 profile 中为 QSP1 生产者配置专用 `passthrough.reader_gid`。与应用凭据的所有组比较后，只给唯一使用 `--qsp1-config` 且声明 `qsp1_reader` 的直显子进程设置此主组。QSP1 目录归 root，允许专用组读取与遍历。读取相机前关闭直显进程的 core dump 能力。用普通应用的实际 UID/GID 和附加组核对目录访问及直显进程描述符的访问权限，测试仅记录结果。向主题控制 socket 依次发送 `lingtou` 和 `qingkong`，按相对时间关联 `DIRECT_QSP1`、硬件呈现与开关前后相机请求。
+
+在隔离透视会话中，以系统诊断身份对已分配的双眼六个环槽取非阻塞独占锁约 420 ms。测试不读取像素。记录首个熄灭帧相对加锁时刻的延迟、同阶段仍绘制的桌面帧数、释放全部锁后的首对新鲜图像，以及每轮关闭后的句柄与静止写入时间。单帧的年龄取合成器目标扫描时间和实际锁存时刻中较晚者。
+
+```sh
+xr-shell-direct --desktop-socket "$shell_socket" --theme-control "$theme_socket" \
+  --validation --qsp1-config "$system_camera_calibration"
+```
+
+第二阶段逐帧 CSV 以首帧为参照。所有公开数据只记录时序、通过的所有权条件和帧头诊断，不保存 QSP1 图像或设备标定值。[图形对照](phase2/mix-graphics-ab.json) · [各向异性读回摘要](phase2/mix-anisotropy.json)

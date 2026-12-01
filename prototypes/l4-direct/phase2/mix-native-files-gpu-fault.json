@@ -1,0 +1,52 @@
+{
+  "device": "MIX A081 / Adreno 650 Turnip",
+  "binary": {
+    "xr-shell-direct": "478ce1012f15b36943feedfece3b310aa02b487eab7b136428d36036af73bb4e",
+    "libvultra-direct.so": "b0d2bb8e196f7f9353f6acc043bc7654ae8e0f84ad46061ffaa114ef0079a6b4",
+    "libopenxr_monado.so": "62bf46f1f103cf3439e5ff534046802d364386af15484cf192fcd69a269e6a49"
+  },
+  "native_source": "11d1db871775b5302f94051d3e74f4695a7c8647",
+  "shell_source": "559b788e09aa8f14f6384976db918ee58677b4f9",
+  "fixture_source": "a48c1fe",
+  "exit_code": 1,
+  "layer_payload": "distinct stereo color and D32 subimages, KHR composition depth and straight alpha",
+  "wayland_client": "xr-files with UBWC DMA-BUF content changes",
+  "confirmed_present_count": 444,
+  "confirmed_projection_present_count": 245,
+  "confirmed_projection_present_with_visible_desktop_geometry": 245,
+  "mixed_gpu_p50_ms": 226.711244,
+  "client_lifecycle": [
+    {
+      "exit_case": "natural",
+      "client_frame_lines": 133,
+      "stderr_validation_diagnostics": 0
+    }
+  ],
+  "next_wayland": null,
+  "retired": null,
+  "stock_after": {
+    "stock_units": {
+      "qiyu-openkylin-xr": "active",
+      "qiyu-openkylin-xr-tracking": "active",
+      "qiyu-openkylin-xr-boot": "active",
+      "lightdm": "inactive"
+    },
+    "stock_scene_ready": true,
+    "first_head_packet": true,
+    "stock_pose_socket_live": true
+  },
+  "direct_validation": [
+    {
+      "errors": 0,
+      "warnings": 2
+    }
+  ],
+  "wayland_cleanup_reported": true,
+  "raw": "raw/p2x3-projection-frames.csv.gz",
+  "fault": {
+    "msm_gpu_fault_ring_0": true,
+    "msm_hangcheck_recovered": true,
+    "offending_task_xr_shell_direct": true,
+    "renderer_error": "VK_ERROR_DEVICE_LOST"
+  }
+}

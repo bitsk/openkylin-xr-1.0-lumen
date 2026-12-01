@@ -1,0 +1,99 @@
+{
+  "device": "MIX A081, Turnip Adreno 650",
+  "scope": "Independent offscreen per-eye comparison with local fixture textures on the actual device. Live DMA-BUF frame timing is in mix-graphics-ab.json.",
+  "baseline_source": "b9e3f4b612218bbd370663744083f4dbf1a02564",
+  "candidate_source": "2008fbd3afad5a4db78a2ab54baad03a22b37df6",
+  "fixture_binary_sha256": "ea2bddcf5de63bbab237631c6d986a79064af57028a129cd30b38fc32da2a7a1",
+  "asset_sha256": "73ad1ce4490fb17505c5ed7c62986a6321de00cf0d736f2864903e418d7f96e8",
+  "validation": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "rows": [
+    {
+      "weight": 0.05,
+      "baseline": {
+        "sha256": "aa1f328c79c8c4fe752b236497f718a24cdee9abc31bbcc07dd8e9036564fa96",
+        "gpu_frequency_hz": 587000000,
+        "panel_gpu_ns": 129540726
+      },
+      "candidate": {
+        "sha256": "aa1f328c79c8c4fe752b236497f718a24cdee9abc31bbcc07dd8e9036564fa96",
+        "gpu_frequency_hz": 587000000,
+        "panel_gpu_ns": 14922707
+      },
+      "max_code_difference": [
+        0,
+        0
+      ],
+      "pixels_over_one": [
+        0,
+        0
+      ]
+    },
+    {
+      "weight": 0.5,
+      "baseline": {
+        "sha256": "4747716fa4097281b500d1dda32a6039e43be7e466d9d7aa32da5ee27fd90dfa",
+        "gpu_frequency_hz": 587000000,
+        "panel_gpu_ns": 128623382
+      },
+      "candidate": {
+        "sha256": "4747716fa4097281b500d1dda32a6039e43be7e466d9d7aa32da5ee27fd90dfa",
+        "gpu_frequency_hz": 587000000,
+        "panel_gpu_ns": 14919791
+      },
+      "max_code_difference": [
+        0,
+        0
+      ],
+      "pixels_over_one": [
+        0,
+        0
+      ]
+    },
+    {
+      "weight": 0.95,
+      "baseline": {
+        "sha256": "2ecb0ce78e54e7b8cf8bdf29a3efbdb6265c9f173db2212609692073e5525cc2",
+        "gpu_frequency_hz": 587000000,
+        "panel_gpu_ns": 127818798
+      },
+      "candidate": {
+        "sha256": "2ecb0ce78e54e7b8cf8bdf29a3efbdb6265c9f173db2212609692073e5525cc2",
+        "gpu_frequency_hz": 587000000,
+        "panel_gpu_ns": 14912291
+      },
+      "max_code_difference": [
+        0,
+        0
+      ],
+      "pixels_over_one": [
+        0,
+        0
+      ]
+    }
+  ],
+  "stock_before": {
+    "stock_units": {
+      "qiyu-openkylin-xr": "active",
+      "qiyu-openkylin-xr-tracking": "active",
+      "qiyu-openkylin-xr-boot": "active",
+      "lightdm": "inactive"
+    },
+    "stock_scene_ready": true,
+    "first_head_packet": true,
+    "stock_pose_socket_live": true
+  },
+  "stock_after": {
+    "stock_units": {
+      "qiyu-openkylin-xr": "active",
+      "qiyu-openkylin-xr-tracking": "active",
+      "qiyu-openkylin-xr-boot": "active",
+      "lightdm": "inactive"
+    },
+    "stock_scene_ready": true,
+    "first_head_packet": true,
+    "stock_pose_socket_live": true
+  }
+}

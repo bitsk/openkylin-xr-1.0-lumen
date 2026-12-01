@@ -1,0 +1,790 @@
+{
+  "device": "MIX A081, Adreno 650, Turnip",
+  "measurements": {
+    "p2q3": {
+      "binary": {
+        "xr-shell-direct": "55242808163566c47a5e72ec39adfcb65b28f5310878e5037367b1b9f71714f2",
+        "libvultra-direct.so": "8470694453bddaf0117ddd975875ea11bffaf8639e97285bec0a30ee288a66c7",
+        "libxros-passthrough.so": "0e31dd511bdce70c236b68a52100f27cf7f9036a4bd984b10d84921ec565d068"
+      },
+      "hardware_mode_hz": 72.00000060731499,
+      "active_desktop_case": null,
+      "ordinary_directory_access": false,
+      "ordinary_process_access": null,
+      "cycles": [
+        {
+          "scene_frames": 1062,
+          "matched_presents": 1062,
+          "steady_latch_ms": {
+            "p50": 14.021067,
+            "p95": 17.692319449999996,
+            "p99": 27.215316599999998,
+            "max": 67.171542
+          },
+          "steady_hz": 68.48356786371214,
+          "fresh_eyes_frames": 1051,
+          "fresh_eyes_frames_with_visible_desktop_geometry": 0,
+          "fresh_max_age_ms": 62.032592,
+          "gpu_ms": {
+            "p50": 14.255728,
+            "p95": 14.3501035,
+            "p99": 14.3931505,
+            "max": 14.453645
+          },
+          "active_requests": 1,
+          "requests_after_off": 0,
+          "last_snapshot_unchanged_after_off": true,
+          "off_observed_after_ms": 767.551262,
+          "expiry_probe": null
+        }
+      ],
+      "vulkan_validation": [
+        {
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "retired": {
+        "graphics_processes": [],
+        "active_session_sockets": [],
+        "process_held_candidate_dmabufs": 0,
+        "tracking_pass": true,
+        "process_held_fastrpc_objects": 0,
+        "process_held_fastrpc_bytes": 0,
+        "still_open_cdsp_fds": 0,
+        "global_kernel_reclamation_checked": false
+      },
+      "stock_after": {
+        "stock_units": {
+          "qiyu-openkylin-xr": "active",
+          "qiyu-openkylin-xr-tracking": "active",
+          "qiyu-openkylin-xr-boot": "active",
+          "lightdm": "inactive"
+        },
+        "stock_scene_ready": true,
+        "first_head_packet": true,
+        "stock_pose_socket_live": true
+      },
+      "raw": "raw/p2q3-qsp1-frames.csv.gz"
+    },
+    "p2q4": {
+      "binary": {
+        "xr-shell-direct": "55242808163566c47a5e72ec39adfcb65b28f5310878e5037367b1b9f71714f2",
+        "libvultra-direct.so": "8470694453bddaf0117ddd975875ea11bffaf8639e97285bec0a30ee288a66c7",
+        "libxros-passthrough.so": "0e31dd511bdce70c236b68a52100f27cf7f9036a4bd984b10d84921ec565d068"
+      },
+      "hardware_mode_hz": 72.00000060731499,
+      "active_desktop_case": {
+        "updates_requested": 60,
+        "dmabuf_commits": 60,
+        "shm_commits": 0
+      },
+      "ordinary_directory_access": false,
+      "ordinary_process_access": {
+        "read_proc_mem": false,
+        "readlink_camera_fd": false
+      },
+      "cycles": [
+        {
+          "scene_frames": 54,
+          "matched_presents": 54,
+          "steady_latch_ms": {
+            "p50": 109.502332,
+            "p95": 112.96164780000001,
+            "p99": 113.15182636,
+            "max": 113.191444
+          },
+          "steady_hz": 12.031092925038221,
+          "fresh_eyes_frames": 29,
+          "fresh_eyes_frames_with_visible_desktop_geometry": 29,
+          "fresh_max_age_ms": 131.883243,
+          "gpu_ms": {
+            "p50": 107.92369500000001,
+            "p95": 111.2371216,
+            "p99": 111.39869904000001,
+            "max": 111.462601
+          },
+          "active_requests": 1,
+          "requests_after_off": 0,
+          "last_snapshot_unchanged_after_off": true,
+          "off_observed_after_ms": 236.820187,
+          "expiry_probe": {
+            "held_ms": 420.197139,
+            "stale_frames_during_hold": 8,
+            "visible_desktop_during_hold": 8,
+            "fresh_after_hold": 5,
+            "first_stale_from_lock_ms": 216.529997
+          }
+        },
+        {
+          "scene_frames": 36,
+          "matched_presents": 36,
+          "steady_latch_ms": {
+            "p50": 110.9110925,
+            "p95": 113.99447445,
+            "p99": 114.35274295,
+            "max": 114.407606
+          },
+          "steady_hz": 9.487136583226022,
+          "fresh_eyes_frames": 25,
+          "fresh_eyes_frames_with_visible_desktop_geometry": 25,
+          "fresh_max_age_ms": 36.139769,
+          "gpu_ms": {
+            "p50": 109.131976,
+            "p95": 111.1425802,
+            "p99": 111.28845708,
+            "max": 111.310257
+          },
+          "active_requests": 1,
+          "requests_after_off": 0,
+          "last_snapshot_unchanged_after_off": true,
+          "off_observed_after_ms": 229.272177,
+          "expiry_probe": null
+        },
+        {
+          "scene_frames": 40,
+          "matched_presents": 40,
+          "steady_latch_ms": {
+            "p50": 110.781669,
+            "p95": 113.009302,
+            "p99": 113.21415368000001,
+            "max": 113.24894
+          },
+          "steady_hz": 9.472472289259876,
+          "fresh_eyes_frames": 26,
+          "fresh_eyes_frames_with_visible_desktop_geometry": 26,
+          "fresh_max_age_ms": 33.112264,
+          "gpu_ms": {
+            "p50": 108.509893,
+            "p95": 112.04460625,
+            "p99": 112.47722325000001,
+            "max": 112.60208
+          },
+          "active_requests": 1,
+          "requests_after_off": 0,
+          "last_snapshot_unchanged_after_off": true,
+          "off_observed_after_ms": 239.626301,
+          "expiry_probe": null
+        },
+        {
+          "scene_frames": 40,
+          "matched_presents": 40,
+          "steady_latch_ms": {
+            "p50": 110.999683,
+            "p95": 112.4214542,
+            "p99": 112.65288048000001,
+            "max": 112.719216
+          },
+          "steady_hz": 9.473785489481608,
+          "fresh_eyes_frames": 26,
+          "fresh_eyes_frames_with_visible_desktop_geometry": 26,
+          "fresh_max_age_ms": 30.429123,
+          "gpu_ms": {
+            "p50": 108.929242,
+            "p95": 112.223018,
+            "p99": 112.66069974999999,
+            "max": 112.733486
+          },
+          "active_requests": 1,
+          "requests_after_off": 0,
+          "last_snapshot_unchanged_after_off": true,
+          "off_observed_after_ms": 229.790128,
+          "expiry_probe": null
+        },
+        {
+          "scene_frames": 40,
+          "matched_presents": 40,
+          "steady_latch_ms": {
+            "p50": 111.05627,
+            "p95": 123.06123179999997,
+            "p99": 124.97344594,
+            "max": 124.986515
+          },
+          "steady_hz": 9.440436589038802,
+          "fresh_eyes_frames": 25,
+          "fresh_eyes_frames_with_visible_desktop_geometry": 25,
+          "fresh_max_age_ms": 33.295892,
+          "gpu_ms": {
+            "p50": 109.226403,
+            "p95": 112.8475692,
+            "p99": 113.15115528,
+            "max": 113.204268
+          },
+          "active_requests": 1,
+          "requests_after_off": 0,
+          "last_snapshot_unchanged_after_off": true,
+          "off_observed_after_ms": 232.913005,
+          "expiry_probe": null
+        }
+      ],
+      "vulkan_validation": [
+        {
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "retired": {
+        "graphics_processes": [],
+        "active_session_sockets": [],
+        "process_held_candidate_dmabufs": 0,
+        "tracking_pass": true,
+        "process_held_fastrpc_objects": 0,
+        "process_held_fastrpc_bytes": 0,
+        "still_open_cdsp_fds": 0,
+        "global_kernel_reclamation_checked": false
+      },
+      "stock_after": {
+        "stock_units": {
+          "qiyu-openkylin-xr": "active",
+          "qiyu-openkylin-xr-tracking": "active",
+          "qiyu-openkylin-xr-boot": "active",
+          "lightdm": "inactive"
+        },
+        "stock_scene_ready": true,
+        "first_head_packet": true,
+        "stock_pose_socket_live": true
+      },
+      "raw": "raw/p2q4-qsp1-frames.csv.gz"
+    },
+    "p2q5": {
+      "binary": {
+        "xr-shell-direct": "aad4e419a394a99c6c328903b1b15659b3f58e25b1a19a9742b6c5658688155c",
+        "libvultra-direct.so": "8470694453bddaf0117ddd975875ea11bffaf8639e97285bec0a30ee288a66c7",
+        "libxros-passthrough.so": "0e31dd511bdce70c236b68a52100f27cf7f9036a4bd984b10d84921ec565d068",
+        "libopenxr_monado.so": "fdb559a4332a7ffa5f9dd804c87872c423168f3f7d68f89e5b4bf29c0f05b9f6"
+      },
+      "hardware_mode_hz": 72.00000060731499,
+      "active_desktop_case": {
+        "updates_requested": 60,
+        "dmabuf_commits": 60,
+        "shm_commits": 0
+      },
+      "ordinary_directory_access": false,
+      "ordinary_process_access": {
+        "read_proc_mem": false,
+        "readlink_camera_fd": false
+      },
+      "cycles": [
+        {
+          "scene_frames": 91,
+          "matched_presents": 91,
+          "steady_latch_ms": {
+            "p50": 41.489499,
+            "p95": 55.9771011,
+            "p99": 56.592782299999996,
+            "max": 56.861387
+          },
+          "steady_hz": 26.29907382791388,
+          "fresh_eyes_frames": 62,
+          "fresh_eyes_frames_with_visible_desktop_geometry": 62,
+          "fresh_max_age_ms": 130.703141,
+          "gpu_ms": {
+            "p50": 43.9683835,
+            "p95": 47.11507385,
+            "p99": 47.25726374,
+            "max": 47.260103
+          },
+          "active_requests": 1,
+          "requests_after_off": 0,
+          "last_snapshot_unchanged_after_off": true,
+          "off_observed_after_ms": 112.013033,
+          "expiry_probe": {
+            "held_ms": 420.35113,
+            "stale_frames_during_hold": 16,
+            "visible_desktop_during_hold": 16,
+            "fresh_after_hold": 8,
+            "first_stale_from_lock_ms": 161.826973
+          }
+        },
+        {
+          "scene_frames": 69,
+          "matched_presents": 69,
+          "steady_latch_ms": {
+            "p50": 42.139428,
+            "p95": 55.949257599999996,
+            "p99": 56.70693455999999,
+            "max": 56.99133
+          },
+          "steady_hz": 22.300789468487384,
+          "fresh_eyes_frames": 58,
+          "fresh_eyes_frames_with_visible_desktop_geometry": 58,
+          "fresh_max_age_ms": 31.029702,
+          "gpu_ms": {
+            "p50": 44.158227999999994,
+            "p95": 46.99948525,
+            "p99": 47.12344831,
+            "max": 47.223436
+          },
+          "active_requests": 1,
+          "requests_after_off": 0,
+          "last_snapshot_unchanged_after_off": true,
+          "off_observed_after_ms": 116.51566,
+          "expiry_probe": null
+        },
+        {
+          "scene_frames": 71,
+          "matched_presents": 71,
+          "steady_latch_ms": {
+            "p50": 42.184426,
+            "p95": 55.4439286,
+            "p99": 56.263550519999995,
+            "max": 57.011799
+          },
+          "steady_hz": 22.55133815692161,
+          "fresh_eyes_frames": 58,
+          "fresh_eyes_frames_with_visible_desktop_geometry": 58,
+          "fresh_max_age_ms": 33.588725,
+          "gpu_ms": {
+            "p50": 43.83716,
+            "p95": 46.884673049999996,
+            "p99": 47.00032725,
+            "max": 47.045571
+          },
+          "active_requests": 1,
+          "requests_after_off": 0,
+          "last_snapshot_unchanged_after_off": true,
+          "off_observed_after_ms": 120.322161,
+          "expiry_probe": null
+        },
+        {
+          "scene_frames": 74,
+          "matched_presents": 74,
+          "steady_latch_ms": {
+            "p50": 41.915997,
+            "p95": 56.3284604,
+            "p99": 57.3149197,
+            "max": 57.564282
+          },
+          "steady_hz": 22.582571646029454,
+          "fresh_eyes_frames": 60,
+          "fresh_eyes_frames_with_visible_desktop_geometry": 60,
+          "fresh_max_age_ms": 29.56671,
+          "gpu_ms": {
+            "p50": 43.5930195,
+            "p95": 46.58011,
+            "p99": 46.707524899999996,
+            "max": 46.861509
+          },
+          "active_requests": 1,
+          "requests_after_off": 0,
+          "last_snapshot_unchanged_after_off": true,
+          "off_observed_after_ms": 112.387292,
+          "expiry_probe": null
+        },
+        {
+          "scene_frames": 71,
+          "matched_presents": 71,
+          "steady_latch_ms": {
+            "p50": 42.1992175,
+            "p95": 55.89586605,
+            "p99": 57.53946209,
+            "max": 57.797765
+          },
+          "steady_hz": 22.69269637621212,
+          "fresh_eyes_frames": 59,
+          "fresh_eyes_frames_with_visible_desktop_geometry": 59,
+          "fresh_max_age_ms": 32.194183,
+          "gpu_ms": {
+            "p50": 43.522498,
+            "p95": 46.3663838,
+            "p99": 46.45186904,
+            "max": 46.528175
+          },
+          "active_requests": 1,
+          "requests_after_off": 0,
+          "last_snapshot_unchanged_after_off": true,
+          "off_observed_after_ms": 116.935282,
+          "expiry_probe": null
+        }
+      ],
+      "vulkan_validation": [
+        {
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "retired": {
+        "graphics_processes": [],
+        "active_session_sockets": [],
+        "process_held_candidate_dmabufs": 0,
+        "tracking_pass": true,
+        "process_held_fastrpc_objects": 0,
+        "process_held_fastrpc_bytes": 0,
+        "still_open_cdsp_fds": 0,
+        "global_kernel_reclamation_checked": false
+      },
+      "stock_after": {
+        "stock_units": {
+          "qiyu-openkylin-xr": "active",
+          "qiyu-openkylin-xr-tracking": "active",
+          "qiyu-openkylin-xr-boot": "active",
+          "lightdm": "inactive"
+        },
+        "stock_scene_ready": true,
+        "first_head_packet": true,
+        "stock_pose_socket_live": true
+      },
+      "raw": "raw/p2q5-qsp1-frames.csv.gz"
+    },
+    "p2q6": {
+      "binary": {
+        "xr-shell-direct": "478ce1012f15b36943feedfece3b310aa02b487eab7b136428d36036af73bb4e",
+        "libvultra-direct.so": "8470694453bddaf0117ddd975875ea11bffaf8639e97285bec0a30ee288a66c7",
+        "libxros-passthrough.so": "0e31dd511bdce70c236b68a52100f27cf7f9036a4bd984b10d84921ec565d068",
+        "libopenxr_monado.so": "fdb559a4332a7ffa5f9dd804c87872c423168f3f7d68f89e5b4bf29c0f05b9f6"
+      },
+      "hardware_mode_hz": 89.985354705318,
+      "active_desktop_case": {
+        "updates_requested": 60,
+        "dmabuf_commits": 60,
+        "shm_commits": 0
+      },
+      "ordinary_directory_access": false,
+      "ordinary_process_access": {
+        "read_proc_mem": false,
+        "readlink_camera_fd": false
+      },
+      "cycles": [
+        {
+          "scene_frames": 178,
+          "matched_presents": 178,
+          "steady_latch_ms": {
+            "p50": 21.4295985,
+            "p95": 24.202747849999998,
+            "p99": 24.77760201,
+            "max": 24.906657
+          },
+          "steady_hz": 54.09262414538342,
+          "fresh_eyes_frames": 137,
+          "fresh_eyes_frames_with_visible_desktop_geometry": 137,
+          "fresh_max_age_ms": 147.825731,
+          "gpu_ms": {
+            "p50": 19.617812,
+            "p95": 20.8042486,
+            "p99": 20.87823224,
+            "max": 20.935259
+          },
+          "active_requests": 1,
+          "requests_after_off": 0,
+          "last_snapshot_unchanged_after_off": true,
+          "off_observed_after_ms": 116.531854,
+          "expiry_probe": {
+            "held_ms": 420.244872,
+            "stale_frames_during_hold": 26,
+            "visible_desktop_during_hold": 26,
+            "fresh_after_hold": 17,
+            "first_stale_from_lock_ms": 128.33666
+          }
+        },
+        {
+          "scene_frames": 141,
+          "matched_presents": 141,
+          "steady_latch_ms": {
+            "p50": 21.940651,
+            "p95": 24.11969345,
+            "p99": 24.442265589999998,
+            "max": 24.865356
+          },
+          "steady_hz": 50.07584022596105,
+          "fresh_eyes_frames": 131,
+          "fresh_eyes_frames_with_visible_desktop_geometry": 131,
+          "fresh_max_age_ms": 67.647214,
+          "gpu_ms": {
+            "p50": 19.652082,
+            "p95": 20.7579155,
+            "p99": 20.798504599999998,
+            "max": 20.802395
+          },
+          "active_requests": 1,
+          "requests_after_off": 0,
+          "last_snapshot_unchanged_after_off": true,
+          "off_observed_after_ms": 118.901628,
+          "expiry_probe": null
+        },
+        {
+          "scene_frames": 144,
+          "matched_presents": 144,
+          "steady_latch_ms": {
+            "p50": 21.895027,
+            "p95": 24.294154199999998,
+            "p99": 25.192802359999998,
+            "max": 25.509711
+          },
+          "steady_hz": 50.24798257767982,
+          "fresh_eyes_frames": 130,
+          "fresh_eyes_frames_with_visible_desktop_geometry": 130,
+          "fresh_max_age_ms": 68.30234,
+          "gpu_ms": {
+            "p50": 19.595468,
+            "p95": 20.72575435,
+            "p99": 20.755142420000002,
+            "max": 20.790624
+          },
+          "active_requests": 1,
+          "requests_after_off": 0,
+          "last_snapshot_unchanged_after_off": true,
+          "off_observed_after_ms": 116.076294,
+          "expiry_probe": null
+        },
+        {
+          "scene_frames": 145,
+          "matched_presents": 145,
+          "steady_latch_ms": {
+            "p50": 21.8003425,
+            "p95": 24.090019599999998,
+            "p99": 25.408609540000008,
+            "max": 27.81381
+          },
+          "steady_hz": 50.48623161480521,
+          "fresh_eyes_frames": 129,
+          "fresh_eyes_frames_with_visible_desktop_geometry": 129,
+          "fresh_max_age_ms": 69.000554,
+          "gpu_ms": {
+            "p50": 19.495364,
+            "p95": 20.5977072,
+            "p99": 20.62681592,
+            "max": 20.643332
+          },
+          "active_requests": 1,
+          "requests_after_off": 0,
+          "last_snapshot_unchanged_after_off": true,
+          "off_observed_after_ms": 124.523961,
+          "expiry_probe": null
+        },
+        {
+          "scene_frames": 152,
+          "matched_presents": 152,
+          "steady_latch_ms": {
+            "p50": 22.070335,
+            "p95": 24.0490152,
+            "p99": 24.906760360000003,
+            "max": 29.039815
+          },
+          "steady_hz": 50.9161065736389,
+          "fresh_eyes_frames": 134,
+          "fresh_eyes_frames_with_visible_desktop_geometry": 134,
+          "fresh_max_age_ms": 65.719913,
+          "gpu_ms": {
+            "p50": 19.347291,
+            "p95": 20.467345599999998,
+            "p99": 20.49828891,
+            "max": 20.505884
+          },
+          "active_requests": 1,
+          "requests_after_off": 0,
+          "last_snapshot_unchanged_after_off": true,
+          "off_observed_after_ms": 116.397796,
+          "expiry_probe": null
+        }
+      ],
+      "vulkan_validation": [
+        {
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "retired": {
+        "graphics_processes": [],
+        "active_session_sockets": [],
+        "process_held_candidate_dmabufs": 0,
+        "tracking_pass": true,
+        "process_held_fastrpc_objects": 0,
+        "process_held_fastrpc_bytes": 0,
+        "still_open_cdsp_fds": 0,
+        "global_kernel_reclamation_checked": false
+      },
+      "stock_after": {
+        "stock_units": {
+          "qiyu-openkylin-xr": "active",
+          "qiyu-openkylin-xr-tracking": "active",
+          "qiyu-openkylin-xr-boot": "active",
+          "lightdm": "inactive"
+        },
+        "stock_scene_ready": true,
+        "first_head_packet": true,
+        "stock_pose_socket_live": true
+      },
+      "raw": "raw/p2q6-qsp1-frames.csv.gz"
+    },
+    "p2q7": {
+      "binary": {
+        "xr-shell-direct": "478ce1012f15b36943feedfece3b310aa02b487eab7b136428d36036af73bb4e",
+        "libvultra-direct.so": "8470694453bddaf0117ddd975875ea11bffaf8639e97285bec0a30ee288a66c7",
+        "libxros-passthrough.so": "0e31dd511bdce70c236b68a52100f27cf7f9036a4bd984b10d84921ec565d068",
+        "libopenxr_monado.so": "fdb559a4332a7ffa5f9dd804c87872c423168f3f7d68f89e5b4bf29c0f05b9f6"
+      },
+      "hardware_mode_hz": 72.00000060731499,
+      "active_desktop_case": {
+        "updates_requested": 60,
+        "dmabuf_commits": 60,
+        "shm_commits": 0
+      },
+      "ordinary_directory_access": false,
+      "ordinary_process_access": {
+        "read_proc_mem": false,
+        "readlink_camera_fd": false
+      },
+      "cycles": [
+        {
+          "scene_frames": 170,
+          "matched_presents": 170,
+          "steady_latch_ms": {
+            "p50": 14.991221,
+            "p95": 28.8672197,
+            "p99": 30.192640479999998,
+            "max": 30.415658
+          },
+          "steady_hz": 52.05694146327009,
+          "fresh_eyes_frames": 138,
+          "fresh_eyes_frames_with_visible_desktop_geometry": 138,
+          "fresh_max_age_ms": 149.524121,
+          "gpu_ms": {
+            "p50": 19.610546,
+            "p95": 20.738938949999998,
+            "p99": 20.80187625,
+            "max": 20.824061
+          },
+          "active_requests": 1,
+          "requests_after_off": 0,
+          "last_snapshot_unchanged_after_off": true,
+          "off_observed_after_ms": 117.603951,
+          "expiry_probe": {
+            "held_ms": 420.075893,
+            "stale_frames_during_hold": 21,
+            "visible_desktop_during_hold": 21,
+            "fresh_after_hold": 18,
+            "first_stale_from_lock_ms": 122.553022
+          }
+        },
+        {
+          "scene_frames": 147,
+          "matched_presents": 147,
+          "steady_latch_ms": {
+            "p50": 15.579068,
+            "p95": 28.842945,
+            "p99": 30.259631299999995,
+            "max": 30.384356
+          },
+          "steady_hz": 49.891566564230686,
+          "fresh_eyes_frames": 132,
+          "fresh_eyes_frames_with_visible_desktop_geometry": 132,
+          "fresh_max_age_ms": 71.922942,
+          "gpu_ms": {
+            "p50": 19.640207,
+            "p95": 20.7823532,
+            "p99": 20.81617783,
+            "max": 20.839218
+          },
+          "active_requests": 1,
+          "requests_after_off": 0,
+          "last_snapshot_unchanged_after_off": true,
+          "off_observed_after_ms": 115.586406,
+          "expiry_probe": null
+        },
+        {
+          "scene_frames": 141,
+          "matched_presents": 141,
+          "steady_latch_ms": {
+            "p50": 15.20637,
+            "p95": 28.43226405,
+            "p99": 28.994131959999997,
+            "max": 29.45803
+          },
+          "steady_hz": 50.08012235951481,
+          "fresh_eyes_frames": 131,
+          "fresh_eyes_frames_with_visible_desktop_geometry": 131,
+          "fresh_max_age_ms": 73.815118,
+          "gpu_ms": {
+            "p50": 19.590103,
+            "p95": 20.711978000000002,
+            "p99": 20.7331292,
+            "max": 20.737864
+          },
+          "active_requests": 1,
+          "requests_after_off": 0,
+          "last_snapshot_unchanged_after_off": true,
+          "off_observed_after_ms": 111.641472,
+          "expiry_probe": null
+        },
+        {
+          "scene_frames": 142,
+          "matched_presents": 142,
+          "steady_latch_ms": {
+            "p50": 15.088275,
+            "p95": 29.23506325,
+            "p99": 29.57691782,
+            "max": 29.922964
+          },
+          "steady_hz": 50.32638955412203,
+          "fresh_eyes_frames": 131,
+          "fresh_eyes_frames_with_visible_desktop_geometry": 131,
+          "fresh_max_age_ms": 77.4255,
+          "gpu_ms": {
+            "p50": 19.514374,
+            "p95": 20.6235925,
+            "p99": 20.683525,
+            "max": 20.770468
+          },
+          "active_requests": 1,
+          "requests_after_off": 0,
+          "last_snapshot_unchanged_after_off": true,
+          "off_observed_after_ms": 117.398904,
+          "expiry_probe": null
+        },
+        {
+          "scene_frames": 138,
+          "matched_presents": 138,
+          "steady_latch_ms": {
+            "p50": 15.178663,
+            "p95": 29.5042713,
+            "p99": 59.26487133999986,
+            "max": 70.896902
+          },
+          "steady_hz": 48.78186753341072,
+          "fresh_eyes_frames": 125,
+          "fresh_eyes_frames_with_visible_desktop_geometry": 125,
+          "fresh_max_age_ms": 102.053891,
+          "gpu_ms": {
+            "p50": 19.353124,
+            "p95": 20.4628638,
+            "p99": 20.49180352,
+            "max": 20.55453
+          },
+          "active_requests": 1,
+          "requests_after_off": 0,
+          "last_snapshot_unchanged_after_off": true,
+          "off_observed_after_ms": 120.035285,
+          "expiry_probe": null
+        }
+      ],
+      "vulkan_validation": [
+        {
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "retired": {
+        "graphics_processes": [],
+        "active_session_sockets": [],
+        "process_held_candidate_dmabufs": 0,
+        "tracking_pass": true,
+        "process_held_fastrpc_objects": 0,
+        "process_held_fastrpc_bytes": 0,
+        "still_open_cdsp_fds": 0,
+        "global_kernel_reclamation_checked": false
+      },
+      "stock_after": {
+        "stock_units": {
+          "qiyu-openkylin-xr": "active",
+          "qiyu-openkylin-xr-tracking": "active",
+          "qiyu-openkylin-xr-boot": "active",
+          "lightdm": "inactive"
+        },
+        "stock_scene_ready": true,
+        "first_head_packet": true,
+        "stock_pose_socket_live": true
+      },
+      "raw": "raw/p2q7-qsp1-frames.csv.gz"
+    }
+  }
+}

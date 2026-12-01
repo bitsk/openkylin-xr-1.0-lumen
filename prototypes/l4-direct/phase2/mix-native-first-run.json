@@ -1,0 +1,43 @@
+{
+  "device": "MIX A081 / Turnip Adreno 650",
+  "shell_source": "582e06a5fb9e425a304dd2548d258fb0c918ad29",
+  "native_source": "d39df82d16f3626e75c30c2f851591e5082ef27c",
+  "binary": {
+    "xr-shell-direct": "511d40b78bf99a23c2c6321d599701ada4a845c401c5985517d341b6b03e868f",
+    "libvultra-direct.so": "d9f270b116d54720a228fe938f50a2d2892b10c79fbc6dc751dd96c202e63947"
+  },
+  "desktop_frames": 2500,
+  "desktop_presents_matched": 2498,
+  "projection_presents_matched": 2419,
+  "projection_presents_with_visible_desktop_geometry": 585,
+  "projection_presents_with_no_visible_desktop_geometry": 1834,
+  "projection_only_gpu_p50_ms": 122.937314,
+  "mixed_geometry_gpu_p50_ms": 186.555307,
+  "latch_p50_ms": 122.435005,
+  "client_projection_frame_lines": 1163,
+  "client_reached_full_run": false,
+  "client_deadline_s": 330,
+  "client_natural_exit_verified": false,
+  "client_force_kill_verification_completed": false,
+  "client_validation_diagnostics": 0,
+  "direct_validation": [
+    {
+      "errors": 0,
+      "warnings": 0
+    }
+  ],
+  "wayland_cleanup_reported": true,
+  "stock_after": {
+    "stock_units": {
+      "qiyu-openkylin-xr": "active",
+      "qiyu-openkylin-xr-tracking": "active",
+      "qiyu-openkylin-xr-boot": "active",
+      "lightdm": "inactive"
+    },
+    "stock_scene_ready": true,
+    "first_head_packet": true,
+    "stock_pose_socket_live": true
+  },
+  "raw": "raw/p2x2-projection-frames.csv.gz",
+  "scope": "A mapped Wayland window remains present in the scene. Actual desktop geometry is counted only where the direct frame reports visible surfaces. The client was terminated by the harness after its deadline. Stereo pixel visibility, successful independent lifecycles and a clean FD ledger are separate gates for this attempt."
+}

@@ -166,7 +166,7 @@ MIX 对修复版 Gamescope 单元隔离提供 pixman 0.46.4 后，实测首轮�
 
 ## L4：`Vultra-Direct` 单遍畸变光线投射直显引擎与真空间多任务
 
-L4.1 与 L4.2 进行中。L3 的佩戴、快转、旧 Gamescope 退场与等热功耗继续独立登记。
+L4.1、L4.2 与 L4.3 进行中。L3 的佩戴、快转、旧 Gamescope 退场与等热功耗继续独立登记。
 
 当前三色候选在 164×164 网格上分别读回两眼的红、绿、蓝平面与柱面交点，对照 WM 几何的最大误差为 0.0168 个源像素。真实 Wayland SHM 共面双窗中央透明孔内，左右眼分别有 6,808 和 6,779 个像素保持底窗纯蓝。两个独立断网构建的 ARM64 软件包逐字节一致。静止部件合并后的版本在宿主与 ARM64 全系统各通过 42 项工作区测试。[逐通道几何](prototypes/l4-direct/rgb-geometry.json) · [采样控制流](prototypes/l4-direct/rgb-optical-spirv.json) · [构建与双窗读回](prototypes/l4-direct/rgb-build-readback.json)
 
@@ -209,6 +209,26 @@ MIX 的直显进程在实际三图 FIFO 显示面板上通过 Khronos 0/0。双�
 最新 xr-shell 修复了共面静态窗口透明处漏绘底窗的问题，图形管线初始化完成后才开放组件握手。生产入口的五轮 Files 测试完成 385 次导入与释放，退出后候选进程、socket、DMA-BUF、FastRPC 与 CDSP 持有均为 0，原系统服务、场景和首包头姿已确认。[最终组合关闭计数](prototypes/l4-direct/mix-k3c2-close.json) · [交还回执](prototypes/l4-direct/mix-final-handoff.json)
 
 单遍读取中心 1 px 线对的左右眼对比度为 0.906 / 0.897，原双遍为 0.605 / 0.637。共同绿色 UV 的几何回读与 WM 拾取最大差 0.019 个源像素以内；红、蓝边缘色差另计。复杂弹窗场景、绝对发光时序和佩戴验收独立追踪。L4.3 与 L4.5 可以开始隔离开发，实景/立体来源与目标显示硬件仍各需独立验收。
+
+### Phase 2 全景、界面合批与混合来源
+
+MIX 的 587 MHz 对照中，全眼场景的全景淡出六个初始帧从最高 176.33 ms 降至 24.29 ms，窗口和天空上传增量均为零。Intel 逐眼读回在三组权重下最大差 0/1/1 码。全视口 AR24 Files 保留透明边距与半透明像素的关联色彩处理，实测 83.94 Hz、988.16 GPU ms/s。第二阶段的全景与全视口帧预算继续开放。[MIX 逐帧对照](prototypes/l4-direct/phase2/mix-graphics-ab.json) · [全景读回](prototypes/l4-direct/phase2/panorama-sampling.md)
+
+同一复杂配方包含两个窗口、Dock、应用库和键盘。两组首次对照的可见表面从 141–147 个降至 27 个，GPU 单帧中位数从 233.12 ms 降至 71.06 ms，独立呈现从 4.29 Hz 增至 13.74 Hz。候选的 165 个关联帧均为一个 1920×3664 UBWC Graphics Pass，Vulkan 校验 0/0。各向异性 4×、8×、16× 的九次 MIX UBWC 读回逐字节一致，绿色 MTF50 中心为左 0.32422、右 0.32549 周期/面板像素，保留 16×。[按档计时和逐眼 MTF](prototypes/l4-direct/phase2/mix-anisotropy.json)
+
+窗口控制条图集候选降至 12 或 20 个表面，GPU 中位耗时落在 89.56–133.87 ms。撤回图集后，保留岛与弹窗合批及双纹理专用路径。最终分支的 27 面复杂桌面复验为 13.31 Hz、单帧 GPU 中位数 70.01 ms、999.40 DRM GPU ms/s。Turnip 跟踪的 160/160 帧每帧一个 1920×3664 UBWC Pass，Vulkan 校验 0/0。独立 60 s 可见移窗的 100 次操作完成了 5,400/5,400 次呈现，89.98 Hz，latch P99 11.429 ms，客户端没有新增 DMA-BUF 或 SHM 重绘。首轮窗口不在视域的样本单列记录。[追加场景数据](prototypes/l4-direct/phase2/mix-graphics-followups.json)
+
+L4.3 已接入受保护 QSP1 双目读取、采集时刻姿态和 150 ms 熄灭边界，以及原生 OpenXR 双眼投影与可选深度来源。采用同一 NVMe Cargo 槽构建，两组宿主测试各通过 43 项，立体与相机分支的 ARM64 共享只读 QEMU 来宾通过 43 项。实景标定、目标帧率、双源共同渲染与资源交还以专门的实机记录认定。[构建与 QEMU](prototypes/l4-direct/phase2/offline-verification.json) · [输入与所有权](prototypes/l4-direct/scene-inputs.md)
+
+MIX 首轮 OpenXR 独立客户端的 2,419 个投影帧已全部关联实际呈现，其中 585 帧同时绘制可见桌面几何。纯投影与混排的 GPU 单帧中位耗时分别为 122.94 和 186.56 ms。客户端的首轮采集在 330 s 时保留了 1,163 个帧时序，正常与强杀退场需要独立复验。验证层未报错误或警告，原会话场景、跟踪套接字和首个头姿包均恢复。[原生客户端首轮逐帧数据](prototypes/l4-direct/phase2/mix-native-first-run.json)
+
+增加外部 GPU 同步准入后，MIX 的实际立体应用与活动 Files 完成 245 个同场呈现帧，混排 GPU 中位耗时 226.71 ms。随后内核记录 Adreno ring 0 fault 和 hangcheck 恢复，直显返回 `VK_ERROR_DEVICE_LOST`；验证层记录两条设备丢失警告。原会话及头追已恢复。真实活跃窗口的长稳门禁开放，GPU fault 根因仍待定位。[并发故障、相对逐帧数据与交还](prototypes/l4-direct/phase2/mix-native-files-gpu-fault.json)
+
+QSP1 首次实机读取确认了环槽预分配文件的全零头会随真实采集发布为合法 QSP1。消费端按大小和全零头识别这项生产者状态，其余畸形头继续传播错误。专用主组试验已证实同 UID 的普通桌面应用对相机目录的读取及遍历失败。[帧头与访问实测](prototypes/l4-direct/phase2/mix-qsp1-ring-startup.json)
+
+修复后 72 Hz 物理模式下的纯透视完成 1,062/1,062 次实际呈现，稳定区间 68.48 Hz、latch P99 27.22 ms。与 Files 混排的五轮完成 60 次 DMA-BUF 提交和零 SHM，独立采样为 9.44–12.03 Hz、latch P99 112.65–124.97 ms。普通应用无法打开合成器内存或解析相机描述符。暂时独占两个眼的六个环槽约 420 ms 时有八帧关闭透视且继续绘制桌面，随后恢复，同时记录首次熔断相对封锁的实际延迟。五次关闭均已释放相机请求，盘点候选进程、socket、DMA-BUF 与 FastRPC/CDSP 退出引用为零，Vulkan 校验 0/0。72 Hz 时序与物理佩戴门禁保持开放。[双目、权限、超时与交还数据](prototypes/l4-direct/phase2/mix-qsp1-device.json)
+
+单窗专用路径在同一 72 Hz 模式达 22.30–26.30 Hz。相机滤波固定在双线性单级图像的 LOD 0 后，72 Hz 模式的五轮混排达 48.78–52.06 Hz，latch P99 为 28.99–59.26 ms。90 Hz 物理模式的五轮为 50.08–54.09 Hz，latch P99 为 24.44–25.41 ms。90 Hz 模式下暂封快照约 420 ms，首个熄灭帧在封锁后 128.34 ms，26 帧期间保持桌面绘制，解锁后恢复实际双目。各轮真实 Files、验证层与退场状态分别计入原始对照。[同机各阶段结果](prototypes/l4-direct/phase2/mix-qsp1-device.json) · [双宿主 LOD 0 图卡](prototypes/l4-direct/phase2/raw/qsp1-lod0-host.json.gz)
 
 **阶段目标**：将桌面场景图与最终光学畸变合成合二为一，彻底消灭“未畸变双眼投影中间缓冲”的全屏离片读写与双重重采样模糊，实现 2D Wayland 窗口与 3D OpenXR 应用同场 72/90 Hz 单遍直出。
 

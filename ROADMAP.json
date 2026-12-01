@@ -1098,6 +1098,31 @@
         "sample_policy": "每眼从 164×164 标定网格插值 R/G/B 三条校正视线。各通道独立与平面或柱面求交，使用自己的 UV 与梯度从原始窗口 DMA-BUF 取对应色分量及同点 alpha。每条射线按深度从近到远作预乘累积，不透明命中或累计 alpha ≥ 0.995 即停止；最多采样三个窗口，达到上限后以该通道的天空补足剩余透过率。",
         "historical_common_uv_performance_xr_shell": "45ed8e5123b23f22aa391618a2cb4529b22163b7"
       },
+      "phase_2": {
+        "task_ids": [
+          "L4.2",
+          "L4.3"
+        ],
+        "status": "in_progress",
+        "graphics_evidence": "prototypes/l4-direct/phase2/mix-graphics-ab.json",
+        "panorama_readback": "prototypes/l4-direct/phase2/panorama-sampling.md",
+        "turnip_panorama_readback": "prototypes/l4-direct/phase2/mix-panorama-readback.json",
+        "graphics_followups": "prototypes/l4-direct/phase2/mix-graphics-followups.json",
+        "anisotropy_evidence": "prototypes/l4-direct/phase2/mix-anisotropy.json",
+        "offline_evidence": "prototypes/l4-direct/phase2/offline-verification.json",
+        "two_source_readback": "prototypes/l4-direct/phase2/two-source.md",
+        "openxr_initial_device_evidence": "prototypes/l4-direct/phase2/mix-native-first-run.json",
+        "openxr_files_gpu_fault": "prototypes/l4-direct/phase2/mix-native-files-gpu-fault.json",
+        "qsp1_initial_device_evidence": "prototypes/l4-direct/phase2/mix-qsp1-ring-startup.json",
+        "qsp1_device_evidence": "prototypes/l4-direct/phase2/mix-qsp1-device.json",
+        "native_provider_offline_evidence": "prototypes/l4-direct/phase2/native-provider-offline.json",
+        "branches": {
+          "xr-shell/lumen/l4-raycast-warp": "f21f19f92fdb46c7cb831928edefe7f86a03852c",
+          "xr-shell/lumen/l4-passthrough-multitask": "559b788e09aa8f14f6384976db918ee58677b4f9",
+          "xr-monado/lumen/l4-passthrough-multitask": "11d1db871775b5302f94051d3e74f4695a7c8647",
+          "xr-session-manager/lumen/l4-passthrough-multitask": "ce550359966df353df49cc04c7fde28132a5216a"
+        }
+      },
       "progress": {
         "L4.1": {
           "status": "in_progress",
@@ -1288,14 +1313,41 @@
             "turnip_full_vs_partitioned_eye_readback": "prototypes/l4-direct/mix-window-sky-readback.json",
             "whole_viewport_files_repeat": "prototypes/l4-direct/mix-fifof-ubwc.json",
             "release_motion_latch_p99_below_11_5_ms": false,
-            "experimental_panorama_diagnosis": "prototypes/l4-direct/panorama-fade.md"
+            "experimental_panorama_diagnosis": "prototypes/l4-direct/panorama-fade.md",
+            "phase_2_gates": {
+              "panorama_fade_gpu_below_10_ms": false,
+              "panorama_turnip_readback_max_code_difference": 0,
+              "whole_viewport_files_90_hz": false,
+              "complex_desktop_90_hz": false,
+              "visible_motion_latch_p99_below_11_5_ms": true,
+              "visible_motion_tested_shell": "07be59c935be5c0b570f954fa08b6bf2b7e1680c",
+              "visible_motion_latch_p99_ms": 11.42909536,
+              "anisotropy": 16,
+              "wearer_accepted": false
+            }
           }
         },
         "L4.3": {
-          "status": "planned",
+          "status": "in_progress",
           "ready_for_isolated_development": true,
           "device_gate_open": true,
-          "required": "Timestamped camera calibration, stereo projection swapchains, depth/alpha ordering, lifetime and simultaneous native client acceptance."
+          "components": {
+            "xr-shell": "559b788e09aa8f14f6384976db918ee58677b4f9",
+            "qsp1_provider": "0e93a71e89f83d4702409783e88ab51240475fdb",
+            "native_client_lifecycle": "e1d56a580820bc7c5d8b253a256b6326acd301b6",
+            "external_gpu_sync_required": "11d1db871775b5302f94051d3e74f4695a7c8647",
+            "xr-session-manager": "ce550359966df353df49cc04c7fde28132a5216a"
+          },
+          "spec_and_unit_verified": true,
+          "device_qsp1_wayland_mixed": true,
+          "device_qsp1_five_switches_released": true,
+          "device_qsp1_ordinary_camera_access_denied": true,
+          "device_qsp1_72_hz_timing_gate": false,
+          "device_qsp1_90_hz_timing_gate": false,
+          "device_openxr_files_long_run_passed": false,
+          "device_openxr_files_failure": "MIX msm Adreno ring 0 fault and Vulkan VK_ERROR_DEVICE_LOST after 245 presented mixed frames",
+          "wearer_accepted": false,
+          "required": "Timestamped calibrated stereo camera operation and expiry, target cadence, stereo projection swapchains, depth/alpha ordering, joint Wayland/OpenXR lifecycle and simultaneous native client acceptance."
         },
         "L4.5": {
           "status": "planned",
@@ -1342,6 +1394,7 @@
   "next_task_ids": [
     "L4.1",
     "L4.2",
+    "L4.3",
     "L3.2",
     "L3.3",
     "L3.4",

@@ -1,0 +1,111 @@
+{
+  "device": "MIX A081 / Turnip Adreno 650",
+  "display_mode_hz": 72,
+  "scope": "Capture records the ring metadata and first publication only. No RAW pixels or calibration values were collected into this evidence.",
+  "same_desktop_uid": true,
+  "dedicated_renderer_primary_group": true,
+  "ordinary_group_list_excludes_renderer_primary_group": true,
+  "root_owned_camera_directory": true,
+  "directory_mode": "0o750",
+  "ordinary_directory_read_and_search": false,
+  "first_consumer_result": "The strict decoder reported an invalid zero header in a full preallocation before first publish.",
+  "producer_reference": {
+    "source": "7966d9c0f2677dfa7568cebd6478269be119a13b",
+    "path": "xr-device-io/include/xr/device/passthrough-export.hpp",
+    "ring_records_preallocated": 3
+  },
+  "observed_transitions": [
+    {
+      "unpublished": {
+        "t_ns": 198982572,
+        "slot": 4,
+        "index": 1,
+        "magic": "0x0",
+        "version": 0,
+        "width": 0,
+        "height": 0,
+        "stride": 0,
+        "fourcc": "0x0",
+        "header_slot": 0,
+        "payload_bytes": 0,
+        "file_bytes": 3732544,
+        "age_ns": null,
+        "mode": "0o640",
+        "root_owned": true,
+        "private_group": true
+      },
+      "published": {
+        "t_ns": 214871583,
+        "slot": 4,
+        "index": 1,
+        "magic": "0x31505351",
+        "version": 1,
+        "width": 1728,
+        "height": 1728,
+        "stride": 2160,
+        "fourcc": "0x41415270",
+        "header_slot": 4,
+        "payload_bytes": 3732480,
+        "file_bytes": 3732544,
+        "age_ns": 5313750,
+        "mode": "0o640",
+        "root_owned": true,
+        "private_group": true
+      }
+    },
+    {
+      "unpublished": {
+        "t_ns": 199656354,
+        "slot": 5,
+        "index": 1,
+        "magic": "0x0",
+        "version": 0,
+        "width": 0,
+        "height": 0,
+        "stride": 0,
+        "fourcc": "0x0",
+        "header_slot": 0,
+        "payload_bytes": 0,
+        "file_bytes": 3732544,
+        "age_ns": null,
+        "mode": "0o640",
+        "root_owned": true,
+        "private_group": true
+      },
+      "published": {
+        "t_ns": 215301049,
+        "slot": 5,
+        "index": 1,
+        "magic": "0x31505351",
+        "version": 1,
+        "width": 1728,
+        "height": 1728,
+        "stride": 2160,
+        "fourcc": "0x41415270",
+        "header_slot": 5,
+        "payload_bytes": 3732480,
+        "file_bytes": 3732544,
+        "age_ns": 6107580,
+        "mode": "0o640",
+        "root_owned": true,
+        "private_group": true
+      }
+    }
+  ],
+  "direct_validation": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "consumer_fix": "0e93a71e89f83d4702409783e88ab51240475fdb",
+  "stock_after": {
+    "stock_units": {
+      "qiyu-openkylin-xr": "active",
+      "qiyu-openkylin-xr-tracking": "active",
+      "qiyu-openkylin-xr-boot": "active",
+      "lightdm": "inactive"
+    },
+    "stock_scene_ready": true,
+    "first_head_packet": true,
+    "stock_pose_socket_live": true
+  }
+}

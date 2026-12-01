@@ -1,0 +1,65 @@
+{
+  "cargo": {
+    "locked": true,
+    "offline": true,
+    "rustflags": "-D warnings",
+    "target": "aarch64-unknown-linux-gnu",
+    "raycast_window_chrome": {
+      "source": "9405d00051c41e64bd1536674ff29aeed39d0ad3",
+      "host_tests_passed": 43,
+      "arm64_shell_sha256": "6c2ff6e0c820debc6fa947be15446d4eeb598cb2c0dacf846379be7642e8d583"
+    },
+    "stereo_openxr_and_qsp1": {
+      "source": "5015e94683e2c8f5c7601b9401e4ca8202d94895",
+      "host_tests_passed": 43,
+      "arm64_shell_sha256": "55242808163566c47a5e72ec39adfcb65b28f5310878e5037367b1b9f71714f2",
+      "arm64_qemu_workspace_tests_passed": 43
+    },
+    "raycast_production": {
+      "source": "0e68fff38e46bf3eef6d93dd42fdddd37ab34061",
+      "host_tests_passed": 43,
+      "arm64_qemu_workspace_tests_passed": 43,
+      "explicit_gpu_readback_fixture": "two-source.md",
+      "arm64_shell_sha256": "9d54dad0cdef33fe30febaa32db1ae3ed5cce05641f330d94a13871b8befef41"
+    },
+    "retained_island_batches": {
+      "source": "f21f19f92fdb46c7cb831928edefe7f86a03852c",
+      "host_tests_passed": 43,
+      "arm64_shell_sha256": "f72daf58f8d663257176e74d3eefcc54228000e8a779e0bd8ae108bc68f96869"
+    },
+    "stereo_openxr_and_qsp1_final": {
+      "source": "559b788e09aa8f14f6384976db918ee58677b4f9",
+      "host_tests_passed": 43,
+      "arm64_qemu_workspace_tests_passed": 43,
+      "manual_gpu_fixture_passed_separately": "raw/qsp1-lod0-host.json.gz",
+      "arm64_shell_sha256": "478ce1012f15b36943feedfece3b310aa02b487eab7b136428d36036af73bb4e"
+    }
+  },
+  "qemu": {
+    "mode": "aarch64 full system, virt TCG",
+    "shared_initrd_read_only": true,
+    "snapshot": true,
+    "guest_exit": 0,
+    "scope": "Cargo workspace tests for the shared scene, WM, IPC, Vulkan geometry, projection depth and the QSP1 consumer. Live external IPC, calibrated camera operation and scanout require physical evidence."
+  },
+  "camera_provider": {
+    "source": "57bcd8b7c3abdad061b6748ab111bcc12a5777cc",
+    "arm64_so_sha256": "5a4bffcf6e4e420e4224b4c020739ba7088c2acbdbb7420b3e2b3f9a20d82dab",
+    "private_ring_reader_source": "0e93a71e89f83d4702409783e88ab51240475fdb",
+    "private_ring_arm64_sha256": "0e31dd511bdce70c236b68a52100f27cf7f9036a4bd984b10d84921ec565d068",
+    "host_tests_passed": 5
+  },
+  "session_manager": {
+    "source": "ce550359966df353df49cc04c7fde28132a5216a",
+    "host_real_process_handoff": true,
+    "host_five_native_steamvr_round_trips": true,
+    "invalid_profile_with_undeclared_camera_reader_rejected": true
+  },
+  "native_provider_tests": "native-provider-offline.json",
+  "isolation": {
+    "compared_0x_component_repositories": 12,
+    "default_lock_worktree_index_and_main_unchanged": true,
+    "component_main_head_and_worktree_unchanged": true,
+    "device_system_partitions_written": false
+  }
+}

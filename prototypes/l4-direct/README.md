@@ -77,6 +77,8 @@ ARM64 全系统也实际启动了单进程桌面。QEMU 的显示库启用 `XRT_
 
 ## 实机数据
 
+第二阶段分别归档了全景与活跃 Files 的同机图形 A/B、控件图集的性能回退和有效移窗、QSP1 与 Files 的五轮安全混排、第三方 OpenXR 投影的显示与进程生命周期。每个会话使用它实际加载的 ELF 和运行时 SHA。[图形 A/B](phase2/mix-graphics-ab.md) · [追加图形验证](phase2/mix-graphics-followups.json) · [透视与 Files](phase2/mix-qsp1-device.json) · [原生投影首轮](phase2/mix-native-first-run.json)
+
 [实机命令与采集口径](board-verification.md)记录完整 profile、同频预热配方、逐帧 present ID、Khronos 回调与退出后的资源和原会话交还。每个汇总文件均指向本目录的脱敏原始数据。
 
 - [同机黑底移窗 A/B/A](mix-motion-aba.json) 与[完整晴空单窗](mix-m5-motion.json)保留两种可见内容的实际成本。
