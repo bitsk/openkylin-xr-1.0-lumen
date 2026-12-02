@@ -2075,13 +2075,15 @@
   },
   "mix_production_release": {
     "production_root_updated": true,
-    "boot_and_handoff": "pending_cold_boot_access",
-    "component_lock": "7ce4e1f3e57fd1b7857d80b2151518f31d377b56",
-    "rootfs_sha256": "d3e70bc132516fcb4f6709a7425c6fe50776619239bb1d332f5bb2462e5856d6",
+    "boot_and_handoff": "native_desktop_and_authenticated_lan_verified",
+    "component_lock": "1eab873d69b528aab8278c76a2222944643cc1c6",
+    "rootfs_sha256": "5fef51fab3b6f4f97e10ac69416cc4decb2bba0b9ded1fc8f56ecd83d7a35344",
     "evidence": [
       "prototypes/l5-cognitive/device-acceptance/mix-single-root.json",
       "prototypes/l5-cognitive/device-acceptance/dynamic-motion-mix.json",
       "prototypes/l5-cognitive/device-acceptance/workbench.json"
-    ]
+    ],
+    "s2_s3_both_installed_runs_full_rate": true,
+    "workbench_post_preview_rss_kib": 4312
   }
 }

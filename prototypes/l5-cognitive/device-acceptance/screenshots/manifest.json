@@ -169,5 +169,38 @@
       "physical_approval_receipt": false
     }
   ],
-  "wearer_acceptance": "pending"
+  "wearer_acceptance": "pending",
+  "production_theme_recaptures": {
+    "source": "d70b320cdf001e19d9773ca5f56e5797e2146608",
+    "wm_source": "88500deb094c19d849de22af9d6134f4c5496960",
+    "capture": "Fenced native KMS readback on the installed root in an isolated session. Protected card in rehearsal mode.",
+    "files_local_only": [
+      {
+        "name": "production-dock.png",
+        "sha256": "f944f7543393d9378178bd48369a41bed5bdaf23c2a7b9a0b466276f6658535c",
+        "bytes": 965546,
+        "size_px": [
+          2560,
+          1220
+        ],
+        "eye_size_px": [
+          1280,
+          1220
+        ]
+      },
+      {
+        "name": "production-05-trusted-gate.png",
+        "sha256": "ab603e581a0e1b1ad5413ed49010f1017b534bca522aa19546ab3489fcba0ff9",
+        "bytes": 1010431,
+        "size_px": [
+          2560,
+          1220
+        ],
+        "eye_size_px": [
+          1280,
+          1220
+        ]
+      }
+    ]
+  }
 }

@@ -3789,14 +3789,701 @@
   },
   "production_root_updated": true,
   "production_retest": {
-    "image_sha256": "d3e70bc132516fcb4f6709a7425c6fe50776619239bb1d332f5bb2462e5856d6",
-    "scenes": [
-      "S2_enter_windows_60dps",
-      "S3_sweep_windows_120dps"
-    ],
-    "refresh_hz": 72,
-    "status": "pending_cold_boot_access",
-    "measured_segments": null,
-    "physical_wearer_tested": false
+    "image_sha256": "5fef51fab3b6f4f97e10ac69416cc4decb2bba0b9ded1fc8f56ecd83d7a35344",
+    "sources": {
+      "vultra-compositor": "d70b320cdf001e19d9773ca5f56e5797e2146608",
+      "hyperspace-wm": "88500deb094c19d849de22af9d6134f4c5496960",
+      "xr-spatial-kit": "64bd0e8f12f47ebbcea9f92c2f1b3641003d8d1a",
+      "xr-system-ui": "c84c597ee861f81a6e8542969b20d4eed1ad0dbb",
+      "xr-debug-console": "a0bf745a5211d8f10ed53d1a75470c7588222604",
+      "openkylin-xr-integration": "f632fc16d33cd22e8169a9f5aaa95686bbe949ba",
+      "xr-image-tools": "1eab873d69b528aab8278c76a2222944643cc1c6"
+    },
+    "physical_hz": 72,
+    "method": "Installed binaries, two real Pluma windows, three shell islands and companion. Only the isolated session accepted the neck-pivot replay. New presents counted from KMS flips.",
+    "s2_s3_both_installed_runs_full_rate": true,
+    "runs": {
+      "initial_expanded": {
+        "segments": {
+          "S1_backside_yaw": {
+            "physical_vblanks": 216,
+            "new_presents": 216,
+            "present_hz": 72.0,
+            "physical_hz": 72.0,
+            "hit_percent": 100.0,
+            "max_consecutive_misses": 0,
+            "intervals": {
+              "n": 215,
+              "p50_ms": 13.8888,
+              "p95_ms": 13.8906,
+              "p99_ms": 13.8911
+            },
+            "gpu": {
+              "n": 216,
+              "p50_ms": 6.757,
+              "p95_ms": 7.7253,
+              "p99_ms": 8.0536
+            },
+            "native_gpu": {
+              "n": 191,
+              "p50_ms": 6.7618,
+              "p95_ms": 7.515,
+              "p99_ms": 8.0536
+            },
+            "native_frames": 191,
+            "warp_frames": 25,
+            "scan_pose_none": 0,
+            "reuse_fallback_count": 0
+          },
+          "S2_enter_windows_60dps": {
+            "physical_vblanks": 252,
+            "new_presents": 247,
+            "present_hz": 70.571,
+            "physical_hz": 72.0,
+            "hit_percent": 98.016,
+            "max_consecutive_misses": 1,
+            "intervals": {
+              "n": 246,
+              "p50_ms": 13.889,
+              "p95_ms": 13.8906,
+              "p99_ms": 27.7785
+            },
+            "gpu": {
+              "n": 247,
+              "p50_ms": 7.9879,
+              "p95_ms": 12.236,
+              "p99_ms": 13.9597
+            },
+            "native_gpu": {
+              "n": 135,
+              "p50_ms": 7.7602,
+              "p95_ms": 12.5522,
+              "p99_ms": 14.1518
+            },
+            "native_frames": 135,
+            "warp_frames": 112,
+            "scan_pose_none": 0,
+            "reuse_fallback_count": 0
+          },
+          "S3_sweep_windows_120dps": {
+            "physical_vblanks": 180,
+            "new_presents": 174,
+            "present_hz": 69.6,
+            "physical_hz": 72.0,
+            "hit_percent": 96.667,
+            "max_consecutive_misses": 1,
+            "intervals": {
+              "n": 173,
+              "p50_ms": 13.8889,
+              "p95_ms": 13.8907,
+              "p99_ms": 27.7784
+            },
+            "gpu": {
+              "n": 174,
+              "p50_ms": 9.5997,
+              "p95_ms": 14.0141,
+              "p99_ms": 14.6854
+            },
+            "native_gpu": {
+              "n": 98,
+              "p50_ms": 9.8409,
+              "p95_ms": 12.883,
+              "p99_ms": 15.8579
+            },
+            "native_frames": 98,
+            "warp_frames": 76,
+            "scan_pose_none": 0,
+            "reuse_fallback_count": 0
+          },
+          "S4_front_reading_motion": {
+            "physical_vblanks": 288,
+            "new_presents": 271,
+            "present_hz": 67.75,
+            "physical_hz": 72.0,
+            "hit_percent": 94.097,
+            "max_consecutive_misses": 1,
+            "intervals": {
+              "n": 264,
+              "p50_ms": 13.889,
+              "p95_ms": 27.7767,
+              "p99_ms": 27.7789
+            },
+            "gpu": {
+              "n": 271,
+              "p50_ms": 8.4296,
+              "p95_ms": 13.758,
+              "p99_ms": 14.4041
+            },
+            "native_gpu": {
+              "n": 15,
+              "p50_ms": 13.9779,
+              "p95_ms": 14.4041,
+              "p99_ms": 14.4041
+            },
+            "native_frames": 15,
+            "warp_frames": 256,
+            "scan_pose_none": 0,
+            "reuse_fallback_count": 0
+          }
+        },
+        "trace_onset_uncertainty_ms": 0.0,
+        "input_missed_ticks": 37,
+        "input_backpressure": 0,
+        "raw_sha256": {
+          ".json": "cfa4d4f6d15fb88cd7f21f22272b8dcc7a76de5cdeb8f605bf4184fd98a195ad",
+          ".trace.gz": "9ae5760753b21b4a8a993b3ee9a329a75d5d0175e29ebcaa06282e7798b20741",
+          ".direct.gz": "d9a59a74c2dce250a997172183c01ad0bbf292df2966baa38245185a77568a78"
+        },
+        "frames_file": "motion/production-initial-expanded.json.gz",
+        "frames_sha256": "725dfe2549fb491f5d9e589c148c1e4bb28582fa7112c04d92ad5cb5e3985d36",
+        "replay_hz": 798.06,
+        "neck_radius_m": 0.1
+      },
+      "initial_collapsed": {
+        "segments": {
+          "S1_backside_yaw": {
+            "physical_vblanks": 216,
+            "new_presents": 216,
+            "present_hz": 72.0,
+            "physical_hz": 72.0,
+            "hit_percent": 100.0,
+            "max_consecutive_misses": 0,
+            "intervals": {
+              "n": 213,
+              "p50_ms": 13.8889,
+              "p95_ms": 13.8904,
+              "p99_ms": 13.8909
+            },
+            "gpu": {
+              "n": 216,
+              "p50_ms": 6.7539,
+              "p95_ms": 6.866,
+              "p99_ms": 6.9416
+            },
+            "native_gpu": {
+              "n": 208,
+              "p50_ms": 6.7554,
+              "p95_ms": 6.866,
+              "p99_ms": 6.9416
+            },
+            "native_frames": 208,
+            "warp_frames": 8,
+            "scan_pose_none": 0,
+            "reuse_fallback_count": 0
+          },
+          "S2_enter_windows_60dps": {
+            "physical_vblanks": 252,
+            "new_presents": 252,
+            "present_hz": 72.0,
+            "physical_hz": 72.0,
+            "hit_percent": 100.0,
+            "max_consecutive_misses": 0,
+            "intervals": {
+              "n": 246,
+              "p50_ms": 13.8889,
+              "p95_ms": 13.8906,
+              "p99_ms": 13.8908
+            },
+            "gpu": {
+              "n": 252,
+              "p50_ms": 8.178,
+              "p95_ms": 12.2177,
+              "p99_ms": 12.8987
+            },
+            "native_gpu": {
+              "n": 148,
+              "p50_ms": 8.0438,
+              "p95_ms": 12.6117,
+              "p99_ms": 12.9118
+            },
+            "native_frames": 148,
+            "warp_frames": 104,
+            "scan_pose_none": 0,
+            "reuse_fallback_count": 0
+          },
+          "S3_sweep_windows_120dps": {
+            "physical_vblanks": 180,
+            "new_presents": 177,
+            "present_hz": 70.8,
+            "physical_hz": 72.0,
+            "hit_percent": 98.333,
+            "max_consecutive_misses": 1,
+            "intervals": {
+              "n": 174,
+              "p50_ms": 13.8889,
+              "p95_ms": 13.8906,
+              "p99_ms": 27.7776
+            },
+            "gpu": {
+              "n": 177,
+              "p50_ms": 9.227,
+              "p95_ms": 13.2507,
+              "p99_ms": 14.6498
+            },
+            "native_gpu": {
+              "n": 99,
+              "p50_ms": 9.4286,
+              "p95_ms": 12.7165,
+              "p99_ms": 14.7803
+            },
+            "native_frames": 99,
+            "warp_frames": 78,
+            "scan_pose_none": 0,
+            "reuse_fallback_count": 0
+          },
+          "S4_front_reading_motion": {
+            "physical_vblanks": 288,
+            "new_presents": 283,
+            "present_hz": 70.75,
+            "physical_hz": 72.0,
+            "hit_percent": 98.264,
+            "max_consecutive_misses": 1,
+            "intervals": {
+              "n": 278,
+              "p50_ms": 13.8889,
+              "p95_ms": 13.8906,
+              "p99_ms": 27.7775
+            },
+            "gpu": {
+              "n": 283,
+              "p50_ms": 8.2519,
+              "p95_ms": 12.8436,
+              "p99_ms": 13.1904
+            },
+            "native_gpu": {
+              "n": 15,
+              "p50_ms": 12.9984,
+              "p95_ms": 13.2356,
+              "p99_ms": 13.2356
+            },
+            "native_frames": 15,
+            "warp_frames": 268,
+            "scan_pose_none": 0,
+            "reuse_fallback_count": 0
+          }
+        },
+        "trace_onset_uncertainty_ms": 0.0,
+        "input_missed_ticks": 39,
+        "input_backpressure": 0,
+        "raw_sha256": {
+          ".json": "5bd3e7515a44356f41ef1f46e3546f7d23b5e1c1fa4242c1ea9cba131792de2c",
+          ".trace.gz": "c3d4aaea5bd73256b01526fbd8c3099906f4bcf857a629e943b68e006651e0a0",
+          ".direct.gz": "dbb6bc6707849e1c4da80614458bd604e192361595c29ed09187e046b203b6d7"
+        },
+        "frames_file": "motion/production-initial-collapsed.json.gz",
+        "frames_sha256": "aadf3265e593918c62848b8c11500c7d6b8a9fb7ba98261e0267fca90cfba634",
+        "replay_hz": 797.98,
+        "neck_radius_m": 0.1
+      },
+      "intermediate_budget": {
+        "segments": {
+          "S1_backside_yaw": {
+            "physical_vblanks": 216,
+            "new_presents": 216,
+            "present_hz": 72.0,
+            "physical_hz": 72.0,
+            "hit_percent": 100.0,
+            "max_consecutive_misses": 0,
+            "intervals": {
+              "n": 215,
+              "p50_ms": 13.8889,
+              "p95_ms": 13.8906,
+              "p99_ms": 13.8908
+            },
+            "gpu": {
+              "n": 217,
+              "p50_ms": 6.7296,
+              "p95_ms": 9.6865,
+              "p99_ms": 9.7242
+            },
+            "native_gpu": {
+              "n": 117,
+              "p50_ms": 6.807,
+              "p95_ms": 9.7116,
+              "p99_ms": 9.7294
+            },
+            "native_frames": 117,
+            "warp_frames": 100,
+            "scan_pose_none": 0,
+            "reuse_fallback_count": 0
+          },
+          "S2_enter_windows_60dps": {
+            "physical_vblanks": 252,
+            "new_presents": 251,
+            "present_hz": 71.714,
+            "physical_hz": 72.0,
+            "hit_percent": 99.603,
+            "max_consecutive_misses": 1,
+            "intervals": {
+              "n": 250,
+              "p50_ms": 13.8889,
+              "p95_ms": 13.8906,
+              "p99_ms": 13.8911
+            },
+            "gpu": {
+              "n": 252,
+              "p50_ms": 7.4604,
+              "p95_ms": 10.8926,
+              "p99_ms": 16.9398
+            },
+            "native_gpu": {
+              "n": 67,
+              "p50_ms": 8.4785,
+              "p95_ms": 9.7308,
+              "p99_ms": 12.5735
+            },
+            "native_frames": 67,
+            "warp_frames": 185,
+            "scan_pose_none": 0,
+            "reuse_fallback_count": 0
+          },
+          "S3_sweep_windows_120dps": {
+            "physical_vblanks": 180,
+            "new_presents": 180,
+            "present_hz": 72.0,
+            "physical_hz": 72.0,
+            "hit_percent": 100.0,
+            "max_consecutive_misses": 0,
+            "intervals": {
+              "n": 177,
+              "p50_ms": 13.8888,
+              "p95_ms": 13.8904,
+              "p99_ms": 13.8911
+            },
+            "gpu": {
+              "n": 180,
+              "p50_ms": 8.116,
+              "p95_ms": 11.8436,
+              "p99_ms": 15.2924
+            },
+            "native_gpu": {
+              "n": 59,
+              "p50_ms": 8.0485,
+              "p95_ms": 10.096,
+              "p99_ms": 10.987
+            },
+            "native_frames": 59,
+            "warp_frames": 121,
+            "scan_pose_none": 0,
+            "reuse_fallback_count": 0
+          },
+          "S4_front_reading_motion": {
+            "physical_vblanks": 288,
+            "new_presents": 288,
+            "present_hz": 72.0,
+            "physical_hz": 72.0,
+            "hit_percent": 100.0,
+            "max_consecutive_misses": 0,
+            "intervals": {
+              "n": 287,
+              "p50_ms": 13.8889,
+              "p95_ms": 13.8906,
+              "p99_ms": 13.891
+            },
+            "gpu": {
+              "n": 287,
+              "p50_ms": 8.2154,
+              "p95_ms": 12.1658,
+              "p99_ms": 12.402
+            },
+            "native_gpu": {
+              "n": 0,
+              "p50_ms": null,
+              "p95_ms": null,
+              "p99_ms": null
+            },
+            "native_frames": 0,
+            "warp_frames": 287,
+            "scan_pose_none": 0,
+            "reuse_fallback_count": 0
+          }
+        },
+        "trace_onset_uncertainty_ms": 0.0,
+        "input_missed_ticks": 44,
+        "input_backpressure": 0,
+        "raw_sha256": {
+          ".json": "c5e00451e04d3ecc2587294138d77b4c3a1f269703f25780683d8eb93264588a",
+          ".trace.gz": "99a63109437cb269e44645bcb28b46cddaeef8dceb62eab20a215856440d2758",
+          ".direct.gz": "dac436455a7adb9c0698a0358ab22fede646319b3585c78fa2da7d86ced765f5"
+        },
+        "frames_file": "motion/production-intermediate-budget.json.gz",
+        "frames_sha256": "77216da61b748b74dee760241e62eb795fbe1224d55f9d8705fd9436fb0e1ba5",
+        "replay_hz": 797.7,
+        "neck_radius_m": 0.1
+      },
+      "installed_cold_boot": {
+        "segments": {
+          "S1_backside_yaw": {
+            "physical_vblanks": 216,
+            "new_presents": 216,
+            "present_hz": 72.0,
+            "physical_hz": 72.0,
+            "hit_percent": 100.0,
+            "max_consecutive_misses": 0,
+            "intervals": {
+              "n": 211,
+              "p50_ms": 13.8889,
+              "p95_ms": 13.8903,
+              "p99_ms": 13.8906
+            },
+            "gpu": {
+              "n": 216,
+              "p50_ms": 6.7452,
+              "p95_ms": 7.5455,
+              "p99_ms": 9.6429
+            },
+            "native_gpu": {
+              "n": 184,
+              "p50_ms": 6.7593,
+              "p95_ms": 7.5168,
+              "p99_ms": 9.6431
+            },
+            "native_frames": 184,
+            "warp_frames": 32,
+            "scan_pose_none": 0,
+            "reuse_fallback_count": 0
+          },
+          "S2_enter_windows_60dps": {
+            "physical_vblanks": 252,
+            "new_presents": 252,
+            "present_hz": 72.0,
+            "physical_hz": 72.0,
+            "hit_percent": 100.0,
+            "max_consecutive_misses": 0,
+            "intervals": {
+              "n": 251,
+              "p50_ms": 13.8889,
+              "p95_ms": 13.8905,
+              "p99_ms": 13.891
+            },
+            "gpu": {
+              "n": 252,
+              "p50_ms": 7.0818,
+              "p95_ms": 10.7171,
+              "p99_ms": 11.5887
+            },
+            "native_gpu": {
+              "n": 89,
+              "p50_ms": 6.8387,
+              "p95_ms": 10.3531,
+              "p99_ms": 12.6063
+            },
+            "native_frames": 89,
+            "warp_frames": 163,
+            "scan_pose_none": 0,
+            "reuse_fallback_count": 0
+          },
+          "S3_sweep_windows_120dps": {
+            "physical_vblanks": 180,
+            "new_presents": 180,
+            "present_hz": 72.0,
+            "physical_hz": 72.0,
+            "hit_percent": 100.0,
+            "max_consecutive_misses": 0,
+            "intervals": {
+              "n": 179,
+              "p50_ms": 13.8889,
+              "p95_ms": 13.8904,
+              "p99_ms": 13.8909
+            },
+            "gpu": {
+              "n": 180,
+              "p50_ms": 7.5862,
+              "p95_ms": 11.0982,
+              "p99_ms": 12.0597
+            },
+            "native_gpu": {
+              "n": 44,
+              "p50_ms": 7.7561,
+              "p95_ms": 10.4532,
+              "p99_ms": 12.6469
+            },
+            "native_frames": 44,
+            "warp_frames": 136,
+            "scan_pose_none": 0,
+            "reuse_fallback_count": 0
+          },
+          "S4_front_reading_motion": {
+            "physical_vblanks": 288,
+            "new_presents": 286,
+            "present_hz": 71.5,
+            "physical_hz": 72.0,
+            "hit_percent": 99.306,
+            "max_consecutive_misses": 1,
+            "intervals": {
+              "n": 285,
+              "p50_ms": 13.8889,
+              "p95_ms": 13.8905,
+              "p99_ms": 13.8923
+            },
+            "gpu": {
+              "n": 287,
+              "p50_ms": 8.3391,
+              "p95_ms": 9.8755,
+              "p99_ms": 10.9457
+            },
+            "native_gpu": {
+              "n": 0,
+              "p50_ms": null,
+              "p95_ms": null,
+              "p99_ms": null
+            },
+            "native_frames": 0,
+            "warp_frames": 287,
+            "scan_pose_none": 0,
+            "reuse_fallback_count": 0
+          }
+        },
+        "trace_onset_uncertainty_ms": 0.0,
+        "input_missed_ticks": 14,
+        "input_backpressure": 0,
+        "raw_sha256": {
+          ".json": "93cd13970b773e5ccb4adc28e49e8f9f67a886ced11d8a874305a6fcb35c046a",
+          ".trace.gz": "a783698eaed390f6fb1f7e25910c2cb6fae1690149e232f28deea8efaed13cc5",
+          ".direct.gz": "d19c2062e1f7a496c11261e1332a6dd14de8683616f7dcd434d0a4cd0bd6d748"
+        },
+        "frames_file": "motion/production-installed-cold-boot.json.gz",
+        "frames_sha256": "759bc852a59f715b58f8ad5dc8f250c86139f65d47dac9864d0d6cf9b3e81e22",
+        "replay_hz": 799.27,
+        "neck_radius_m": 0.1
+      },
+      "installed_repeat": {
+        "segments": {
+          "S1_backside_yaw": {
+            "physical_vblanks": 216,
+            "new_presents": 216,
+            "present_hz": 72.0,
+            "physical_hz": 72.0,
+            "hit_percent": 100.0,
+            "max_consecutive_misses": 0,
+            "intervals": {
+              "n": 215,
+              "p50_ms": 13.8889,
+              "p95_ms": 13.8904,
+              "p99_ms": 13.8906
+            },
+            "gpu": {
+              "n": 217,
+              "p50_ms": 6.7693,
+              "p95_ms": 9.7009,
+              "p99_ms": 9.7426
+            },
+            "native_gpu": {
+              "n": 136,
+              "p50_ms": 6.8458,
+              "p95_ms": 9.7098,
+              "p99_ms": 9.7566
+            },
+            "native_frames": 136,
+            "warp_frames": 81,
+            "scan_pose_none": 0,
+            "reuse_fallback_count": 0
+          },
+          "S2_enter_windows_60dps": {
+            "physical_vblanks": 252,
+            "new_presents": 252,
+            "present_hz": 72.0,
+            "physical_hz": 72.0,
+            "hit_percent": 100.0,
+            "max_consecutive_misses": 0,
+            "intervals": {
+              "n": 249,
+              "p50_ms": 13.8889,
+              "p95_ms": 13.8905,
+              "p99_ms": 13.891
+            },
+            "gpu": {
+              "n": 251,
+              "p50_ms": 7.6117,
+              "p95_ms": 10.7452,
+              "p99_ms": 11.1923
+            },
+            "native_gpu": {
+              "n": 69,
+              "p50_ms": 8.785,
+              "p95_ms": 10.4067,
+              "p99_ms": 12.5915
+            },
+            "native_frames": 69,
+            "warp_frames": 182,
+            "scan_pose_none": 0,
+            "reuse_fallback_count": 0
+          },
+          "S3_sweep_windows_120dps": {
+            "physical_vblanks": 180,
+            "new_presents": 180,
+            "present_hz": 72.0,
+            "physical_hz": 72.0,
+            "hit_percent": 100.0,
+            "max_consecutive_misses": 0,
+            "intervals": {
+              "n": 179,
+              "p50_ms": 13.8888,
+              "p95_ms": 13.8904,
+              "p99_ms": 13.8909
+            },
+            "gpu": {
+              "n": 181,
+              "p50_ms": 7.5351,
+              "p95_ms": 11.1805,
+              "p99_ms": 11.4489
+            },
+            "native_gpu": {
+              "n": 42,
+              "p50_ms": 7.6569,
+              "p95_ms": 10.526,
+              "p99_ms": 12.5965
+            },
+            "native_frames": 42,
+            "warp_frames": 139,
+            "scan_pose_none": 0,
+            "reuse_fallback_count": 0
+          },
+          "S4_front_reading_motion": {
+            "physical_vblanks": 288,
+            "new_presents": 288,
+            "present_hz": 72.0,
+            "physical_hz": 72.0,
+            "hit_percent": 100.0,
+            "max_consecutive_misses": 0,
+            "intervals": {
+              "n": 287,
+              "p50_ms": 13.8889,
+              "p95_ms": 13.8905,
+              "p99_ms": 13.891
+            },
+            "gpu": {
+              "n": 287,
+              "p50_ms": 7.2168,
+              "p95_ms": 9.7865,
+              "p99_ms": 10.1406
+            },
+            "native_gpu": {
+              "n": 0,
+              "p50_ms": null,
+              "p95_ms": null,
+              "p99_ms": null
+            },
+            "native_frames": 0,
+            "warp_frames": 287,
+            "scan_pose_none": 0,
+            "reuse_fallback_count": 0
+          }
+        },
+        "trace_onset_uncertainty_ms": 0.0,
+        "input_missed_ticks": 16,
+        "input_backpressure": 0,
+        "raw_sha256": {
+          ".json": "3e3b19c06174e97baad6312cdb834423ebb75199da846899530ea698acb44ddd",
+          ".trace.gz": "ace2bc0eabdad7a180da43815e679838b2e5e03d9c29db56ad351e21b44794db",
+          ".direct.gz": "2f680fee75eb416da850da032f66f4c2d3c765198ff30a5383ff14818c5303f3"
+        },
+        "frames_file": "motion/production-installed-repeat.json.gz",
+        "frames_sha256": "561827ea52ba363659c29f01950cf8d7d0d5f823131a971a61fc8817302a3daa",
+        "replay_hz": 799.16,
+        "neck_radius_m": 0.1
+      }
+    },
+    "physical_wearer_performance_tested": false
   }
 }

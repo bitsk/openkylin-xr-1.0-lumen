@@ -99,32 +99,83 @@
   "production_release": {
     "image": {
       "file": "lumen-mix-arm64.rootfs.tar.zst",
-      "sha256": "d3e70bc132516fcb4f6709a7425c6fe50776619239bb1d332f5bb2462e5856d6",
-      "manifest_sha256": "15581a04f6f59153b2ac7a68b1a9ae83cdd2005c4c34e6b93b09bfa83823cd05",
-      "bytes": 650317091,
+      "sha256": "5fef51fab3b6f4f97e10ac69416cc4decb2bba0b9ded1fc8f56ecd83d7a35344",
+      "bytes": 650356051,
+      "manifest_sha256": "067a7ff7a078f6a99d43dd74c8d5faae5f1814334f7524f80f4f33e5ed03d43a",
       "packages": 58,
+      "installed_package_count": 571,
       "arm64_elf_dependency_check": 14,
-      "image_tools_commit": "7ce4e1f3e57fd1b7857d80b2151518f31d377b56",
-      "inrelease_sha256": "fc602c40543a8123de31339d2caa90b388003d5956ebe99377dbd11068467303",
-      "signed_snapshot_sha256": "da6f41e65164c53aec87e2e518f50c5ae0a9c5bfbe7d05519158fe0fd756fb9c"
+      "image_tools_commit": "1eab873d69b528aab8278c76a2222944643cc1c6",
+      "inrelease_sha256": "c1c3ec2f7c23d0bfd888bd3369405f26a99631337165f8df602d661ffd4ba2c5",
+      "signed_snapshot_sha256": "164055361baa413847863765a7894b2f028f45cc3c4f1c32b4e78cbd76849143"
     },
-    "production_root_updated": true,
+    "source_commits": {
+      "vultra-compositor": "d70b320cdf001e19d9773ca5f56e5797e2146608",
+      "hyperspace-wm": "88500deb094c19d849de22af9d6134f4c5496960",
+      "xr-spatial-kit": "64bd0e8f12f47ebbcea9f92c2f1b3641003d8d1a",
+      "xr-system-ui": "c84c597ee861f81a6e8542969b20d4eed1ad0dbb",
+      "xr-debug-console": "a0bf745a5211d8f10ed53d1a75470c7588222604",
+      "openkylin-xr-integration": "f632fc16d33cd22e8169a9f5aaa95686bbe949ba",
+      "xr-image-tools": "1eab873d69b528aab8278c76a2222944643cc1c6"
+    },
     "offline_apt": true,
+    "upgraded_packages": 7,
     "dpkg_audit_clean_after_upgrade": true,
-    "private_calibration_controller_and_network_files_hash_checked_before_reboot": true,
+    "private_calibration_controller_and_network_files_match_after_reboot": true,
     "recovery_partition_written": false,
-    "recovery_sha256_before_reboot": "4d01d8a6a640aef2be02bac18451807693cd32064d6602ca334f0d18daf2d76d",
-    "post_reboot_native_ready": null,
-    "android_b_observed": true,
-    "linux_recovery_usb_enumerated": true,
-    "workbench_on_cold_boot": null,
-    "post_reboot_head_packet_age_ms": null,
-    "hardware_release_verified": null,
-    "local_recaptures": [],
-    "status": "cold_boot_maintenance_unreachable",
-    "hardware_window_returned_to_user": true,
-    "hardware_released_as_ready": false,
-    "maintenance_usb_shell_after_reenumeration": false,
-    "lan_ssh_and_workbench_after_reboot": false
+    "recovery_b_verified_sha256": "4d01d8a6a640aef2be02bac18451807693cd32064d6602ca334f0d18daf2d76d",
+    "kernel_boot_id_changed": true,
+    "post_reboot_native_ready": true,
+    "compositor": "xr-shell-direct --atw",
+    "workbench_on_cold_boot": true,
+    "post_reboot_tracking": {
+      "head_first_age_ms": 0.2762,
+      "head_p95_age_ms": 2.3181,
+      "valid_packets": 48,
+      "rss_kib": 2140,
+      "idle_seconds": 3.0,
+      "cpu_percent": 0.0,
+      "gpu_camera_codec_fds": 0,
+      "slice": "xr-cognitive.slice"
+    },
+    "hardware_window_returned": true,
+    "handoff_health": {
+      "head_first_age_ms": 0.1805,
+      "head_p95_age_ms": 1.4776,
+      "valid_packets": 48,
+      "rss_kib": 2140,
+      "idle_seconds": 3.0,
+      "cpu_percent": 0.0,
+      "gpu_camera_codec_fds": 0,
+      "slice": "xr-cognitive.slice"
+    },
+    "local_recaptures": [
+      {
+        "name": "production-dock.png",
+        "sha256": "f944f7543393d9378178bd48369a41bed5bdaf23c2a7b9a0b466276f6658535c",
+        "bytes": 965546,
+        "size_px": [
+          2560,
+          1220
+        ],
+        "eye_size_px": [
+          1280,
+          1220
+        ]
+      },
+      {
+        "name": "production-05-trusted-gate.png",
+        "sha256": "ab603e581a0e1b1ad5413ed49010f1017b534bca522aa19546ab3489fcba0ff9",
+        "bytes": 1010431,
+        "size_px": [
+          2560,
+          1220
+        ],
+        "eye_size_px": [
+          1280,
+          1220
+        ]
+      }
+    ]
   }
 }

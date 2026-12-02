@@ -249,8 +249,8 @@
   },
   "device_evidence": "Headset resources, timing and optical recordings are reported in the MIX acceptance artifacts. Host samples here use separate, isolated providers.",
   "lan_release": {
-    "source": "6b5650dcc312b4d827dc663a10fce830229e2548",
-    "integration_source": "75ab7fa33cf78abf12f1e78b01a5cfe41e7feb49",
+    "source": "a0bf745a5211d8f10ed53d1a75470c7588222604",
+    "integration_source": "f632fc16d33cd22e8169a9f5aaa95686bbe949ba",
     "port": 8090,
     "credential_random_bytes": 32,
     "credential_mode": "0600",
@@ -274,10 +274,173 @@
       }
     },
     "cold_boot": {
-      "browser_all_panels": null,
-      "camera_preview": null,
-      "settled_idle_rss_kib": null,
-      "idle_cpu_percent": null
+      "auto_started": true,
+      "browser_six_panels": {
+        "settings": {
+          "title": "系统设置",
+          "cards": 3,
+          "notice": ""
+        },
+        "desktop": {
+          "title": "空间桌面",
+          "cards": 2,
+          "notice": ""
+        },
+        "agent": {
+          "title": "DSH 助手",
+          "cards": 2,
+          "notice": ""
+        },
+        "session": {
+          "title": "会话与设备",
+          "cards": 2,
+          "notice": ""
+        },
+        "files": {
+          "title": "媒体与日志",
+          "cards": 2,
+          "notice": ""
+        },
+        "monitor": {
+          "title": "实时监控与画面预览",
+          "cards": 2,
+          "notice": ""
+        },
+        "replay": {
+          "title": "遥控与回放",
+          "cards": 0,
+          "notice": ""
+        }
+      },
+      "lan_http": {
+        "connect-": {
+          "http": 200,
+          "ok": null,
+          "width": null,
+          "height": null,
+          "frames": 0,
+          "terminal_enabled": false
+        },
+        "connect--unauth": {
+          "http": 401,
+          "ok": null,
+          "width": null,
+          "height": null,
+          "frames": 0,
+          "terminal_enabled": null
+        },
+        "settings-state": {
+          "http": 200,
+          "ok": true,
+          "width": null,
+          "height": null,
+          "frames": 0,
+          "terminal_enabled": null
+        },
+        "desktop-state": {
+          "http": 200,
+          "ok": null,
+          "width": null,
+          "height": null,
+          "frames": 0,
+          "terminal_enabled": null
+        },
+        "synapse-": {
+          "http": 200,
+          "ok": true,
+          "width": null,
+          "height": null,
+          "frames": 0,
+          "terminal_enabled": null
+        },
+        "session-state": {
+          "http": 200,
+          "ok": null,
+          "width": null,
+          "height": null,
+          "frames": 0,
+          "terminal_enabled": null
+        },
+        "files-list": {
+          "http": 200,
+          "ok": null,
+          "width": null,
+          "height": null,
+          "frames": 0,
+          "terminal_enabled": null
+        },
+        "replay/status-": {
+          "http": 409,
+          "ok": null,
+          "width": null,
+          "height": null,
+          "frames": 0,
+          "terminal_enabled": null
+        },
+        "replay/pose-": {
+          "http": 409,
+          "ok": null,
+          "width": null,
+          "height": null,
+          "frames": 0,
+          "terminal_enabled": null
+        },
+        "monitor-state": {
+          "http": 200,
+          "ok": null,
+          "width": null,
+          "height": null,
+          "frames": 60,
+          "terminal_enabled": null
+        },
+        "monitor-display": {
+          "http": 200,
+          "ok": null,
+          "width": 240,
+          "height": 230,
+          "frames": 0,
+          "terminal_enabled": null
+        },
+        "monitor-camera0": {
+          "http": 200,
+          "ok": null,
+          "width": 320,
+          "height": 240,
+          "frames": 0,
+          "terminal_enabled": null
+        },
+        "monitor-camera4": {
+          "http": 200,
+          "ok": null,
+          "width": 144,
+          "height": 144,
+          "frames": 0,
+          "terminal_enabled": null
+        }
+      },
+      "initial_idle": {
+        "head_first_age_ms": 0.2762,
+        "head_p95_age_ms": 2.3181,
+        "valid_packets": 48,
+        "rss_kib": 2140,
+        "idle_seconds": 3.0,
+        "cpu_percent": 0.0,
+        "gpu_camera_codec_fds": 0,
+        "slice": "xr-cognitive.slice"
+      },
+      "settled_after_display_and_two_camera_previews": {
+        "head_first_age_ms": 0.243,
+        "head_p95_age_ms": 0.3566,
+        "valid_packets": 48,
+        "rss_kib": 4312,
+        "idle_seconds": 3.0,
+        "cpu_percent": 0.0,
+        "gpu_camera_codec_fds": 0,
+        "slice": "xr-cognitive.slice"
+      },
+      "user_slice": "xr-cognitive.slice",
+      "token_file_mode": "0600",
+      "token_persistence_host_restart_test": true
     }
   }
 }
