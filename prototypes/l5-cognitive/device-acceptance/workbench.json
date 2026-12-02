@@ -1,7 +1,7 @@
 {
   "component": "xr-debug-console",
   "branch": "lumen/main",
-  "source": "e538494c0e19f5d2073ed071074ee3878838c240",
+  "source": "7d8149fae72fc2d7f2950c6406afb8b206baaea2",
   "source_upstream_verified": true,
   "producer_sources": {
     "hyperspace-wm": "55569fc1b501ca548991036c4a38b2979a89b7d7",
@@ -441,6 +441,116 @@
       "user_slice": "xr-cognitive.slice",
       "token_file_mode": "0600",
       "token_persistence_host_restart_test": true
+    }
+  },
+  "experience_release": {
+    "component_lock": "d4eb2285b1bfd58bcad755276931841786f54366",
+    "rootfs_sha256": "df3519bb690d16bee061fa0af0f9dc20c325c979a9fecdc191998daf3bf32f86",
+    "production_root_updated": true,
+    "installed_software": {
+      "package_versions": 119,
+      "file_digests": 45,
+      "version_mismatch": [],
+      "files_mismatch": []
+    },
+    "evidence": "experience-mix.json",
+    "hardware_window_returned": true,
+    "source": "7d8149fae72fc2d7f2950c6406afb8b206baaea2",
+    "delivered_frontend_base": "5dee4f0",
+    "six_panel_browser": {
+      "settings": {
+        "title": "系统设置",
+        "cards": 3,
+        "notice": "",
+        "inline_styles": 0,
+        "policy": 0,
+        "errors": 0
+      },
+      "desktop": {
+        "title": "空间桌面",
+        "cards": 2,
+        "notice": "",
+        "inline_styles": 0,
+        "policy": 0,
+        "errors": 0
+      },
+      "agent": {
+        "title": "DSH 助手",
+        "cards": 2,
+        "notice": "",
+        "inline_styles": 0,
+        "policy": 0,
+        "errors": 0
+      },
+      "session": {
+        "title": "会话与设备",
+        "cards": 3,
+        "notice": "",
+        "inline_styles": 0,
+        "policy": 0,
+        "errors": 0
+      },
+      "files": {
+        "title": "媒体与日志",
+        "cards": 2,
+        "notice": "",
+        "inline_styles": 0,
+        "policy": 0,
+        "errors": 0
+      },
+      "monitor": {
+        "title": "实时监控与画面预览",
+        "cards": 2,
+        "notice": "",
+        "inline_styles": 0,
+        "policy": 0,
+        "errors": 0
+      },
+      "diagnostics": {
+        "browser_console_errors": 0,
+        "csp_console_errors": 0,
+        "page_error_count": 0
+      }
+    },
+    "on_device_checks": {
+      "speaker": {
+        "played_ms": 250
+      },
+      "microphone": {
+        "rms": 0.0005373577064028374,
+        "samples": 24000
+      },
+      "voice": {
+        "listening": false,
+        "working": false,
+        "asr_available": false
+      },
+      "haptic-left": {
+        "duration_ms": 20,
+        "submitted": true
+      },
+      "haptic-right": {
+        "duration_ms": 20,
+        "submitted": true
+      },
+      "volume": {
+        "before": 40,
+        "requested": 45,
+        "observed": 45,
+        "mute_toggle_observed": true
+      },
+      "restored": true,
+      "virtual_input_status": 409
+    },
+    "idle": {
+      "head_first_age_ms": 4.1519,
+      "head_p95_age_ms": 3.686,
+      "valid_packets": 48,
+      "rss_kib": 2888,
+      "idle_seconds": 3.001,
+      "cpu_percent": 0.0,
+      "gpu_camera_codec_fds": 0,
+      "slice": "xr-cognitive.slice"
     }
   }
 }

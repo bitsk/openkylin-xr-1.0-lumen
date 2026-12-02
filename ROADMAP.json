@@ -2076,16 +2076,22 @@
   "mix_production_release": {
     "production_root_updated": true,
     "boot_and_handoff": "native_desktop_and_authenticated_lan_verified",
-    "component_lock": "1eab873d69b528aab8278c76a2222944643cc1c6",
-    "rootfs_sha256": "5fef51fab3b6f4f97e10ac69416cc4decb2bba0b9ded1fc8f56ecd83d7a35344",
-    "evidence": [
-      "prototypes/l5-cognitive/device-acceptance/mix-single-root.json",
-      "prototypes/l5-cognitive/device-acceptance/dynamic-motion-mix.json",
-      "prototypes/l5-cognitive/device-acceptance/workbench.json"
-    ],
-    "s2_s3_both_installed_runs_full_rate": true,
-    "workbench_post_preview_rss_kib": 4312,
+    "component_lock": "d4eb2285b1bfd58bcad755276931841786f54366",
+    "rootfs_sha256": "df3519bb690d16bee061fa0af0f9dc20c325c979a9fecdc191998daf3bf32f86",
+    "evidence": "experience-mix.json",
+    "workbench_post_preview_rss_kib": 2888,
     "wlan_factory_identity": "verified_on_device_after_reboot",
-    "wlan_packaging_lock": "1da7f02c2054458ea4e826561cc99bc9dcb8717d"
+    "wlan_packaging_lock": "1da7f02c2054458ea4e826561cc99bc9dcb8717d",
+    "last_release_s2_s3_result": true,
+    "previous_rootfs_sha256": "5fef51fab3b6f4f97e10ac69416cc4decb2bba0b9ded1fc8f56ecd83d7a35344",
+    "installed_software": {
+      "package_versions": 119,
+      "file_digests": 45,
+      "version_mismatch": [],
+      "files_mismatch": []
+    },
+    "hardware_window_returned": true,
+    "s2_s3_72_and_90_both_full_rate": false,
+    "last_acceptance": "prototypes/l5-cognitive/device-acceptance/experience-mix.json"
   }
 }
