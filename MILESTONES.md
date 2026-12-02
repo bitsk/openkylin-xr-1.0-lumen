@@ -339,6 +339,10 @@ Synapse 已通过本机真实 Unix 包套接字连接受管 DSH 和 WM。配对�
 
 通用层在 amd64、arm64、riscv64 均构建 16 个组件、生成 27 个 Debian 包；12 个运行包逐项审查，未发现高通板级硬依赖。MIX 和 VR700 有单独板级配方，QEMU 有独立开发层。签名离线源锁定 42 条包记录，其中两项是单独核验的外部基础包。使用归档 A081 和主机包状态进行 APT 模拟，12 个指定版本在两个基础系统上都解依赖成功。RISC-V 已完成真实 ELF、交叉打包及 QEMU 用户态运行；整机安装、板级镜像启动与穿戴验收仍开放。[矩阵与签名快照](prototypes/l5-cognitive/device-acceptance/l6-matrix.json) · [发布修订](prototypes/l5-cognitive/device-acceptance/published-components.json)
 
+### MIX 双目实机图集
+
+MIX 原生 KMS 在真实头追下退役五个 Vulkan 交换链帧。每张图保留左右眼，各为 1920×1832，按 A081 分色光学网格正置。晴空图显示两扇可编辑的 Pluma 窗口，流霞图显示受管 DSH 建立的 A2XRUI 面板，星野图显示原生空间设置与瓷釉小宠。灵透帧的左右相机样本均新鲜。第五张保留工作光环和物理手柄不可用时受保护面板给出的拒绝结果。实际按键批准与戴机观感留给真人终审。逐帧 GPU 时间和图像摘要见[图集清单](prototypes/l5-cognitive/device-acceptance/screenshots/manifest.json)。
+
 ### 下一阶段冲刺（L6 实机镜像闭包 + `xr-debug-console` 1.0 全能工作台 → 切入 1.1）
 
 1. **MIX 1.0 可冷启动实机镜像组装与 5 张高清实机图集**：合流 `openkylin-xr-integration` `lumen/l3-base-tailor`（空间直启基座）至 `lumen/main`，把 `xros-apt`（含 Node 24 与便携 `@deepseek-ai/dsh`、`xr-files`/`xr-cinema` L2 零拷贝包）真实装入隔离 openKylin 3.0 ARM64 系统根（不动原 0.x 与恢复分区），默认以 `Vultra-Direct --atw` 启动并补齐 5 张无遮挡高清实机图集。

@@ -471,8 +471,8 @@
   },
   "gallery": {
     "required": 5,
-    "captured": 0,
-    "status": "deferred_until_scene_gpu_pacing_and_full_field_optical_acceptance",
+    "captured": 5,
+    "status": "hardware_readbacks_published",
     "wearer_review": "pending",
     "wearer_items": [
       "Chinese and English focused text across the lenses",
@@ -481,7 +481,8 @@
       "live QSP1 alignment and comfort",
       "readability and occlusion of settings, A2XRUI and the physical approval card"
     ],
-    "manifest": "screenshots/manifest.json"
+    "manifest": "screenshots/manifest.json",
+    "physical_approval": "pending_awake_controller"
   },
   "analysis": "../../l4-direct/steady/measured-results.json",
   "per_draw": "../../l4-direct/steady/profile.json",

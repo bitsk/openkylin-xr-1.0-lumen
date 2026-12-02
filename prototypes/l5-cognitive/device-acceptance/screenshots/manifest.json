@@ -1,20 +1,236 @@
 {
-  "device": "MIX (A081) / Adreno 650",
-  "status": "awaiting_stage_1_acceptance",
+  "device": "MIX (A081), Adreno 650 / Turnip",
+  "status": "five_hardware_readbacks_physical_approval_pending",
   "required_count": 5,
-  "capture_count": 0,
-  "captures": [],
-  "required_scenes": [
-    "01-qingkong-cockpit-crystal",
-    "02-liuxia-bird-a2xrui",
-    "03-xingye-porcelain-settings",
-    "04-lingtou-qsp1-passthrough",
-    "05-working-halo-and-trusted-gate"
+  "capture_count": 5,
+  "renderer": "Vultra-Direct --atw, native KMS",
+  "source_panel": {
+    "format": "BGRA8_SRGB",
+    "size_px": [
+      1920,
+      3664
+    ],
+    "eye_viewports_px": [
+      [
+        0,
+        0,
+        1920,
+        1832
+      ],
+      [
+        0,
+        1832,
+        1920,
+        1832
+      ]
+    ],
+    "acquisition": "Frame identity and panel bytes retired together after the Vulkan fence."
+  },
+  "presentation": {
+    "format": "RGB8 PNG, left eye then right eye",
+    "eye_size_px": [
+      1920,
+      1832
+    ],
+    "canonical_uv_bounds": [
+      0.0125,
+      0.0125,
+      0.9875,
+      0.9875
+    ],
+    "mapping": "Per-eye inverse A081 optical mesh at each RGB wavelength, with bilinear lookup and source sampling. The same central angular range is used for all ten eye views.",
+    "annotations_added": false
+  },
+  "timing": {
+    "frame_gpu_ms": "A081_COMP_TIMING.gpu_duration_ns for exactly the captured scan ID, including any concurrent scene band in that submission.",
+    "render_pass_gpu_ms": "Turnip hardware timestamps for start/end_render_pass; producer bands precede the final scan pass when present. These are individual captured frames."
+  },
+  "source_sets": {
+    "gallery": {
+      "sources": {
+        "vultra-compositor": "4e9db8cc8440a74f7eaae56d40c53b9a49a625e6",
+        "xr-agent-avatar": "fee44a5519ccf11693a9658d641d8ccf11471bff",
+        "xr-protocols": "2725dc235fa56922e785aaeb40dd074769712c2c",
+        "hyperspace-wm": "b6287267e2b1919610b18c9c7ebc20dd759a58dc",
+        "xr-spatial-kit": "9908910f1255e6fecbf8025906ce02627892ce5c",
+        "xr-input-avatars": "c1164d3e6ec23ffe3c31bd3e297a39aa78601bae",
+        "xr-agxrui-bridge": "ec935d85beca0327c5601c621dbc5906a2e97907",
+        "xr-wayland": "e4f48c4745d0a10afde58de854e983758b5e191b",
+        "xr-monado": "451f183c3bf8aa7170bab1d2d4dfbb23d4247598",
+        "xr-dock": "1babefbf85503a8eb819dc3abcc52d50b4012067",
+        "xr-system-ui": "9ad18c6132cc3cfd26ccc6b83a77019aa8fc8492",
+        "xr-agent-dsh": "880246a90aa6e0ad9ed85b35617a783ddf00c0ae",
+        "xr-environments": "657bc6452ee061d076c721edbb849b3135bd9eec"
+      },
+      "direct_binary_sha256": "9fd01d61b8740784eafba4a1dda6dae6aa91b2f031d62acc834673a45c16dbf2",
+      "native_backend_sha256": "10b97565c51a0ac4420e817cb7297410534397b616889129a46f95c8d0c75eb5",
+      "shell_sha256": {
+        "xr-dock": "995964a16971b8bd8818dcfa8a5fc45c9c29ed31156fd1e895d880bd3392d1dd",
+        "xr-system-ui": "a599ddb9190622e093a0e9332a7e43cd04f888f306b93c561437f0375a76c4ce",
+        "xr-window-server": "cd4a9fbfbe0eb17b51d8df95783dcb3f075e03f8aff66e45dd4da2e0b648b1de",
+        "xr-agxrui-bridge": "5c59b8b7c1a7d0d66d80431800ce7f6c81e81b1a221a27ffc396eecc0eafb163"
+      }
+    },
+    "protected_notice": {
+      "sources": {
+        "vultra-compositor": "786e259f1cf6b1c898c125a1fd6d1bb820456001",
+        "xr-agent-avatar": "fee44a5519ccf11693a9658d641d8ccf11471bff",
+        "xr-protocols": "ffdbbbd364e32ffc0d0c1a0f46f83f315441b548",
+        "hyperspace-wm": "55569fc1b501ca548991036c4a38b2979a89b7d7",
+        "xr-spatial-kit": "9908910f1255e6fecbf8025906ce02627892ce5c",
+        "xr-input-avatars": "c1164d3e6ec23ffe3c31bd3e297a39aa78601bae",
+        "xr-agxrui-bridge": "ec935d85beca0327c5601c621dbc5906a2e97907",
+        "xr-wayland": "e4f48c4745d0a10afde58de854e983758b5e191b",
+        "xr-monado": "451f183c3bf8aa7170bab1d2d4dfbb23d4247598",
+        "xr-dock": "1babefbf85503a8eb819dc3abcc52d50b4012067",
+        "xr-system-ui": "9ad18c6132cc3cfd26ccc6b83a77019aa8fc8492",
+        "xr-agent-dsh": "880246a90aa6e0ad9ed85b35617a783ddf00c0ae",
+        "xr-environments": "657bc6452ee061d076c721edbb849b3135bd9eec"
+      },
+      "direct_binary_sha256": "0310bb667ab294fb29a78ac4475ac02afa68e8221d67e644013c5efc9b4c2f9d",
+      "native_backend_sha256": "10b97565c51a0ac4420e817cb7297410534397b616889129a46f95c8d0c75eb5"
+    }
+  },
+  "captures": [
+    {
+      "file": "01-qingkong-cockpit-crystal.png",
+      "description": "晴空，两扇可编辑的 Pluma 中英文窗口，三岛 Dock 与光学晶核。",
+      "sha256": "64f06958ecd288c2ba6cf4879256b4e8cac7c163a8cb33dc356a4bc077fc8b01",
+      "panel_readback_sha256": "b6ccc8fc8b1ec80af2feb4be2f2aab63d78ff5f121da2ce89b15c7cfd3005e69",
+      "left_right_rgb_sha256": [
+        "eb5aec8beaa072b47f6822a643daf73f597af072efd2a768f034fb25599dfd2d",
+        "d2afb92c55edf17d1f978811ca7649bdb405ff92abdda7edd998a3b6d6e8e3d6"
+      ],
+      "source_set": "gallery",
+      "scan_frame": 28795,
+      "scene_frame": 28785,
+      "mode": "warp",
+      "tracked": true,
+      "frame_gpu_ms": 5.615051,
+      "render_pass_gpu_ms": [
+        1.084323,
+        3.014531
+      ],
+      "companion": "crystal",
+      "working_halo": false,
+      "real_application_windows": 2
+    },
+    {
+      "file": "02-liuxia-bird-a2xrui.png",
+      "description": "流霞与折纸空灵鸟。受管 xros profile 的 xros_show_controls 返回 applied，WM 记录一个 A2XRUI 面板。",
+      "sha256": "61e2cbdc1523d7d05e4a9ea1b9e1f0d8cdbe0ff7627122b9db9556495ec719ff",
+      "panel_readback_sha256": "0a7f7c3b18ae8fae2ea466c38a19dc842cce43fa448ecd785a3a1edc3400269e",
+      "left_right_rgb_sha256": [
+        "f9f77945c6773a40060052a90b4caa898b140c3f349ff138a2c3c51950110ab7",
+        "49d7af081d944837ef92f0817a7ca6381b40cdf9b3d0dc8276a9c6c9cfed4af6"
+      ],
+      "source_set": "gallery",
+      "scan_frame": 2112,
+      "scene_frame": 2080,
+      "mode": "warp",
+      "tracked": true,
+      "frame_gpu_ms": 4.222083,
+      "render_pass_gpu_ms": [
+        1.098802,
+        1.688229
+      ],
+      "companion": "bird",
+      "working_halo": false,
+      "dsh": {
+        "profile": "xros",
+        "registered_tools": 22,
+        "tool": "xros_show_controls",
+        "applied": true,
+        "wm_widget_surfaces": 1
+      }
+    },
+    {
+      "file": "03-xingye-porcelain-settings.png",
+      "description": "星野与瓷釉小宠。独立 xr-settings 通过真实 WM 和 settingsd 套接字显示空间设置。",
+      "sha256": "35b469f00d4193479411daaba5c77e5a816af6009a7489447879cebbee7b1df7",
+      "panel_readback_sha256": "550a2161787d46f7075ed4b078fc50b8fc82b2430c1c751b1e8386ec7ceb5813",
+      "left_right_rgb_sha256": [
+        "dbfb93fabb4345acb9b597d29ce1266257f0e08000493f09b6d3cc5e82b36dbe",
+        "17e579388765c396ac5f73ea60c561d131c0fce87dd9d3d449247fa115952400"
+      ],
+      "source_set": "gallery",
+      "scan_frame": 34694,
+      "scene_frame": 34663,
+      "mode": "warp",
+      "tracked": true,
+      "frame_gpu_ms": 3.026874,
+      "render_pass_gpu_ms": [
+        1.699531
+      ],
+      "companion": "porcelain",
+      "working_halo": false,
+      "settings": {
+        "source_commit": "bb9221fc7f7a140115f673dece5bb98190880bc3",
+        "binary_sha256": "2a8fe2a053bc8c00a6c3e209ab346598bda514db2e649f457e923aff20cb8688"
+      }
+    },
+    {
+      "file": "04-lingtou-qsp1-passthrough.png",
+      "description": "灵透，QSP1 左右相机与实景透视、Pluma 浮窗、折纸鸟和 A2XRUI。",
+      "sha256": "801d84ae96e6236e782c976e56cd2e8691a2d408aa2e98f266ed673f9a928705",
+      "panel_readback_sha256": "4106af2be5b8d375e4653f9f2ddde185ab1e321f5b486d388c6e2126e96f8419",
+      "left_right_rgb_sha256": [
+        "48b8c191ea4f5ad72e6dbef4092f51e32dd1a0a2f11b0c62328b9eae79b38a3f",
+        "926586f3934bba802ef6adad41f7a572e26de2b1066b6699b519535c7792bb48"
+      ],
+      "source_set": "gallery",
+      "scan_frame": 24156,
+      "scene_frame": 24150,
+      "mode": "warp",
+      "tracked": true,
+      "frame_gpu_ms": 8.442916,
+      "render_pass_gpu_ms": [
+        1.202032,
+        4.776354
+      ],
+      "companion": "bird",
+      "working_halo": false,
+      "dsh": {
+        "profile": "xros",
+        "registered_tools": 22,
+        "tool": "xros_show_controls",
+        "applied": true,
+        "wm_widget_surfaces": 1
+      },
+      "qsp1": {
+        "fresh_stereo_pair": true,
+        "left_age_ns": 29711795,
+        "right_age_ns": 38372783
+      }
+    },
+    {
+      "file": "05-working-halo-and-trusted-gate.png",
+      "description": "工作光环。对焦点窗口发起 Tier-2 快照请求后，xr-panel-shell 在受保护面板中显示无物理手柄的拒绝原因。",
+      "sha256": "49dc76d674db37c3eeeac319ea2060b56e81d20cc37429b2b843f0bbf1df226d",
+      "panel_readback_sha256": "19f577ff356c1a22e31b92c43fada02e1540fc63ae483dba47e1e0355cce776a",
+      "left_right_rgb_sha256": [
+        "ea0a7673adece98ec2941215a52d19e1faab473367160b7cd3d4e457db56fee6",
+        "e09da8f433eeee2802bb2bbeac099387b91077a32f6f336283eee00b8e41a74a"
+      ],
+      "source_set": "protected_notice",
+      "scan_frame": 9925,
+      "scene_frame": 9900,
+      "mode": "warp",
+      "tracked": true,
+      "frame_gpu_ms": 4.383333,
+      "render_pass_gpu_ms": [
+        2.978281
+      ],
+      "companion": "crystal",
+      "working_halo": true,
+      "tier2": {
+        "request": "focused_window_snapshot",
+        "role": "xr-panel-shell",
+        "result": "physical_controller_unavailable",
+        "physical_confirmation_received": false,
+        "snapshot_delivered": false
+      }
+    }
   ],
-  "gate_evidence": "../steady-mix.json",
-  "pending": [
-    "native two-window GPU budget",
-    "zero missed presentations under load",
-    "whole-field optical accuracy with head rotation"
-  ]
+  "wearer_acceptance": "pending"
 }

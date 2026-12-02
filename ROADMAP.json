@@ -1540,7 +1540,9 @@
           "locked90",
           "lockedmixed"
         ],
-        "gallery_pngs": 0,
+        "gallery_pngs": 5,
+        "gallery_eye_size_px": [1920, 1832],
+        "physical_snapshot_gate": "hardware_rejection_captured_approval_requires_awake_controller",
         "required_gallery_pngs": 5,
         "evidence": "prototypes/l5-cognitive/device-acceptance/steady-mix.json",
         "wearer_acceptance": "pending",
@@ -1755,7 +1757,7 @@
         "evidence": "prototypes/l5-cognitive/device-acceptance/l6-matrix.json"
       },
       "settings": {
-        "status": "verified_on_host",
+        "status": "spatial_frontend_and_broker_observed_on_mix",
         "settings_frontend_exits_without_resident_process": true,
         "settingsd_is_separate_session_service": true,
         "staged_systemd_units_verified": 8,
