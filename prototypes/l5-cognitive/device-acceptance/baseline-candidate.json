@@ -26,5 +26,41 @@
   "dsh_arm64_container_sha256": "495e1427b6af26967f83746022e753c18bf4d110f73cdc553275ce778231a2bf",
   "dsh_version": "0.2.2-rc.3",
   "node_version": "24.13.0",
-  "node_runtime": "prebuilt ARM64 runtime with package digest verification"
+  "node_runtime": "prebuilt ARM64 runtime with package digest verification",
+  "isolated_candidate_file_sha256": {
+    "bin/xr-agxrui-bridge": "0dfb064f5d7006da37d0b0dc1b3e3025a3ae6d2444f1651f67413714b3cd9ad1",
+    "bin/xr-dock": "5e4c2318ba7504c2b51b6c176c831b69eb8c14eb3e25d65e7f9f9c44b31d43eb",
+    "bin/xr-shell": "f99f8d07087cb1ccc3388ead353906c7995ff04de3e8886fef1a1eff43ed95fa",
+    "bin/xr-shell-direct": "cdd1142a0b72f3411a325a2c3c3235e245e3180ca9c3234d62fb0dfcc493bf0b",
+    "bin/xr-shellctl": "ae73b41d6977f0270b5b18d9b24ddbc4ae569f51c4f250cb6e99582a2856a597",
+    "bin/xr-system-ui": "c24f2ea89b8c72ae39d110c4de9935029bc387099d4d11a3d8359e9be6cf2fd1",
+    "bin/xr-window-server": "a87a6fa06ffb241983878d0a5582686b31efc489c7ce0f7ff2386a063379b9c7",
+    "share/xdg-desktop-portal-templates/xros-portals.conf": "a73c2af0a5d665c0aacd72fa594903ea97913e4f30e12665366704c9120c8078",
+    "share/xdg-desktop-portal-templates/xros.portal": "fe324353dd7cd7de9e82d49313e3db962958481812aab29755cef156e0dc7e8f",
+    "share/xr/environments/jingtou/ARTWORK-LICENSE.txt": "13beb5dcf1fd782e3a993c8954ffaacce9848e453723051159dc3b5742f55e22",
+    "share/xr/environments/jingtou/cover.png": "29f598e8a71e56e28b232ede912cbbedb3def21bbdb52b13bc85af5b291339b5",
+    "share/xr/environments/jingtou/theme.json": "3487deaeb3d9ad61f890aeced4ae6fe7566e000449691e9092c8dd1728548e8b",
+    "share/xr/environments/lingtou/ARTWORK-LICENSE.txt": "13beb5dcf1fd782e3a993c8954ffaacce9848e453723051159dc3b5742f55e22",
+    "share/xr/environments/lingtou/cover.png": "f0857478e148b86cc9baa3b0a8d674c54b9f843514813b2b89e4eb0d8b97f406",
+    "share/xr/environments/lingtou/theme.json": "2494cb789a9986c191559228a9ce8403d20b14bbb77656d508088abf30dd7019",
+    "share/xr/environments/liuxia/ARTWORK-LICENSE.txt": "8a187642a186589196992d09024b130682707869a86052c1edafe4f16c8e3371",
+    "share/xr/environments/liuxia/cover.png": "1f0b1b5f58ce2ebb6914230d0a7fee0b389434f0ef4a15145ab13de48053ac0b",
+    "share/xr/environments/liuxia/environment.json": "142a0803e01ad5e69236719cd1c2ff43f63754de639b0c17bf4479affc0b6c5b",
+    "share/xr/environments/liuxia/liuxia-360.png": "0cd6c9baf9cc49c594bb10b2a08891bb9dd58ceb458cc72c38d1a4c2bf500b51",
+    "share/xr/environments/liuxia/theme.json": "c98e5aaa0a6d64e436bd8742e849a9a199e1dc85a89f7c69c0ce278848411fce",
+    "share/xr/environments/qingkong/ARTWORK-LICENSE.txt": "efb26bcd3a7ada3a7784c82783f3bd20f2c9428a125699ee60e9e636f17268c3",
+    "share/xr/environments/qingkong/cover.png": "9477d1848e7afbf307194922dd813a27fdf268210a79db29d3312f454a80ee2a",
+    "share/xr/environments/qingkong/environment.json": "0509f9ef5f34c8d73210548c284bcef57bd01c8afffc0a74ffad866a3eeb7511",
+    "share/xr/environments/qingkong/qingkong-360.png": "73ad1ce4490fb17505c5ed7c62986a6321de00cf0d736f2864903e418d7f96e8",
+    "share/xr/environments/qingkong/theme.json": "fd3c657d6e6ab9466e55b1047f69b60ff6dacf2b27b8da0457f6de0d3d080c2b",
+    "share/xr/environments/xingye/ARTWORK-LICENSE.txt": "8a187642a186589196992d09024b130682707869a86052c1edafe4f16c8e3371",
+    "share/xr/environments/xingye/cover.png": "7c30e4e6a7db39291943ef8cd30883fc073069c6dd1ee2459e45005d8dbb0930",
+    "share/xr/environments/xingye/environment.json": "f7655f3ae5178bc5f09e3690010de8cf0842968b81c219547ba98408a0828019",
+    "share/xr/environments/xingye/theme.json": "dd26aa81177ba20a04b239a2c743e6ee59347eedfaec9a202056fc51aac4270e",
+    "share/xr/environments/xingye/xingye-360.png": "125b7b0bd70363bd8df5534476bbe97aee05eeb1a22dfd228e03340825f3c00a"
+  },
+  "embedded_components": [
+    "hyperspace-wm",
+    "xr-agent-avatar"
+  ]
 }

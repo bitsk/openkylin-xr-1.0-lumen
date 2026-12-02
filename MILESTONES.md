@@ -323,6 +323,14 @@ Synapse 已通过本机真实 Unix 包套接字连接受管 DSH 和 WM。配对�
 
 ---
 
+### 设置前端与服务
+
+按需启动的空间设置已在真实 WM socket 上验证五主题、主题保存与恢复、四皮肤、收敛和隐私开关。关闭后前端进程消失，WM 的 FD 和连接分别回到初始的 5 和 0。八个生产 systemd 单元均通过校验。设备页随能力展示网络、蓝牙、音频和电源，当前光学接口可读水平视场角。快照账本保留本次 WM 会话最近 64 个决定。设置回归未改变头显的实体网络、音频或光学校准。[设置和单元验收](prototypes/l5-cognitive/device-acceptance/settings.json)
+
+### 三架构离线发行包
+
+通用层在 amd64、arm64、riscv64 均构建 16 个组件、生成 27 个 Debian 包；12 个运行包逐项审查，未发现高通板级硬依赖。MIX 和 VR700 有单独板级配方，QEMU 有独立开发层。签名离线源锁定 42 条包记录，其中两项是单独核验的外部基础包。使用归档 A081 和主机包状态进行 APT 模拟，12 个指定版本在两个基础系统上都解依赖成功。RISC-V 已完成真实 ELF、交叉打包及 QEMU 用户态运行；整机安装、板级镜像启动与穿戴验收仍开放。[矩阵与签名快照](prototypes/l5-cognitive/device-acceptance/l6-matrix.json) · [发布修订](prototypes/l5-cognitive/device-acceptance/published-components.json)
+
 ## 下一期规划（1.1+ 原生空间应用生态，明确移出 1.0 阻塞范围）
 
 以下原生 XR 桌面应用组件基于 1.0 稳定的 `xr-protocols` / `xr-app-sdk` / `spatial_applet` 底座在下一期迭代展开，**不阻塞 1.0 GA 发布**：

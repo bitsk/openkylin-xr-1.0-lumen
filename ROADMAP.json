@@ -1706,8 +1706,32 @@
         "L4",
         "L5"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "acceptance_level": "wearer_accepted",
+      "distribution": {
+        "profile": "lumen-core-generic",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "riscv64"
+        ],
+        "components_built_per_architecture": 16,
+        "debs_built_per_architecture": 27,
+        "qcom_hard_dependencies_in_generic_runtime": 0,
+        "signed_snapshot_package_records": 42,
+        "apt_simulated_against_archived_a081_and_host_base": true,
+        "riscv64_full_system_install_verified": false,
+        "physical_board_image_boot_verified": false,
+        "evidence": "prototypes/l5-cognitive/device-acceptance/l6-matrix.json"
+      },
+      "settings": {
+        "status": "verified_on_host",
+        "settings_frontend_exits_without_resident_process": true,
+        "settingsd_is_separate_session_service": true,
+        "staged_systemd_units_verified": 8,
+        "physical_settings_controls_accepted": false,
+        "evidence": "prototypes/l5-cognitive/device-acceptance/settings.json"
+      },
       "tasks": [
         "L6.1",
         "L6.2",

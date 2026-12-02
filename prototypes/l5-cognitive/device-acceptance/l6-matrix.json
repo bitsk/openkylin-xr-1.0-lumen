@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "stage": "L6 distribution build and portability",
+  "image_tools_commit": "c36955aae6938da359abfe0c3ba4cb29cd92d683",
+  "component_lock_sha256": "84eca3d2f8af17c6c362cea9a4431c24fa67b97d31294440a80c21ed9fe7c321",
+  "core_build_tool_commit": "69f0df95b47aaf12f2b1a4dfb1e69679ad3ccc74",
+  "export_and_apt_tool_commit": "c36955aae6938da359abfe0c3ba4cb29cd92d683",
+  "method": "xr-build-components checked out locked Git inputs, applied Debian recipes, ran dpkg-buildpackage and indexed the .changes outputs. Export audited contents and file ownership. Target libraries came from explicit cross sysroots. These are package builds, not a clean-room installation or boot of a new image.",
+  "core_runtime_packages": [
+    "xr-shell",
+    "xr-environment-qingkong",
+    "xr-environment-aether",
+    "xr-spatial-style-ukui",
+    "xr-window-server",
+    "xr-dock",
+    "xr-system-ui",
+    "xr-agxrui-bridge",
+    "xr-agent-dsh",
+    "xr-synapse",
+    "xr-settings",
+    "xr-lumen-session"
+  ],
+  "generic_by_architecture": {
+    "amd64": {
+      "component_count": 16,
+      "debian_packages": 27,
+      "failures": 0,
+      "debian_architecture_counts": {
+        "all": 19,
+        "amd64": 8
+      },
+      "runtime_payload_elfs": [
+        "xr-agxrui-bridge",
+        "xr-dock",
+        "xr-settings",
+        "xr-shell",
+        "xr-shellctl",
+        "xr-synapse",
+        "xr-system-ui",
+        "xr-window-server"
+      ],
+      "linked_direct_binary": "xr-shell-direct",
+      "runtime_payload_owner_conflicts": 0,
+      "qualcomm_runtime_hard_dependencies": 0
+    },
+    "arm64": {
+      "component_count": 16,
+      "debian_packages": 27,
+      "failures": 0,
+      "debian_architecture_counts": {
+        "all": 19,
+        "arm64": 8
+      },
+      "runtime_payload_elfs": [
+        "xr-agxrui-bridge",
+        "xr-dock",
+        "xr-settings",
+        "xr-shell",
+        "xr-shellctl",
+        "xr-synapse",
+        "xr-system-ui",
+        "xr-window-server"
+      ],
+      "linked_direct_binary": "xr-shell-direct",
+      "runtime_payload_owner_conflicts": 0,
+      "qualcomm_runtime_hard_dependencies": 0
+    },
+    "riscv64": {
+      "component_count": 16,
+      "debian_packages": 27,
+      "failures": 0,
+      "debian_architecture_counts": {
+        "all": 19,
+        "riscv64": 8
+      },
+      "runtime_payload_elfs": [
+        "xr-agxrui-bridge",
+        "xr-dock",
+        "xr-settings",
+        "xr-shell",
+        "xr-shellctl",
+        "xr-synapse",
+        "xr-system-ui",
+        "xr-window-server"
+      ],
+      "linked_direct_binary": "xr-shell-direct",
+      "runtime_payload_owner_conflicts": 0,
+      "qualcomm_runtime_hard_dependencies": 0
+    }
+  },
+  "board_profile_checks": {
+    "mix": {
+      "architecture": "arm64",
+      "components_built": [
+        "xr-session-manager",
+        "openkylin-xr-integration"
+      ],
+      "packages_built": 12,
+      "other_architectures_rejected": true,
+      "kernel_rebuilt": false,
+      "full_image_booted": false
+    },
+    "vr700": {
+      "architecture": "arm64",
+      "components_built": [
+        "xr-session-manager",
+        "openkylin-xr-integration"
+      ],
+      "packages_built": 12,
+      "other_architectures_rejected": true,
+      "kernel_rebuilt": false,
+      "full_image_booted": false
+    }
+  },
+  "qemu": {
+    "build_components": [
+      "xr-image-tools"
+    ],
+    "packages_built": 3,
+    "guest_metapackage": "xros-qemu-guest",
+    "profiles_resolved": [
+      "amd64",
+      "arm64",
+      "riscv64"
+    ],
+    "full_image_booted": false
+  },
+  "riscv64": {
+    "target": "riscv64gc-unknown-linux-gnu",
+    "sysroot_family": "Ubuntu GNU/Linux RISC-V cross SDK",
+    "execution": "QEMU user-mode, real RISC-V ELF endpoints. A native Python broker and test coordinator exchanged messages with the RISC-V window manager and clients.",
+    "settings": {
+      "presets": 5,
+      "theme": "liuxia",
+      "saved": true,
+      "skins_verified": 4,
+      "saved_restore": true,
+      "skin": "origami_sky_bird",
+      "fullscreen_convergence": false,
+      "snapshot_access": false,
+      "frontend_exited": true,
+      "wm_fd_delta": 0,
+      "wm_peer_delta": 0
+    },
+    "synapse": [
+      {
+        "gate": "isolated-receipt-transport",
+        "protected_actions": 4,
+        "unapproved_dispatch": 0,
+        "replay_dispatch": 0,
+        "state_acknowledged": true,
+        "local_otp_once": true,
+        "idle_freeze_observed": false
+      },
+      {
+        "gate": "host-wm-controller-fixture",
+        "protected_actions": 4,
+        "unapproved_dispatch": 0,
+        "replay_dispatch": 0,
+        "state_acknowledged": true,
+        "local_otp_once": true,
+        "idle_freeze_observed": false
+      }
+    ],
+    "settings_timing": "An initial run timed out waiting for the skin tap during concurrent compilation. A repeat of the same packaged binaries completed all checks.",
+    "physical_hardware_tested": false,
+    "full_os_package_database_available": false
+  },
+  "offline_apt": {
+    "suite": "lumen",
+    "layers": {
+      "base": 2,
+      "board-mix": 2,
+      "board-vr700": 2,
+      "core": 35,
+      "dev-qemu": 1
+    },
+    "debian_records": 42,
+    "release_sha256": "5f2f85a8b065705d01d39cb951792493276853cf4a2b6caf14e7dc37f312ed35",
+    "repo_lock_sha256": "19b35d0dd0e7851b98cea8eaa1bc323c4a35f954c8052d146fa237a83393f20b",
+    "keyring_sha256": "64e8e802354383245de5978d3c6dc2f7236fc43addb5636f91f61e0d462e312d",
+    "verification": [
+      "gpgv InRelease",
+      "gpgv detached repo.lock.json signature",
+      "apt-get update using file URI with Signed-By",
+      "apt-cache package candidate on amd64, arm64 and riscv64"
+    ],
+    "signature_authority": "Local immutable snapshot key. Public keyring ships with the archive.",
+    "base_inputs": [
+      {
+        "package": "libopenxr-loader1",
+        "version": "1.1.47~ds-2build1",
+        "architecture": "amd64",
+        "file": "libopenxr-loader1_1.1.47~ds-2build1_amd64.deb",
+        "sha256": "b914de85ad2d8633c1df70df4e1c493027f72636e51d70e791748d0cb55173c7",
+        "upstream": "https://archive.ubuntu.com/ubuntu/pool/universe/o/openxr-sdk-source/libopenxr-loader1_1.1.47~ds-2build1_amd64.deb"
+      },
+      {
+        "package": "nodejs",
+        "version": "24.13.0-1nodesource1",
+        "architecture": "arm64",
+        "file": "nodejs_24.13.0-1nodesource1_arm64.deb",
+        "sha256": "d37a4106ef096cbfc3808663dd186f8881b24787eb9d2797cec41b5c97d2cf61",
+        "upstream": "https://deb.nodesource.com/node_24.x/pool/main/n/nodejs/nodejs_24.13.0-1nodesource1_arm64.deb"
+      }
+    ],
+    "solver": {
+      "arm64": {
+        "base": "archived openKylin 3.0 A081 package status",
+        "requested_exact_versions": 12,
+        "core_only_simulation_exit": 100,
+        "required_external_dependency": "nodejs >= 22",
+        "core_plus_base_simulation_exit": 0
+      },
+      "amd64": {
+        "base": "host Ubuntu package status",
+        "requested_exact_versions": 12,
+        "core_only_simulation_exit": 100,
+        "required_external_dependency": "libopenxr-loader1",
+        "core_plus_base_simulation_exit": 0
+      },
+      "riscv64": {
+        "core_install_simulated": false,
+        "reason": "No full RISC-V OS package status was available."
+      }
+    },
+    "install_into_os_performed": false
+  },
+  "dsh_runtime": {
+    "node": "24.13.0",
+    "cli": "0.2.2-rc.3",
+    "xr_agent_dsh_commit": "880246a90aa6e0ad9ed85b35617a783ddf00c0ae",
+    "cordis_entries_verified": 22,
+    "xros_plugins": 5,
+    "sha256": "a34e2348737bfcb7d5bddbe20cde900034f0dee5e8aae224294e9bbb83108132",
+    "bytes": 73982422,
+    "validation": "New HOME and working directory, ARM64 Node executed with QEMU, managed profile created, --dump-config, headless --help, each configured Cordis module resolved from the created profile.",
+    "distribution": "The standalone portable archive supplies the upstream DSH CLI and native addons. The xr-agent-dsh Debian package provides the managed profile and plugins. Successful APT resolution alone does not run DSH."
+  }
+}

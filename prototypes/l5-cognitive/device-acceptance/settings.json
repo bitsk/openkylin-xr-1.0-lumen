@@ -1,0 +1,198 @@
+{
+  "scope": "Stage 3.1 host settings regression and static verification of packaged systemd user units",
+  "commits": {
+    "xr-settings": "409e2f7d048e2f853c4d30bf83977a2f2d50a4e4",
+    "xr-session-manager": "91045268f7b3bda34355a9ad40e3b961a9156c81",
+    "hyperspace-wm": "8b52f40d72bb514ea7f8939551f47554995267de"
+  },
+  "frontend": {
+    "launch": "desktop entry executes xr-settings; private component IPC registers a spatial_applet",
+    "dependencies": [
+      "xr-spatial-kit",
+      "xr-protocols",
+      "xr-component-ipc"
+    ],
+    "pages": [
+      {
+        "name": "Aether",
+        "read": [
+          "runtime-advertised presets",
+          "active theme",
+          "saved themes"
+        ],
+        "write": [
+          "apply an advertised preset",
+          "atomically save current theme",
+          "reload a saved theme through WM validation"
+        ],
+        "live_round_trip": "five presets accepted and read back; saved liuxia restored from xingye"
+      },
+      {
+        "name": "Companion",
+        "read": [
+          "selected skin",
+          "fullscreen convergence preference"
+        ],
+        "write": [
+          "select one of four skins",
+          "toggle fullscreen convergence"
+        ],
+        "live_round_trip": "four skins accepted and read back; controller fixture selected origami_sky_bird and disabled fullscreen convergence"
+      },
+      {
+        "name": "Device",
+        "read": [
+          "Wi-Fi radio",
+          "Bluetooth adapter power",
+          "default audio sink mute",
+          "power-saver profile",
+          "session passthrough",
+          "double-tap passthrough",
+          "reported horizontal field of view"
+        ],
+        "write_when_backend_advertised": [
+          "Wi-Fi radio",
+          "Bluetooth adapter power",
+          "default audio sink mute",
+          "power-saver profile",
+          "session passthrough",
+          "double-tap passthrough"
+        ],
+        "write_verification": "broker requires a readable boolean before mutation and queries the backend again afterward",
+        "read_only": [
+          "horizontal field of view"
+        ],
+        "unavailable": [
+          "no writable IPD in the runtime control protocol"
+        ],
+        "test_boundary": "hardware network, Bluetooth, audio, power and optics changes were not exercised by the settings regression"
+      },
+      {
+        "name": "Privacy",
+        "read": [
+          "snapshot permission",
+          "up to 64 session-local audit events with sequence number and decision"
+        ],
+        "write": [
+          "enable or disable protected snapshot requests"
+        ],
+        "live_round_trip": "disabled snapshot access and read back the new value",
+        "data_boundary": "the presentation contract carries no credential values; the audit list is read-only"
+      }
+    ]
+  },
+  "host_wm_regression": {
+    "architecture": "amd64",
+    "entry": "xr-settings/tests/desktop.py",
+    "services": [
+      "production xr-settings frontend",
+      "production xr-settingsd broker",
+      "real HyperSpace WM socket in cognitive_fixture",
+      "simulated fixture seat"
+    ],
+    "frontend_rendered": true,
+    "frontend_process_present_on_launch": true,
+    "frontend_exit_status": 0,
+    "frontend_pid_present_after_wait": false,
+    "frontend_resident_bytes_after_exit": 0,
+    "resident_evidence": "The kernel process entry was absent after exit and wait. This is frontend-only; the broker and WM have independent lifetimes.",
+    "wm_open_fd_count_before": 5,
+    "wm_open_fd_count_with_frontend_observed": 6,
+    "wm_open_fd_count_after": 5,
+    "wm_registered_peers_before": 0,
+    "wm_registered_peers_with_frontend": 1,
+    "wm_registered_peers_after": 0,
+    "rejected": [
+      "restore nonexistent saved theme",
+      "unrecognized broker action"
+    ],
+    "qemu_riscv64": {
+      "verified": true,
+      "frontend_exit_status": 0,
+      "wm_peer_delta": 0,
+      "wm_fd_delta": 0,
+      "note": "A run under concurrent compilation timed out on the simulated skin tap. The same final ELF passed on retry. The fixture uses fixed inter-tap waits."
+    }
+  },
+  "systemd": {
+    "package": "xr-lumen-session 0.3.33+lumen5",
+    "manager": "user",
+    "units": [
+      {
+        "name": "xr-cognitive.slice",
+        "purpose": "CPUQuota=150%, CPUWeight=50, MemoryHigh=384M, TasksMax=64",
+        "sha256": "97ce22b0f8fe337d12cfaff9092253f787a4c20b169409a2eba199a5f070e25f"
+      },
+      {
+        "name": "xr-cognitive.target",
+        "purpose": "groups both cognitive stream listeners for the graphical session",
+        "sha256": "e8cf71c4a4ed7ba2045efa78a6ac106a68ca921c4956f0967f64d822d26103cf"
+      },
+      {
+        "name": "xr-agent-dsh.socket",
+        "purpose": "per-connection DSH listener, mode 0600, private parent directory, up to 4 connections",
+        "sha256": "9c202119b8546bf020b616f1505afeddb681045065014d3eb1063ebb3044bea6"
+      },
+      {
+        "name": "xr-agent-dsh@.service",
+        "purpose": "managed DSH profile worker; optional outbound inference via its per-request credential",
+        "sha256": "f02be53ea5534906991c0c59ef8e1b9eabbb5c333f890fe7fb3426d6bf6db9a1"
+      },
+      {
+        "name": "xr-agxrui-bridge.socket",
+        "purpose": "per-connection A2XRUI listener, mode 0600, private parent directory, up to 4 connections",
+        "sha256": "0d0060d1b505c65fec1b29fc9d8991d315c417214ff79632248940497e46f532"
+      },
+      {
+        "name": "xr-agxrui-bridge@.service",
+        "purpose": "local-only A2XRUI bridge; connects to the WM using AF_UNIX",
+        "sha256": "4265c46b8f8b382ce443e762377248d861fb8d8489ed762fdae6cd3825710038"
+      },
+      {
+        "name": "xr-settingsd.socket",
+        "purpose": "per-user SOCK_SEQPACKET settings listener, mode 0600",
+        "sha256": "613c7f52a356cfe3d725790dc835a66cc6bd79e2d0ac7bbdb18d85212b1c033b"
+      },
+      {
+        "name": "xr-settingsd.service",
+        "purpose": "on-demand settings broker; distinct from the frontend UI process",
+        "sha256": "511cb6f4060de8f9cc76a51d860fd58c69309a9589c7bd4d7a8b4752c2905a78"
+      }
+    ],
+    "verification": [
+      {
+        "tool": "systemd-analyze 259 verify",
+        "mode": "unmodified packaged units and executables in amd64 staging root; recursive dependency errors disabled",
+        "units": 8,
+        "exit_status": 0,
+        "diagnostics": 0
+      },
+      {
+        "tool": "systemd-analyze 259 --user verify",
+        "mode": "staged unit names and settings plus stock user targets and slices; rebased the three ExecStart executable paths to packaged copies",
+        "units": 8,
+        "template_instances": 2,
+        "exit_status": 0,
+        "diagnostics": 0
+      }
+    ],
+    "worker_policy": {
+      "workers": [
+        "xr-agent-dsh@.service",
+        "xr-agxrui-bridge@.service"
+      ],
+      "slice": "xr-cognitive.slice",
+      "protect_system": "strict",
+      "private_devices": true,
+      "no_new_privileges": true,
+      "raw_calibration_and_camera_paths_inaccessible": true,
+      "kill_mode": "control-group"
+    },
+    "activation": "The graphical session may start xr-cognitive.target; xr-settingsd.socket belongs to sockets.target when enabled."
+  },
+  "limits": [
+    "The host settings test exercises a simulated pointer on a real WM. It does not measure headset optical quality, wearer comfort or controller ergonomics.",
+    "This report verifies production unit syntax and packaged entry points. Hardware tests using isolated units are reported separately.",
+    "The ledger belongs to the current WM session and has no persistent audit retention."
+  ]
+}
