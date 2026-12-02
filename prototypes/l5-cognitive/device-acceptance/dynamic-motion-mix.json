@@ -3786,5 +3786,17 @@
     },
     "installed_packages": 571,
     "on_device_cold_boot_observed": false
+  },
+  "production_root_updated": true,
+  "production_retest": {
+    "image_sha256": "d3e70bc132516fcb4f6709a7425c6fe50776619239bb1d332f5bb2462e5856d6",
+    "scenes": [
+      "S2_enter_windows_60dps",
+      "S3_sweep_windows_120dps"
+    ],
+    "refresh_hz": 72,
+    "status": "pending_cold_boot_access",
+    "measured_segments": null,
+    "physical_wearer_tested": false
   }
 }

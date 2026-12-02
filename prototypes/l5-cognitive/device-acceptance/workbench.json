@@ -247,5 +247,37 @@
       }
     }
   },
-  "device_evidence": "Headset resources, timing and optical recordings are reported in the MIX acceptance artifacts. Host samples here use separate, isolated providers."
+  "device_evidence": "Headset resources, timing and optical recordings are reported in the MIX acceptance artifacts. Host samples here use separate, isolated providers.",
+  "lan_release": {
+    "source": "6b5650dcc312b4d827dc663a10fce830229e2548",
+    "integration_source": "75ab7fa33cf78abf12f1e78b01a5cfe41e7feb49",
+    "port": 8090,
+    "credential_random_bytes": 32,
+    "credential_mode": "0600",
+    "terminal_default": false,
+    "host_authenticated_settings_and_synapse": true,
+    "host_production_replay_denied": true,
+    "device_before_final_reboot": {
+      "private_lan_bearer_http": true,
+      "monitor_timing_sample_frames": 60,
+      "optical_preview_pixels": [
+        240,
+        230
+      ],
+      "scope": "Pre-reboot diagnostic run with a temporary unit override. Final on-device build also updates camera producer authentication.",
+      "browser_observation_during_service_transition": {
+        "authenticated": true,
+        "monitor_panel_rendered": true,
+        "dsh_session_and_file_panels_rendered": true,
+        "settings_and_desktop_endpoints_available": false,
+        "all_panels_verified": false
+      }
+    },
+    "cold_boot": {
+      "browser_all_panels": null,
+      "camera_preview": null,
+      "settled_idle_rss_kib": null,
+      "idle_cpu_percent": null
+    }
+  }
 }

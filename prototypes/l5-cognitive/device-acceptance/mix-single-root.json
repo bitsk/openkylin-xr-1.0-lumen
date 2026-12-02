@@ -94,5 +94,37 @@
     "openkylin-xr-integration": "63dd403dd138d0a14da076830f515167706ad163",
     "xr-image-tools": "af3171a57cfb58a2e7dbc102b4e4263eebb21f93"
   },
-  "wearer_check_performed": false
+  "wearer_check_performed": false,
+  "production_root_updated": true,
+  "production_release": {
+    "image": {
+      "file": "lumen-mix-arm64.rootfs.tar.zst",
+      "sha256": "d3e70bc132516fcb4f6709a7425c6fe50776619239bb1d332f5bb2462e5856d6",
+      "manifest_sha256": "15581a04f6f59153b2ac7a68b1a9ae83cdd2005c4c34e6b93b09bfa83823cd05",
+      "bytes": 650317091,
+      "packages": 58,
+      "arm64_elf_dependency_check": 14,
+      "image_tools_commit": "7ce4e1f3e57fd1b7857d80b2151518f31d377b56",
+      "inrelease_sha256": "fc602c40543a8123de31339d2caa90b388003d5956ebe99377dbd11068467303",
+      "signed_snapshot_sha256": "da6f41e65164c53aec87e2e518f50c5ae0a9c5bfbe7d05519158fe0fd756fb9c"
+    },
+    "production_root_updated": true,
+    "offline_apt": true,
+    "dpkg_audit_clean_after_upgrade": true,
+    "private_calibration_controller_and_network_files_hash_checked_before_reboot": true,
+    "recovery_partition_written": false,
+    "recovery_sha256_before_reboot": "4d01d8a6a640aef2be02bac18451807693cd32064d6602ca334f0d18daf2d76d",
+    "post_reboot_native_ready": null,
+    "android_b_observed": true,
+    "linux_recovery_usb_enumerated": true,
+    "workbench_on_cold_boot": null,
+    "post_reboot_head_packet_age_ms": null,
+    "hardware_release_verified": null,
+    "local_recaptures": [],
+    "status": "cold_boot_maintenance_unreachable",
+    "hardware_window_returned_to_user": true,
+    "hardware_released_as_ready": false,
+    "maintenance_usb_shell_after_reenumeration": false,
+    "lan_ssh_and_workbench_after_reboot": false
+  }
 }

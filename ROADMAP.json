@@ -2072,5 +2072,16 @@
       "Multi-window spatial deixis grounding accuracy across all 6 flagship scenarios + 100% Tier-2 TrustedGateCard enforcement",
       "Fast/slow model routing decision: evaluate whether DeepSeek V4.1 Flash handles complex dsh-goal / xros-doctor self-healing solo or should escalate complex reasoning tasks on demand"
     ]
+  },
+  "mix_production_release": {
+    "production_root_updated": true,
+    "boot_and_handoff": "pending_cold_boot_access",
+    "component_lock": "7ce4e1f3e57fd1b7857d80b2151518f31d377b56",
+    "rootfs_sha256": "d3e70bc132516fcb4f6709a7425c6fe50776619239bb1d332f5bb2462e5856d6",
+    "evidence": [
+      "prototypes/l5-cognitive/device-acceptance/mix-single-root.json",
+      "prototypes/l5-cognitive/device-acceptance/dynamic-motion-mix.json",
+      "prototypes/l5-cognitive/device-acceptance/workbench.json"
+    ]
   }
 }
