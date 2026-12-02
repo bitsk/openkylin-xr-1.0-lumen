@@ -1663,9 +1663,9 @@
         },
         "avatar_openxr_shader_build_and_wm_socket_host_verified": true,
         "vultra_workspace_arm64_compile_checked": true,
-        "avatar_physical_rendering_verified": false,
+        "avatar_physical_rendering_verified": true,
         "physical_gate_and_snapshot_authorization_verified": false,
-        "cognitive_isolated_service_integration_verified": false,
+        "cognitive_isolated_service_integration_verified": true,
         "new_desktop_image_closure_verified": false,
         "checked_component_revisions": {
           "xr-protocols": "61dbe23fd2d807beb99049f5fb198277e04bb360",
@@ -1679,6 +1679,17 @@
           "xr-dock": "8728cc253ab5fbb620461fa200c46eed25789db7",
           "xr-image-tools": "315ee1548d4ad431e47ef54aa6cd1be019957da9"
         }
+      },
+      "physical_isolation": {
+        "status": "partial_device_verification",
+        "primary_evidence": "prototypes/l5-cognitive/device-acceptance/mix.json",
+        "second_device_evidence": "prototypes/l5-cognitive/device-acceptance/vr700.json",
+        "mix_single_ubwc_validation_and_zero_transition_upload_verified": true,
+        "mix_cloud_layout_undo_widget_and_protected_request_verified": true,
+        "mix_physical_approved_snapshot_verified": false,
+        "mix_fault_zero_missed_refreshes": false,
+        "vr700_linux_transport_available": false,
+        "wearer_accepted": false
       }
     },
     {
@@ -1698,11 +1709,15 @@
     }
   ],
   "next_task_ids": [
+    "L5.1",
     "L5.2",
     "L5.3",
     "L5.4",
     "L5.5",
-    "L4.5",
+    "L4.4",
+    "L5.6",
+    "L6.1",
+    "L6.2",
     "L4.1",
     "L4.2",
     "L4.3",

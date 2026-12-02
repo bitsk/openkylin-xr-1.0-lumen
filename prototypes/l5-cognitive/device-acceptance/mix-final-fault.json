@@ -1,0 +1,708 @@
+{
+  "device": "MIX (A081)",
+  "stage": "L5 cognitive isolation on the updated direct compositor",
+  "sources_sha256": {
+    "direct.log": "545558eff1a0219f13495d92fa702f3313d773dc4b537ef75de5a3e1c4de58a4",
+    "turnip.jsonl.gz": "e840af4382592abf465e70f47369a8b96124407565f386dcb17d53f56ba02296",
+    "final.marks": "6a09303ef04a506ef2dfa97758b3fdc2a125cbdb7bdbf1c60d803b950e7c6ab4",
+    "final.settings": "34eee657051e903417d7c23ee2959ad4351454ab93f667f8e1bedf89171782a5",
+    "final.snapshots": "2eabc4ddc2ef285211f68326ab2c4ec898912b6356ca9510c2f42adc03c31c62",
+    "final-before-stat": "af016f0db06f44a1a639add4ef36c8fae71bed4c73476f9f7ae81f30923ca0c6",
+    "final-load-stat": "379f250a8613a99841cce59b30fe4604338a0cda2cd5d7614bba3733d55896e4",
+    "final-widget.log": "30780afb346c434fa251add763a7e861feca3bb30c2d5846b59707f653a8df62",
+    "app.log": "e6a9205ee16b848811d937b5b864821f4dad3cf33c61de00987ebb1212883f10"
+  },
+  "markers": {
+    "baseline": 627,
+    "baseline_end": 683,
+    "working": 699,
+    "working_end": 745,
+    "fullscreen": 768,
+    "fullscreen_end": 819,
+    "load_start": 831,
+    "kill": 935,
+    "cleaned": 955
+  },
+  "cpu": {
+    "quota_us": 150000,
+    "period_us": 100000,
+    "slice_stat_delta": {
+      "usage_usec": 4507846,
+      "user_usec": 4502482,
+      "system_usec": 5363,
+      "nice_usec": 0,
+      "nr_periods": 30,
+      "nr_throttled": 29,
+      "throttled_usec": 6997303,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    },
+    "approximate_marked_wall_seconds": 3.078956,
+    "approximate_mean_cpu_cores": 1.4641,
+    "approximate_percent_of_quota": 97.61,
+    "throttled_period_percent": 96.67,
+    "interpretation": "cpu.stat differences cover all slice members. The frame mark follows each file sample, so wall-normalized utilization is approximate. throttled_usec may accumulate across simultaneously throttled tasks and CPUs."
+  },
+  "snapshots": {
+    "baseline": {
+      "cognitive_widget_surfaces": 0,
+      "companion_presence": "docked",
+      "companion_dock_available": true,
+      "agent_peer": false,
+      "agent_nodes": 0,
+      "dock_nodes": 18,
+      "system_ui_nodes": 34,
+      "wm_window_count": 2,
+      "fullscreen_window_count": 0
+    },
+    "working_halo_and_widget": {
+      "cognitive_widget_surfaces": 1,
+      "companion_presence": "working",
+      "companion_dock_available": true,
+      "agent_peer": true,
+      "agent_nodes": 4,
+      "dock_nodes": 18,
+      "system_ui_nodes": 34,
+      "wm_window_count": 2,
+      "fullscreen_window_count": 0
+    },
+    "fullscreen_requested": {
+      "cognitive_widget_surfaces": 1,
+      "companion_presence": "working",
+      "companion_dock_available": true,
+      "agent_peer": true,
+      "agent_nodes": 4,
+      "dock_nodes": 18,
+      "system_ui_nodes": 34,
+      "wm_window_count": 2,
+      "fullscreen_window_count": 1
+    },
+    "post_kill": {
+      "cognitive_widget_surfaces": 0,
+      "companion_presence": "docked",
+      "companion_dock_available": true,
+      "agent_peer": false,
+      "agent_nodes": 0,
+      "dock_nodes": 18,
+      "system_ui_nodes": 34,
+      "wm_window_count": 2,
+      "fullscreen_window_count": 0
+    }
+  },
+  "post_kill": {
+    "first_completed_present_id": 936,
+    "last_completed_present_id": 2369,
+    "completed_present_ids_in_range": 1434,
+    "missing_present_ids_in_range": 0,
+    "last_direct_frame": 2371,
+    "capture_tail_without_present_observation": 2
+  },
+  "fullscreen": {
+    "window_mapped": true,
+    "actual_fullscreen_convergence_renderpass_delta_ms": 2.694688,
+    "gtk_initialized": true,
+    "scope": "WM snapshot includes a fullscreen window.",
+    "renderpass_p50_delta_vs_working_windowed_ms": 0.307839,
+    "state_note": "Window fullscreen flags and working/docked logical state are reported independently. A controller-visible visual or optical outcome needs separate evidence."
+  },
+  "display_methods": "VK_EXT_display_surface_counter samples immediately inside the marked latch interval bound the number of hardware refreshes. For KHR_present_wait, a new image completion lies between the last timeout and the first success. A completion fully inside the interval counts toward the lower bound; any overlap counts toward the upper bound. The excess refresh counts refer to refresh opportunities, not exact per-image optical scanout or app deadline drops. Software adaptive pacing and hardware refresh are reported separately.",
+  "sampling": "Start frame exclusive and end frame inclusive. Marking is a shell observation next to the command, not an exact cgroup or signal event timestamp. Post-cleanup takes up to the load sample count. Turnip frame plus one matches direct frame ID. GPU renderpass time is the timestamp pair for the single panel-resolution render pass. Median deltas include the full scene, including the A2XRUI widget.",
+  "sections": {
+    "baseline": {
+      "frames": [
+        628,
+        683
+      ],
+      "sample_count": 56,
+      "latch_elapsed_ms": 1501.764006,
+      "gpu_renderpass_ms": {
+        "min": 26.56849,
+        "p50": 26.792344,
+        "p95": 26.941094,
+        "max": 26.987343
+      },
+      "renderer_timestamp_ms": {
+        "min": 26.571561,
+        "p50": 26.795416,
+        "p95": 26.94453,
+        "max": 26.990468
+      },
+      "latch_interval_ms": {
+        "min": 20.813426,
+        "p50": 23.144969,
+        "p95": 33.915838,
+        "max": 34.131976
+      },
+      "software_pacer_period_ns_histogram": {
+        "22225926": 33,
+        "33338889": 22,
+        "44451852": 1
+      },
+      "present_ids_observed": 56,
+      "present_bound_width_ms": {
+        "min": 14.665749,
+        "p50": 26.913161,
+        "p95": 38.925528,
+        "max": 39.679411
+      },
+      "present_completion_vs_requested_present": {
+        "definitely_late": 56
+      },
+      "display_counter_window": {
+        "timestamp_bounds_relative_ns": [
+          2478883,
+          1480329245
+        ],
+        "counter_bounds_relative_to_baseline_poll": [
+          2,
+          135
+        ],
+        "refresh_count": 133,
+        "mean_refresh_hz": 89.9956,
+        "wsipresent_completions_bounds": [
+          55,
+          56
+        ],
+        "refreshes_without_new_completion_bounds": [
+          77,
+          78
+        ]
+      },
+      "renderpass_p50_delta_vs_baseline_ms": 0.0
+    },
+    "working_halo_and_widget": {
+      "frames": [
+        700,
+        745
+      ],
+      "sample_count": 46,
+      "latch_elapsed_ms": 1402.150125,
+      "gpu_renderpass_ms": {
+        "min": 27.460469,
+        "p50": 29.179193,
+        "p95": 30.859948,
+        "max": 31.096042
+      },
+      "renderer_timestamp_ms": {
+        "min": 27.463593,
+        "p50": 29.182447,
+        "p95": 30.863072,
+        "max": 31.099374
+      },
+      "latch_interval_ms": {
+        "min": 11.635634,
+        "p50": 32.475101,
+        "p95": 35.341107,
+        "max": 76.719267
+      },
+      "software_pacer_period_ns_histogram": {
+        "33338889": 37,
+        "44451852": 7,
+        "55564815": 1,
+        "77790741": 1
+      },
+      "present_ids_observed": 46,
+      "present_bound_width_ms": {
+        "min": 13.901398,
+        "p50": 31.152094,
+        "p95": 42.815513,
+        "max": 74.80818
+      },
+      "present_completion_vs_requested_present": {
+        "definitely_late": 46
+      },
+      "display_counter_window": {
+        "timestamp_bounds_relative_ns": [
+          1958799919,
+          3336370432
+        ],
+        "counter_bounds_relative_to_baseline_poll": [
+          178,
+          302
+        ],
+        "refresh_count": 124,
+        "mean_refresh_hz": 90.0135,
+        "wsipresent_completions_bounds": [
+          45,
+          46
+        ],
+        "refreshes_without_new_completion_bounds": [
+          78,
+          79
+        ]
+      },
+      "renderpass_p50_delta_vs_baseline_ms": 2.386849
+    },
+    "fullscreen_requested": {
+      "frames": [
+        769,
+        819
+      ],
+      "sample_count": 51,
+      "latch_elapsed_ms": 1499.666986,
+      "gpu_renderpass_ms": {
+        "min": 27.932448,
+        "p50": 29.487032,
+        "p95": 31.252031,
+        "max": 31.400469
+      },
+      "renderer_timestamp_ms": {
+        "min": 27.935572,
+        "p50": 29.490051,
+        "p95": 31.255103,
+        "max": 31.40354
+      },
+      "latch_interval_ms": {
+        "min": 20.183966,
+        "p50": 32.419112,
+        "p95": 34.662377,
+        "max": 35.355429
+      },
+      "software_pacer_period_ns_histogram": {
+        "33338889": 42,
+        "44451852": 9
+      },
+      "present_ids_observed": 51,
+      "present_bound_width_ms": {
+        "min": 12.195095,
+        "p50": 31.527577,
+        "p95": 41.60805,
+        "max": 43.036027
+      },
+      "present_completion_vs_requested_present": {
+        "definitely_late": 51
+      },
+      "display_counter_window": {
+        "timestamp_bounds_relative_ns": [
+          4033816856,
+          5504597903
+        ],
+        "counter_bounds_relative_to_baseline_poll": [
+          365,
+          497
+        ],
+        "refresh_count": 132,
+        "mean_refresh_hz": 89.7482,
+        "wsipresent_completions_bounds": [
+          50,
+          51
+        ],
+        "refreshes_without_new_completion_bounds": [
+          81,
+          82
+        ]
+      },
+      "renderpass_p50_delta_vs_baseline_ms": 2.694688
+    },
+    "cpu_load_command_to_kill_command": {
+      "frames": [
+        832,
+        935
+      ],
+      "sample_count": 104,
+      "latch_elapsed_ms": 3078.95638,
+      "gpu_renderpass_ms": {
+        "min": 27.397344,
+        "p50": 29.02349,
+        "p95": 30.654791,
+        "max": 31.024896
+      },
+      "renderer_timestamp_ms": {
+        "min": 27.40052,
+        "p50": 29.026743,
+        "p95": 30.657915,
+        "max": 31.028124
+      },
+      "latch_interval_ms": {
+        "min": 18.766457,
+        "p50": 32.606164,
+        "p95": 34.476393,
+        "max": 78.044279
+      },
+      "software_pacer_period_ns_histogram": {
+        "33338889": 86,
+        "44451852": 16,
+        "77790741": 2
+      },
+      "present_ids_observed": 104,
+      "present_bound_width_ms": {
+        "min": 0.390822,
+        "p50": 30.891424,
+        "p95": 41.393317,
+        "max": 78.238076
+      },
+      "present_completion_vs_requested_present": {
+        "definitely_late": 104
+      },
+      "display_counter_window": {
+        "timestamp_bounds_relative_ns": [
+          5876301375,
+          8915505638
+        ],
+        "counter_bounds_relative_to_baseline_poll": [
+          530,
+          804
+        ],
+        "refresh_count": 274,
+        "mean_refresh_hz": 90.1552,
+        "wsipresent_completions_bounds": [
+          103,
+          104
+        ],
+        "refreshes_without_new_completion_bounds": [
+          170,
+          171
+        ]
+      },
+      "renderpass_p50_delta_vs_baseline_ms": 2.231146
+    },
+    "kill_command_to_cleanup": {
+      "frames": [
+        936,
+        955
+      ],
+      "sample_count": 20,
+      "latch_elapsed_ms": 543.336399,
+      "gpu_renderpass_ms": {
+        "min": 26.517239,
+        "p50": 26.818177,
+        "p95": 27.876823,
+        "max": 29.110989
+      },
+      "renderer_timestamp_ms": {
+        "min": 26.520363,
+        "p50": 26.821353,
+        "p95": 27.879999,
+        "max": 29.114113
+      },
+      "latch_interval_ms": {
+        "min": 21.303098,
+        "p50": 23.61222,
+        "p95": 33.595378,
+        "max": 34.43202
+      },
+      "software_pacer_period_ns_histogram": {
+        "22225926": 7,
+        "33338889": 10,
+        "44451852": 3
+      },
+      "present_ids_observed": 20,
+      "present_bound_width_ms": {
+        "min": 15.080528,
+        "p50": 24.926842,
+        "p95": 39.32062,
+        "max": 40.314548
+      },
+      "present_completion_vs_requested_present": {
+        "definitely_late": 20
+      },
+      "display_counter_window": {
+        "timestamp_bounds_relative_ns": [
+          8949533660,
+          9472254075
+        ],
+        "counter_bounds_relative_to_baseline_poll": [
+          807,
+          854
+        ],
+        "refresh_count": 47,
+        "mean_refresh_hz": 89.9142,
+        "wsipresent_completions_bounds": [
+          19,
+          20
+        ],
+        "refreshes_without_new_completion_bounds": [
+          27,
+          28
+        ]
+      },
+      "renderpass_p50_delta_vs_baseline_ms": 0.025833
+    },
+    "post_cleanup": {
+      "frames": [
+        956,
+        1059
+      ],
+      "sample_count": 104,
+      "latch_elapsed_ms": 2789.197276,
+      "gpu_renderpass_ms": {
+        "min": 26.385313,
+        "p50": 26.772057,
+        "p95": 26.981719,
+        "max": 27.100313
+      },
+      "renderer_timestamp_ms": {
+        "min": 26.388488,
+        "p50": 26.77526,
+        "p95": 26.984895,
+        "max": 27.103905
+      },
+      "latch_interval_ms": {
+        "min": 20.588016,
+        "p50": 23.336759,
+        "p95": 34.23963,
+        "max": 35.491935
+      },
+      "software_pacer_period_ns_histogram": {
+        "22225926": 60,
+        "33338889": 38,
+        "44451852": 6
+      },
+      "present_ids_observed": 104,
+      "present_bound_width_ms": {
+        "min": 14.181702,
+        "p50": 26.969227,
+        "p95": 35.423447,
+        "max": 40.441836
+      },
+      "present_completion_vs_requested_present": {
+        "definitely_late": 104
+      },
+      "display_counter_window": {
+        "timestamp_bounds_relative_ns": [
+          9492858601,
+          12260053477
+        ],
+        "counter_bounds_relative_to_baseline_poll": [
+          856,
+          1105
+        ],
+        "refresh_count": 249,
+        "mean_refresh_hz": 89.9828,
+        "wsipresent_completions_bounds": [
+          103,
+          104
+        ],
+        "refreshes_without_new_completion_bounds": [
+          145,
+          146
+        ]
+      },
+      "renderpass_p50_delta_vs_baseline_ms": -0.020287
+    }
+  },
+  "prior_unmapped_retry": {
+    "sources_sha256": {
+      "direct.log": "ddfcd46de387845f50b4de5d4ed4b482c9fbc94632703c3a44293549e0d5692a",
+      "turnip.jsonl.gz": "b5a603cced7a5b1242156b8ee28b127daed71843719d3337222ccb4f86d8174d",
+      "final.marks": "a451263dc767e3831157ddd5293da9bbe119c4a228ba8d828e1948ceb45e7afc",
+      "final.settings": "34eee657051e903417d7c23ee2959ad4351454ab93f667f8e1bedf89171782a5",
+      "final.snapshots": "d11dbbac4e85c2cc44fa2aabcad20c44635d72230163d75bb222975bddf4e8f2",
+      "final-before-stat": "e8937f3f8098484c101b5ec2835b93e9c4d4bf74eacff84251182ec8f5fb9422",
+      "final-load-stat": "8a4c78070c09295d4d88a5615266b08f409b6ccb56f7911c75e2293264ac7125",
+      "final-widget.log": "30780afb346c434fa251add763a7e861feca3bb30c2d5846b59707f653a8df62",
+      "app.log": "559d18a8cbc2098b96b0e0c05d541e67d1207d7b64a0880274ebd942cb01934d"
+    },
+    "cpu": {
+      "quota_us": 150000,
+      "period_us": 100000,
+      "slice_stat_delta": {
+        "usage_usec": 4527694,
+        "user_usec": 4465009,
+        "system_usec": 62685,
+        "nice_usec": 0,
+        "nr_periods": 30,
+        "nr_throttled": 29,
+        "throttled_usec": 7063308,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "approximate_marked_wall_seconds": 3.0571,
+      "approximate_mean_cpu_cores": 1.481,
+      "approximate_percent_of_quota": 98.74,
+      "throttled_period_percent": 96.67,
+      "interpretation": "cpu.stat differences cover all slice members. The frame mark follows each file sample, so wall-normalized utilization is approximate. throttled_usec may accumulate across simultaneously throttled tasks and CPUs."
+    },
+    "fullscreen": {
+      "window_mapped": false,
+      "actual_fullscreen_convergence_renderpass_delta_ms": null,
+      "gtk_initialized": false,
+      "scope": "The fullscreen command was issued. The fault-run snapshots contain zero mapped application windows, so the command-window timings cannot quantify fullscreen convergence."
+    },
+    "post_kill": {
+      "first_completed_present_id": 1791,
+      "last_completed_present_id": 13122,
+      "completed_present_ids_in_range": 11332,
+      "missing_present_ids_in_range": 0,
+      "last_direct_frame": 13124,
+      "capture_tail_without_present_observation": 2
+    },
+    "range_metrics": {
+      "baseline": {
+        "sample_count": 94,
+        "gpu_renderpass_ms": {
+          "min": 15.529948,
+          "p50": 15.986614,
+          "p95": 16.25776,
+          "max": 16.53552
+        },
+        "display_counter_window": {
+          "timestamp_bounds_relative_ns": [
+            1616722,
+            1501132511
+          ],
+          "counter_bounds_relative_to_baseline_poll": [
+            1,
+            136
+          ],
+          "refresh_count": 135,
+          "mean_refresh_hz": 90.0291,
+          "wsipresent_completions_bounds": [
+            93,
+            94
+          ],
+          "refreshes_without_new_completion_bounds": [
+            41,
+            42
+          ]
+        }
+      },
+      "working_halo_and_widget": {
+        "sample_count": 44,
+        "gpu_renderpass_ms": {
+          "min": 30.320365,
+          "p50": 31.775364,
+          "p95": 33.35276,
+          "max": 34.477604
+        },
+        "display_counter_window": {
+          "timestamp_bounds_relative_ns": [
+            1957113144,
+            3335057237
+          ],
+          "counter_bounds_relative_to_baseline_poll": [
+            177,
+            301
+          ],
+          "refresh_count": 124,
+          "mean_refresh_hz": 89.9891,
+          "wsipresent_completions_bounds": [
+            43,
+            44
+          ],
+          "refreshes_without_new_completion_bounds": [
+            80,
+            81
+          ]
+        }
+      },
+      "fullscreen_requested": {
+        "sample_count": 47,
+        "gpu_renderpass_ms": {
+          "min": 30.08651,
+          "p50": 31.992812,
+          "p95": 33.909739,
+          "max": 34.369479
+        },
+        "display_counter_window": {
+          "timestamp_bounds_relative_ns": [
+            4025346795,
+            5502182289
+          ],
+          "counter_bounds_relative_to_baseline_poll": [
+            363,
+            496
+          ],
+          "refresh_count": 133,
+          "mean_refresh_hz": 90.0574,
+          "wsipresent_completions_bounds": [
+            46,
+            47
+          ],
+          "refreshes_without_new_completion_bounds": [
+            86,
+            87
+          ]
+        }
+      },
+      "cpu_load_command_to_kill_command": {
+        "sample_count": 95,
+        "gpu_renderpass_ms": {
+          "min": 29.821458,
+          "p50": 31.942968,
+          "p95": 34.272968,
+          "max": 34.508021
+        },
+        "display_counter_window": {
+          "timestamp_bounds_relative_ns": [
+            5879861411,
+            8902412479
+          ],
+          "counter_bounds_relative_to_baseline_poll": [
+            530,
+            802
+          ],
+          "refresh_count": 272,
+          "mean_refresh_hz": 89.9902,
+          "wsipresent_completions_bounds": [
+            94,
+            95
+          ],
+          "refreshes_without_new_completion_bounds": [
+            177,
+            178
+          ]
+        }
+      },
+      "kill_command_to_cleanup": {
+        "sample_count": 29,
+        "gpu_renderpass_ms": {
+          "min": 15.642968,
+          "p50": 16.023177,
+          "p95": 30.729479,
+          "max": 30.8625
+        },
+        "display_counter_window": {
+          "timestamp_bounds_relative_ns": [
+            8937138135,
+            9447810949
+          ],
+          "counter_bounds_relative_to_baseline_poll": [
+            805,
+            851
+          ],
+          "refresh_count": 46,
+          "mean_refresh_hz": 90.0772,
+          "wsipresent_completions_bounds": [
+            28,
+            29
+          ],
+          "refreshes_without_new_completion_bounds": [
+            17,
+            18
+          ]
+        }
+      },
+      "post_cleanup": {
+        "sample_count": 95,
+        "gpu_renderpass_ms": {
+          "min": 15.538281,
+          "p50": 15.996094,
+          "p95": 16.278698,
+          "max": 16.302135
+        },
+        "display_counter_window": {
+          "timestamp_bounds_relative_ns": [
+            9468781922,
+            10969054303
+          ],
+          "counter_bounds_relative_to_baseline_poll": [
+            853,
+            988
+          ],
+          "refresh_count": 135,
+          "mean_refresh_hz": 89.9837,
+          "wsipresent_completions_bounds": [
+            94,
+            95
+          ],
+          "refreshes_without_new_completion_bounds": [
+            40,
+            41
+          ]
+        }
+      }
+    }
+  },
+  "primary_capture": "two mapped windows verified before the fault run"
+}

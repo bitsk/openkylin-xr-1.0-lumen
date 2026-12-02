@@ -1,0 +1,199 @@
+{
+  "model": "MIX (A081)",
+  "backend": "Vultra-Direct KMS / Adreno 650 / Turnip",
+  "compiler_lock": "a501f7bb654a2755961a7fcbec3eafa6613740cd",
+  "sampled_direct_frames": 556,
+  "frame_indexing": "Direct frame_id = Turnip frame + 1. Sections begin after the pre-request frame and end at the last observed frame.",
+  "steady_sample": "Theme samples begin 600 ms after the observed transition_ms reset. Skin samples begin 600 ms after request start on Qingkong. Two light_only sections bracket the skin comparisons.",
+  "metric": "GPU start_render_pass to end_render_pass. Differences are observational and include all scene work.",
+  "light_only_reference_ms": 26.699219,
+  "pass_configs": [
+    {
+      "width": 1920,
+      "height": 3664,
+      "ubwc": "y",
+      "turnip_attachment_count": 1,
+      "load_cpp": 0,
+      "store_cpp": 4,
+      "frames": 549
+    },
+    {
+      "width": 1920,
+      "height": 3664,
+      "ubwc": "y|y",
+      "turnip_attachment_count": 2,
+      "load_cpp": 0,
+      "store_cpp": 4,
+      "frames": 7
+    }
+  ],
+  "vk_create_image_color_attachment_allocations": [],
+  "vk_create_image_success_count": 38,
+  "vk_create_image_depth_attachments": [
+    {
+      "width": 1920,
+      "height": 3664,
+      "format": 124,
+      "usage": 96,
+      "count": 3
+    }
+  ],
+  "swapchain": {
+    "width": 1920,
+    "height": 3664,
+    "usage": 16,
+    "layers": 1,
+    "minimum_images": 3
+  },
+  "pass_attachment_note": "Turnip attachment_count includes depth attachments. VK_COLOR_ATTACHMENT usage outside the swapchain was absent from audited vkCreateImage calls.",
+  "validation_final": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "portal_bus_color_scheme_order": [
+    2,
+    1,
+    0,
+    2
+  ],
+  "gtk_windows": 2,
+  "client_metric": "GTK draw callback counts for the two instrumented application windows. Panel and sky byte counters are compositor totals.",
+  "observations": [
+    {
+      "kind": "theme",
+      "name": "liuxia",
+      "transition": {
+        "start_frame": 3652,
+        "last_frame_before_600ms": 3674,
+        "frames": 23,
+        "sky_upload_bytes": 0,
+        "panel_upload_bytes": 6720000,
+        "panel_copy_regions": 1,
+        "gtk_draw_callbacks": 0,
+        "turnip_copy_buffer_to_image_events": 1
+      },
+      "portal_gtk_scheme_values_during_request": [],
+      "steady_frames": 37,
+      "qsp1_fresh_frames": 0,
+      "qsp1_logged_frames": 0,
+      "steady_pass_median_ms": 26.628489,
+      "steady_pass_p95_ms": 26.866615
+    },
+    {
+      "kind": "theme",
+      "name": "xingye",
+      "transition": {
+        "start_frame": 3714,
+        "last_frame_before_600ms": 3735,
+        "frames": 22,
+        "sky_upload_bytes": 0,
+        "panel_upload_bytes": 6720000,
+        "panel_copy_regions": 1,
+        "gtk_draw_callbacks": 0,
+        "turnip_copy_buffer_to_image_events": 1
+      },
+      "portal_gtk_scheme_values_during_request": [
+        1
+      ],
+      "steady_frames": 37,
+      "qsp1_fresh_frames": 0,
+      "qsp1_logged_frames": 0,
+      "steady_pass_median_ms": 26.717396,
+      "steady_pass_p95_ms": 26.862552
+    },
+    {
+      "kind": "theme",
+      "name": "lingtou",
+      "transition": {
+        "start_frame": 3775,
+        "last_frame_before_600ms": 3799,
+        "frames": 25,
+        "sky_upload_bytes": 0,
+        "panel_upload_bytes": 6720000,
+        "panel_copy_regions": 1,
+        "gtk_draw_callbacks": 0,
+        "turnip_copy_buffer_to_image_events": 1
+      },
+      "portal_gtk_scheme_values_during_request": [
+        0
+      ],
+      "steady_frames": 39,
+      "qsp1_fresh_frames": 58,
+      "qsp1_logged_frames": 64,
+      "steady_pass_median_ms": 23.860989,
+      "steady_pass_p95_ms": 24.119375
+    },
+    {
+      "kind": "theme",
+      "name": "qingkong",
+      "transition": {
+        "start_frame": 3841,
+        "last_frame_before_600ms": 3863,
+        "frames": 23,
+        "sky_upload_bytes": 0,
+        "panel_upload_bytes": 6720000,
+        "panel_copy_regions": 1,
+        "gtk_draw_callbacks": 0,
+        "turnip_copy_buffer_to_image_events": 1
+      },
+      "portal_gtk_scheme_values_during_request": [
+        2
+      ],
+      "steady_frames": 37,
+      "qsp1_fresh_frames": 2,
+      "qsp1_logged_frames": 2,
+      "steady_pass_median_ms": 26.718958,
+      "steady_pass_p95_ms": 26.962604
+    },
+    {
+      "kind": "companion_skin",
+      "name": "light_only",
+      "steady_frames": 39,
+      "qsp1_fresh_frames": 0,
+      "qsp1_logged_frames": 0,
+      "steady_pass_median_ms": 26.713906,
+      "steady_pass_p95_ms": 26.941979,
+      "median_delta_vs_bracketing_light_only_ms": 0.014687
+    },
+    {
+      "kind": "companion_skin",
+      "name": "optical_crystal_core",
+      "steady_frames": 38,
+      "qsp1_fresh_frames": 0,
+      "qsp1_logged_frames": 0,
+      "steady_pass_median_ms": 26.656719,
+      "steady_pass_p95_ms": 26.937136,
+      "median_delta_vs_bracketing_light_only_ms": -0.0425
+    },
+    {
+      "kind": "companion_skin",
+      "name": "origami_sky_bird",
+      "steady_frames": 38,
+      "qsp1_fresh_frames": 0,
+      "qsp1_logged_frames": 0,
+      "steady_pass_median_ms": 26.727214,
+      "steady_pass_p95_ms": 26.919584,
+      "median_delta_vs_bracketing_light_only_ms": 0.027994
+    },
+    {
+      "kind": "companion_skin",
+      "name": "porcelain_spirit",
+      "steady_frames": 38,
+      "qsp1_fresh_frames": 0,
+      "qsp1_logged_frames": 0,
+      "steady_pass_median_ms": 26.686693,
+      "steady_pass_p95_ms": 26.913802,
+      "median_delta_vs_bracketing_light_only_ms": -0.012526
+    },
+    {
+      "kind": "companion_skin",
+      "name": "light_only",
+      "steady_frames": 39,
+      "qsp1_fresh_frames": 0,
+      "qsp1_logged_frames": 0,
+      "steady_pass_median_ms": 26.698282,
+      "steady_pass_p95_ms": 26.966927,
+      "median_delta_vs_bracketing_light_only_ms": -0.000937
+    }
+  ]
+}

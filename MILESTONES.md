@@ -301,6 +301,12 @@ L5 已开始接入 1.0 独立仓。第一阶段的 MIX 隔离试验覆盖了认�
 
 ---
 
+### ARM64 隔离实机验收
+
+MIX 的 Adreno 650 上，双 GTK 窗口场景共 2,371 帧，每帧一个 1920 × 3664 UBWC 图形 Pass，Vulkan Validation 错误和警告均为零。四次 600 ms 天象过渡的两窗重绘、天空和面板纹理上传均为零。灵透区间有 56/64 帧使用新鲜 QSP1。双眼交换链读回覆盖四种伴生体、工作态和全屏。色调、视差与佩戴观感待实测。[逐帧 GPU 与 Portal 数据](prototypes/l5-cognitive/device-acceptance/mix-final-gpu.json) · [双眼读回](prototypes/l5-cognitive/device-acceptance/mix-stereo.json)
+
+MIX 通过隔离的真实 DeepSeek 工具链应用布局和天象、撤销并显示微件。两只控制器均未提供有效跟踪，受保护快照请求被拒绝，返回零个 FD。同机 ARM64 socket 用例使用合成控制器输入，验证密封 FD 和重放拒绝。认知负载达到配额的 97.61%，274 次刷新中有 170–171 次没有新的呈现完成；强杀后四个节点与一个微件面均回收，伴生体回到停靠态。原桌面、头追首包及用户窗口均已恢复。VR700 仅枚举为 USB 大容量存储，尚无可用 Linux 通道。当前优先级为参考一体机，WiVRn 工作暂停。[设备与退场](prototypes/l5-cognitive/device-acceptance/mix.json) · [负载逐帧结果](prototypes/l5-cognitive/device-acceptance/mix-final-fault.json) · [VR700](prototypes/l5-cognitive/device-acceptance/vr700.json)
+
 ## L6：openKylin XR 1.0「澄光」通用发行版矩阵、闭包与长稳总验收
 
 **阶段目标**：消除开发态临时构建豁免，落地脱离特定硬件绑定的 **「镜像形态 × 支持设备矩阵」**（通用核心 + 可插拔硬件优化覆盖包）与干净可复现的软件包体系，通过通用设备与参考一体机长时烤机总验收。

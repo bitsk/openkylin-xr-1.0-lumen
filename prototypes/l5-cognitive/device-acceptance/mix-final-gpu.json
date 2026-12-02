@@ -1,0 +1,514 @@
+{
+  "device": "MIX (A081)",
+  "backend": "Vultra-Direct KMS / Adreno 650 / Turnip",
+  "source_commits": {
+    "vultra-compositor": "e19b8d0ce92b39eb05316a7bcb2c35bd095e5be0",
+    "hyperspace-wm": "8b52f40d72bb514ea7f8939551f47554995267de",
+    "xr-system-ui": "e1b64676e5733368bdaa2ff26e7453aa6684758f",
+    "xr-monado": "c9d603e7b7f81cde29992232a8367f0fa1df7a20"
+  },
+  "method": {
+    "frame": "Direct frame_id equals Turnip frame plus one. The CSV contains each frame after the pre-request marker through the last request-section marker. Run-specific frame numbers restart at one.",
+    "transition": "Device monotonic clock. The 600 ms half-open interval starts at the first latched frame whose transition_ms resets to zero. Cumulative upload counters are differenced from the frame immediately before the reset. GTK draws are counted separately for each mapped and instrumented window. Null means the client was unavailable. Color-scheme reception is measured once by the GTK process hosting both windows.",
+    "gpu": "The GPU time is measured between Turnip start_render_pass and end_render_pass. Steady frames start at 600 ms after transition reset (themes) or request time (skins). p95 is nearest rank. Skin deltas compare medians on Qingkong to the median pooled across both bracketing light_only steady sections. Steady theme deltas compare medians to Qingkong in the same run. Transition GPU deltas compare the 600 ms window with its destination steady window. The measured GPU pass includes the entire scene.",
+    "validation": "The Direct validation option requests VK_LAYER_KHRONOS_validation during instance creation and installs a warning/error debug messenger. Final values are callback totals at exit.",
+    "graphics": "The swapchain usage mask and the color/depth allocation lists come from the Vulkan image audit. Turnip attachment_count counts all attachment types, including depth. No additional color attachment image allocation was observed when vk_create_image_color_attachments is empty.",
+    "camera": "QSP1 fresh counts are restricted to frames that logged QSP1 status. Empty per-frame QSP1 fields denote absence of a QSP1 status record."
+  },
+  "primary_run": "two_gtk_windows",
+  "runs": [
+    {
+      "id": "gtk_startup_failed",
+      "gtk": {
+        "application_ready": false,
+        "windows_with_observed_draw": 0,
+        "observed_portal_schemes": null
+      },
+      "dbus_portal_schemes_in_order": [
+        2,
+        1,
+        0,
+        2
+      ],
+      "validation_final": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "direct_frames_logged": 13124,
+      "direct_frames_with_turnip_trace": 13124,
+      "unmatched_turnip_frame_count": 1,
+      "trace_matched_graphics_passes_per_frame": [
+        {
+          "passes": 1,
+          "frames": 13124
+        }
+      ],
+      "trace_matched_graphics_pass_configs": [
+        {
+          "width": 1920,
+          "height": 3664,
+          "ubwc": "y",
+          "turnip_attachment_count": 1,
+          "load_cpp": 0,
+          "store_cpp": 4,
+          "count": 13106
+        },
+        {
+          "width": 1920,
+          "height": 3664,
+          "ubwc": "y|y",
+          "turnip_attachment_count": 2,
+          "load_cpp": 0,
+          "store_cpp": 4,
+          "count": 18
+        }
+      ],
+      "section_frames_in_csv": 1063,
+      "swapchain": {
+        "width": 1920,
+        "height": 3664,
+        "format": 50,
+        "layers": 1,
+        "min_images": 3,
+        "usage": 16
+      },
+      "vk_create_image_success_count": 33,
+      "vk_create_image_color_attachments": [],
+      "vk_create_image_depth_attachments": [
+        {
+          "width": 1920,
+          "height": 3664,
+          "vk_format": 124,
+          "usage": 96,
+          "count": 3
+        }
+      ],
+      "light_only_reference_ms": 13.323958,
+      "qingkong_reference_ms": 13.764062,
+      "observations": [
+        {
+          "section": 1,
+          "kind": "theme",
+          "name": "liuxia",
+          "transition": {
+            "first_frame": 170,
+            "last_frame": 213,
+            "sampled_frames": 44,
+            "sky_upload_bytes": 0,
+            "shell_panel_raster_upload_bytes": 0,
+            "shell_panel_raster_copy_regions": 0,
+            "gtk_draw_callbacks_by_window": null,
+            "gpu_pass_median_ms": 13.80125,
+            "gpu_pass_p95_ms": 14.00302,
+            "gpu_pass_median_delta_vs_destination_steady_ms": 0.056562,
+            "turnip_copy_buffer_to_image_events": 0
+          },
+          "gtk_portal_color_scheme_during_request": null,
+          "steady_frames": 71,
+          "steady_gpu_pass_median_ms": 13.744688,
+          "steady_gpu_pass_p95_ms": 13.953698,
+          "steady_median_delta_vs_qingkong_ms": -0.019374,
+          "qsp1_status_frames": 0,
+          "qsp1_fresh_frames": 0
+        },
+        {
+          "section": 2,
+          "kind": "theme",
+          "name": "xingye",
+          "transition": {
+            "first_frame": 287,
+            "last_frame": 330,
+            "sampled_frames": 44,
+            "sky_upload_bytes": 0,
+            "shell_panel_raster_upload_bytes": 0,
+            "shell_panel_raster_copy_regions": 0,
+            "gtk_draw_callbacks_by_window": null,
+            "gpu_pass_median_ms": 13.817187,
+            "gpu_pass_p95_ms": 13.941458,
+            "gpu_pass_median_delta_vs_destination_steady_ms": 0.05078,
+            "turnip_copy_buffer_to_image_events": 0
+          },
+          "gtk_portal_color_scheme_during_request": null,
+          "steady_frames": 71,
+          "steady_gpu_pass_median_ms": 13.766407,
+          "steady_gpu_pass_p95_ms": 13.903906,
+          "steady_median_delta_vs_qingkong_ms": 0.002345,
+          "qsp1_status_frames": 0,
+          "qsp1_fresh_frames": 0
+        },
+        {
+          "section": 3,
+          "kind": "theme",
+          "name": "lingtou",
+          "transition": {
+            "first_frame": 404,
+            "last_frame": 453,
+            "sampled_frames": 50,
+            "sky_upload_bytes": 0,
+            "shell_panel_raster_upload_bytes": 0,
+            "shell_panel_raster_copy_regions": 0,
+            "gtk_draw_callbacks_by_window": null,
+            "gpu_pass_median_ms": 10.853333,
+            "gpu_pass_p95_ms": 11.028178,
+            "gpu_pass_median_delta_vs_destination_steady_ms": -0.088932,
+            "turnip_copy_buffer_to_image_events": 0
+          },
+          "gtk_portal_color_scheme_during_request": null,
+          "steady_frames": 82,
+          "steady_gpu_pass_median_ms": 10.942265,
+          "steady_gpu_pass_p95_ms": 11.129531,
+          "steady_median_delta_vs_qingkong_ms": -2.821797,
+          "qsp1_status_frames": 132,
+          "qsp1_fresh_frames": 115
+        },
+        {
+          "section": 4,
+          "kind": "theme",
+          "name": "qingkong",
+          "transition": {
+            "first_frame": 539,
+            "last_frame": 582,
+            "sampled_frames": 44,
+            "sky_upload_bytes": 0,
+            "shell_panel_raster_upload_bytes": 0,
+            "shell_panel_raster_copy_regions": 0,
+            "gtk_draw_callbacks_by_window": null,
+            "gpu_pass_median_ms": 13.839818,
+            "gpu_pass_p95_ms": 14.075,
+            "gpu_pass_median_delta_vs_destination_steady_ms": 0.075756,
+            "turnip_copy_buffer_to_image_events": 0
+          },
+          "gtk_portal_color_scheme_during_request": null,
+          "steady_frames": 72,
+          "steady_gpu_pass_median_ms": 13.764062,
+          "steady_gpu_pass_p95_ms": 13.894167,
+          "steady_median_delta_vs_qingkong_ms": 0.0,
+          "qsp1_status_frames": 2,
+          "qsp1_fresh_frames": 2
+        },
+        {
+          "section": 5,
+          "kind": "companion_skin",
+          "name": "light_only",
+          "steady_frames": 77,
+          "steady_gpu_pass_median_ms": 13.31974,
+          "steady_gpu_pass_p95_ms": 13.476511,
+          "steady_median_delta_vs_light_only_ms": -0.004218,
+          "qsp1_status_frames": 0,
+          "qsp1_fresh_frames": 0
+        },
+        {
+          "section": 6,
+          "kind": "companion_skin",
+          "name": "optical_crystal_core",
+          "steady_frames": 74,
+          "steady_gpu_pass_median_ms": 13.782552,
+          "steady_gpu_pass_p95_ms": 13.941354,
+          "steady_median_delta_vs_light_only_ms": 0.458594,
+          "qsp1_status_frames": 0,
+          "qsp1_fresh_frames": 0
+        },
+        {
+          "section": 7,
+          "kind": "companion_skin",
+          "name": "origami_sky_bird",
+          "steady_frames": 74,
+          "steady_gpu_pass_median_ms": 13.73026,
+          "steady_gpu_pass_p95_ms": 14.019063,
+          "steady_median_delta_vs_light_only_ms": 0.406303,
+          "qsp1_status_frames": 0,
+          "qsp1_fresh_frames": 0
+        },
+        {
+          "section": 8,
+          "kind": "companion_skin",
+          "name": "porcelain_spirit",
+          "steady_frames": 64,
+          "steady_gpu_pass_median_ms": 15.899114,
+          "steady_gpu_pass_p95_ms": 16.173645,
+          "steady_median_delta_vs_light_only_ms": 2.575156,
+          "qsp1_status_frames": 0,
+          "qsp1_fresh_frames": 0
+        },
+        {
+          "section": 9,
+          "kind": "companion_skin",
+          "name": "light_only",
+          "steady_frames": 76,
+          "steady_gpu_pass_median_ms": 13.332605,
+          "steady_gpu_pass_p95_ms": 13.463698,
+          "steady_median_delta_vs_light_only_ms": 0.008646,
+          "qsp1_status_frames": 0,
+          "qsp1_fresh_frames": 0
+        }
+      ],
+      "capture_sha256": {
+        "direct": "ddfcd46de387845f50b4de5d4ed4b482c9fbc94632703c3a44293549e0d5692a",
+        "turnip_gzip": "b5a603cced7a5b1242156b8ee28b127daed71843719d3337222ccb4f86d8174d",
+        "scene_requests": "dd54585d6fdd50e2a7ec9f6cd330ccd897bde188963b882e40afbe079f69a0a9",
+        "gtk_client": "559d18a8cbc2098b96b0e0c05d541e67d1207d7b64a0880274ebd942cb01934d",
+        "portal_bus": "30233fcdd6333d9f690d8c404df7bf002a42ffa547b4eaadd488018991de1964"
+      }
+    },
+    {
+      "id": "two_gtk_windows",
+      "gtk": {
+        "application_ready": true,
+        "windows_with_observed_draw": 2,
+        "observed_portal_schemes": [
+          1,
+          0,
+          2,
+          1,
+          2
+        ]
+      },
+      "dbus_portal_schemes_in_order": [
+        2,
+        1,
+        0,
+        2,
+        1,
+        2
+      ],
+      "validation_final": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "direct_frames_logged": 2371,
+      "direct_frames_with_turnip_trace": 2371,
+      "unmatched_turnip_frame_count": 1,
+      "trace_matched_graphics_passes_per_frame": [
+        {
+          "passes": 1,
+          "frames": 2371
+        }
+      ],
+      "trace_matched_graphics_pass_configs": [
+        {
+          "width": 1920,
+          "height": 3664,
+          "ubwc": "y",
+          "turnip_attachment_count": 1,
+          "load_cpp": 0,
+          "store_cpp": 4,
+          "count": 2362
+        },
+        {
+          "width": 1920,
+          "height": 3664,
+          "ubwc": "y|y",
+          "turnip_attachment_count": 2,
+          "load_cpp": 0,
+          "store_cpp": 4,
+          "count": 9
+        }
+      ],
+      "section_frames_in_csv": 556,
+      "swapchain": {
+        "width": 1920,
+        "height": 3664,
+        "format": 50,
+        "layers": 1,
+        "min_images": 3,
+        "usage": 16
+      },
+      "vk_create_image_success_count": 44,
+      "vk_create_image_color_attachments": [],
+      "vk_create_image_depth_attachments": [
+        {
+          "width": 1920,
+          "height": 3664,
+          "vk_format": 124,
+          "usage": 96,
+          "count": 3
+        }
+      ],
+      "light_only_reference_ms": 26.768073,
+      "qingkong_reference_ms": 26.773307,
+      "observations": [
+        {
+          "section": 1,
+          "kind": "theme",
+          "name": "liuxia",
+          "transition": {
+            "first_frame": 60,
+            "last_frame": 82,
+            "sampled_frames": 23,
+            "sky_upload_bytes": 0,
+            "shell_panel_raster_upload_bytes": 0,
+            "shell_panel_raster_copy_regions": 0,
+            "gtk_draw_callbacks_by_window": [
+              0,
+              0
+            ],
+            "gpu_pass_median_ms": 26.75677,
+            "gpu_pass_p95_ms": 27.018334,
+            "gpu_pass_median_delta_vs_destination_steady_ms": 0.008462,
+            "turnip_copy_buffer_to_image_events": 0
+          },
+          "gtk_portal_color_scheme_during_request": [],
+          "steady_frames": 36,
+          "steady_gpu_pass_median_ms": 26.748307,
+          "steady_gpu_pass_p95_ms": 26.893177,
+          "steady_median_delta_vs_qingkong_ms": -0.025,
+          "qsp1_status_frames": 0,
+          "qsp1_fresh_frames": 0
+        },
+        {
+          "section": 2,
+          "kind": "theme",
+          "name": "xingye",
+          "transition": {
+            "first_frame": 121,
+            "last_frame": 143,
+            "sampled_frames": 23,
+            "sky_upload_bytes": 0,
+            "shell_panel_raster_upload_bytes": 0,
+            "shell_panel_raster_copy_regions": 0,
+            "gtk_draw_callbacks_by_window": [
+              0,
+              0
+            ],
+            "gpu_pass_median_ms": 26.838854,
+            "gpu_pass_p95_ms": 26.945625,
+            "gpu_pass_median_delta_vs_destination_steady_ms": 0.055182,
+            "turnip_copy_buffer_to_image_events": 0
+          },
+          "gtk_portal_color_scheme_during_request": [
+            1
+          ],
+          "steady_frames": 36,
+          "steady_gpu_pass_median_ms": 26.783673,
+          "steady_gpu_pass_p95_ms": 26.948437,
+          "steady_median_delta_vs_qingkong_ms": 0.010365,
+          "qsp1_status_frames": 0,
+          "qsp1_fresh_frames": 0
+        },
+        {
+          "section": 3,
+          "kind": "theme",
+          "name": "lingtou",
+          "transition": {
+            "first_frame": 182,
+            "last_frame": 205,
+            "sampled_frames": 24,
+            "sky_upload_bytes": 0,
+            "shell_panel_raster_upload_bytes": 0,
+            "shell_panel_raster_copy_regions": 0,
+            "gtk_draw_callbacks_by_window": [
+              0,
+              0
+            ],
+            "gpu_pass_median_ms": 23.955208,
+            "gpu_pass_p95_ms": 24.705834,
+            "gpu_pass_median_delta_vs_destination_steady_ms": 0.019244,
+            "turnip_copy_buffer_to_image_events": 0
+          },
+          "gtk_portal_color_scheme_during_request": [
+            0
+          ],
+          "steady_frames": 40,
+          "steady_gpu_pass_median_ms": 23.935964,
+          "steady_gpu_pass_p95_ms": 24.124166,
+          "steady_median_delta_vs_qingkong_ms": -2.837343,
+          "qsp1_status_frames": 64,
+          "qsp1_fresh_frames": 56
+        },
+        {
+          "section": 4,
+          "kind": "theme",
+          "name": "qingkong",
+          "transition": {
+            "first_frame": 248,
+            "last_frame": 270,
+            "sampled_frames": 23,
+            "sky_upload_bytes": 0,
+            "shell_panel_raster_upload_bytes": 0,
+            "shell_panel_raster_copy_regions": 0,
+            "gtk_draw_callbacks_by_window": [
+              0,
+              0
+            ],
+            "gpu_pass_median_ms": 26.837291,
+            "gpu_pass_p95_ms": 27.052344,
+            "gpu_pass_median_delta_vs_destination_steady_ms": 0.063984,
+            "turnip_copy_buffer_to_image_events": 0
+          },
+          "gtk_portal_color_scheme_during_request": [
+            2
+          ],
+          "steady_frames": 36,
+          "steady_gpu_pass_median_ms": 26.773307,
+          "steady_gpu_pass_p95_ms": 27.004583,
+          "steady_median_delta_vs_qingkong_ms": 0.0,
+          "qsp1_status_frames": 2,
+          "qsp1_fresh_frames": 2
+        },
+        {
+          "section": 5,
+          "kind": "companion_skin",
+          "name": "light_only",
+          "steady_frames": 38,
+          "steady_gpu_pass_median_ms": 26.727656,
+          "steady_gpu_pass_p95_ms": 27.024948,
+          "steady_median_delta_vs_light_only_ms": -0.040417,
+          "qsp1_status_frames": 0,
+          "qsp1_fresh_frames": 0
+        },
+        {
+          "section": 6,
+          "kind": "companion_skin",
+          "name": "optical_crystal_core",
+          "steady_frames": 38,
+          "steady_gpu_pass_median_ms": 26.750183,
+          "steady_gpu_pass_p95_ms": 26.955572,
+          "steady_median_delta_vs_light_only_ms": -0.017891,
+          "qsp1_status_frames": 0,
+          "qsp1_fresh_frames": 0
+        },
+        {
+          "section": 7,
+          "kind": "companion_skin",
+          "name": "origami_sky_bird",
+          "steady_frames": 39,
+          "steady_gpu_pass_median_ms": 26.781563,
+          "steady_gpu_pass_p95_ms": 26.919739,
+          "steady_median_delta_vs_light_only_ms": 0.01349,
+          "qsp1_status_frames": 0,
+          "qsp1_fresh_frames": 0
+        },
+        {
+          "section": 8,
+          "kind": "companion_skin",
+          "name": "porcelain_spirit",
+          "steady_frames": 39,
+          "steady_gpu_pass_median_ms": 26.774479,
+          "steady_gpu_pass_p95_ms": 26.970833,
+          "steady_median_delta_vs_light_only_ms": 0.006406,
+          "qsp1_status_frames": 0,
+          "qsp1_fresh_frames": 0
+        },
+        {
+          "section": 9,
+          "kind": "companion_skin",
+          "name": "light_only",
+          "steady_frames": 39,
+          "steady_gpu_pass_median_ms": 26.773489,
+          "steady_gpu_pass_p95_ms": 26.934531,
+          "steady_median_delta_vs_light_only_ms": 0.005416,
+          "qsp1_status_frames": 0,
+          "qsp1_fresh_frames": 0
+        }
+      ],
+      "capture_sha256": {
+        "direct": "545558eff1a0219f13495d92fa702f3313d773dc4b537ef75de5a3e1c4de58a4",
+        "turnip_gzip": "e840af4382592abf465e70f47369a8b96124407565f386dcb17d53f56ba02296",
+        "scene_requests": "0bd37a0cb23b8c46d3ef0a9c3f6d5ea5c3b358a75aba127a1c4a7fa021cf6056",
+        "gtk_client": "e6a9205ee16b848811d937b5b864821f4dad3cf33c61de00987ebb1212883f10",
+        "portal_bus": "27d78ba0b75410d61a4492b4064016fcb07b25fc64018e9c7f8b45304df80cf0"
+      }
+    }
+  ],
+  "csv_sha256": "15cdef8ecccda0d655e9128b591e50ba32d61a203c935fe31f24f2fb57e688b5"
+}

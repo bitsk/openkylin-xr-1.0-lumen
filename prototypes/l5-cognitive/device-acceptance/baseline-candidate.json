@@ -1,0 +1,30 @@
+{
+  "architecture": "aarch64-unknown-linux-gnu",
+  "components": {
+    "xr-spatial-kit": "5e9b4c9ffc8c868821666d2530a7a6aaa7e7393d",
+    "xr-protocols": "412e05ddadc99bb08062dbc01ac58c41d0056a45",
+    "xr-input-avatars": "75a0036902ace98685d4c2fd34378cefb6e22b1d",
+    "xr-agent-avatar": "9a27d475680832446596a30e46d6cd714d9e79b9",
+    "hyperspace-wm": "4970f391b28941b7ecc63eca3461433974ebde7b",
+    "xr-agxrui-bridge": "8a824164ee3682ea1fcfaeb4f80c841a6f237763",
+    "xr-agent-dsh": "65fb83e7424e3ba4ee67139fd904365c2b529634",
+    "vultra-compositor": "a501f7bb654a2755961a7fcbec3eafa6613740cd",
+    "xr-environments": "657bc6452ee061d076c721edbb849b3135bd9eec",
+    "xr-wayland": "0516fa8899d95d56016ef8f5a09d245eeb4b9cf2",
+    "xr-dock": "8728cc253ab5fbb620461fa200c46eed25789db7",
+    "xr-system-ui": "5081625010f0736e31c07a036a83c324766cd7ab",
+    "xr-image-tools": "f76ca2301f9e67cc77f56d2ee04a850230827717"
+  },
+  "rust": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "cargo_flags": [
+    "--locked",
+    "--offline",
+    "--release"
+  ],
+  "direct_elf_sha256": "cdd1142a0b72f3411a325a2c3c3235e245e3180ca9c3234d62fb0dfcc493bf0b",
+  "direct_library_sha256": "13699a10b1f7a92ed72e9a32a821ae7512831ce7008787f14fb63f68ff69258e",
+  "dsh_arm64_container_sha256": "495e1427b6af26967f83746022e753c18bf4d110f73cdc553275ce778231a2bf",
+  "dsh_version": "0.2.2-rc.3",
+  "node_version": "24.13.0",
+  "node_runtime": "prebuilt ARM64 runtime with package digest verification"
+}

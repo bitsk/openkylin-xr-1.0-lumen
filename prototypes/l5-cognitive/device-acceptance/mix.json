@@ -1,0 +1,185 @@
+{
+  "device": "iQIYI MIX (A081)",
+  "backend": "Vultra-Direct KMS, Adreno 650 / Turnip",
+  "system": "openKylin 3.0, arm64",
+  "battery_at_entry_percent": 79,
+  "candidate_prefix": "volatile isolated deployment",
+  "shell_artifacts": "baseline-candidate.json",
+  "graphics": "mix-final-gpu.json",
+  "fault": "mix-final-fault.json",
+  "stereo": "mix-stereo.json",
+  "final_graphics_sources": {
+    "vultra-compositor": "e19b8d0ce92b39eb05316a7bcb2c35bd095e5be0",
+    "hyperspace-wm": "8b52f40d72bb514ea7f8939551f47554995267de",
+    "xr-monado": "c9d603e7b7f81cde29992232a8367f0fa1df7a20",
+    "xr-system-ui": "e1b64676e5733368bdaa2ff26e7453aa6684758f",
+    "xr-protocols": "e81e42bdbdcb5c8058bf4913256d49815ab025c9"
+  },
+  "final_device_file_sha256": {
+    "libvultra-direct.so": "1153816d5bbd2bdb56159a91da308b9da7fb2775cad53b25bb56a28a19ddcf85",
+    "listener-test": "37e66ef8a9bef786dfabfe12f3dd66076ba42898222d9c83fb3f62c55e9c326c",
+    "trusted-gate-test": "48cbe01187f51992acf410427a348bf37be671db83deb5482eaa483538ee1b0b",
+    "xr-shell-direct": "73d0986bb8139c1fed6e6694580a3bc2b878adb42a6005c2b009e9c3f3b4b927",
+    "xr-shellctl": "73670d1627699d31e5af53961a3e11ec87b329fe9fe8f9233159b0db2e0e9b3f",
+    "xr-system-ui": "caa7d98cc76aed00fb7577bf0f897a9530fe64764daa04636d43ad23969d3a93"
+  },
+  "aether_asset_sha256": {
+    "environments/jingtou/cover.png": "29f598e8a71e56e28b232ede912cbbedb3def21bbdb52b13bc85af5b291339b5",
+    "environments/lingtou/cover.png": "f0857478e148b86cc9baa3b0a8d674c54b9f843514813b2b89e4eb0d8b97f406",
+    "environments/liuxia/cover.png": "1f0b1b5f58ce2ebb6914230d0a7fee0b389434f0ef4a15145ab13de48053ac0b",
+    "environments/liuxia/liuxia-360.png": "0cd6c9baf9cc49c594bb10b2a08891bb9dd58ceb458cc72c38d1a4c2bf500b51",
+    "environments/qingkong/cover.png": "9477d1848e7afbf307194922dd813a27fdf268210a79db29d3312f454a80ee2a",
+    "environments/xingye/cover.png": "7c30e4e6a7db39291943ef8cd30883fc073069c6dd1ee2459e45005d8dbb0930",
+    "environments/xingye/xingye-360.png": "125b7b0bd70363bd8df5534476bbe97aee05eeb1a22dfd228e03340825f3c00a"
+  },
+  "cognitive": {
+    "cgroup": "xr-cognitive.slice",
+    "wm_socket": "bind-mounted into isolated service namespace",
+    "hardening": [
+      "ProtectSystem=strict",
+      "PrivateDevices=yes",
+      "ProtectHome=yes",
+      "NoNewPrivileges=yes",
+      "raw camera, tracker and private calibration paths inaccessible"
+    ],
+    "live_cloud": {
+      "model": "deepseek-official/deepseek-flash",
+      "network": "headset to provider over TLS; no host proxy",
+      "credential": "single-provider runtime credential in tmpfs, removed after invocation",
+      "latency_s": 7.729,
+      "latency_gate": false,
+      "calls": [
+        {
+          "tool": "xros_scene_context",
+          "tool_status": "completed",
+          "validated_fields": {},
+          "result_keys": [
+            "aim",
+            "displayNegotiated",
+            "focus",
+            "fullscreen",
+            "narrowView",
+            "theme",
+            "windows"
+          ]
+        },
+        {
+          "tool": "xros_apply_layout_theme",
+          "tool_status": "completed",
+          "validated_fields": {
+            "applied": true
+          },
+          "result_keys": [
+            "applied"
+          ]
+        },
+        {
+          "tool": "xros_undo_scene",
+          "tool_status": "completed",
+          "validated_fields": {
+            "applied": true
+          },
+          "result_keys": [
+            "applied"
+          ]
+        },
+        {
+          "tool": "xros_show_status",
+          "tool_status": "completed",
+          "validated_fields": {
+            "applied": true
+          },
+          "result_keys": [
+            "applied"
+          ]
+        },
+        {
+          "tool": "xros_request_snapshot",
+          "tool_status": "completed",
+          "validated_fields": {
+            "pending": false
+          },
+          "result_keys": [
+            "pending",
+            "rejection"
+          ]
+        }
+      ],
+      "exit": 0,
+      "snapshot_denial": "trusted controller seat is unavailable",
+      "snapshot_fd_count": 0
+    },
+    "trusted_panel": {
+      "role": "xr-panel-shell",
+      "ownership": "protected role allocated inside WM; unavailable for external role negotiation",
+      "on_headset_arm64_socket_tests": {
+        "protected_snapshot_survives_real_socket_handoff_and_is_single_use": "passed",
+        "refusing_a_peer_leaves_the_listener_available": "passed"
+      },
+      "fixture_checks": [
+        "unissued receipt denied without FD",
+        "host-pointer button events cannot approve",
+        "synthetic controller press and release produce sealed snapshot over real SCM_RIGHTS",
+        "single-use receipt replay denied"
+      ],
+      "physical_controllers_identified": 2,
+      "valid_physical_controller_seat": false,
+      "physical_approved_snapshot_verified": false
+    }
+  },
+  "quiescent_before_original_session": {
+    "candidate_processes": 0,
+    "candidate_dmabuf_fd_count": 0,
+    "other_process_dmabuf_objects": 0,
+    "fastrpc_scope": "process-held-fds",
+    "process_fastrpc_objects": 0,
+    "process_fastrpc_bytes": 0,
+    "open_cdsp_fds": 0,
+    "producer_return": 0,
+    "tracker_report_errors": [],
+    "candidate_pose_socket": false,
+    "candidate_scene_socket": false,
+    "private_credential_removed": true,
+    "capture_retired_by_service": true,
+    "global_kernel_reclamation_verified": false
+  },
+  "original_session_after_cleanup": {
+    "services": {
+      "qiyu-openkylin-xr-boot": true,
+      "qiyu-openkylin-xr": true,
+      "qiyu-openkylin-xr-tracking": true,
+      "qiyu-remote-video": true,
+      "lightdm": false
+    },
+    "stock_ready": true,
+    "stock_shell_socket_live": true,
+    "stock_pose_socket_live": true,
+    "dev_null_valid": true,
+    "battery_percent": 79
+  },
+  "first_fresh_pose_after_cleanup": {
+    "real_fresh_packet": true,
+    "version": 2,
+    "wire_bytes": 240,
+    "clock_age_ms": 1.63,
+    "producer_peer_uid": 0,
+    "camera_submitted": true
+  },
+  "return_checks": {
+    "tmpfs_candidate_directory_removed": true,
+    "candidate_process_and_socket_count": 0,
+    "stock_passthrough_directory_group_restored": true,
+    "read_only_recovery_digest_before_equals_after": true,
+    "recovery_b_sha256": "7475c35abb5cdd05f772fb8d22f7488d12db33497e499b639ced3256bacf8965",
+    "protected_partitions_written": false,
+    "temporary_device_node_correction": "Device tmpfs null node was corrected during setup, verified afterward as character 1:3 mode 0666.",
+    "hardware_owner": "user"
+  },
+  "wearer_accepted": false,
+  "wearer_pending": [
+    "motion and edge colour/legibility",
+    "sky and companion appearance and fullscreen convergence",
+    "stereo QSP1 physical registration",
+    "left/right physical select, approval and snapshot handoff"
+  ]
+}

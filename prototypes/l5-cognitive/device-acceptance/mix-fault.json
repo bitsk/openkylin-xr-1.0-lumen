@@ -1,0 +1,447 @@
+{
+  "device": "MIX (A081)",
+  "capture": "KMS direct with QSP1, separate fault run",
+  "sources_sha256": {
+    "third.direct": "6d38254351de17698d21240c13b5108670e8836bdda392a0ab3c195041065754",
+    "third.turnip.gz": "d2bcb0d6c1f0cbe78e8cd0539550aebcff206bfcc684597b71b1901efd909805",
+    "third.marks": "319fe0f126be42741e18cadf62ad7925d80744cab59a116ba787b9c0d0fecb19",
+    "third.snapshots": "38f22bed84187bdc4e4277c7912b8ffdf1d4693393222082973df45bcfd15dd3",
+    "load-stat": "f4d5d27e6d84d89cc6ac0decbcd4c647314ea3aab219d6df4f6f3acac80436bb",
+    "widget-final.log": "30780afb346c434fa251add763a7e861feca3bb30c2d5846b59707f653a8df62"
+  },
+  "section_semantics": "Start mark exclusive, end inclusive. The last logged direct frame at each shell mark is approximate. Stress launch and SIGKILL commands follow their marks. Cleanup is marked after a snapshot. Post-cleanup uses an equal 70-frame window.",
+  "gpu_semantics": "Turnip render pass duration uses end_render_pass minus start_render_pass. Direct frame ID equals Turnip frame plus one. Renderer timestamp and pacing targets are separate counters. Scene-wide medians include widget, window geometry and workload changes.",
+  "display_semantics": "EXT_display_surface_counter measures hardware vertical blanks. KHR_present_wait zero-time polling bounds completion between the last timeout and the first success. Definite/possible ID counts strictly bound completions over the sampled interval; extra refreshes cannot be attributed one-to-one to missed app deadlines under adaptive pacing. A definitive late completion has its lower bound at or after the requested present instant. No optical measurement or exact per-present scanout timestamp was captured. The period histogram is the software pacing cadence, not evidence of panel VRR mode.",
+  "load_semantics": "Four CPU-bound processes were launched in xr-cognitive.slice. cpu.stat was sampled once before SIGKILL; counters accumulate over the slice lifetime, so an interval CPU utilization percentage is unavailable.",
+  "cpu_max_quota_us_per_period": [
+    150000,
+    100000
+  ],
+  "slice_cumulative_cpu_stat": {
+    "usage_usec": 21596165,
+    "user_usec": 19669854,
+    "system_usec": 1926310,
+    "nice_usec": 0,
+    "nr_periods": 389,
+    "nr_throttled": 65,
+    "throttled_usec": 14362506,
+    "nr_bursts": 0,
+    "burst_usec": 0
+  },
+  "snapshots_in_order": [
+    {
+      "agent_connected": false,
+      "agent_nodes": 0,
+      "dock_nodes": 18,
+      "system_ui_nodes": 34,
+      "fullscreen_window_count": 0
+    },
+    {
+      "agent_connected": true,
+      "agent_nodes": 4,
+      "dock_nodes": 18,
+      "system_ui_nodes": 34,
+      "fullscreen_window_count": 0
+    },
+    {
+      "agent_connected": true,
+      "agent_nodes": 4,
+      "dock_nodes": 18,
+      "system_ui_nodes": 34,
+      "fullscreen_window_count": 1
+    },
+    {
+      "agent_connected": false,
+      "agent_nodes": 0,
+      "dock_nodes": 18,
+      "system_ui_nodes": 34,
+      "fullscreen_window_count": 0
+    }
+  ],
+  "cleanup": "The agent peer and its four owned nodes disappear. Snapshot omits companion presence/skin; docked pose after SIGKILL is not directly evidenced by these snapshots.",
+  "postkill_continuity": {
+    "first_complete_present_id": 5621,
+    "last_complete_present_id": 7027,
+    "present_ids_inclusive": 1407,
+    "missing_completion_ids_in_range": 0,
+    "last_direct_frame_id": 7029,
+    "trailing_frames_without_completion_before_capture_end": 2
+  },
+  "sections": {
+    "baseline": {
+      "first_frame": 5349,
+      "last_frame": 5404,
+      "frames": 56,
+      "time_span_between_latches_ms": 1500.521846,
+      "turnip_renderpass_ms": {
+        "min": 26.523646,
+        "p50": 26.746276,
+        "p95": 26.955886,
+        "max": 27.001979
+      },
+      "renderer_timestamp_ms": {
+        "min": 26.526718,
+        "p50": 26.749452,
+        "p95": 26.959009,
+        "max": 27.004999
+      },
+      "renderer_valid_frames": 56,
+      "present_ids_observed": 56,
+      "image_reused_without_present_observation": 0,
+      "observed_present_bounds_width_ms": {
+        "min": 19.413833,
+        "p50": 23.043617,
+        "p95": 33.74527,
+        "max": 35.592922
+      },
+      "desired_present_comparison": {
+        "definitely_after": 56
+      },
+      "latch_interval_ms": {
+        "min": 21.099979,
+        "p50": 23.172754,
+        "p95": 33.459236,
+        "max": 34.992471
+      },
+      "pacer_period_ns_histogram": {
+        "22225926": 33,
+        "33338889": 23
+      },
+      "vblank_counter": {
+        "sampled_span_relative_ns": [
+          2327169,
+          1480552197
+        ],
+        "vblanks": 133,
+        "mean_refresh_hz": 89.973,
+        "observed_present_count_bounds": [
+          55,
+          56
+        ],
+        "refreshes_without_a_new_observed_present_bounds": [
+          77,
+          78
+        ],
+        "vblank_host_event_interarrival_ms": {
+          "min": 21.05196,
+          "p50": 22.983515,
+          "p95": 33.721989,
+          "max": 34.368168
+        }
+      },
+      "renderpass_p50_delta_vs_baseline_ms": 0.0
+    },
+    "working_halo_and_widget": {
+      "first_frame": 5419,
+      "last_frame": 5467,
+      "frames": 49,
+      "time_span_between_latches_ms": 1412.817654,
+      "turnip_renderpass_ms": {
+        "min": 27.386146,
+        "p50": 28.91125,
+        "p95": 30.711667,
+        "max": 30.801406
+      },
+      "renderer_timestamp_ms": {
+        "min": 27.389009,
+        "p50": 28.914322,
+        "p95": 30.714895,
+        "max": 30.805728
+      },
+      "renderer_valid_frames": 49,
+      "present_ids_observed": 49,
+      "image_reused_without_present_observation": 0,
+      "observed_present_bounds_width_ms": {
+        "min": 20.375574,
+        "p50": 32.340104,
+        "p95": 34.118019,
+        "max": 34.608212
+      },
+      "desired_present_comparison": {
+        "definitely_after": 49
+      },
+      "latch_interval_ms": {
+        "min": 20.723637,
+        "p50": 32.420206,
+        "p95": 33.972137,
+        "max": 34.458217
+      },
+      "pacer_period_ns_histogram": {
+        "33338889": 49
+      },
+      "vblank_counter": {
+        "sampled_span_relative_ns": [
+          1891833414,
+          3272208936
+        ],
+        "vblanks": 124,
+        "mean_refresh_hz": 89.831,
+        "observed_present_count_bounds": [
+          48,
+          49
+        ],
+        "refreshes_without_a_new_observed_present_bounds": [
+          75,
+          76
+        ],
+        "vblank_host_event_interarrival_ms": {
+          "min": 21.477572,
+          "p50": 32.251722,
+          "p95": 33.883807,
+          "max": 34.12531
+        }
+      },
+      "renderpass_p50_delta_vs_baseline_ms": 2.164974
+    },
+    "fullscreen": {
+      "first_frame": 5488,
+      "last_frame": 5538,
+      "frames": 51,
+      "time_span_between_latches_ms": 1498.986007,
+      "turnip_renderpass_ms": {
+        "min": 28.071875,
+        "p50": 29.630209,
+        "p95": 31.414011,
+        "max": 31.68474
+      },
+      "renderer_timestamp_ms": {
+        "min": 28.074947,
+        "p50": 29.633228,
+        "p95": 31.417082,
+        "max": 31.687759
+      },
+      "renderer_valid_frames": 51,
+      "present_ids_observed": 51,
+      "image_reused_without_present_observation": 0,
+      "observed_present_bounds_width_ms": {
+        "min": 21.169717,
+        "p50": 32.707697,
+        "p95": 34.317023,
+        "max": 34.608212
+      },
+      "desired_present_comparison": {
+        "definitely_after": 51
+      },
+      "latch_interval_ms": {
+        "min": 21.376689,
+        "p50": 32.866338,
+        "p95": 34.348637,
+        "max": 34.437488
+      },
+      "pacer_period_ns_histogram": {
+        "33338889": 51
+      },
+      "vblank_counter": {
+        "sampled_span_relative_ns": [
+          3893169519,
+          5370639258
+        ],
+        "vblanks": 133,
+        "mean_refresh_hz": 90.019,
+        "observed_present_count_bounds": [
+          50,
+          51
+        ],
+        "refreshes_without_a_new_observed_present_bounds": [
+          82,
+          83
+        ],
+        "vblank_host_event_interarrival_ms": {
+          "min": 20.717752,
+          "p50": 33.057895,
+          "p95": 34.079895,
+          "max": 34.755187
+        }
+      },
+      "renderpass_p50_delta_vs_baseline_ms": 2.883933
+    },
+    "load_command_to_kill_command": {
+      "first_frame": 5551,
+      "last_frame": 5620,
+      "frames": 70,
+      "time_span_between_latches_ms": 2010.411088,
+      "turnip_renderpass_ms": {
+        "min": 27.416146,
+        "p50": 28.964531,
+        "p95": 30.775886,
+        "max": 30.842344
+      },
+      "renderer_timestamp_ms": {
+        "min": 27.41927,
+        "p50": 28.967576,
+        "p95": 30.779009,
+        "max": 30.845363
+      },
+      "renderer_valid_frames": 70,
+      "present_ids_observed": 70,
+      "image_reused_without_present_observation": 0,
+      "observed_present_bounds_width_ms": {
+        "min": 19.777051,
+        "p50": 32.314766,
+        "p95": 35.220433,
+        "max": 35.84682
+      },
+      "desired_present_comparison": {
+        "definitely_after": 70
+      },
+      "latch_interval_ms": {
+        "min": 19.957254,
+        "p50": 32.547181,
+        "p95": 35.64568,
+        "max": 35.820414
+      },
+      "pacer_period_ns_histogram": {
+        "33338889": 70
+      },
+      "vblank_counter": {
+        "sampled_span_relative_ns": [
+          5737224238,
+          7727251783
+        ],
+        "vblanks": 179,
+        "mean_refresh_hz": 89.949,
+        "observed_present_count_bounds": [
+          69,
+          70
+        ],
+        "refreshes_without_a_new_observed_present_bounds": [
+          109,
+          110
+        ],
+        "vblank_host_event_interarrival_ms": {
+          "min": 20.337659,
+          "p50": 32.672386,
+          "p95": 34.637481,
+          "max": 34.958045
+        }
+      },
+      "renderpass_p50_delta_vs_baseline_ms": 2.218255
+    },
+    "kill_command_to_cleaned": {
+      "first_frame": 5621,
+      "last_frame": 5638,
+      "frames": 18,
+      "time_span_between_latches_ms": 500.473176,
+      "turnip_renderpass_ms": {
+        "min": 26.548906,
+        "p50": 26.829583,
+        "p95": 30.767657,
+        "max": 30.767657
+      },
+      "renderer_timestamp_ms": {
+        "min": 26.551978,
+        "p50": 26.832681,
+        "p95": 30.77078,
+        "max": 30.77078
+      },
+      "renderer_valid_frames": 18,
+      "present_ids_observed": 18,
+      "image_reused_without_present_observation": 0,
+      "observed_present_bounds_width_ms": {
+        "min": 20.734991,
+        "p50": 23.544149,
+        "p95": 34.114998,
+        "max": 34.114998
+      },
+      "desired_present_comparison": {
+        "definitely_after": 18
+      },
+      "latch_interval_ms": {
+        "min": 20.931026,
+        "p50": 27.802378,
+        "p95": 34.323898,
+        "max": 34.323898
+      },
+      "pacer_period_ns_histogram": {
+        "22225926": 5,
+        "33338889": 13
+      },
+      "vblank_counter": {
+        "sampled_span_relative_ns": [
+          7747866986,
+          8227493403
+        ],
+        "vblanks": 43,
+        "mean_refresh_hz": 89.653,
+        "observed_present_count_bounds": [
+          17,
+          18
+        ],
+        "refreshes_without_a_new_observed_present_bounds": [
+          25,
+          26
+        ],
+        "vblank_host_event_interarrival_ms": {
+          "min": 21.966671,
+          "p50": 27.711522,
+          "p95": 33.436789,
+          "max": 33.436789
+        }
+      },
+      "renderpass_p50_delta_vs_baseline_ms": 0.083307
+    },
+    "post_cleanup_equal_frame_window": {
+      "first_frame": 5639,
+      "last_frame": 5708,
+      "frames": 70,
+      "time_span_between_latches_ms": 1877.929048,
+      "turnip_renderpass_ms": {
+        "min": 26.476458,
+        "p50": 26.747343,
+        "p95": 26.927083,
+        "max": 26.98849
+      },
+      "renderer_timestamp_ms": {
+        "min": 26.47953,
+        "p50": 26.750442,
+        "p95": 26.930207,
+        "max": 26.991509
+      },
+      "renderer_valid_frames": 70,
+      "present_ids_observed": 70,
+      "image_reused_without_present_observation": 0,
+      "observed_present_bounds_width_ms": {
+        "min": 20.707647,
+        "p50": 22.970026,
+        "p95": 33.717718,
+        "max": 34.869402
+      },
+      "desired_present_comparison": {
+        "definitely_after": 70
+      },
+      "latch_interval_ms": {
+        "min": 21.171279,
+        "p50": 22.918231,
+        "p95": 33.842766,
+        "max": 34.713678
+      },
+      "pacer_period_ns_histogram": {
+        "22225926": 41,
+        "33338889": 29
+      },
+      "vblank_counter": {
+        "sampled_span_relative_ns": [
+          8248295319,
+          10104010411
+        ],
+        "vblanks": 167,
+        "mean_refresh_hz": 89.992,
+        "observed_present_count_bounds": [
+          69,
+          70
+        ],
+        "refreshes_without_a_new_observed_present_bounds": [
+          97,
+          98
+        ],
+        "vblank_host_event_interarrival_ms": {
+          "min": 20.759,
+          "p50": 22.961668,
+          "p95": 34.277389,
+          "max": 34.738052
+        }
+      },
+      "renderpass_p50_delta_vs_baseline_ms": 0.001067
+    }
+  }
+}
