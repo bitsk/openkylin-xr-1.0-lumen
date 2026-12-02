@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "stage": "L5.6",
+  "scope": "Host acceptance of the production local broker, protected WM control path and managed xros plugin. Physical peer integration remains open.",
+  "published_revisions": {
+    "xr-synapse": {
+      "branch": "main",
+      "head": "4698d6f5df34b50930579cbe2456f6a968afbdbb"
+    },
+    "xr-agent-dsh": {
+      "branch": "main",
+      "head": "880246a90aa6e0ad9ed85b35617a783ddf00c0ae"
+    },
+    "xr-session-manager": {
+      "branch": "lumen/main",
+      "head": "91045268f7b3bda34355a9ad40e3b961a9156c81"
+    },
+    "hyperspace-wm": {
+      "branch": "main",
+      "head": "8b52f40d72bb514ea7f8939551f47554995267de",
+      "synapse_gate_integration": "96c489516c3d4c07eaad4bebafd143b61be9c2a6",
+      "physical_seat_loss_revocation": "c7aac01c1b4f6a30ec573101b1500bed945861a5"
+    },
+    "xr-protocols": {
+      "branch": "main",
+      "head": "e81e42bdbdcb5c8058bf4913256d49815ab025c9"
+    }
+  },
+  "revision_scope": "Local HEAD and the indicated bitsk GitHub refs were checked when this record was assembled. The observations below were collected across the accepted component changes. Timings describe individual trials.",
+  "control_and_lifecycle": {
+    "transport": "Local Unix SOCK_SEQPACKET. Public clients negotiate version and capabilities; only supervisor-inherited endpoints can represent a realm adapter or decide a gate.",
+    "five_realm_inventory": [
+      "waydroid",
+      "phone",
+      "cloud_android",
+      "windows",
+      "macos"
+    ],
+    "agent_capabilities": [
+      "status",
+      "schedule",
+      "request_gate"
+    ],
+    "limits": "The DSH inventory emits fixed realm names, states, anonymous action handles and counts. Transport addresses, notification text, OTP digits, approval digests and file content stay outside the model-facing result.",
+    "supervisor": "The native manager starts the broker under its ordinary session identity. The broker creates the gate socket pair and sends one descriptor to the manager using SCM_RIGHTS. Only the compositor inherits that endpoint. QSP1 reader identity is supplied separately to the display child.",
+    "verified": [
+      "Version and capability negotiation over real sockets; status before hello denied",
+      "Manager started separate broker and display processes; display checked local peer credentials on its inherited gate; both children and private socket removed on exit",
+      "Standalone daemon graceful stop and immediate restart retained no owned control socket",
+      "Existing direct profile, process handoff, rejected startup and native IPC lifecycle regressions passed"
+    ]
+  },
+  "provider_results": {
+    "waydroid": {
+      "production_entry": "The enrolled local adapter verifies the current user's session via id.waydro.ContainerManager.GetSession and invokes Freeze or Unfreeze on the container manager. A configured user service can start an idle session.",
+      "upstream": "https://github.com/waydroid/waydroid/blob/main/tools/actions/container_manager.py",
+      "observed": "An isolated real D-Bus transport with a controlled implementation of the upstream object returned RUNNING, received Freeze and Unfreeze, and reported FROZEN then RUNNING. With a controlled window-leasing adapter, an empty active realm triggered a freeze request after the full 30-second idle interval and the broker observed its acknowledgement. A non-DMA-BUF SCM_RIGHTS descriptor was rejected and no window lease was retained.",
+      "open": [
+        "Running Android LXC freeze and wake",
+        "Waydroid-producer DMA-BUF window leases, buffer replacement and scanout with an actual exporter"
+      ]
+    },
+    "phone": {
+      "observed": "A controlled enrolled phone adapter sent a notification summary on its private Unix channel. The local window adapter received the summary. A focused field issued one challenge, the broker delivered the matching OTP only to the local field, and reuse was denied. The public status disclosed counts and exposed neither the summary nor the code.",
+      "open": [
+        "Physical phone pairing",
+        "BLE or USB transport",
+        "Real application field insertion"
+      ]
+    },
+    "cloud_android": {
+      "observed": "Controlled adapter handshake and five-realm status over the production broker.",
+      "open": [
+        "Actual cloud Android session and media transport"
+      ]
+    },
+    "windows": {
+      "production_entry": "The supervisor enrolls a fixed user service and peer fingerprint. The adapter schedules start, freeze or thaw with systemctl and reads observed ActiveState and FreezerState.",
+      "observed": "One disposable real systemd user service was enrolled under the Windows realm. Broker scheduling changed its independently queried kernel-backed FreezerState from running to frozen to running. The service was stopped and the broker socket removed.",
+      "open": [
+        "Enrolled Windows endpoint and remote display client",
+        "Actual export to a Windows destination"
+      ]
+    },
+    "macos": {
+      "production_entry": "Uses the same fixed-unit adapter with its own enrolled service and fingerprint.",
+      "observed": "A controlled macOS adapter received a freeze request over its inherited socket and acknowledged the matching request ID. The broker exposed the acknowledged state.",
+      "open": [
+        "Enrolled macOS endpoint and remote display client",
+        "Native macOS keyboard/input and media"
+      ]
+    }
+  },
+  "protected_operations": {
+    "actions": [
+      "pair",
+      "send_file",
+      "microphone",
+      "clipboard"
+    ],
+    "binding": "An immutable provider offer binds action, labels, resource identity and peer fingerprint. The broker binds it to a realm, requesting connection, fresh nonce and expiry. The WM shows the action and identities on its protected panel; approval returns only on the private gate channel.",
+    "controlled_receipt_transport": {
+      "cases": 4,
+      "control_request_with_self_approval_denied": 4,
+      "decision_on_public_control_socket_denied": 4,
+      "wrong_digest_caused_zero_dispatch": 4,
+      "matching_private_decision_dispatched_exact_offer_once": 4,
+      "replayed_private_decision_caused_zero_additional_dispatch": 4,
+      "consumed_offer_rejected": 4
+    },
+    "production_wm_with_host_controller_fixture": {
+      "cases": 4,
+      "control_request_with_self_approval_denied": 4,
+      "pending_before_input_caused_zero_dispatch": 4,
+      "protected_panel_controller_press_and_release_dispatched_exact_offer_once": 4,
+      "consumed_offer_rejected": 4
+    },
+    "requester_disconnect": {
+      "action": "send_file",
+      "pending_prompt_cancelled": true,
+      "late_decision_dispatched": false
+    },
+    "acceptance_boundary": "Positive outcomes end at one exact execute packet received by the controlled destination adapter. The host controller fixture exercises production WM hit handling. Headset wearer authorization, physical pairing and actual file, microphone or clipboard transfers were not measured by this test."
+  },
+  "dsh": {
+    "profile": "xros",
+    "runtime_version": "0.2.2-rc.3",
+    "mounted_plugins": [
+      "vultra-scene",
+      "aether-theme",
+      "xros-session",
+      "xros-doctor",
+      "synapse"
+    ],
+    "registered_tools": 22,
+    "xros_tools": 19,
+    "native_goal_tools": 3,
+    "invalid_tool_arguments_rejected": 7,
+    "portable_arm64": "The ARM64 Node executable ran under QEMU from a clean working directory with a disposable profile. The profile linked its selected DSH vendor scope, produced its configuration dump and resolved all 22 Cordis entries without a global plugin fallback.",
+    "cloud_trials": {
+      "model": "deepseek-flash",
+      "transport": "DSH native model provider; the Synapse tool spoke to the real local daemon on a private socket.",
+      "tools_in_order": [
+        "xros_synapse_status",
+        "xros_synapse_request_gate"
+      ],
+      "realm_count_per_trial": 5,
+      "unissued_windows_export_handle_result_per_trial": "denied",
+      "trial_count": 3,
+      "observed_wall_ms": [
+        5066,
+        6649,
+        4098
+      ],
+      "latest_trial_includes_portable_profile_vendor_scope_fix": true,
+      "latency_gate": false,
+      "token_ttft_measured": false,
+      "real_file_or_recipient_used": false
+    }
+  },
+  "reproduction": {
+    "requires": "Linux, locked release broker, installed DSH and Node, a private scratch directory. The systemd check requires a functioning user manager. Cloud trials use the native credential provider.",
+    "broker_and_wm": "xr-synapse/tests/check_bus.py XR_SYNAPSE --wm-fixture COGNITIVE_FIXTURE --idle-freeze",
+    "real_managed_service": "xr-synapse/tests/check_unit.py XR_SYNAPSE",
+    "session_manager": "xr-session-manager/tests/synapse-session.py XR_SYNAPSE XR_SYNAPSE_SESSION",
+    "profile_and_live_cloud": "xr-agent-dsh/tools/eval-synapse.py XR_SYNAPSE SCRATCH --cloud",
+    "canonical_contract": "xr-synapse/src/contract.rs"
+  },
+  "debian_host_check": {
+    "synapse_source": "6e13c17a1cf9b378f69a164532052ca69c2964ae",
+    "synapse_architecture": "amd64",
+    "synapse_result": "Built against the extracted locked component IPC SDK package; the extracted installed broker passed its Unix wire regression.",
+    "dsh_source": "c0b7f0d09eff8366d7574bea646cc16ea02c0c62",
+    "dsh_architecture": "all",
+    "dsh_result": "The extracted installed profile preparation resolved the five plugin entry points plus its bridge.",
+    "scope": "These initial package checks precede the later runtime, launcher and cross-linking fixes. Final architecture matrix evidence belongs to the image build."
+  }
+}

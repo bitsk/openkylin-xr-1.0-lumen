@@ -307,6 +307,10 @@ MIX 的 Adreno 650 上，双 GTK 窗口场景共 2,371 帧，每帧一个 1920 �
 
 MIX 通过隔离的真实 DeepSeek 工具链应用布局和天象、撤销并显示微件。两只控制器均未提供有效跟踪，受保护快照请求被拒绝，返回零个 FD。同机 ARM64 socket 用例使用合成控制器输入，验证密封 FD 和重放拒绝。认知负载达到配额的 97.61%，274 次刷新中有 170–171 次没有新的呈现完成；强杀后四个节点与一个微件面均回收，伴生体回到停靠态。原桌面、头追首包及用户窗口均已恢复。VR700 仅枚举为 USB 大容量存储，尚无可用 Linux 通道。当前优先级为参考一体机，WiVRn 工作暂停。[设备与退场](prototypes/l5-cognitive/device-acceptance/mix.json) · [负载逐帧结果](prototypes/l5-cognitive/device-acceptance/mix-final-fault.json) · [VR700](prototypes/l5-cognitive/device-acceptance/vr700.json)
 
+### L5.6 五域调度与第五个 DSH 插件
+
+Synapse 已通过本机真实 Unix 包套接字连接受管 DSH 和 WM。配对、文件外发、麦克风和敏感剪贴板四类操作均验证了未批准拒绝、受保护输入授权和回执重放拒绝。通知与一次性验证码仅走本地适配器。真实 systemd 用户服务验证了启动、冻结和唤醒；Waydroid 使用私有 D-Bus 测试服务，手机和远端桌面仍待接入真实终端。第五插件经三次 DeepSeek Flash 实调验证状态查询及未授权外发拒绝。[Synapse 验收、计数与复现入口](prototypes/l5-cognitive/device-acceptance/synapse.json)
+
 ## L6：openKylin XR 1.0「澄光」通用发行版矩阵、闭包与长稳总验收
 
 **阶段目标**：消除开发态临时构建豁免，落地脱离特定硬件绑定的 **「镜像形态 × 支持设备矩阵」**（通用核心 + 可插拔硬件优化覆盖包）与干净可复现的软件包体系，通过通用设备与参考一体机长时烤机总验收。
