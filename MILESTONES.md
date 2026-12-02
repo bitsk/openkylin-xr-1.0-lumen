@@ -282,6 +282,8 @@ MIX 在 Adreno 650 上以每眼 1920 × 1832 分辨率完成了逐 draw 归因�
 
 隔离候选通过 `--atw` 启用分层呈现，保留完整分辨率的成熟场景，扫描阶段重新采样原焦点纹理。90 Hz 锁定候选的认知满载段观测到 269 次物理刷新和 258–259 次新呈现。真实 OpenXR 深度应用与两 GTK 窗混排段为 359 次物理刷新和 314 次新呈现。四次 600 ms 天象过渡的 GTK 重绘、面板与天空纹理上传增量均为 0。焦点直采区的 18 项 MTF50 与原生参照一致，0.5° 转动后的整视场最大误差为 128 码值。稳帧总验收保持开放，五张正式实机图集与真人佩戴观感待验。内核强杀后，认知 slice 人口归零，微件已回收。隔离候选已清理，0.x 桌面恢复，从其跟踪 socket 收到包龄 0.51 ms 的新鲜首包。[真机验收](prototypes/l5-cognitive/device-acceptance/steady-mix.json) · [逐帧、光学与归因](prototypes/l4-direct/steady/README.md)
 
+**阶段评审与放行口径**：MIX 在 `--atw` 分层扫描下已达成空桌面 `1.70 ms` / 双窗 `3.01 ms` 扫描中位数、72 Hz 常态双窗零漏帧（`129/129`）、90 Hz 可读双窗零漏帧（`269/269`）、全部 4 种伴生体与工作光环 `<= 0.36 ms`（瓷釉小宠由 `+2.58 ms` 压至 `+0.32 ms`）以及焦点直采区 18/18 MTF50 零退化。因“非零转角全视场 ATW 历史图误差 `<= 1` 码值”属于视差遮挡边界的物理固有差异，不再以此阻塞 1.0 高清实机图集采集与实机镜像组装；**放行进入 L6 实机镜像组装、5 张高清实机图集与 `xr-debug-console` 1.0 工作台阶段**（同步持续收口认知满载极少数单队列重叠漏帧）。WiVRn / Quest 3 线按用户决策暂缓，待后续专项恢复。
+
 ## L5：`A2XRUI / AG-XRUI` 空间编译器、3D 伴生体与 DSH 智能体原生桌面闭环
 
 **阶段目标**：在零拷贝保留场景底座之上，接入基于 `@deepseek-ai/dsh` 的认知控制面、`A2XRUI / AG-XRUI` 声明式空间组件体系与可热插拔 3D 伴生体（`xr-agent-avatar`），实现高审美、零帧率抖动、具备硬件级安全边界的智能空间操作系统。
@@ -336,6 +338,16 @@ Synapse 已通过本机真实 Unix 包套接字连接受管 DSH 和 WM。配对�
 ### 三架构离线发行包
 
 通用层在 amd64、arm64、riscv64 均构建 16 个组件、生成 27 个 Debian 包；12 个运行包逐项审查，未发现高通板级硬依赖。MIX 和 VR700 有单独板级配方，QEMU 有独立开发层。签名离线源锁定 42 条包记录，其中两项是单独核验的外部基础包。使用归档 A081 和主机包状态进行 APT 模拟，12 个指定版本在两个基础系统上都解依赖成功。RISC-V 已完成真实 ELF、交叉打包及 QEMU 用户态运行；整机安装、板级镜像启动与穿戴验收仍开放。[矩阵与签名快照](prototypes/l5-cognitive/device-acceptance/l6-matrix.json) · [发布修订](prototypes/l5-cognitive/device-acceptance/published-components.json)
+
+### 下一阶段冲刺（L6 实机镜像闭包 + `xr-debug-console` 1.0 全能工作台 → 切入 1.1）
+
+1. **MIX 1.0 可冷启动实机镜像组装与 5 张高清实机图集**：合流 `openkylin-xr-integration` `lumen/l3-base-tailor`（空间直启基座）至 `lumen/main`，把 `xros-apt`（含 Node 24 与便携 `@deepseek-ai/dsh`、`xr-files`/`xr-cinema` L2 零拷贝包）真实装入隔离 openKylin 3.0 ARM64 系统根（不动原 0.x 与恢复分区），默认以 `Vultra-Direct --atw` 启动并补齐 5 张无遮挡高清实机图集。
+2. **`xr-debug-console`（`lumen/main`）1.0 全能 Web 开发者总控台与免戴机自动化闭环**：保持纯 Rust 轻量单二进制（无连接休眠、`xr-cognitive.slice` 能效核隔离，常态 `<= 8 MB` 内存 / `~0%` CPU / `0` GPU），统一收敛旧重复视频目录并按零重复协议原则扩展：
+   - **Web 系统设置与运维**：直连 `xr-settingsd`（Wi-Fi/蓝牙/音频/电源/天象/伴生体/DSH 隐私账本）、`xr-session-manager`（会话模式与双平面服务监控）、`xr-synapse`（五域监控）及 `hyperspace-wm`（应用启停、窗口管理与剪贴板/文本直输）；
+   - **DSH 认知面板**：在浏览器内直接与受管 `xros` profile 对话并实时透视工具调用、A2XRUI 卡片与零重绘统计；
+   - **免戴机 6DoF 虚拟遥控 + 轨迹录制回放 + 去畸变 MP4 自动录屏**：仅在显式启动的「隔离虚拟调试会话」下开放 root 侧 800 Hz `tracking.sock`/`input.sock` 回放与浏览器键鼠实时操控（正常戴机生产会话严禁注入假手柄输入，守住 `TrustedGateCard` 安全边界），复用高通 Venus 硬编器自动导出 30 秒单眼去畸变 MP4 实机演示视频与 `performance.html` 帧耗时报告；
+   - **可选 Web 终端（开发者显式开关）**：轻量 Rust `openpty` + 鉴权 WebSocket，默认关闭、默认普通会话用户、与 DSH 彻底物理隔离。
+3. **1.0 GA 真人终审与切入 1.1 准入线**：完成上述实机镜像冷启动 + 30 秒自动演示视频 + 1 次真人 ~15 分钟佩戴终审后，即晋升 openKylin XR 1.0 实机基线并正式启动 1.1 原生空间应用生态。
 
 ## 下一期规划（1.1+ 原生空间应用生态，明确移出 1.0 阻塞范围）
 

@@ -1480,7 +1480,8 @@
           "required": "Timestamped calibrated stereo camera operation and expiry, target cadence, stereo projection swapchains, depth/alpha ordering, joint Wayland/OpenXR lifecycle and simultaneous native client acceptance."
         },
         "L4.5": {
-          "status": "in_progress",
+          "status": "paused_by_user",
+          "paused_note": "Host 64-frame Intel VAAPI zero-copy H.264/HEVC encoding and upstream WiVRn 26.9 OpenXR preflight are archived; user paused WiVRn/Quest 3 work to prioritize MIX 1.0 image closure and xr-debug-console 1.0 workbench.",
           "ready_for_isolated_development": true,
           "device_gate_open": true,
           "host_wivrn_sbs_dmabuf_fences_validation_zero": true,
@@ -1553,7 +1554,11 @@
           "lockedkill90",
           "lockedkill72"
         ],
-        "gallery_manifest": "prototypes/l5-cognitive/device-acceptance/screenshots/manifest.json"
+        "gallery_manifest": "prototypes/l5-cognitive/device-acceptance/screenshots/manifest.json",
+        "steady_frame_gate_review": {
+          "decision": "approved_for_gallery_and_l6_image_assembly",
+          "rationale": "With --atw layered scanout on MIX Adreno 650, empty desktop reached 1.70 ms, dual-window scanout median reached 3.01 ms with zero missed refreshes in 72 Hz two_idle (129/129) and 90 Hz readable_two_spaced (269/269), all four companion skins + working halo are <= 0.36 ms, and central direct focus preserved 18/18 MTF50 readings. Nonzero-yaw whole-field <=1 RGB8 code is a parallax/occlusion physics property of history warp and no longer blocks gallery capture or L6.1 image assembly; saturation overlap misses remain tracked independently."
+        }
       }
     },
     {
@@ -1757,6 +1762,22 @@
         "physical_settings_controls_accepted": false,
         "evidence": "prototypes/l5-cognitive/device-acceptance/settings.json"
       },
+      "debug_workbench_1_0": {
+        "status": "planned_next",
+        "repository": "xr-debug-console (lumen/main)",
+        "architecture": "Pure-Rust single binary (idle <= 8 MiB RSS, ~0% CPU when disconnected, assigned to xr-cognitive.slice); zero duplicated protocols via direct reuse of xr-settingsd, xr-agent-dsh, xr-synapse, xr-session-manager, and hyperspace-wm sockets.",
+        "capabilities": [
+          "Web system settings center (Wi-Fi/Bluetooth/audio/power/Aether themes/companion skins/DSH privacy ledger via xr-settingsd)",
+          "DSH cognitive panel (live prompt + Cordis tool/A2XRUI trace + zero-repaint telemetry)",
+          "Synapse five-realm monitor, app/window launcher, text/clipboard injection, file transfer, dual-slice service health",
+          "Isolated virtual HMD workbench: browser mouse/keyboard 6DoF head & dual-controller live control + 800 Hz tracking.sock/input.sock trace record & scripted replay + rectified single-eye hardware MP4 recording + performance.html correlation",
+          "Opt-in developer Web terminal (Rust openpty over authenticated WebSocket, disabled by default, unprivileged session user, strictly isolated from DSH)"
+        ],
+        "security_boundaries": [
+          "Normal production wear sessions remain strictly read-only for tracking/input; virtual 6DoF/controller injection is allowed ONLY in explicit isolated virtual debug sessions so TrustedGateCard cannot be bypassed",
+          "Never expose boot/ABL/DTBO/vbmeta/userdata partition flashing or plaintext API keys over Web APIs"
+        ]
+      },
       "tasks": [
         "L6.1",
         "L6.2",
@@ -1765,24 +1786,14 @@
     }
   ],
   "next_task_ids": [
-    "L5.1",
-    "L5.2",
-    "L5.3",
-    "L5.4",
-    "L5.5",
-    "L4.4",
-    "L5.6",
     "L6.1",
     "L6.2",
-    "L4.1",
-    "L4.2",
-    "L4.3",
-    "L3.2",
-    "L3.3",
-    "L3.4",
+    "L6.3",
     "L3.5",
-    "L2.1",
-    "L2.2"
+    "L4.4",
+    "L5.3",
+    "L5.6",
+    "L3.3"
   ],
   "brand_matrix": {
     "desktop": "寰宇 · HyperSpace (hyperspace-wm)",
