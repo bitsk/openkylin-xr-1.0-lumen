@@ -177,5 +177,41 @@
         ]
       }
     ]
+  },
+  "wlan_identity_repair": {
+    "scope": "MIX onboard Wi-Fi on the commissioned production root",
+    "previous_two_linux_boots": {
+      "same_access_point": true,
+      "distinct_wlan_addresses": true,
+      "distinct_dhcp_leases_verified_on_router": true,
+      "current_and_preceding_recovery_wlan_property_absent": true
+    },
+    "factory_source": "Private same-unit radio inventory checked against the last known provisioned WLAN DTB before the regression.",
+    "live_repair": "NetworkManager per-device default scoped to wlan0; imported connection inherits the verified factory address.",
+    "verified_on_device": {
+      "association_matches_factory": true,
+      "new_kernel_boot_id": true,
+      "same_mac_and_dhcp_address_across_reboot": true,
+      "router_lease_matches_authenticated_headset": true,
+      "native_desktop": true,
+      "head_packet_age_ms_after_reboot": 0.671,
+      "workbench_bearer_http_200": true,
+      "dpkg_audit_clean": true,
+      "existing_recovery_b_digest_unchanged": true,
+      "hardware_window_returned": true
+    },
+    "offline_recovery_regression": {
+      "xr_kernel": "8fb5a62d943c81839c3584346efcd7a2286afd9a",
+      "image_tools": "1da7f02c2054458ea4e826561cc99bc9dcb8717d",
+      "verified_old_input_full_pack_unpack": true,
+      "wlan_matches_factory": true,
+      "kernel_and_ramdisk_hashes_match_inputs": true,
+      "generic_output_omits_identity": true,
+      "private_input_repairs_missing_identity": true,
+      "absent_and_conflicting_inputs_rejected_for_single_unit": true,
+      "locked_package_hashes_verified": 58,
+      "test_signed_snapshot_verified": true,
+      "recovery_installed": false
+    }
   }
 }
