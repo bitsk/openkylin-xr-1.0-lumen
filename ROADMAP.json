@@ -6,7 +6,7 @@
     "zh": "澄光",
     "branch_prefix": "lumen/"
   },
-  "status": "l4_in_progress",
+  "status": "l6_polish_in_progress",
   "baseline_0_x_reference": {
     "description": "MIX (SM8250 / Adreno 650) 0.x Alpha measured production path via SteamVR vrcompositor",
     "opaque_desktop_75s_gpu_active_ms_per_s": {
@@ -1839,40 +1839,133 @@
         "evidence": "prototypes/l5-cognitive/device-acceptance/settings.json"
       },
       "debug_workbench_1_0": {
-        "status": "implemented_with_host_and_mix_measurements",
-        "workbench_evidence": "prototypes/l5-cognitive/device-acceptance/workbench.json",
+        "status": "unifying_onto_0_x_console_base",
+        "previous_standalone_evidence": "prototypes/l5-cognitive/device-acceptance/workbench.json",
         "replay_evidence": "prototypes/l5-cognitive/device-acceptance/workbench/acceptance.json",
         "hardware_handoff": "prototypes/l5-cognitive/device-acceptance/mix-gallery-handoff.json",
         "repository": "xr-debug-console (lumen/main)",
-        "architecture": "Pure-Rust single binary (idle <= 8 MiB RSS, ~0% CPU when disconnected, assigned to xr-cognitive.slice); zero duplicated protocols via direct reuse of xr-settingsd, xr-agent-dsh, xr-synapse, xr-session-manager, and hyperspace-wm sockets.",
+        "direction": "Retire the separate improvised workbench.html UI; integrate all 1.0 management, DSH cognitive trace, Synapse remote-Android/multi-realm status, hardware self-checks, isolated 6DoF replay/recording, and opt-in PTY directly as first-class views inside the battle-tested 0.x frontend/index.html console (retaining WebRTC live video, 3-phase/passthrough cameras, 3D tracking space canvas, live hand/controller input inspector, and timing/thermal dashboards).",
+        "architecture": "Unified pure-Rust authenticated single binary (idle <= 8 MiB RSS, ~0% CPU and 0 GPU/camera/codec FDs when unviewed, assigned to xr-cognitive.slice); zero duplicated protocols via direct reuse of xr-settingsd, xr-agent-dsh, xr-synapse, xr-session-manager, and hyperspace-wm sockets.",
         "capabilities": [
-          "Web system settings center (Wi-Fi/Bluetooth/audio/power/Aether themes/companion skins/DSH privacy ledger via xr-settingsd)",
+          "0.x live instrumentation preserved & upgraded for Vultra-Direct: WebRTC hardware-encoded headset preview, 3-phase & passthrough camera grid, interactive 3D tracking space canvas, live hand/controller input & battery telemetry, timing/FFR/thermal charts",
+          "1.0 Web system settings & controller pairing/battery control via xr-settingsd",
           "DSH cognitive panel (live prompt + Cordis tool/A2XRUI trace + zero-repaint telemetry)",
-          "Synapse five-realm monitor, app/window launcher, text/clipboard injection, file transfer, dual-slice service health",
+          "Synapse five-realm & remote Android fusion monitor, app/window launcher, text/clipboard injection, file transfer, dual-slice service health",
           "Isolated virtual HMD workbench: browser mouse/keyboard 6DoF head & dual-controller live control + 800 Hz tracking.sock/input.sock trace record & scripted replay + rectified single-eye hardware MP4 recording + performance.html correlation",
           "Opt-in developer Web terminal (Rust openpty over authenticated WebSocket, disabled by default, unprivileged session user, strictly isolated from DSH)"
         ],
         "security_boundaries": [
           "Normal production wear sessions remain strictly read-only for tracking/input; virtual 6DoF/controller injection is allowed ONLY in explicit isolated virtual debug sessions so TrustedGateCard cannot be bypassed",
-          "Never expose boot/ABL/DTBO/vbmeta/userdata partition flashing or plaintext API keys over Web APIs"
+          "Never expose boot/ABL/DTBO/vbmeta/userdata partition flashing or plaintext API keys/remote credentials over Web APIs"
+        ]
+      },
+      "polish_before_ga": {
+        "policy": "Do not rush 1.0 GA freeze; complete spatial UI standardization (governing both 1.0 and 1.1+), debug console unification on the 0.x base, controller pairing/battery lifecycle, office productivity apps, and real LAN remote Android fusion before L6.3 GA sign-off.",
+        "ui_standard": "docs/spatial-ui-standard.md",
+        "tasks": [
+          {
+            "id": "L6.P1",
+            "title": "空间 UI 统一设计标准与五大核心界面重做（应用库/控制面板/Dock/知微胶囊/空间设置）",
+            "status": "planned",
+            "repos": [
+              "xr-spatial-kit",
+              "xr-dock",
+              "xr-system-ui",
+              "xr-agent-dsh",
+              "xr-settings"
+            ],
+            "key_deliverables": [
+              "Remove raw Chinese text button ('知微') from Dock left data-island and restore unclipped clock/date",
+              "Rebuild App Library into mainstream XR 5x3 large squircle icon grid with categories, pagination dots, and thumbstick paging",
+              "Rebuild Control Center into controller/gesture-friendly 3x2 large squircle tiles, 56px thick pill volume slider, visual Aether preview cover strip, and headset + L/R controller battery indicators",
+              "Retire bare unstyled GTK3 bin/xr-zhiwei; rebuild Zhiwei command capsule as native xr-spatial-kit Lumen glass spatial_applet",
+              "Upgrade xr-settings to split-pane icon navigation rail with visual theme/avatar cards and unified toggle capsules"
+            ]
+          },
+          {
+            "id": "L6.P2",
+            "title": "调试台回归 0.x 功能基座合流升级",
+            "status": "planned",
+            "repos": [
+              "xr-debug-console"
+            ],
+            "key_deliverables": [
+              "Merge all 1.0 workbench panels directly into proven 0.x frontend/index.html alongside live WebRTC video, cameras, 3D tracking space, and timing/thermal dashboards",
+              "Unify backend HTTP/WS server with LAN token auth while preserving <= 8 MiB RSS and 0% idle CPU / 0 idle GPU or camera FDs when unviewed",
+              "Retire duplicate standalone workbench.html UI"
+            ]
+          },
+          {
+            "id": "L6.P3",
+            "title": "手柄全生命周期管理（开机无手柄自动配对 / 手动配对解绑 / 实时电量）",
+            "status": "planned",
+            "repos": [
+              "xr-device-io",
+              "xr-controller-tracking",
+              "xr-session-manager",
+              "xr-settings",
+              "xr-system-ui"
+            ],
+            "key_deliverables": [
+              "Expose live L/R controller battery percentage and link/sleep state across xr-settingsd, xr-settings, Control Center, and Dock",
+              "Add authenticated Nordic SPI pair/unpair control path in xr-device-io (never flashing firmware) and wire manual pair/unpair/vibrate-test UI in xr-settings",
+              "Auto-enter bounded controller pairing discovery on boot with clear spatial guide card when zero paired/linked controllers exist (toggleable, enabled by default)"
+            ]
+          },
+          {
+            "id": "L6.P4",
+            "title": "实用 2D 办公生态安装与适配（LibreOffice / WPS）",
+            "status": "planned",
+            "repos": [
+              "openkylin-xr-integration",
+              "xr-image-tools"
+            ],
+            "key_deliverables": [
+              "Install and verify LibreOffice (and evaluate/install ARM64 WPS Office where available) with CJK fonts, crisp scaling, fcitx5 Chinese IME, and clean launch/close lifecycle",
+              "Surface Office applications cleanly under the new App Library '办公' category with sharp icons"
+            ]
+          },
+          {
+            "id": "L6.P5",
+            "title": "远程安卓系统融合实机验证（LAN Redroid / Waydroid → xr-synapse）",
+            "status": "planned",
+            "repos": [
+              "xr-synapse",
+              "dsh-plugin-synapse",
+              "xr-dock",
+              "xr-settings"
+            ],
+            "key_deliverables": [
+              "Implement real LAN remote Android provider in xr-synapse targeting containerized Android (Redroid + rv-android-bridge/adb or remote Waydroid), with host/credentials loaded strictly from gitignored local runtime config or env vars",
+              "Project remote Android apps & icons into MIX App Library ('跨端' category) and launch into independent spatial windows",
+              "Decode remote H.264/H.265 stream via hardware V4L2 Venus DMA-BUF zero-copy into Vultra-Direct with controller-ray touch/scroll, keyboard/IME, clipboard, notification, and DSH orchestration"
+            ]
+          }
         ]
       },
       "tasks": [
         "L6.1",
         "L6.2",
+        "L6.P1",
+        "L6.P2",
+        "L6.P3",
+        "L6.P4",
+        "L6.P5",
         "L6.3"
       ]
     }
   ],
   "next_task_ids": [
+    "L6.P1",
+    "L6.P2",
+    "L6.P3",
+    "L6.P4",
+    "L6.P5",
     "L6.1",
     "L6.2",
     "L6.3",
-    "L3.5",
     "L4.4",
-    "L5.3",
-    "L5.6",
-    "L3.3"
+    "L5.6"
   ],
   "brand_matrix": {
     "desktop": "寰宇 · HyperSpace (hyperspace-wm)",

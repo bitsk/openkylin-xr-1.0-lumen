@@ -26,6 +26,9 @@
    - **可热插拔 3D 空间伴生体（`xr-agent-avatar`）规范**：以独立可选模块承载空间 Agent 的具象存在感——默认「澄光光学晶核」，支持切换高审美「折纸晶鸟 / 瓷釉小宠」3D 桌宠皮肤或「纯光影零形象」模式；强制执行“避让主视窗中心、与当前天象光学材质同频、严禁廉价荧光/霓虹污染、观影与窄 FOV (`<50°`) 自动收敛为微胶囊”四条红线。
    - **`xr-shell` 独立拆仓与零 C 图形库铁律**：1.0 合成微内核 `vultra-compositor` 严禁链接 `Cairo / Pango / librsvg`；原 `xr-shell` 拆为独立仓库 `xr-protocols`、`vultra-compositor`、`hyperspace-wm`、`xr-input-avatars`，所有消费者直接依赖 `xr-protocols`，彻底消灭对 `../xr-shell/` 的目录耦合。
    - **「天象 · Aether」主题与 Codex 图像生成铁律**：全面废除传统 2D 明/暗二元开关，统一由 `xr-aether/1.0` 连续光谱主题系统驱动。需要全景贴图的官方内置天象（**「流霞」「星野」**，以及后续扩展静态天象包）参照现有「晴空 0.1.1」的 **6 方向原图 → 连续球面低频归一化融合（`4096×2048` sRGB）** 管线，**统一由 Codex 图像生成功能产出并锁定 SHA-256**；「灵透」（VST）与「晶透」（OST）严禁生成虚拟天空贴图；任何 Agent 实时生成的空间主题必须经过 `aether-compiler` 的 `OKLCH / APCA (Lc >= 75)` 对比度硬钳位与“面板内部零阴影衰减”校验，严禁引入彩色霓虹外发光、双层脏暗晕或弹性过冲动画。
+   - **空间 UI 统一设计标准与禁止擅自发挥铁律（强制遵循 [`docs/spatial-ui-standard.md`](docs/spatial-ui-standard.md)）**：
+     - **严禁 Codex 擅自即兴拼装 UI**：禁止在 Dock 左岛（信息岛）或右岛（状态岛）硬塞纯文字方块按钮（如 `"知微"` 文字块挤占并截断日期）；禁止以无设计样式的默认 GTK3/Qt 灰色原生对话框交付知微胶囊或系统一级面板；禁止为 1.0 调试台抛弃 0.x `xr-debug-console/frontend/index.html` 的实用功能界面而另造简陋独立小页面。
+     - **全系统面向手柄射线与手势捏合重塑 UI**：应用菜单/应用库必须采用主流 XR 的**大图标网格（5×3 方圆图标 + 底部单行名称）**布局；控制面板必须采用**大瓷贴 + 粗胶囊滑块（高 >= 56 px）+ 天象视觉封面卡**，消灭 `36 px` 级传统鼠标小按钮；知微命令胶囊必须改用 `xr-spatial-kit` 原生无边框澄光玻璃 `spatial_applet`；空间设置采用双栏图标导航 + 完整手柄配对/解绑/电量管理。所有 1.0 壳层与后续 1.1 原生空间应用严格共享同一套 Token、圆角、间距、人体工学命中角（`>= 2.2°`）与触觉反馈标准。
    - **openKylin 3.0 基座裁剪与 2D 兼容红线**：执行系统基座减负（移除 `lightdm`、2D 合成器 `kylin-wlcom`、`ukui-screensaver` 2D 屏保锁屏及冗余后台轮询）时，严禁粗暴卸载 `libkysdk-*`、`qt5-ukui-platformtheme`、`ukui-icon-theme*`、`gvfs`、`xdg-desktop-portal` 或编译后的 GSettings Schemas；必须补齐极简 PAM `logind` 会话登录器、`org.freedesktop.ScreenSaver` 防超时兼容桩与空间 Polkit 鉴权代理，确保 GTK/Qt/X11/WPS/Peony 等传统 2D 应用在空间桌面内零退化运行。
 4. **XR 最高优先级与上游独立打包授权（不盲信基础发行版源）**：
    - **一切以服务 XR 系统的稳定性、帧时序确定性、零拷贝能力与视觉质量为最高优先级**。不要默认信任 openKylin 3.0 官方基础源中现有软件包的代码质量、版本新鲜度或下游补丁合理性。
