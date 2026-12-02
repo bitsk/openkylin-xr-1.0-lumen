@@ -250,6 +250,8 @@ L4.5 的 WiVRn 输出在 Intel GPU 验证双目 SBS、Alpha、AR24 DMA-BUF 导�
 
 **Stage 3 Intel 零拷贝硬编门禁**。独立宿主回归将 320×240、单平面 Intel tiled AR24 DMA-BUF 通过显式围栏交给 VAAPI VPP，输出 NV12 后由 `vah264lpenc` 编码出 188 字节 H.264 Annex B。跟踪中未见 DMA-BUF CPU 映射，Vulkan 错误和警告均为 0，FD 增量为 0。正式 WiVRn 外部帧入口、服务端闭包、远端 Alpha 与 Quest 3 仍待验。[Quest 3 联调](prototypes/l4-wivrn/QUEST3-QUICKSTART.md)
 
+**L4.5 连续编码与宿主配对预检**。Intel Vulkan 的双槽 tiled AR24 输入，经 VAAPI VPP 连续输出 H.264、H.265 各 64 帧（11,776 和 6,440 字节）。128 帧均解出双眼有效像素，两种编码的错误、警告及 FD 净增量均为 0，系统调用跟踪中的源 DMA-BUF 映射为 0 字节。上游 WiVRn 26.9 在私有用户总线上启动，OpenXR loader、runtime 和五个桌面程序通过预检。头显连接为 false。原生码流直入服务端、远端 Alpha 与佩戴验收仍开放。[快速联调入口](prototypes/l4-wivrn/QUEST3-QUICKSTART.md)
+
 ### Phase 4 单遍深度、柱面排序与投影混排
 
 MIX 587 MHz 最终候选使用同一 1920×3664 UBWC 图形 Pass 和瞬态 D16 深度附件。27 面桌面从 125 次左右绘制降到双眼合计 82–93 次，GPU P50 从 35.74 ms 降到 25.12 ms，显示 38.40 Hz。OpenXR 深度与 Alpha 投影和活跃 Files 融合后，GPU P50 从短测的 34.45 ms 降到 14.95 ms，最终长测 62.02 秒确认 4,110 个混合帧。自然退出、强杀、重开 Wayland 窗均通过，双端正常退出 validation 为 0/0，未观察到 GPU fault 或候选进程持有的 DMA-BUF、FastRPC、CDSP 残留。[工作负载与逐帧数据](prototypes/l4-direct/phase4/mix-workloads.json) · [Turnip 分阶段计时](prototypes/l4-direct/phase4/mix-turnip-timestamps.json)
@@ -286,6 +288,7 @@ L5 已开始接入 1.0 独立仓。第一阶段的 MIX 隔离试验覆盖了认�
 - **Stage 1 控件与快照**。5 类普通容器、10 种原生控件和 5 种锚定模式已接入。真实 SeqPacket 验证了受控交互事件、增量更新、到期释放输入捕获及断连回收。合成器内部 `xr-panel-shell` 为可见焦点 SHM 窗口签发一次性快照回执。协议回归覆盖批准前拒绝、过期、重放及只读密封 FD。腕部、眼动和实体审批仍待头显验证。`VoiceOrTextInput`、动态媒体预览、DMA-BUF/透视授权读回与其他 Tier 2 服务操作仍需各自提供方。[桥接与可信快照](../xr-agxrui-bridge/README.md)
 - **Stage 1 光学伴生体**。OpenXR、Direct 与 WiVRn 导出共用模型和双目放置规则。Intel 验证层下的 9 帧双目读回覆盖三种皮肤、任务光环、两种收敛条件和纯光影，Vulkan 错误和警告均为 0，FD 增量为 0。Direct 实际扫描输出与 XR 佩戴观感仍待验。[伴生体组件](../xr-agent-avatar/README.md)
 - **Stage 2 DSH 实际模型预检**。原生 `dsh 0.2.2-rc.3` 的 `xros` 配置加载了四个 XROS 插件和七项允许调用。DeepSeek V4.1 Flash 使用官方 ID `deepseek-flash`，通过纯文本连通性及真实隔离 WM 的 `xros_diagnose_scene` 只读调用。一次已核对的首工具完成耗时 797 ms。Headless 仅报告已提交消息，TTFT、六场景统计、复杂诊断和路由结论待测。Synapse 后端与空间胶囊 HMR 门禁仍开放。[真实模型记录](prototypes/l5-cognitive/deepseek-v4.1-flash-eval.json)
+- **L5.4 / L5.5 真实桌面评测**。四个 XROS 插件提供 16 项工具，原生目标管理再提供 3 项。真实系统壳层、三窗 WM 和 `deepseek-flash` 完成 18/18 次闭环；六场景各三次，指代 3/3、受管控制器单次门控 3/3。首调合规 54/54，全部 73 次调用拒绝 0 次。窗口 SHM 重绘增量为 0。三轮各切换胶囊三次，FD、连接数净增量为 0。真实 `xr-files` 只读控制探测通过。现阶段云端延时仅如实观测记录、不作硬门禁。DSH 原生 TTFT 为 null，首工具 P50/P95 为 974.57/1368.23 ms。Flash 可承担状态可观察的日常空间操作；排障验证覆盖一次故障类型，尚无慢模型对照。原始轮次中的收尾失败与并发订阅拒绝一并保存在评测记录中。组件锁 `f76ca2301f9e`。[六场景及离线时序](prototypes/l5-cognitive/deepseek-v4.1-flash-eval.json)
 
 | 任务 ID | 归属目录 / 仓库 | 具体实施内容 | 约束与非目标 | 验收门禁（`wearer_accepted`） |
 | :--- | :--- | :--- | :--- | :--- |
