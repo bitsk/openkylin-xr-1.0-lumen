@@ -1,0 +1,279 @@
+{
+  "platform": "MIX A081, Adreno 650, Turnip, physical KMS; private Direct desktop",
+  "source": {
+    "vultra-compositor": "a2b8391c5bfb65283a4ba88412b5b3fac9fed359",
+    "hyperspace-wm": "55569fc1b501ca548991036c4a38b2979a89b7d7",
+    "xr-protocols": "b3623832cf5f2457b7320989fa0b9787c30aac21",
+    "recorded_driver_xr-debug-console": "25443e87060cd6cc87ca8d438cbccaf115c75028",
+    "demonstration_script_xr-debug-console": "17ce9b61126b9036d3d98a934a5c074e6feece4d"
+  },
+  "board_executables_sha256": {
+    "xr-shell-direct": "ea11744e6bfd0ef758c21309a84d85d8e814e386931a56d76902654452c225d7",
+    "xr-debug-server": "0a373cae77564d8d9544337636c6174ddd4b567d5970c1e2a647dab5ca736937"
+  },
+  "video": {
+    "codec_name": "h264",
+    "width": 960,
+    "height": 916,
+    "duration": "30.000000",
+    "nb_frames": "300",
+    "container_fps": 10,
+    "encoder": "Qualcomm Venus H.264 V4L2 M2M; aligned NV12, H.264 visible aperture, copy mux",
+    "fresh_source_frames": 114,
+    "matched_gpu_timestamps": 114,
+    "source_frame_gap_ms": {
+      "p50": 318.482512999999,
+      "p95": 360.88330099999985,
+      "max": 467.062317
+    },
+    "gpu_ms_on_captured_frames": {
+      "p50": 4.410051,
+      "p95": 13.537968
+    },
+    "scan_during_readback": {
+      "first_scan_frame": 38779,
+      "last_scan_frame": 39640,
+      "scan_submissions": 862,
+      "vblank_intervals": 2669,
+      "repeated_vblank": 168,
+      "missed_vblanks": 1976,
+      "elapsed_s": 29.65988164,
+      "physical_panel_hz": 89.98687292131757,
+      "new_scan_submissions_hz": 29.02911112223845,
+      "gpu_scan_p50_ms": 3.3049470000000003,
+      "gpu_scan_p95_ms": 13.753541
+    },
+    "visual_events": {
+      "captured_companion_models": {
+        "crystal": 11,
+        "bird": 21,
+        "porcelain": 82
+      },
+      "actual_working_halo_scan_submissions": 22,
+      "video_frame_indices_with_working_halo": [
+        195,
+        199,
+        202
+      ]
+    },
+    "entry": "already running private Direct desktop, both GTK windows visible in Qingkong; switch back to Qingkong and crystal at script start"
+  },
+  "injection": {
+    "clock": "CLOCK_MONOTONIC, absolute 1250000 ns tick; skips late deadlines",
+    "scheduling": "sampling thread SCHED_FIFO 47 pinned to CPU 3; scan owner SCHED_FIFO 54 and candidate render threads exclude CPU 3; active Venus recorder SCHED_OTHER, nice 5, CPU 4-7, CPUQuota 80%; workbench and DSH in cognitive slice",
+    "demo_observation_s": 30.00124998,
+    "observed_hz": 799.4666894209186,
+    "missed_deadlines": 16,
+    "socket_backpressure_drops": 21,
+    "whole_trace": {
+      "samples": 24836,
+      "duration_s": 31.063652,
+      "interval_us": {
+        "p50": 1250,
+        "p95": 1254,
+        "p99": 1299,
+        "max": 3019
+      }
+    },
+    "pre_tuning_demo": {
+      "samples": 21850,
+      "missed_deadlines": 2150,
+      "observed_hz": 728.332,
+      "socket_backpressure_drops": 0
+    },
+    "board_policy_regression": {
+      "optical_preview_matches_fixture": true,
+      "production_accepted_connections": 0,
+      "linked_endpoint_accepted_connections": 0,
+      "unidentified_receiver_samples": 0,
+      "head_samples": 725,
+      "hand_samples": 725,
+      "observed_hz": 759.0232500500384,
+      "missed_deadlines": 39,
+      "backpressure_drops": 0,
+      "trace_samples": 480,
+      "stale_manual_grip_released": true
+    },
+    "physical_scene_route_rejected_before_display": true,
+    "sample_ticks_attempted": 23985,
+    "socket_backpressure_counter_scope": "sum of per-stream would-block results; head and hand delivery totals are not measured separately",
+    "previous_aligned_demo": {
+      "sample_ticks_attempted": 23988,
+      "observation_s": 29.99875,
+      "observed_hz": 799.633318054919,
+      "missed_deadlines": 11,
+      "socket_backpressure_drops": 0
+    }
+  },
+  "operations": {
+    "drag_distance_m": 0.3641460051798393,
+    "settings": {
+      "running": true,
+      "nodes": 13
+    },
+    "convergence_request": {
+      "ok": true,
+      "result": {}
+    },
+    "provider": "deepseek-official/deepseek-flash; headset managed xros profile, private Unix relay to host TLS endpoint",
+    "provider_results": [
+      {
+        "tool": "xros_show_controls",
+        "status": "completed",
+        "applied": true
+      },
+      {
+        "tool": "xros_companion_presence",
+        "status": "completed",
+        "applied": true
+      }
+    ],
+    "provider_path": "device receives only a disposable local transport token; provider credential stays in host memory",
+    "source_of_skin_theme_drag_settings": "scripted operator actions",
+    "source_of_a2xrui_and_working_halo": "real managed DSH text prompt and provider-issued tool calls",
+    "rehearsal_ledger": "rehearsal_selected",
+    "resource_grant": false,
+    "wearer_reviewed": false
+  },
+  "idle_comparison": {
+    "72_hz": [
+      {
+        "label": "72_without_workbench",
+        "seconds": 4.43386783,
+        "frames": 320,
+        "physical_vblank_intervals": 319,
+        "physical_scan_hz": 71.94621315538853,
+        "zero_delta": 0,
+        "missed_vblanks": 0,
+        "gpu_ms_p50": 2.9324209999999997,
+        "gpu_ms_p95": 12.002395
+      },
+      {
+        "label": "72_with_idle_workbench",
+        "seconds": 4.429449525,
+        "frames": 320,
+        "physical_vblank_intervals": 319,
+        "physical_scan_hz": 72.01797835138441,
+        "zero_delta": 0,
+        "missed_vblanks": 0,
+        "gpu_ms_p50": 2.931614,
+        "gpu_ms_p95": 12.157135
+      }
+    ],
+    "90_hz": [
+      {
+        "label": "90_quiet_before",
+        "seconds": 4.422284207,
+        "frames": 399,
+        "physical_vblank_intervals": 398,
+        "physical_scan_hz": 89.99873851843553,
+        "zero_delta": 0,
+        "missed_vblanks": 0,
+        "gpu_ms_p50": 2.918072,
+        "gpu_ms_p95": 12.109895
+      },
+      {
+        "label": "90_quiet_with_console",
+        "seconds": 4.433710268,
+        "frames": 400,
+        "physical_vblank_intervals": 399,
+        "physical_scan_hz": 89.9923485934016,
+        "zero_delta": 0,
+        "missed_vblanks": 0,
+        "gpu_ms_p50": 2.917708,
+        "gpu_ms_p95": 6.259531
+      }
+    ],
+    "resources": [
+      {
+        "arch": "aarch64",
+        "interval_s": 6.002057205012534,
+        "cpu_ticks": 0,
+        "clock_ticks_per_second": 100,
+        "rss_kib": [
+          2096,
+          2096
+        ],
+        "gpu_camera_codec_fds": [
+          0,
+          0
+        ],
+        "slice": "xr-cognitive.slice"
+      },
+      {
+        "arch": "aarch64",
+        "interval_s": 7.000609874987276,
+        "cpu_ticks": 0,
+        "clock_ticks_per_second": 100,
+        "rss_kib": [
+          2096,
+          2096
+        ],
+        "gpu_camera_codec_fds": [
+          0,
+          0
+        ],
+        "slice": "xr-cognitive.slice"
+      }
+    ],
+    "other_90_hz_samples": [
+      {
+        "label": "90_without_workbench",
+        "seconds": 4.422384266,
+        "frames": 397,
+        "physical_vblank_intervals": 398,
+        "physical_scan_hz": 89.99670224496046,
+        "zero_delta": 0,
+        "missed_vblanks": 2,
+        "gpu_ms_p50": 2.936718,
+        "gpu_ms_p95": 12.181405
+      },
+      {
+        "label": "90_with_idle_workbench",
+        "seconds": 4.422477075,
+        "frames": 399,
+        "physical_vblank_intervals": 398,
+        "physical_scan_hz": 89.99481359663126,
+        "zero_delta": 0,
+        "missed_vblanks": 0,
+        "gpu_ms_p50": 2.933854,
+        "gpu_ms_p95": 12.26578
+      },
+      {
+        "label": "90_without_workbench",
+        "seconds": 4.42300153,
+        "frames": 399,
+        "physical_vblank_intervals": 398,
+        "physical_scan_hz": 89.98414251057245,
+        "zero_delta": 0,
+        "missed_vblanks": 0,
+        "gpu_ms_p50": 2.924791,
+        "gpu_ms_p95": 12.142135
+      },
+      {
+        "label": "90_with_idle_workbench",
+        "seconds": 4.43332752,
+        "frames": 399,
+        "physical_vblank_intervals": 399,
+        "physical_scan_hz": 90.00011801519236,
+        "zero_delta": 0,
+        "missed_vblanks": 1,
+        "gpu_ms_p50": 2.932916,
+        "gpu_ms_p95": 12.184687
+      }
+    ],
+    "scope": "physical VBlank counts from the private readable double-window desktop. At 90 Hz additional sampled windows missed one or two VBlanks; no claim of an unlimited zero-drop run."
+  },
+  "artifacts": {
+    "actions.jsonl": "b7591b1cb9c5451cca74c560fed1bd3c27e9dd72ea6fcedc517a298773ee5b12",
+    "capture.json": "91f7fa6812b6701dcc3044b0667ac743d9a36d712c668a568387c5d9bf4e20d7",
+    "demo.mp4": "ea6768bb0e163f555dc37ab9b080cae92e7d9b7cb26dbb61ce4c114fc09f52b4",
+    "motion.trace.gz": "38c9fd25d275d8475612d537aafd222f778601ca2403050495237ef4a746789c",
+    "performance.html": "2dfed2411410c3a467dd1449e7d562107dfd2738bedcefedc52d6039b4be5686",
+    "timeline.json": "c0b376cb04b9363cc19ea6a62269d37c2915f9f77c769a5276b6e9dd3702c8df"
+  },
+  "validation": {
+    "direct_errors": 0,
+    "direct_warnings": 0
+  }
+}

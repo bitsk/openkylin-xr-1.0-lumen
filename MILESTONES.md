@@ -343,6 +343,24 @@ Synapse 已通过本机真实 Unix 包套接字连接受管 DSH 和 WM。配对�
 
 MIX 原生 KMS 在真实头追下退役五个 Vulkan 交换链帧。每张图保留左右眼，各为 1920×1832，按 A081 分色光学网格正置。晴空图显示两扇可编辑的 Pluma 窗口，流霞图显示受管 DSH 建立的 A2XRUI 面板，星野图显示原生空间设置与瓷釉小宠。灵透帧的左右相机样本均新鲜。第五张保留工作光环和物理手柄不可用时受保护面板给出的拒绝结果。实际按键批准与戴机观感留给真人终审。逐帧 GPU 时间和图像摘要见[图集清单](prototypes/l5-cognitive/device-acceptance/screenshots/manifest.json)。
 
+### 工作台与 MIX 隔离演示
+
+回环工作台复用 settingsd、DSH、Synapse、会话管理器与 WM 的现有接口。已在主机验证真实 GTK 文本与剪贴板、两窗操作、一次性鉴权 PTY、沙箱流式文件和真实 DSH 工具调用。MIX 空载对照中，72 Hz 与 90 Hz 安静双窗采样均有前后零漏扫的配对记录，进程约 2.05 MiB RSS，CPU 计数无增量，未持有图形或视频设备描述符。另一次活动中的 90 Hz 样本出现过漏扫。[工作台覆盖](prototypes/l5-cognitive/device-acceptance/workbench.json) · [实机对照](prototypes/l5-cognitive/device-acceptance/workbench/acceptance.json)
+
+Venus 导出 30.00 秒、960×916 的正置左眼 H.264。300 个视频帧使用 114 个独立光学读回，全部关联到 GPU 时间。剧本从已经启动的晴空双窗开始，依次展示三种伴生体、天象、射线拖窗、空间设置、真实 DeepSeek 工具调用及受保护确认演练。演练台账记为 rehearsal_selected，授权资源数为零。录制区间输入实际 799.47 Hz，错过 16 个发送时限，两条流合计 21 次背压。主动读回时面板维持 89.99 Hz，实际新扫描为 29.03 次/秒。[实机视频](prototypes/l5-cognitive/device-acceptance/workbench/demo.mp4) · [逐帧报告](prototypes/l5-cognitive/device-acceptance/workbench/performance.html)
+
+MIX 原 0.x 桌面及远端视频服务均已恢复，头追首包包龄 0.44 ms。候选进程、socket、DMA-BUF、进程 FastRPC 与 CDSP 句柄归零，恢复分区读回摘要与入场一致，硬件窗口已归还原所有者。隔离 tracker 的清理报告保留一项 imu_session 错误。[退场核验](prototypes/l5-cognitive/device-acceptance/mix-gallery-handoff.json)
+
+#### MIX 真人终审（约 15 分钟）
+
+| 用时 | 佩戴动作 | 通过条件 |
+|---|---|---|
+| 3 分钟 | 在晴空双窗阅读中英文，从中央缓慢转头至视场边缘 | 字形清晰，双目对齐，转头时无明显晃动 |
+| 3 分钟 | 在流霞、星野切换伴生体，进入工作态并打开空间设置 | 皮肤和光环易辨，卡片可读，设置窗不遮住伴生体 |
+| 3 分钟 | 进入灵透，看近处桌边及远处固定物，轻转头 | 透视左右眼融合，实景与浮窗位置稳定且舒适 |
+| 4 分钟 | 唤醒左右手柄，分别自然握持、指向、拖窗；对同一次快照先拒绝，再重新请求并允许一次 | 两侧射线与点击一致，拒绝后无快照，仅新批准的操作得到一张快照 |
+| 2 分钟 | 关闭微件、设置和应用，退出 1.0 试验会话 | 伴生体停靠；原桌面、头追和双手柄可以继续使用 |
+
 ### 下一阶段冲刺（L6 实机镜像闭包 + `xr-debug-console` 1.0 全能工作台 → 切入 1.1）
 
 1. **MIX 1.0 可冷启动实机镜像组装与 5 张高清实机图集**：合流 `openkylin-xr-integration` `lumen/l3-base-tailor`（空间直启基座）至 `lumen/main`，把 `xros-apt`（含 Node 24 与便携 `@deepseek-ai/dsh`、`xr-files`/`xr-cinema` L2 零拷贝包）真实装入隔离 openKylin 3.0 ARM64 系统根（不动原 0.x 与恢复分区），默认以 `Vultra-Direct --atw` 启动并补齐 5 张无遮挡高清实机图集。

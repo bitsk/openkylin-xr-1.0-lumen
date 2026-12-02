@@ -1,0 +1,251 @@
+{
+  "component": "xr-debug-console",
+  "branch": "lumen/main",
+  "source": "e538494c0e19f5d2073ed071074ee3878838c240",
+  "source_upstream_verified": true,
+  "producer_sources": {
+    "hyperspace-wm": "55569fc1b501ca548991036c4a38b2979a89b7d7",
+    "xr-wayland": "e4f48c4745d0a10afde58de854e983758b5e191b",
+    "xr-session-manager": "f209effccf6a6625f5274fecc4bb675a6b55ed82",
+    "xr-agent-dsh": "880246a90aa6e0ad9ed85b35617a783ddf00c0ae",
+    "xr-synapse": "4698d6f5df34b50930579cbe2456f6a968afbdbb",
+    "xr-protocols": "b3623832cf5f2457b7320989fa0b9787c30aac21"
+  },
+  "coverage": "Host acceptance of the authenticated Web workbench, isolated optical transport and packaged interfaces. Device scanout and captured media are independently measured.",
+  "build": {
+    "profiles": [
+      "locked offline amd64 release",
+      "locked offline arm64 release",
+      "pkg.xr-debug.server-only"
+    ],
+    "debs": {
+      "xr-debug-server_0.1.11_arm64.deb": "a07852c18aeed5f32009de1b48a149b7c1fab3334afea1432fb58426e3e31753",
+      "xr-debug-web_0.1.11_all.deb": "70037228270888fd19a1b67c9fd5900aeaa708e66991dc779fd2988514cc0e71"
+    },
+    "cargo_lock_sha256": "ff6c2c4fbe9b8987548e0a0ba92161cdb0ebe240510f99441934e7ac9c7cae68",
+    "server": [
+      "one installed Rust ELF xr-debug-server",
+      "xr-debug-replay symlinks to that ELF",
+      "offline HTML, CSS and JavaScript embedded in the workbench"
+    ],
+    "dynamic_libraries": [
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "libm.so.6"
+    ],
+    "recording_runtime": {
+      "program": "ffmpeg",
+      "device_encoder": "h264_v4l2m2m",
+      "host_fallback": "libx264",
+      "document": "xr-debug-console/docs/isolated-replay.md",
+      "activation": "requested recording in the isolated driver",
+      "idle_codec_processes": 0
+    }
+  },
+  "source_consolidation": {
+    "video/gpu": {
+      "status": "retained",
+      "references": [
+        "native/CMakeLists.txt compiles nv12-capture-gpu.c and the rgba-to-nv12.comp shader for the optional video package",
+        "backend/src/console/screen.rs selects the installed native GPU helper"
+      ]
+    },
+    "video/gpu/specialized": {
+      "status": "removed",
+      "tracked_files_remaining": 0,
+      "commit": "c8c3b05",
+      "references": "The only tracked reference outside the experiment was an entry in video/README.md. No build target or package installed the experiment."
+    },
+    "video/web": {
+      "status": "retained",
+      "references": [
+        "debian/xr-debug-web.install installs these pages in the video frontend directory",
+        "the pre-existing video proxy and HTTP frontend are separate from the embedded workbench"
+      ]
+    }
+  },
+  "host": {
+    "idle": {
+      "arch": "x86_64",
+      "observation_s": 6.0,
+      "cpu_ticks": 0,
+      "clock_ticks_per_second": 100,
+      "cpu_percent": 0.0,
+      "rss_kib": [
+        2612,
+        2612
+      ],
+      "tasks": 1
+    },
+    "chromium_offline_ui": {
+      "verified": [
+        "operator sign-in",
+        "settings rendered",
+        "desktop panel rendered",
+        "Synapse section rendered",
+        "media list",
+        "disconnect and return to sign-in"
+      ],
+      "origin": "loopback"
+    },
+    "services_http": {
+      "settings": "live",
+      "synapse_realms": 5,
+      "window_snapshot": "live",
+      "unauthorized_and_foreign_origin_rejected": true,
+      "terminal_default": "closed",
+      "production_replay_rejected": true,
+      "file_roundtrip_sha256": "ff277a38d6afdcc96d8a3e93de35188b7c8d95d2db96bde5d07f96bd5c03ad49",
+      "stream_upload_and_download_bytes": 1507328,
+      "incomplete_upload_unpublished": true,
+      "file_collision_traversal_and_links_rejected": true
+    },
+    "settings": {
+      "verified": [
+        "live xr-settingsd state and audit list",
+        "set xingye preset and origami_sky_bird skin",
+        "read both values back from the broker"
+      ],
+      "hardware_controls": "Wi-Fi, Bluetooth, volume, brightness, power and camera-facing settings are capability-gated. Physical hardware state was not changed in this host run.",
+      "audit_limit": 64
+    },
+    "dsh_profile": {
+      "profile": "xros",
+      "model": "deepseek-flash",
+      "toolCount": 22,
+      "invalidArgumentsRejected": 7,
+      "checkMode": "offline"
+    },
+    "live_dsh_over_http": {
+      "model": "deepseek-flash",
+      "transport": "live managed xros profile via host AF_UNIX activation fixture",
+      "ndjson_streamed": true,
+      "event_kinds": [
+        "final",
+        "step_start",
+        "tool_call",
+        "tool_result"
+      ],
+      "tool_names": [
+        "xros_show_controls"
+      ],
+      "tool_result_states": [
+        "completed"
+      ],
+      "final_text_received": true,
+      "widget_kinds": [
+        "option_carousel",
+        "precision_slider",
+        "spatial_button",
+        "toggle_pill"
+      ],
+      "shm_commit_delta": 0,
+      "observed_wall_ms": 2075
+    },
+    "desktop": {
+      "backend": "real headless WM + xr-window-server + two native GTK apps",
+      "launch": true,
+      "focus": true,
+      "center": true,
+      "layout": true,
+      "close": true,
+      "typed_text_received_by_focused_gtk": true,
+      "clipboard_round_trip": true
+    },
+    "wayland_text": "Confirmed committed text in the GTK entry with an active Wayland IBus method and text-input-v3 client. A client without an active text input returned a rejection. The image profile selects Fcitx5; its device cold-start interaction is a separate gate.",
+    "terminal": {
+      "default": "off",
+      "authentication": "separate human credential and one-use same-origin WebSocket ticket",
+      "exit": "real non-root no_new_privs PTY worker exited after WebSocket close",
+      "integration_test": "xr-debug-console/tests/terminal-websocket.py",
+      "observed": {
+        "wrong_second_credential_rejected": true,
+        "foreign_origin_rejected": true,
+        "ticket_reuse_rejected": true,
+        "shell_result_received": true,
+        "worker_reaped": true
+      },
+      "fixture": "private Linux mount and network namespaces, real loopback server, AF_UNIX socket activation harness",
+      "systemd_units_verified": [
+        "xr-debug-console.service",
+        "xr-debug-pty.socket",
+        "xr-debug-pty@.service"
+      ],
+      "installed_system_manager_pty_exercised": false
+    },
+    "synapse": {
+      "status_realms": 5,
+      "http_schedule_verified": [
+        "freeze",
+        "wake"
+      ],
+      "independent_readback": "systemd FreezerState frozen then running on an enrolled transient process",
+      "external_devices_exercised": false
+    },
+    "mode_switching": {
+      "test": "xr-session-manager/tests/desktop-session.py",
+      "verified": [
+        "desktop/direct process switch",
+        "failed readiness restores original profile",
+        "production manager rejects isolated virtual candidate"
+      ],
+      "device_cold_boot": false,
+      "transport": "authenticated workbench HTTP to the production session manager socket"
+    },
+    "replay": {
+      "optical_preview_matches_fixture": true,
+      "production_accepted_connections": 0,
+      "linked_endpoint_accepted_connections": 0,
+      "unidentified_receiver_samples": 0,
+      "head_samples": 728,
+      "hand_samples": 728,
+      "observed_hz": 799.9976873794501,
+      "missed_deadlines": 0,
+      "backpressure_drops": 0,
+      "trace_samples": 503,
+      "stale_manual_grip_released": true
+    },
+    "wm_unit_tests_passed": 26,
+    "workbench_unit_tests_passed": 2,
+    "chromium_live_dsh": {
+      "browser": "Chromium",
+      "operator_prompt_sent_from_offline_panel": true,
+      "tool_call_and_completed_result_rendered": true,
+      "client_redraw_delta": 0,
+      "disconnected": true
+    },
+    "files": {
+      "upload_limit_mib": 512,
+      "transfer": "streamed both directions, anonymous temporary inode atomically linked after complete upload",
+      "root_choices": [
+        "media",
+        "logs"
+      ]
+    },
+    "background_scheduling": {
+      "code_path": "optical preview, encoder descendants and trace-load thread",
+      "policy": "SCHED_OTHER",
+      "cpu_affinity": "exclude the pinned sampling CPU when the worker cgroup permits another CPU",
+      "regression": "single-CPU SCHED_BATCH worker entered SCHED_OTHER and moved to other permitted CPUs",
+      "headset_retest_of_this_specific_change": false,
+      "live_host_rt_driver_and_optical_worker": {
+        "optical_preview_matches_fixture": true,
+        "live_input_thread_policy": "FIFO",
+        "input_thread_pinned_cpus": 1,
+        "live_optical_worker_policy": "OTHER",
+        "optical_worker_excludes_input_cpu": true,
+        "production_accepted_connections": 0,
+        "linked_endpoint_accepted_connections": 0,
+        "unidentified_receiver_samples": 0,
+        "head_samples": 726,
+        "hand_samples": 726,
+        "observed_hz": 799.9970339420314,
+        "missed_deadlines": 0,
+        "backpressure_drops": 0,
+        "trace_samples": 502,
+        "stale_manual_grip_released": true
+      }
+    }
+  },
+  "device_evidence": "Headset resources, timing and optical recordings are reported in the MIX acceptance artifacts. Host samples here use separate, isolated providers."
+}

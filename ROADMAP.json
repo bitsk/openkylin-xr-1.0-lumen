@@ -1765,7 +1765,10 @@
         "evidence": "prototypes/l5-cognitive/device-acceptance/settings.json"
       },
       "debug_workbench_1_0": {
-        "status": "planned_next",
+        "status": "implemented_with_host_and_mix_measurements",
+        "workbench_evidence": "prototypes/l5-cognitive/device-acceptance/workbench.json",
+        "replay_evidence": "prototypes/l5-cognitive/device-acceptance/workbench/acceptance.json",
+        "hardware_handoff": "prototypes/l5-cognitive/device-acceptance/mix-gallery-handoff.json",
         "repository": "xr-debug-console (lumen/main)",
         "architecture": "Pure-Rust single binary (idle <= 8 MiB RSS, ~0% CPU when disconnected, assigned to xr-cognitive.slice); zero duplicated protocols via direct reuse of xr-settingsd, xr-agent-dsh, xr-synapse, xr-session-manager, and hyperspace-wm sockets.",
         "capabilities": [

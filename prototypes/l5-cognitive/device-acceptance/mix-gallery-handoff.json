@@ -1,0 +1,64 @@
+{
+  "device": "MIX / A081",
+  "gallery": "screenshots/manifest.json",
+  "installation_scope": "Isolated volatile candidate services under the existing board kernel; no osstore selector switch.",
+  "admission": {
+    "entry_owner": "user",
+    "temporary_window": true,
+    "return_owner": "user",
+    "device_command_in_flight": false
+  },
+  "quiescent_before_stock_start": {
+    "candidate_processes": 0,
+    "candidate_dmabuf_fd_count": 0,
+    "active_trial_unix_sockets": 0,
+    "trial_cgroup_with_pids": 0,
+    "open_cdsp_fds": 0,
+    "process_fastrpc_objects": 0,
+    "process_fastrpc_bytes": 0,
+    "other_process_dmabuf_objects": 0,
+    "global_dmabuf_objects": 0,
+    "global_dmabuf_bytes": 0,
+    "candidate_scene_socket": false,
+    "candidate_pose_socket": false,
+    "capture_retired_by_service": true,
+    "private_credential_removed": true,
+    "global_kernel_reclamation_verified": false
+  },
+  "fastrpc_scope": "process-held-fds",
+  "tracker_cleanup_errors": [
+    "imu_session"
+  ],
+  "tracker_producer_return": 1,
+  "physical_tracker_observation": "The isolated SEE producer exited during gallery capture and later required a restart for replay initialization. The isolated tracker and its sensor consumers were restarted; gallery samples were accepted only with tracked=1. A diagnostic directory created under the board tracking runs directory was removed, and subsequent candidate run output was bind-mounted to the temporary trial tree.",
+  "stock_after_cleanup": {
+    "services": {
+      "qiyu-openkylin-xr-boot": true,
+      "qiyu-openkylin-xr": true,
+      "qiyu-openkylin-xr-tracking": true,
+      "qiyu-remote-video": true,
+      "lightdm": false
+    },
+    "stock_ready": true,
+    "stock_shell_socket_live": true,
+    "stock_pose_socket_live": true,
+    "dev_null_valid": true,
+    "battery_percent": 78
+  },
+  "fresh_stock_pose": {
+    "real_fresh_packet": true,
+    "version": 2,
+    "wire_bytes": 240,
+    "clock_age_ms": 0.44,
+    "producer_peer_uid": 0,
+    "camera_submitted": true
+  },
+  "closure": {
+    "same_kernel_boot": true,
+    "recovery_readback_matches_entry": true,
+    "protected_partition_writes": 0,
+    "trial_tmpfs_tree_removed": true,
+    "active_trial_units": 0
+  },
+  "actual_new_root_cold_boot": false
+}
