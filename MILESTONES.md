@@ -6,7 +6,7 @@
 
 ## MIX 手柄 Home 视野归中
 
-MIX 生产桌面已恢复双手柄 Home 长按一秒归中。归中按当前头部朝向重设水平原点及正前方，保留地板高度和自然俯仰。MIX 上的三项 ARM64 回归共通过 80 个断言，覆盖实体按键数据的处理及空间变换。生产进程已记录右手实体 Home 归中。双手实体长按后的佩戴观感待确认。 [实机与软件验收记录](prototypes/l5-cognitive/device-acceptance/direct-controller-home-mix.json)
+MIX 生产桌面已恢复双手柄 Home 长按一秒归中。归中按当前头部朝向重设水平原点及正前方，保留地板高度和自然俯仰。MIX 上的三项 ARM64 回归共通过 80 个断言，覆盖实体按键数据的处理及空间变换。生产进程已记录右手实体 Home 归中。佩戴者确认左右手分别长按后，桌面均回到正前方。日志中这次归中与随后一次 Adreno GPU 挂起相隔约 136 秒。桌面已恢复，挂起原因待查。 [实机与软件验收记录](prototypes/l5-cognitive/device-acceptance/direct-controller-home-mix.json)
 
 ## MIX 佩戴体验与全功能复验
 

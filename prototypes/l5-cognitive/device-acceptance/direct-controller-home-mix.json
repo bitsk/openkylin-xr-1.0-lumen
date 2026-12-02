@@ -86,22 +86,40 @@
         "horizontal_origin": true,
         "floor_preserved": true
       }
-    ]
+    ],
+    "evidence_scope": "One right-hand event was identifiable in the production log. Both hands were independently confirmed by the wearer."
   },
   "wearer": {
-    "view_confirmed": null
+    "view_confirmed": true,
+    "left": true,
+    "right": true,
+    "observation": "Facing a new direction and holding Home returned the desktop to the front on each hand."
   },
   "handoff": {
     "returned_to_user": true,
     "production_desktop": {
       "production_atw": true,
       "head_packets": 48,
-      "head_age_p50_ms": 0.605,
-      "head_age_p95_ms": 1.687,
+      "head_age_p50_ms": 0.859,
+      "head_age_p95_ms": 2.012,
       "dpkg_audit_clean": true,
       "isolated_replay_active": false
     },
     "temporary_device_files_removed": true,
     "protected_partition_written": false
+  },
+  "subsequent_gpu_fault": {
+    "source": "Adreno kernel ring fault and compositor frame log",
+    "last_logged_home_frame": 7589,
+    "last_frame_before_device_loss": 19185,
+    "frame_difference": 11596,
+    "seconds_after_logged_home": 135.6,
+    "same_submission": false,
+    "cause": "undetermined",
+    "production_session_restarted": true,
+    "post_restart_observation": {
+      "running_seconds": 127,
+      "gpu_ring_faults_this_boot": 1
+    }
   }
 }

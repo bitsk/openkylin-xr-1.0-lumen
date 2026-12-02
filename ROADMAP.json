@@ -2098,9 +2098,14 @@
       "evidence": "prototypes/l5-cognitive/device-acceptance/direct-controller-home-mix.json",
       "production_root_updated": true,
       "physical_events_observed": 1,
-      "wearer_confirmed": null,
+      "wearer_confirmed": true,
       "desktop_restarted": true,
-      "system_rebooted": false
+      "system_rebooted": false,
+      "hands_confirmed_by_wearer": [
+        "left",
+        "right"
+      ],
+      "subsequent_gpu_device_loss": "observed, session recovered, cause undetermined"
     }
   }
 }
