@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "device": "MIX / A081",
+  "renderer": "Vultra-Direct --atw",
+  "method": "Stock physical controllers; ordinary GTK Wayland button and production Dock. The application counted GtkButton::clicked callbacks. Scan and input totals cover this observation interval only.",
+  "producer_commits": {
+    "xr-monado": "2dce9ed48b3526e65f446ec454c42e56da456902",
+    "hyperspace-wm": "a3b3f91cf80afacb62e9a816b05abbc997384918",
+    "vultra-compositor": "04041de6bc89caf28259478c5807f35e00ebd696",
+    "xr-image-tools": "7f253a428a93718ff54cfa7abba4d4c7d3c619a8"
+  },
+  "initial_physical_check": {
+    "direct_package": "0.3.28+lumen9+mix1",
+    "user_exercised_both_triggers": true,
+    "gtk_clicked_callbacks": 39,
+    "observation": "Both hands obtained pointer captures. Some captures ended on seat loss. Callback count alone cannot distinguish those releases from a complete physical click."
+  },
+  "final_physical_check": {
+    "direct_package": "0.3.28+lumen10+mix1",
+    "device_library": "25.0.0+xr32~lumen7+mix1",
+    "scans": 5358,
+    "actions": [
+      {
+        "hand": "right",
+        "control": "trigger",
+        "phase": "press",
+        "captured_before": false,
+        "captured_after": false,
+        "count": 2
+      },
+      {
+        "hand": "right",
+        "control": "trigger",
+        "phase": "press",
+        "captured_before": false,
+        "captured_after": true,
+        "count": 15
+      },
+      {
+        "hand": "right",
+        "control": "trigger",
+        "phase": "release",
+        "captured_before": false,
+        "captured_after": false,
+        "count": 2
+      },
+      {
+        "hand": "right",
+        "control": "trigger",
+        "phase": "release",
+        "captured_before": true,
+        "captured_after": false,
+        "count": 15
+      },
+      {
+        "hand": "right",
+        "control": "grip",
+        "phase": "press",
+        "captured_before": false,
+        "captured_after": true,
+        "count": 4
+      },
+      {
+        "hand": "right",
+        "control": "grip",
+        "phase": "release",
+        "captured_before": true,
+        "captured_after": false,
+        "count": 4
+      }
+    ],
+    "route_errors": 0,
+    "seat_detaches": 0,
+    "gtk_clicked_callbacks": 3,
+    "dock_completed_controls": {
+      "launcher": 1,
+      "other": 1
+    },
+    "wearer_confirmed": [
+      "Moving the window with grip",
+      "Clicking after release"
+    ]
+  },
+  "host_regressions": {
+    "wm_passed": 31,
+    "compositor_passed": 7,
+    "ignored": [
+      "host-only X11 pointer test, requires isolated X server"
+    ],
+    "coverage": [
+      "Flattened shell panel button hit, capture and release",
+      "Wayland focus, double-click, pending focus cancellation and mouse buttons",
+      "Grip move, bimanual scale, stick scroll and grab depth",
+      "Release to rearm after input loss",
+      "Protected snapshots only via authenticated physical seat"
+    ]
+  },
+  "not_physically_exercised_in_final": [
+    "Separate left-hand run after the input dispatcher update",
+    "Bimanual scale, secondary and middle clicks, scroll and back"
+  ],
+  "scope": "Desktop pointer interactions. Home recenter and vibration were outside this acceptance.",
+  "package_verification": {
+    "running_exe_and_loaded_provider_match_release": true,
+    "dpkg_verify_clean": true,
+    "reproducible_changed_debs": 4
+  },
+  "cleanup": {
+    "temporary_test_client_removed": true,
+    "normal_direct_desktop_active": true,
+    "tracking_service_active": true,
+    "hardware_window_returned_to_user": true
+  }
+}
