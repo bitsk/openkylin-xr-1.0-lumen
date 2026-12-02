@@ -2076,8 +2076,8 @@
   "mix_production_release": {
     "production_root_updated": true,
     "boot_and_handoff": "native_desktop_and_authenticated_lan_verified",
-    "component_lock": "d4eb2285b1bfd58bcad755276931841786f54366",
-    "rootfs_sha256": "df3519bb690d16bee061fa0af0f9dc20c325c979a9fecdc191998daf3bf32f86",
+    "component_lock": "a4a1c1c515277c35dc8a6e1851bfe436110007c1",
+    "rootfs_sha256": "1e41212abfe54a00056ab93e7fca7c22cb4e9db0a544d0ec0d56b20d856d9f65",
     "evidence": "experience-mix.json",
     "workbench_post_preview_rss_kib": 2888,
     "wlan_factory_identity": "verified_on_device_after_reboot",
@@ -2092,7 +2092,15 @@
     },
     "hardware_window_returned": true,
     "s2_s3_72_and_90_both_full_rate": false,
-    "last_acceptance": "prototypes/l5-cognitive/device-acceptance/experience-mix.json",
-    "wearer_confirmed_companion_opens_command_capsule": true
+    "last_acceptance": "prototypes/l5-cognitive/device-acceptance/direct-controller-home-mix.json",
+    "wearer_confirmed_companion_opens_command_capsule": true,
+    "home_recenter": {
+      "evidence": "prototypes/l5-cognitive/device-acceptance/direct-controller-home-mix.json",
+      "production_root_updated": true,
+      "physical_events_observed": 1,
+      "wearer_confirmed": null,
+      "desktop_restarted": true,
+      "system_rebooted": false
+    }
   }
 }

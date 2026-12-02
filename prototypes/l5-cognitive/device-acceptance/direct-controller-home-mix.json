@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "device": "Qiyu MIX (A081)",
+  "input": "physical controller MODE1 system button, mask 0x40",
+  "interaction": {
+    "hands": [
+      "left",
+      "right"
+    ],
+    "continuous_hold_ms": 1000,
+    "one_shot_until_release": true,
+    "short_press_recenters": false,
+    "requires_controller_optical_pose": false,
+    "requires_valid_head_pose": true,
+    "scope": "horizontal position and yaw with height, pitch and roll preserved",
+    "orientation_only_tracking": "retains the last horizontal position"
+  },
+  "source_commits": {
+    "xr-monado": "c3a0a86516cd62c7e21538e9acfe35a2c17ad95a",
+    "vultra-compositor": "88523252da71f80735853cce2cf78f8b4d4ef6b3",
+    "xr-image-tools": "a4a1c1c515277c35dc8a6e1851bfe436110007c1"
+  },
+  "package_verification": {
+    "production_root": true,
+    "atw": true,
+    "mapped_library_and_running_compositor_match": true,
+    "installed_versions": {
+      "xr-monado-direct": "25.0.0+xr32~lumen7+mix3",
+      "xr-monado-native-runtime": "25.0.0+xr32~lumen7+mix3",
+      "xr-runtime-passthrough": "25.0.0+xr32~lumen7+mix3",
+      "xr-shell-direct": "0.3.28+lumen12+mix5",
+      "xr-shell": "0.3.28+lumen12+mix5"
+    },
+    "elf": {
+      "/usr/bin/xr-shell-direct": "15246dceacb32e349a2e4efd9a866c052c66868c150edbd7cdb3bdaaa63f4817",
+      "/usr/lib/aarch64-linux-gnu/libvultra-direct.so": "8e022a07512f193576bfebe3fd12a72cf7d4af0edd450bc9e0ebacbbbf591f9d"
+    },
+    "signed_repository_verified_on_device": true,
+    "transaction": {
+      "installed_from_offline_signed_source": 5,
+      "removed_packages": 0,
+      "session_restarted": true,
+      "rebooted": false
+    }
+  },
+  "rootfs_sha256": "1e41212abfe54a00056ab93e7fca7c22cb4e9db0a544d0ec0d56b20d856d9f65",
+  "automated": {
+    "host_compositor_offline": {
+      "passed": 13,
+      "failed": 0,
+      "ignored_requires_x_server": 1,
+      "warnings_as_errors": true
+    },
+    "qemu_arm64": {
+      "space_tests": 2,
+      "space_assertions": 54,
+      "controller_suite_tests": 6,
+      "controller_suite_assertions": 769
+    },
+    "mix_arm64_regressions": {
+      "architecture": "arm64",
+      "process": "ordinary session user on MIX",
+      "passed": true,
+      "suites": {
+        "tests_vultra_direct": {
+          "filter": "Home*",
+          "test_cases": 2,
+          "assertions": 54,
+          "sha256": "ab232bcfa102841bc2b84a1a210416b74e11921ba6e33d04e18b6af02ba44867"
+        },
+        "tests_qiyu_controllers": {
+          "filter": "Home*",
+          "test_cases": 1,
+          "assertions": 26,
+          "sha256": "be0f31198b91e0a41295495649e600db2bfdde930f7d4d69223cf0273d2701dc"
+        }
+      }
+    }
+  },
+  "physical": {
+    "same_compositor": true,
+    "events": [
+      {
+        "hands_mask": 2,
+        "count": 1,
+        "horizontal_origin": true,
+        "floor_preserved": true
+      }
+    ]
+  },
+  "wearer": {
+    "view_confirmed": null
+  },
+  "handoff": {
+    "returned_to_user": true,
+    "production_desktop": {
+      "production_atw": true,
+      "head_packets": 48,
+      "head_age_p50_ms": 0.605,
+      "head_age_p95_ms": 1.687,
+      "dpkg_audit_clean": true,
+      "isolated_replay_active": false
+    },
+    "temporary_device_files_removed": true,
+    "protected_partition_written": false
+  }
+}
