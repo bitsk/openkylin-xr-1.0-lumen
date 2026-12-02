@@ -1,0 +1,163 @@
+{
+  "fixture": "certified opaque GTK underlay with a poisoned sky clear",
+  "sky_shader_commit": "2959096eba85f166facc8c02ebd242f775842ded",
+  "window_shader_commit": "833c4b9e77137b9596feb041524aa24e5d42c8ba",
+  "exporter_commit": "74691888361e195884746f07a4523e17e73f12e4",
+  "renderer": "production diffuse single-scattering sky and generic-order flat GTK shaders",
+  "input": "Two headless GTK3 windows with text, buttons, progress bars, rounded alpha edges and a transparent aperture. A deterministic coloured atmosphere uniform lights the sky.",
+  "calibration": "Private native MIX calibration mesh. Independent red, green, and blue rays in two 1920 by 1832 eye viewports.",
+  "method": "Clear the attachment magenta. Draw either the full sky or its certified complement. Repeat each arm with and without GTK colour. Compare all RGB samples after sRGB attachment readback.",
+  "commands_per_eye": [
+    {
+      "2": 4,
+      "1": 4,
+      "0": 1
+    },
+    {
+      "2": 4,
+      "1": 3,
+      "0": 1
+    }
+  ],
+  "texture_domains": {
+    "local": "local VkImage",
+    "ubwc": "front GTK from exported/imported compressed allocation; rear GTK from local staging"
+  },
+  "validation_limit_rgb_codes": 1,
+  "software_control": {
+    "gpu": "llvmpipe (LLVM 21.1.8, 256 bits)",
+    "validation_per_capture": {
+      "full-sky": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "cut-sky": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "full-sky-alone": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "cut-sky-alone": {
+        "errors": 0,
+        "warnings": 0
+      }
+    },
+    "eyes": [
+      {
+        "eye": 0,
+        "poisoned_sky_pixels": 354198,
+        "sky_outside_mask_over_one": 0,
+        "residual_poison_pixels": 0,
+        "scene_changed_rgb_pixels": 0,
+        "max_rgb_delta": 0,
+        "pixels_over_one": 0
+      },
+      {
+        "eye": 1,
+        "poisoned_sky_pixels": 340860,
+        "sky_outside_mask_over_one": 0,
+        "residual_poison_pixels": 0,
+        "scene_changed_rgb_pixels": 0,
+        "max_rgb_delta": 0,
+        "pixels_over_one": 0
+      }
+    ],
+    "passed": true
+  },
+  "mix": {
+    "local": {
+      "gpu": "Turnip Adreno (TM) 650",
+      "validation_per_capture": {
+        "full-sky": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "cut-sky": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "full-sky-alone": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "cut-sky-alone": {
+          "errors": 0,
+          "warnings": 0
+        }
+      },
+      "eyes": [
+        {
+          "eye": 0,
+          "poisoned_sky_pixels": 354198,
+          "sky_outside_mask_over_one": 0,
+          "residual_poison_pixels": 0,
+          "scene_changed_rgb_pixels": 10,
+          "max_rgb_delta": 1,
+          "pixels_over_one": 0
+        },
+        {
+          "eye": 1,
+          "poisoned_sky_pixels": 340860,
+          "sky_outside_mask_over_one": 0,
+          "residual_poison_pixels": 0,
+          "scene_changed_rgb_pixels": 11,
+          "max_rgb_delta": 1,
+          "pixels_over_one": 0
+        }
+      ],
+      "passed": true
+    },
+    "ubwc": {
+      "gpu": "Turnip Adreno (TM) 650",
+      "validation_per_capture": {
+        "full-sky": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "cut-sky": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "full-sky-alone": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "cut-sky-alone": {
+          "errors": 0,
+          "warnings": 0
+        }
+      },
+      "eyes": [
+        {
+          "eye": 0,
+          "poisoned_sky_pixels": 354198,
+          "sky_outside_mask_over_one": 0,
+          "residual_poison_pixels": 0,
+          "scene_changed_rgb_pixels": 10,
+          "max_rgb_delta": 1,
+          "pixels_over_one": 0
+        },
+        {
+          "eye": 1,
+          "poisoned_sky_pixels": 340860,
+          "sky_outside_mask_over_one": 0,
+          "residual_poison_pixels": 0,
+          "scene_changed_rgb_pixels": 11,
+          "max_rgb_delta": 1,
+          "pixels_over_one": 0
+        }
+      ],
+      "passed": true
+    }
+  },
+  "evidence_scope": "Physical GPU render-target readback. The four controls measure optical coverage and colour; timing and wearer judgement are separate.",
+  "reproduce": {
+    "prepare": "prepare-sky-optics.py COMPOSITOR GTK_KIT NATIVE_EXPORTER NEW_KIT",
+    "run": [
+      "sh run.sh local local",
+      "sh run.sh ubwc ubwc"
+    ]
+  }
+}

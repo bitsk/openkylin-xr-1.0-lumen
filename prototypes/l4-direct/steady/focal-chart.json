@@ -1,0 +1,136 @@
+{
+  "device": "MIX A081 / Turnip Adreno 650",
+  "scope": "Physical-resolution production focal single-plane text chart in an imported QCOM compressed target. The rounded-window and timewarp cases require separate comparisons.",
+  "source": [
+    "e19b8d0ce92b39eb05316a7bcb2c35bd095e5be0",
+    "7dee40d3630155bde2a1922547cb5e611f73ea35"
+  ],
+  "width": 1920,
+  "height": 3664,
+  "input_image": [
+    1600,
+    900
+  ],
+  "input_sha256": "878f5f7e13e73c94258a0c7d9a68eb60739548b45092520b5281f2680642acb3",
+  "method": "Each colour uses its own polynomial at physical pixel centres. The chart edge is sampled in 0.25 source-pixel intervals. MTF50 uses the normalized Fourier magnitude of the Hann-windowed ESF derivative. Signed edge50 is in source texels relative to the prescribed slanted edge.",
+  "validation_errors": [
+    0,
+    0
+  ],
+  "validation_warnings": [
+    0,
+    0
+  ],
+  "eyes": [
+    {
+      "eye": 0,
+      "rgb_max_abs": [
+        0,
+        0,
+        0
+      ],
+      "pixels_above_one": 0,
+      "original_rgba_sha256": "f77a1898b6e1b0ee8220dd918d34db48a34ca8912203e5a09f267390c804728e",
+      "candidate_rgba_sha256": "f77a1898b6e1b0ee8220dd918d34db48a34ca8912203e5a09f267390c804728e",
+      "mtf50": {
+        "left": {
+          "R": [
+            0.6270128477345764,
+            0.6270128477345764
+          ],
+          "G": [
+            0.564524574746938,
+            0.564524574746938
+          ],
+          "B": [
+            0.5672030130329927,
+            0.5672030130329927
+          ]
+        },
+        "center": {
+          "R": [
+            0.3270353976098991,
+            0.3270353976098991
+          ],
+          "G": [
+            0.32422497511769444,
+            0.32422497511769444
+          ],
+          "B": [
+            0.3335721315466616,
+            0.3335721315466616
+          ]
+        },
+        "right": {
+          "R": [
+            0.5354681234776173,
+            0.5354681234776173
+          ],
+          "G": [
+            0.5135368629948966,
+            0.5135368629948966
+          ],
+          "B": [
+            0.517523640164939,
+            0.517523640164939
+          ]
+        }
+      }
+    },
+    {
+      "eye": 1,
+      "rgb_max_abs": [
+        0,
+        0,
+        0
+      ],
+      "pixels_above_one": 0,
+      "original_rgba_sha256": "111746f2b628520ca019db7cf4eb34a10029e39d4bb018c759b415fe2bc9d89c",
+      "candidate_rgba_sha256": "111746f2b628520ca019db7cf4eb34a10029e39d4bb018c759b415fe2bc9d89c",
+      "mtf50": {
+        "left": {
+          "R": [
+            0.4496229667794571,
+            0.4496229667794571
+          ],
+          "G": [
+            0.5281659358314112,
+            0.5281659358314112
+          ],
+          "B": [
+            0.5292229191134687,
+            0.5292229191134687
+          ]
+        },
+        "center": {
+          "R": [
+            0.32825826425845517,
+            0.32825826425845517
+          ],
+          "G": [
+            0.3254907889210874,
+            0.3254907889210874
+          ],
+          "B": [
+            0.3323419389104496,
+            0.3323419389104496
+          ]
+        },
+        "right": {
+          "R": [
+            0.5241691920792609,
+            0.5241691920792609
+          ],
+          "G": [
+            0.5140535457447467,
+            0.5140535457447467
+          ],
+          "B": [
+            0.5127748790935961,
+            0.5127748790935961
+          ]
+        }
+      }
+    }
+  ]
+}

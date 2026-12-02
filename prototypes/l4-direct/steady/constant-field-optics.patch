@@ -1,0 +1,33 @@
+--- a/panel-readback.cpp
++++ b/panel-readback.cpp
+@@ -631,7 +631,10 @@
+                 std::memset(counters.map,0xff,W*2*H*4);
+             }
+             const auto alignment=prop.limits.minUniformBufferOffsetAlignment;
+-            const auto stride=(sizeof(block)+alignment-1)/alignment*alignment;
++            const std::array banks={load("constant0.block"),load("constant1.block")};
++            const size_t uniformSize=banks[0].size()*sizeof(uint32_t);
++            if(banks[1].size()!=banks[0].size() || uniformSize<sizeof(block)) throw runtime_error("invalid stereo colour certificate");
++            const auto stride=(uniformSize+alignment-1)/alignment*alignment;
+             auto u = buffer(2*stride, BufferUsageFlagBits::eUniformBuffer);
+             std::array<DescriptorImageInfo, 13> desc;
+             desc.fill(descriptor(*surfaceSampler, *texture.view));
+@@ -647,8 +650,16 @@
+             for(unsigned eye=0;eye<2;++eye) {
+                 for(int i=0;i<int(block.settings[0]);++i)
+                     block.projected_bounds[i]=projection_bounds(block.shapes[i],offsets[eye]);
+-                std::memcpy(static_cast<char*>(u.map)+eye*stride,&block,sizeof(block));
+-                DescriptorBufferInfo buf(*u.buf,eye*stride,sizeof(block));
++                auto bytes=static_cast<char*>(u.map)+eye*stride;
++                std::memcpy(bytes,banks[eye].data(),uniformSize);
++                auto* native=reinterpret_cast<DirectBlock*>(bytes);
++                for(int i=0;i<int(block.settings[0]);++i) block.shapes[i].effect=native->shapes[i].effect;
++                std::memcpy(bytes,&block,sizeof(block));
++                if (std::getenv("XR_OPTICS_POISON_FIELD")) {
++                    const Vec poison={1.f,0.f,1.f,1.f};
++                    for (int i=0;i<12;++i) std::memcpy(bytes+uniformSize-(12-i)*sizeof(Vec),&poison,sizeof(Vec));
++                }
++                DescriptorBufferInfo buf(*u.buf,eye*stride,uniformSize);
+                 std::array<WriteDescriptorSet, 2> wr = {
+                     WriteDescriptorSet(sets[eye], 0, 0, 1, DescriptorType::eUniformBuffer, nullptr, &buf),
+                     WriteDescriptorSet(sets[eye], 1, 0, 13, DescriptorType::eCombinedImageSampler, desc.data())};

@@ -1,0 +1,90 @@
+{
+  "device": "MIX A081 Adreno 650",
+  "run": "releasepixels",
+  "capture": "Pre-present native-resolution BGRA8_SRGB warp, 1920 x 1832 per eye; two GTK windows, qingkong",
+  "diagnostic_elf_sha256": "2a9a6c5fde294a21e83ee16e01747d2e9c8c799ce3ce0a8b2cdc69c28a0eee52",
+  "sources": {
+    "vultra-compositor": "4e9db8cc8440a74f7eaae56d40c53b9a49a625e6",
+    "xr-agent-avatar": "fee44a5519ccf11693a9658d641d8ccf11471bff",
+    "xr-protocols": "2725dc235fa56922e785aaeb40dd074769712c2c",
+    "hyperspace-wm": "b6287267e2b1919610b18c9c7ebc20dd759a58dc",
+    "xr-spatial-kit": "9908910f1255e6fecbf8025906ce02627892ce5c",
+    "xr-input-avatars": "c1164d3e6ec23ffe3c31bd3e297a39aa78601bae",
+    "xr-agxrui-bridge": "ec935d85beca0327c5601c621dbc5906a2e97907",
+    "xr-wayland": "e4f48c4745d0a10afde58de854e983758b5e191b"
+  },
+  "method": "Top row left eye, bottom row right eye. Each tile is an unchanged 96 x 96 RGB crop of the same panel coordinates. Columns follow the samples array. Diagnostic difference counts require max channel > 8 against both hidden controls and control-control max < 5. Live tracking remained enabled. The comparison does not measure optical error.",
+  "crop_origin_xy": [
+    [
+      185,
+      1548
+    ],
+    [
+      174,
+      1521
+    ]
+  ],
+  "samples": [
+    {
+      "model": "absent",
+      "frame": 1009,
+      "mature_source": 982,
+      "bgra8_sha256": "9a6f3feb757ab09df04514781552dfed95d70865b22cf5051f5c76d7567e1dc8",
+      "changed_pixels_over_eight": [
+        0,
+        0
+      ]
+    },
+    {
+      "model": "light_only",
+      "frame": 1142,
+      "mature_source": 1104,
+      "bgra8_sha256": "33957632a1988be507e1a768f5b601f3f055db17f44e95d194f2ea6de109c510",
+      "changed_pixels_over_eight": [
+        39,
+        40
+      ]
+    },
+    {
+      "model": "optical_crystal_core",
+      "frame": 1262,
+      "mature_source": 1223,
+      "bgra8_sha256": "37dab5a1ae5015e918f82f419bb59b3838ab9679394bb1e003edee35c058e897",
+      "changed_pixels_over_eight": [
+        1685,
+        1750
+      ]
+    },
+    {
+      "model": "origami_sky_bird",
+      "frame": 1379,
+      "mature_source": 1348,
+      "bgra8_sha256": "c72575cdeb07db258f915c6053dd3ceb91fb2d9b0c2008b8f1fa51e650d9ed74",
+      "changed_pixels_over_eight": [
+        551,
+        581
+      ]
+    },
+    {
+      "model": "porcelain_spirit",
+      "frame": 1500,
+      "mature_source": 1463,
+      "bgra8_sha256": "439185275a18e175d53588c1dafb962b93441e1ebbfe31d83fb034a4bf18ac15",
+      "changed_pixels_over_eight": [
+        861,
+        890
+      ]
+    },
+    {
+      "model": "absent2",
+      "frame": 1617,
+      "mature_source": 1592,
+      "bgra8_sha256": "ca0d7ee7e1d5deda8fa1adbc92596f154b22c635a22246ac9f9131a1add9ed8a",
+      "changed_pixels_over_eight": [
+        0,
+        0
+      ]
+    }
+  ],
+  "crops_sha256": "f3d557b94d3313c7a67d97153ebbcec38fa5c7b1385ca87e8d8f97b8cd1a6db5"
+}

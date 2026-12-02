@@ -1529,6 +1529,31 @@
           "spatial_pointer_xcb_capture_window_arbitration_verified": true,
           "required": "Actual encoder and remote receiver, or DRM lease, DP optics and HID input on the target device."
         }
+      },
+      "mix_steady_frame": {
+        "status": "partial",
+        "physical_device": "MIX A081",
+        "normal_single_pass_trace": "lockedscene",
+        "display_timing_traces": [
+          "locked72",
+          "locked90",
+          "lockedmixed"
+        ],
+        "gallery_pngs": 0,
+        "required_gallery_pngs": 5,
+        "evidence": "prototypes/l5-cognitive/device-acceptance/steady-mix.json",
+        "wearer_acceptance": "pending",
+        "unmet": [
+          "full two-window scene under 12.5 ms",
+          "focus warp strictly under 3 ms",
+          "new presentations for every hardware refresh in all required scenes",
+          "whole-field angular reprojection within one RGB code at nonzero pose delta"
+        ],
+        "cognitive_slice_hard_kill": [
+          "lockedkill90",
+          "lockedkill72"
+        ],
+        "gallery_manifest": "prototypes/l5-cognitive/device-acceptance/screenshots/manifest.json"
       }
     },
     {

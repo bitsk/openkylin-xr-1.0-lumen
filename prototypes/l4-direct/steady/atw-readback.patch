@@ -1,0 +1,170 @@
+--- a/panel-readback.cpp
++++ b/panel-readback.cpp
+@@ -54,7 +54,7 @@
+ using namespace std::filesystem;
+ constexpr uint32_t W = 1920, H = 1832, SW = 1600, SH = 900, EW = 1532, EH = 1604;
+ constexpr float TX = .0609f / .0578449f, TY = .068f / .0578449f;
+-enum class RenderKind { Spatial, Mesh, Direct, Sky, Glass };
++enum class RenderKind { Spatial, Mesh, Direct, Sky, Glass, WarpBackground, WarpFocus, WarpCore };
+ struct SpatialItem {
+     Vec centre, right, down, uv, logical, extra, tint, controls;
+ };
+@@ -63,7 +63,7 @@
+     float begin[16], end[16];
+ };
+ struct DirectShape {
+-    Vec centre, right, down, pixels, material, tint;
++    Vec centre, right, down, pixels, material, tint; Vec effect{};
+ };
+ struct DirectBlock {
+     Vec sky[3], glass, foreground, accent, optics, settings;
+@@ -111,6 +111,7 @@
+         throw runtime_error("unknown input memory domain");
+     const bool ubwc = domain == "ubwc";
+     const std::string mode = argv[1];
++    const bool warp_test = mode=="warp";
+     const bool trimmed = mode == "direct-trim";
+     const bool skytiles = mode == "window-sky";
+     const unsigned draw_words = skytiles ? 8 : 7;
+@@ -125,7 +126,7 @@
+     const bool layers = dual || mode == "layers";
+     if (layers && argc != 9) throw runtime_error("layers requires a Scene block and sample-count output");
+     const bool measure_counts = layers && std::string_view(argv[8]) != "-";
+-    if (mode != "two-pass" && mode != "direct" && !underlay && !overlay && !trimmed && !tiled && !stack && !layers)
++    if (!warp_test && mode != "two-pass" && mode != "direct" && !underlay && !overlay && !trimmed && !tiled && !stack && !layers)
+         throw runtime_error("unknown mode");
+     bool direct = mode != "two-pass";
+     if (!direct && argc >= 8) throw runtime_error("curve applies to direct geometry only");
+@@ -351,7 +352,7 @@
+             c.setScissor(0, Rect2D({0, int32_t(y)}, {w, h}));
+         };
+         auto createPipeline = [&](PipelineLayout layout, RenderKind kind) {
+-            const auto name = kind == RenderKind::Glass ? "glass" : kind == RenderKind::Sky ? "sky" :
++            const auto name = kind == RenderKind::WarpCore ? "core" : kind == RenderKind::WarpBackground ? "background" : kind == RenderKind::WarpFocus ? "focus" : kind == RenderKind::Glass ? "glass" : kind == RenderKind::Sky ? "sky" :
+                 kind == RenderKind::Spatial ? "spatial" : (kind == RenderKind::Mesh ? "mesh" : "raycast");
+             auto codeV = load((shaders / (string(name) + ".vert.spv")).c_str()),
+                  codeF = load((shaders / (string(name) + ".frag.spv")).c_str());
+@@ -460,6 +461,106 @@
+         };
+         auto panelFb = framebuffer(panel);
+         const float offsets[2] = {-.0317f, .0317f};
++if (warp_test) {
++    const bool focus = std::getenv("XR_FIXTURE_FOCUS")!=nullptr;
++    const float degrees=std::getenv("XR_FIXTURE_YAW")?std::stof(std::getenv("XR_FIXTURE_YAW")):0.f;
++    auto hist=make_image(W,2*H,color,sampled|ImageUsageFlagBits::eTransferDst);
++    auto lut=make_image(384,384*6,Format::eR16G16Unorm,sampled|ImageUsageFlagBits::eTransferDst);
++    auto upload=[&](auto& image,const string& file,uint32_t width,uint32_t height){
++        auto bytes=load(file.c_str());if(bytes.size()!=size_t(width)*height)throw runtime_error("image size mismatch");
++        auto stage=buffer(bytes.size()*4,BufferUsageFlagBits::eTransferSrc);std::memcpy(stage.map,bytes.data(),bytes.size()*4);
++        transition(*image.image,ImageLayout::eUndefined,ImageLayout::eTransferDstOptimal,{},AccessFlagBits::eTransferWrite,PipelineStageFlagBits::eTopOfPipe,PipelineStageFlagBits::eTransfer);
++        BufferImageCopy copy(0,0,0,ImageSubresourceLayers(ImageAspectFlagBits::eColor,0,0,1),{0,0,0},{width,height,1});
++        c.copyBufferToImage(*stage.buf,*image.image,ImageLayout::eTransferDstOptimal,copy);
++        transition(*image.image,ImageLayout::eTransferDstOptimal,ImageLayout::eShaderReadOnlyOptimal,AccessFlagBits::eTransferWrite,AccessFlagBits::eShaderRead,PipelineStageFlagBits::eTransfer,PipelineStageFlagBits::eVertexShader|PipelineStageFlagBits::eFragmentShader);
++        return stage;
++    };
++    auto history_stage=upload(hist,string(std::getenv("XR_FIXTURE_HISTORY")),W,2*H);
++    auto lut_stage=upload(lut,string(std::getenv("XR_FIXTURE_LUT")),384,384*6);
++    auto clamp=si;clamp.addressModeU=clamp.addressModeV=clamp.addressModeW=SamplerAddressMode::eClampToEdge;
++    auto history_sampler=dev->createSamplerUnique(clamp);
++    std::array<DescriptorSetLayoutBinding,4> warp_bindings{
++        DescriptorSetLayoutBinding(0,DescriptorType::eUniformBuffer,1,both),
++        DescriptorSetLayoutBinding(1,DescriptorType::eCombinedImageSampler,1,frag),
++        DescriptorSetLayoutBinding(3,DescriptorType::eCombinedImageSampler,1,frag),
++        DescriptorSetLayoutBinding(10,DescriptorType::eCombinedImageSampler,1,vert)}; auto dl=dev->createDescriptorSetLayoutUnique(DescriptorSetLayoutCreateInfo({},warp_bindings));
++    auto pl=dev->createPipelineLayoutUnique(PipelineLayoutCreateInfo({},*dl));
++    auto background=createPipeline(*pl,RenderKind::WarpBackground);
++    auto foreground=createPipeline(*pl,RenderKind::WarpFocus);
++    UniquePipeline core; if(std::getenv("XR_FIXTURE_CORE") && !std::getenv("XR_FIXTURE_SINGLE"))core=createPipeline(*pl,RenderKind::WarpCore);
++    struct Uniform{Vec delta, rotation, fov, panel, rect, right, down, offset, origin;std::array<int32_t,4> grid;};
++    static_assert(sizeof(Uniform)==160);
++    const auto align=phys.getProperties().limits.minUniformBufferOffsetAlignment;
++    const size_t stride=(sizeof(Uniform)+align-1)/align*align;
++    auto uniforms=buffer(2*stride,BufferUsageFlagBits::eUniformBuffer);
++    std::array<DescriptorSet,2> sets{setFor(*dl),setFor(*dl)};
++    std::array<std::array<uint32_t,2>,2> coarse{};
++    std::vector<uint32_t> compact;
++    for(unsigned i=0;i<2;i++){
++        const float theta=degrees*3.14159265358979f/360.f;
++        const Vec rot{0,std::sin(theta),0,std::cos(theta)};
++        Uniform u{rot,rot,{-TX,TX,TY,-TY},{0,1,-1,0},{0,i*.5f,1,.5f},std::getenv("XR_FIXTURE_RAW_AXES")?Vec{1,0,0,1.8f}:Vec{1/1.8f,0,0,0},std::getenv("XR_FIXTURE_RAW_AXES")?Vec{0,-1,0,1.0125f}:Vec{0,-1/1.0125f,0,0},{offsets[i],0,1,0},std::getenv("XR_FIXTURE_RAW_AXES")?Vec{.5f/W,.5f/H,1600,900}:Vec{.5f/W,.5f/H,0,0},{int(i),165,165,focus?1:0}};
++        if (focus && std::getenv("XR_FIXTURE_SINGLE")) {
++            const int top = int(i) * H + 700;
++            const int bottom = int(i) * H + 1132;
++            u.grid[1] = 736 | (top << 16);
++            u.grid[2] = 1184 | (bottom << 16);
++            u.grid[3] |= std::getenv("XR_FIXTURE_SKIP_CORE") ? 16 : 8;
++        }
++        std::memcpy(static_cast<char*>(uniforms.map)+i*stride,&u,sizeof(u));
++        DescriptorBufferInfo b(*uniforms.buf,i*stride,sizeof(u));
++        auto rd=descriptor(*history_sampler,*hist.view),fd=descriptor(*surfaceSampler,*texture.view),ld=descriptor(*history_sampler,*lut.view);
++        std::array<WriteDescriptorSet,4> writes{
++          WriteDescriptorSet(sets[i],0,0,1,DescriptorType::eUniformBuffer,nullptr,&b),
++          WriteDescriptorSet(sets[i],1,0,1,DescriptorType::eCombinedImageSampler,&rd),
++          WriteDescriptorSet(sets[i],3,0,1,DescriptorType::eCombinedImageSampler,&fd),
++          WriteDescriptorSet(sets[i],10,0,1,DescriptorType::eCombinedImageSampler,&ld)};
++        dev->updateDescriptorSets(writes,{});
++        const uint32_t base=indices[ranges[i*2]],cols=indices[ranges[i*2]+2]-base,rows=1+ranges[i*2+1]/(2*cols+2);
++        coarse[i][0]=compact.size();
++        for(uint32_t top=0;top<rows-1;top+=4){uint32_t bottom=std::min(top+4,rows-1);
++          compact.push_back(base+top*cols);
++          for(uint32_t x=0;x<cols-1;x+=4){compact.push_back(base+top*cols+x);compact.push_back(base+bottom*cols+x);}
++          compact.push_back(base+top*cols+cols-1);compact.push_back(base+bottom*cols+cols-1);compact.push_back(base+bottom*cols+cols-1);}
++        if (std::getenv("XR_FIXTURE_HOLE") && focus && !std::getenv("XR_FIXTURE_SKIP_CORE")) {
++            auto subset = load(("hole" + std::to_string(i) + ".indices").c_str());
++            compact.resize(coarse[i][0]);
++            compact.insert(compact.end(), subset.begin(), subset.end());
++        }
++        coarse[i][1]=compact.size()-coarse[i][0];
++    }
++    auto coarse_ib=buffer(compact.size()*4,BufferUsageFlagBits::eIndexBuffer);
++    std::memcpy(coarse_ib.map,compact.data(),compact.size()*4);
++    beginPass(*panelFb,W,2*H);
++    for(unsigned eye=0;eye<2;eye++){
++        viewport(eye*H,W,H);
++        c.bindDescriptorSets(PipelineBindPoint::eGraphics,*pl,0,sets[eye],{});
++        c.bindVertexBuffers(0,*vb.buf,DeviceSize(0));c.bindIndexBuffer(*coarse_ib.buf,0,IndexType::eUint32);
++        c.bindPipeline(PipelineBindPoint::eGraphics,*background);
++        c.drawIndexed(coarse[eye][1],1,coarse[eye][0],0,0);
++        if(focus){
++          c.bindPipeline(PipelineBindPoint::eGraphics,*foreground);
++          // Exact calibrated vertices throughout the focus chart. The production compositor
++          // restricts this draw to its focus bounds. Report central chart ROI independently.
++          if (std::getenv("XR_FIXTURE_HOLE_PAIR")) {
++            c.bindIndexBuffer(*ib.buf, 0, IndexType::eUint32);
++            c.setScissor(0, Rect2D({500, int32_t(eye*H+490)}, {920,830}));
++            c.drawIndexed(ranges[2*eye+1],1,ranges[2*eye],0,0);
++          } else {
++            drawEyeMesh(eye);
++          }
++          if(core){
++            c.bindPipeline(PipelineBindPoint::eGraphics,*core);
++            c.setScissor(0,Rect2D({736,int32_t(eye*H+700)},{448,432}));
++            c.drawIndexed(ranges[2*eye+1],1,ranges[2*eye],0,0);
++          }
++
++        }
++    }
++    finishPanel();
++    dev->unmapMemory(*history_stage.memory);dev->unmapMemory(*lut_stage.memory);dev->unmapMemory(*uniforms.memory);dev->unmapMemory(*coarse_ib.memory);
++} else
++
+         if (!direct) {
+             auto lEye = make_image(EW, EH, color, attach | sampled),
+                  rEye = make_image(EW, EH, color, attach | sampled);
+@@ -656,6 +757,7 @@
+             for (unsigned eye = 0; eye < 2; ++eye) {
+                 c.bindDescriptorSets(PipelineBindPoint::eGraphics,*pl,0,sets[eye],{});
+                 Vec pose[4] = {{0, 0, 0, 1}, {offsets[eye], 0, 0, 0}, {-TX, TX, TY, -TY}, {0, 1, -1, 0}};
++                if (const char *a=std::getenv("XR_FIXTURE_YAW")) {const float theta=std::stof(a)*3.14159265358979f/360.f;pose[0]={0,std::sin(theta),0,std::cos(theta)};}
+                 c.pushConstants(*pl, both, 0, sizeof(pose), pose);
+                 if (dual) {
+                     for (int rank=0;rank<int(block.settings[0]);++rank) {
+@@ -663,7 +765,7 @@
+                             c.bindPipeline(PipelineBindPoint::eGraphics,
+                                 block.shapes[i].material[0]<0 ? *glassPipe : *pipe);
+                             c.bindDescriptorSets(PipelineBindPoint::eGraphics,*pl,0,layerSets[eye][i],{});
+-                            const std::array<int,4> draw{i,rank,0,0};
++                            const std::array<int,4> draw{i,chart ? -1 : rank,0,-1};
+                             c.pushConstants(*pl,both,64,16,draw.data());
+                             drawEyeMesh(eye);
+                         }

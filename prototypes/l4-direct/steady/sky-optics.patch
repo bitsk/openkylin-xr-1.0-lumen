@@ -1,0 +1,77 @@
+--- a/panel-readback.cpp
++++ b/panel-readback.cpp
+@@ -120,8 +120,11 @@
+     const bool overlay = mode == "transparent-ui";
+     const bool underlay = mode == "underlay";
+     const bool stack = mode == "depth-stack";
+-    const bool cropped = mode == "multidraw-crop";
+-    const bool chart = cropped || mode == "multidraw-chart";
++    const bool sky_cut = mode == "cut-sky" || mode == "cut-sky-alone";
++    const bool alone = mode == "full-sky-alone" || mode == "cut-sky-alone";
++    const bool sky_chart = sky_cut || mode == "full-sky" || mode == "full-sky-alone";
++    const bool cropped = sky_cut || mode == "multidraw-crop";
++    const bool chart = sky_chart || cropped || mode == "multidraw-chart";
+     const bool dual = chart || mode == "multidraw";
+     const bool layers = dual || mode == "layers";
+     if (layers && argc != 9) throw runtime_error("layers requires a Scene block and sample-count output");
+@@ -251,7 +254,7 @@
+             draws=load("cropped.draws");
+             if (draws.empty() || draws.size()%8!=0) throw runtime_error("invalid crop command count");
+             for(size_t k=0;k<draws.size();k+=8) {
+-                if(draws[k]>1 || draws[k+1]>1 || !draws[k+4] || !draws[k+5]
++                if(draws[k]>1 || draws[k+1]>2 || !draws[k+4] || !draws[k+5]
+                     || uint64_t(draws[k+2])+draws[k+4]>W || draws[k+3]<draws[k]*H
+                     || uint64_t(draws[k+3])+draws[k+5]>(draws[k]+1)*H
+                     || uint64_t(draws[k+6])+draws[k+7]>indices.size())
+@@ -353,7 +356,7 @@
+                 c.resetQueryPool(*times, 0, 2);
+                 c.writeTimestamp(PipelineStageFlagBits::eTopOfPipe, *times, 0);
+             }
+-            ClearValue clear(ClearColorValue(array<float, 4>{0, 0, 0, 1}));
++            ClearValue clear(ClearColorValue(array<float, 4>{0.99f, 0.0f, 0.98f, 1}));
+             c.beginRenderPass(RenderPassBeginInfo(*rp, fb, Rect2D({0, 0}, {w, h}), clear),
+                               SubpassContents::eInline);
+         };
+@@ -396,7 +399,7 @@
+             PipelineColorBlendAttachmentState ba{};
+             ba.colorWriteMask = ColorComponentFlagBits::eR | ColorComponentFlagBits::eG |
+                                 ColorComponentFlagBits::eB | ColorComponentFlagBits::eA;
+-            if (dual) {
++            if (dual && kind != RenderKind::Sky) {
+                 ba.blendEnable = VK_TRUE;
+                 ba.srcColorBlendFactor = BlendFactor::eOne;
+                 ba.dstColorBlendFactor = BlendFactor::eOneMinusSrc1Color;
+@@ -561,7 +564,7 @@
+             UniquePipeline glassPipe;
+             if (dual && !chart) glassPipe = createPipeline(*pl, RenderKind::Glass);
+             UniquePipeline skyPipe;
+-            if (skytiles) skyPipe = createPipeline(*pl, RenderKind::Sky);
++            if (skytiles || sky_chart) skyPipe = createPipeline(*pl, RenderKind::Sky);
+             std::array<DescriptorSet,2> sets={setFor(*dl),setFor(*dl)};
+             DirectBlock block{};
+             if (argc == 9 && !fixture && !layers) {
+@@ -674,6 +677,24 @@
+                 c.bindDescriptorSets(PipelineBindPoint::eGraphics,*pl,0,sets[eye],{});
+                 Vec pose[4] = {{0, 0, 0, 1}, {offsets[eye], 0, 0, 0}, {-TX, TX, TY, -TY}, {0, 1, -1, 0}};
+                 c.pushConstants(*pl, both, 0, sizeof(pose), pose);
++                if (sky_chart) {
++                    std::array<int,4> params{0,-1,0,-1};
++                    c.pushConstants(*pl,both,64,16,params.data());
++                    c.bindPipeline(PipelineBindPoint::eGraphics,*skyPipe);
++                    if (!sky_cut) {
++                        drawEyeMesh(eye);
++                    } else {
++                        viewport(eye*H,W,H);
++                        c.bindVertexBuffers(0,*vb.buf,DeviceSize(0));
++                        c.bindIndexBuffer(*ib.buf,0,IndexType::eUint32);
++                        for (size_t k=0;k<draws.size();k+=8) {
++                            if(draws[k]!=eye || draws[k+1]!=2) continue;
++                            c.setScissor(0,Rect2D({int32_t(draws[k+2]),int32_t(draws[k+3])},{draws[k+4],draws[k+5]}));
++                            c.drawIndexed(draws[k+7],1,draws[k+6],0,0);
++                        }
++                    }
++                    if (alone) continue;
++                }
+                 if (dual) {
+                     for (int rank=0;rank<1;++rank) {
+                         for (int i=int(block.settings[0])-1;i>=0;--i) {

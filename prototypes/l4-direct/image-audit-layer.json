@@ -6,6 +6,9 @@
     "library_path": "./libimage-audit.so",
     "api_version": "1.3.0",
     "implementation_version": "1",
-    "description": "Inventory graphics allocations during L4 physical acceptance"
+    "description": "Inventory graphics allocations during L4 physical acceptance",
+    "disable_environment": {
+      "DISABLE_LUMEN_LAYER": "1"
+    }
   }
 }

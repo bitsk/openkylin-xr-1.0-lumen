@@ -1,0 +1,454 @@
+{
+  "test": "Eye-local opaque colour proof and two independent sky exclusions",
+  "decision": "Rejected for production. Each spaced-window run removed 861748 candidate scissor pixels and added 34 indexed draws. The two enabled GPU medians bracketed the disabled medians. Neither layout met the 12.5 ms target.",
+  "locks": {
+    "vultra-compositor": "4e9db8cc8440a74f7eaae56d40c53b9a49a625e6",
+    "xr-agent-avatar": "fee44a5519ccf11693a9658d641d8ccf11471bff",
+    "xr-protocols": "2725dc235fa56922e785aaeb40dd074769712c2c",
+    "hyperspace-wm": "b6287267e2b1919610b18c9c7ebc20dd759a58dc",
+    "xr-spatial-kit": "9908910f1255e6fecbf8025906ce02627892ce5c",
+    "xr-input-avatars": "c1164d3e6ec23ffe3c31bd3e297a39aa78601bae",
+    "xr-agxrui-bridge": "ec935d85beca0327c5601c621dbc5906a2e97907",
+    "xr-wayland": "e4f48c4745d0a10afde58de854e983758b5e191b"
+  },
+  "experiment_sha256": {
+    "candidate": "fc38b056f890146268d89390b48aebc065a2f427083d96602bf4dc192cf0c100",
+    "single_ab_binary": "0f4d91001c24973ab21d39fa7726832cb957ee7945d80f8d2911ef3c5613a8f1",
+    "change_from_locked_source": "55969985d55290848f8ee572949ea803a0ed57b619a05d58f26f420f577c2fe9",
+    "window_server_both_arms": "cd4a9fbfbe0eb17b51d8df95783dcb3f075e03f8aff66e45dd4da2e0b648b1de",
+    "restored_production_renderer": "9fd01d61b8740784eafba4a1dda6dae6aa91b2f031d62acc834673a45c16dbf2"
+  },
+  "geometry": "A later ordinary, fully ordered and fully opaque textured draw can replace all three independent RGB channels inside its physical certificate. The test kept all ranked draws intact, subtracted up to two certificates from sky and one from another ordinary draw, with region scissor boundaries and depth prepass preserved.",
+  "performance": {
+    "instrument": "MIX Adreno 650 direct mode, per-frame valid compositor GPU timestamp interval. Same diagnostic ELF and unchanged session, repeated off/on/on/off in each layout. Four boundary frame IDs excluded at each end. Optical buffer source used by this GTK runtime was shared memory.",
+    "stable_spaced_windows": [
+      {
+        "position_m": [
+          0.3538393974304199,
+          0.03234468773007393,
+          -1.374414563179016
+        ],
+        "size_m": [
+          0.775364875793457,
+          0.5815236568450928
+        ],
+        "focused": false
+      },
+      {
+        "position_m": [
+          -0.4726310968399048,
+          0.03234468773007393,
+          -1.372614502906799
+        ],
+        "size_m": [
+          0.775364875793457,
+          0.5815236568450928
+        ],
+        "focused": true
+      }
+    ],
+    "sections": [
+      {
+        "id": 0,
+        "scene": "localcover_overlapping_off",
+        "frames": 92,
+        "first_frame": 764,
+        "last_frame": 855,
+        "gpu_ms": {
+          "p50": 14.709478,
+          "p95": 14.74578,
+          "min": 14.67052,
+          "max": 14.756301
+        },
+        "median": {
+          "visible": 19.0,
+          "culled_scissor_px": 2337855.0,
+          "opaque_colour_px": 1126496.0,
+          "constant_field_px": 1549090.0,
+          "indexed_draws": 60.0,
+          "submitted_indices": 334815.0,
+          "sky_px_left": 2954192.0,
+          "sky_px_right": 2954192.0
+        },
+        "per_frame_draw_interval_sums_p50_ms": {
+          "companion_body_or_halo": 0.096771,
+          "opaque_surface": 1.987137,
+          "sky_or_camera_background": 5.341874,
+          "textured_surfaces": 5.135584,
+          "untextured_surfaces_including_companion": 0.259527
+        }
+      },
+      {
+        "id": 1,
+        "scene": "localcover_overlapping_on",
+        "frames": 91,
+        "first_frame": 877,
+        "last_frame": 967,
+        "gpu_ms": {
+          "p50": 14.709478,
+          "p95": 14.736145,
+          "min": 14.667395,
+          "max": 14.751093
+        },
+        "median": {
+          "visible": 19,
+          "culled_scissor_px": 2337855,
+          "opaque_colour_px": 1126496,
+          "constant_field_px": 1549090,
+          "indexed_draws": 60,
+          "submitted_indices": 334815,
+          "sky_px_left": 2954192,
+          "sky_px_right": 2954192
+        },
+        "per_frame_draw_interval_sums_p50_ms": {
+          "companion_body_or_halo": 0.094978,
+          "opaque_surface": 1.987003,
+          "sky_or_camera_background": 5.340255,
+          "textured_surfaces": 5.13511,
+          "untextured_surfaces_including_companion": 0.259323
+        }
+      },
+      {
+        "id": 2,
+        "scene": "localcover_overlapping_on",
+        "frames": 91,
+        "first_frame": 992,
+        "last_frame": 1082,
+        "gpu_ms": {
+          "p50": 14.70677,
+          "p95": 14.736145,
+          "min": 14.671718,
+          "max": 14.754218
+        },
+        "median": {
+          "visible": 19,
+          "culled_scissor_px": 2337855,
+          "opaque_colour_px": 1126496,
+          "constant_field_px": 1549090,
+          "indexed_draws": 60,
+          "submitted_indices": 334815,
+          "sky_px_left": 2954192,
+          "sky_px_right": 2954192
+        },
+        "per_frame_draw_interval_sums_p50_ms": {
+          "companion_body_or_halo": 0.095548,
+          "opaque_surface": 1.986929,
+          "sky_or_camera_background": 5.340077,
+          "textured_surfaces": 5.135117,
+          "untextured_surfaces_including_companion": 0.25951
+        }
+      },
+      {
+        "id": 3,
+        "scene": "localcover_overlapping_off",
+        "frames": 93,
+        "first_frame": 1106,
+        "last_frame": 1198,
+        "gpu_ms": {
+          "p50": 14.709166,
+          "p95": 14.738437,
+          "min": 14.670364,
+          "max": 14.748072
+        },
+        "median": {
+          "visible": 19,
+          "culled_scissor_px": 2337855,
+          "opaque_colour_px": 1126496,
+          "constant_field_px": 1549090,
+          "indexed_draws": 60,
+          "submitted_indices": 334815,
+          "sky_px_left": 2954192,
+          "sky_px_right": 2954192
+        },
+        "per_frame_draw_interval_sums_p50_ms": {
+          "companion_body_or_halo": 0.093824,
+          "opaque_surface": 1.986775,
+          "sky_or_camera_background": 5.340807,
+          "textured_surfaces": 5.135498,
+          "untextured_surfaces_including_companion": 0.259403
+        }
+      },
+      {
+        "id": 4,
+        "scene": "localcover_spaced_off",
+        "frames": 96,
+        "first_frame": 1421,
+        "last_frame": 1516,
+        "gpu_ms": {
+          "p50": 18.362395,
+          "p95": 18.603957,
+          "min": 17.998541,
+          "max": 18.749426
+        },
+        "median": {
+          "visible": 19.0,
+          "culled_scissor_px": 0.0,
+          "opaque_colour_px": 0.0,
+          "constant_field_px": 573550.0,
+          "indexed_draws": 42.0,
+          "submitted_indices": 192447.0,
+          "sky_px_left": 3517440.0,
+          "sky_px_right": 3517440.0
+        },
+        "per_frame_draw_interval_sums_p50_ms": {
+          "companion_body_or_halo": 0.0,
+          "opaque_surface": 0.0,
+          "sky_or_camera_background": 6.100781,
+          "textured_surfaces": 10.162408,
+          "untextured_surfaces_including_companion": 0.296978
+        }
+      },
+      {
+        "id": 5,
+        "scene": "localcover_spaced_on",
+        "frames": 86,
+        "first_frame": 1539,
+        "last_frame": 1624,
+        "gpu_ms": {
+          "p50": 18.327707,
+          "p95": 18.60078,
+          "min": 1.548229,
+          "max": 18.654791
+        },
+        "median": {
+          "visible": 19.0,
+          "culled_scissor_px": 861748.0,
+          "opaque_colour_px": 817904.0,
+          "constant_field_px": 573550.0,
+          "indexed_draws": 76.0,
+          "submitted_indices": 305041.0,
+          "sky_px_left": 3108488.0,
+          "sky_px_right": 3108488.0
+        },
+        "per_frame_draw_interval_sums_p50_ms": {
+          "companion_body_or_halo": 0.0,
+          "opaque_surface": 1.516503,
+          "sky_or_camera_background": 5.711715,
+          "textured_surfaces": 8.827877,
+          "untextured_surfaces_including_companion": 0.306563
+        }
+      },
+      {
+        "id": 6,
+        "scene": "localcover_spaced_on",
+        "frames": 88,
+        "first_frame": 1647,
+        "last_frame": 1734,
+        "gpu_ms": {
+          "p50": 18.369453,
+          "p95": 18.588176,
+          "min": 17.95953,
+          "max": 18.720937
+        },
+        "median": {
+          "visible": 19.0,
+          "culled_scissor_px": 861748.0,
+          "opaque_colour_px": 817904.0,
+          "constant_field_px": 573550.0,
+          "indexed_draws": 76.0,
+          "submitted_indices": 305041.0,
+          "sky_px_left": 3108488.0,
+          "sky_px_right": 3108488.0
+        },
+        "per_frame_draw_interval_sums_p50_ms": {
+          "companion_body_or_halo": 0.0,
+          "opaque_surface": 1.516304,
+          "sky_or_camera_background": 5.710689,
+          "textured_surfaces": 8.863389,
+          "untextured_surfaces_including_companion": 0.306567
+        }
+      },
+      {
+        "id": 7,
+        "scene": "localcover_spaced_off",
+        "frames": 96,
+        "first_frame": 1758,
+        "last_frame": 1853,
+        "gpu_ms": {
+          "p50": 18.338853,
+          "p95": 18.58453,
+          "min": 18.063645,
+          "max": 18.831197
+        },
+        "median": {
+          "visible": 19.0,
+          "culled_scissor_px": 0.0,
+          "opaque_colour_px": 0.0,
+          "constant_field_px": 573550.0,
+          "indexed_draws": 42.0,
+          "submitted_indices": 192447.0,
+          "sky_px_left": 3517440.0,
+          "sky_px_right": 3517440.0
+        },
+        "per_frame_draw_interval_sums_p50_ms": {
+          "companion_body_or_halo": 0.0,
+          "opaque_surface": 0.0,
+          "sky_or_camera_background": 6.099847,
+          "textured_surfaces": 10.153947,
+          "untextured_surfaces_including_companion": 0.296345
+        }
+      }
+    ],
+    "per_frame": "local-cover-frames.csv.gz",
+    "draw_interval_scope": "Turnip pass intervals mapped to their direct frame, medians over each complete marked section. Tile-replayed commands are included. Timestamp families explain where draw work moved and cannot be summed to replace the full compositor duration."
+  },
+  "optics": {
+    "device": "MIX, Turnip Adreno 650",
+    "front": "Exported and imported QCOM_COMPRESSED DMA-BUF",
+    "per_eye_size": [
+      1920,
+      1832
+    ],
+    "layouts": {
+      "overlap": {
+        "gtk_centres_m": [
+          [
+            0.07999999821186066,
+            0.0,
+            -1.0199999809265137
+          ],
+          [
+            -0.3199999928474426,
+            0.0,
+            -1.3600000143051147
+          ]
+        ],
+        "left_right_extra_sky_pixels_excluded": [
+          123202,
+          123202
+        ],
+        "captures": 6,
+        "validation_errors": 0,
+        "validation_warnings": 0,
+        "max_rgb_delta_per_eye": {
+          "bordered-vs-full": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "bordered-vs-locked": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "planar-vs-full": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "planar-vs-locked": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "spaced": {
+        "gtk_centres_m": [
+          [
+            -0.6800000071525574,
+            0.0,
+            -1.659999966621399
+          ],
+          [
+            0.6700000166893005,
+            0.0,
+            -1.7599999904632568
+          ]
+        ],
+        "left_right_extra_sky_pixels_excluded": [
+          111696,
+          101618
+        ],
+        "captures": 6,
+        "validation_errors": 0,
+        "validation_warnings": 0,
+        "max_rgb_delta_per_eye": {
+          "bordered-vs-full": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "bordered-vs-locked": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "planar-vs-full": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "planar-vs-locked": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "comparisons": "New clipped draw plan versus the locked clipped draw plan, and versus the complete original scene shader without clipping. Identical source GTK texels, calibration, uniforms and lens rays within each pair. Both optical fixtures exercised bordered and planar window shader variants; both eyes were compared across the entire render target."
+  },
+  "scope": "GPU render readback and timestamps. No physical wearer or optical photon measurements.",
+  "raw_input_sha256": {
+    "direct.log": "aed2c5a099fad70d97de46b58b46b670b989f17a595e08b2c8c67849343417e2",
+    "turnip.jsonl.gz": "5ebfb5cdc138d2d5c71653748041cf1ad6e4da27cad8ab127e3e52e6df1c057d",
+    "sections.jsonl": "d6e806c38cec5d44bbdc9973ab057c65c479e7a6648873e3050ff07f8f8642a0"
+  }
+}

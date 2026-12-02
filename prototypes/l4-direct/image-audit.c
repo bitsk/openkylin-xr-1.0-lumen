@@ -12,6 +12,8 @@ static PFN_vkCreateDevice create_device;
 static atomic_uint instances;
 static atomic_uint devices;
 
+#include "draw-audit.h"
+
 static VKAPI_ATTR VkResult VKAPI_CALL
 audit_instance(const VkInstanceCreateInfo *info, const VkAllocationCallbacks *alloc, VkInstance *instance)
 {
@@ -50,6 +52,8 @@ audit_device(VkPhysicalDevice phys, const VkDeviceCreateInfo *info, const VkAllo
     next_device = lower->pfnNextGetDeviceProcAddr;
     link->u.pLayerInfo = lower->pNext;
     VkResult result = create_device(phys, info, alloc, device);
+    if (result == VK_SUCCESS)
+        prepare_draw_audit(*device);
     fprintf(stderr, "IMAGE_AUDIT device result=%d\n", result);
     return result;
 }
@@ -80,6 +84,8 @@ audit_swapchain(VkDevice device, const VkSwapchainCreateInfoKHR *info, const VkA
 static VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL
 audit_gdpa(VkDevice device, const char *name)
 {
+    PFN_vkVoidFunction draw = draw_proc(name);
+    if (draw) return draw;
     if (!strcmp(name, "vkGetDeviceProcAddr")) return (PFN_vkVoidFunction)audit_gdpa;
     if (!strcmp(name, "vkCreateImage")) return (PFN_vkVoidFunction)audit_image;
     if (!strcmp(name, "vkCreateSwapchainKHR") && next_device(device, name)) return (PFN_vkVoidFunction)audit_swapchain;
@@ -90,6 +96,8 @@ static VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL
 audit_gipa(VkInstance instance, const char *name)
 {
     if (!strcmp(name, "vkGetInstanceProcAddr")) return (PFN_vkVoidFunction)audit_gipa;
+    PFN_vkVoidFunction draw = draw_proc(name);
+    if (draw) return draw;
     if (!strcmp(name, "vkGetDeviceProcAddr")) return (PFN_vkVoidFunction)audit_gdpa;
     if (!strcmp(name, "vkCreateInstance")) return (PFN_vkVoidFunction)audit_instance;
     if (!strcmp(name, "vkCreateDevice")) return (PFN_vkVoidFunction)audit_device;

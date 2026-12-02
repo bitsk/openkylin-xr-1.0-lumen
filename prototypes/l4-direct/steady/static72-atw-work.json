@@ -1,0 +1,729 @@
+{
+  "capture": "static72",
+  "turnip_sha256": "f7413190a471e680ad0a5ea2728d4027cb514cd108e4f0f2aae1701533ff3b84",
+  "method": "Turnip render-pass timestamps in submitted order. A tagged source-band scan first renders that band, then performs the scanout warp. Complete source GPU sums all bands in each full published sequence, including starts before the section. First to last latch spans only those CPU-side sampling instants. Publication is counted separately from display presentation.",
+  "sections": [
+    {
+      "scene": "empty_light",
+      "section": 1,
+      "observed_frames": 130,
+      "window_seconds": 1.801266,
+      "native_full_scene_passes": 18,
+      "clear_or_untracked_scans": 0,
+      "warp_presentations": 112,
+      "warp_only_scans": 112,
+      "warp_with_band_scans": 0,
+      "complete_band_images": 0,
+      "complete_source_images_per_second": 9.993,
+      "native_full_scene_gpu": {
+        "n": 18,
+        "p50_ms": 5.688359,
+        "p95_ms": 5.704271
+      },
+      "all_presentation_warp_gpu": {
+        "n": 112,
+        "p50_ms": 1.697344,
+        "p95_ms": 1.709218
+      },
+      "single_band_producer_gpu": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null
+      },
+      "complete_banded_scene_summed_gpu": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null
+      },
+      "complete_banded_scene_first_to_last_scan_latch": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null
+      }
+    },
+    {
+      "scene": "empty_porcelain",
+      "section": 2,
+      "observed_frames": 130,
+      "window_seconds": 1.802041,
+      "native_full_scene_passes": 10,
+      "clear_or_untracked_scans": 0,
+      "warp_presentations": 120,
+      "warp_only_scans": 120,
+      "warp_with_band_scans": 0,
+      "complete_band_images": 0,
+      "complete_source_images_per_second": 5.5493,
+      "native_full_scene_gpu": {
+        "n": 10,
+        "p50_ms": 5.682265,
+        "p95_ms": 5.686979
+      },
+      "all_presentation_warp_gpu": {
+        "n": 120,
+        "p50_ms": 1.698203,
+        "p95_ms": 1.709479
+      },
+      "single_band_producer_gpu": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null
+      },
+      "complete_banded_scene_summed_gpu": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null
+      },
+      "complete_banded_scene_first_to_last_scan_latch": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null
+      }
+    },
+    {
+      "scene": "dock",
+      "section": 3,
+      "observed_frames": 129,
+      "window_seconds": 1.800517,
+      "native_full_scene_passes": 2,
+      "clear_or_untracked_scans": 0,
+      "warp_presentations": 127,
+      "warp_only_scans": 103,
+      "warp_with_band_scans": 24,
+      "complete_band_images": 6,
+      "complete_source_images_per_second": 4.4432,
+      "native_full_scene_gpu": {
+        "n": 2,
+        "p50_ms": 10.917943,
+        "p95_ms": 10.9275
+      },
+      "all_presentation_warp_gpu": {
+        "n": 127,
+        "p50_ms": 1.698854,
+        "p95_ms": 1.709531
+      },
+      "single_band_producer_gpu": {
+        "n": 24,
+        "p50_ms": 2.440964,
+        "p95_ms": 3.980209
+      },
+      "complete_banded_scene_summed_gpu": {
+        "n": 6,
+        "p50_ms": 12.163725,
+        "p95_ms": 12.26875
+      },
+      "complete_banded_scene_first_to_last_scan_latch": {
+        "n": 6,
+        "p50_ms": 42.001778,
+        "p95_ms": 42.163804
+      }
+    },
+    {
+      "scene": "dock_ui",
+      "section": 4,
+      "observed_frames": 129,
+      "window_seconds": 1.800618,
+      "native_full_scene_passes": 0,
+      "clear_or_untracked_scans": 0,
+      "warp_presentations": 129,
+      "warp_only_scans": 109,
+      "warp_with_band_scans": 20,
+      "complete_band_images": 5,
+      "complete_source_images_per_second": 2.7768,
+      "native_full_scene_gpu": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null
+      },
+      "all_presentation_warp_gpu": {
+        "n": 129,
+        "p50_ms": 1.696146,
+        "p95_ms": 1.705937
+      },
+      "single_band_producer_gpu": {
+        "n": 20,
+        "p50_ms": 4.132499,
+        "p95_ms": 4.449531
+      },
+      "complete_banded_scene_summed_gpu": {
+        "n": 5,
+        "p50_ms": 16.621147,
+        "p95_ms": 16.731302
+      },
+      "complete_banded_scene_first_to_last_scan_latch": {
+        "n": 5,
+        "p50_ms": 38.089133,
+        "p95_ms": 41.748296
+      }
+    },
+    {
+      "scene": "two_light_only",
+      "section": 5,
+      "observed_frames": 130,
+      "window_seconds": 1.800442,
+      "native_full_scene_passes": 0,
+      "clear_or_untracked_scans": 0,
+      "warp_presentations": 130,
+      "warp_only_scans": 90,
+      "warp_with_band_scans": 40,
+      "complete_band_images": 8,
+      "complete_source_images_per_second": 4.4434,
+      "native_full_scene_gpu": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null
+      },
+      "all_presentation_warp_gpu": {
+        "n": 130,
+        "p50_ms": 3.949896,
+        "p95_ms": 3.990104
+      },
+      "single_band_producer_gpu": {
+        "n": 40,
+        "p50_ms": 5.705495,
+        "p95_ms": 7.372761
+      },
+      "complete_banded_scene_summed_gpu": {
+        "n": 8,
+        "p50_ms": 27.809818,
+        "p95_ms": 27.923697
+      },
+      "complete_banded_scene_first_to_last_scan_latch": {
+        "n": 8,
+        "p50_ms": 55.91673,
+        "p95_ms": 56.785037
+      }
+    },
+    {
+      "scene": "two_optical_crystal_core",
+      "section": 6,
+      "observed_frames": 130,
+      "window_seconds": 1.800344,
+      "native_full_scene_passes": 0,
+      "clear_or_untracked_scans": 0,
+      "warp_presentations": 130,
+      "warp_only_scans": 80,
+      "warp_with_band_scans": 50,
+      "complete_band_images": 10,
+      "complete_source_images_per_second": 5.5545,
+      "native_full_scene_gpu": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null
+      },
+      "all_presentation_warp_gpu": {
+        "n": 130,
+        "p50_ms": 3.948723,
+        "p95_ms": 3.98474
+      },
+      "single_band_producer_gpu": {
+        "n": 50,
+        "p50_ms": 6.165964,
+        "p95_ms": 7.407865
+      },
+      "complete_banded_scene_summed_gpu": {
+        "n": 10,
+        "p50_ms": 28.655286,
+        "p95_ms": 28.774166
+      },
+      "complete_banded_scene_first_to_last_scan_latch": {
+        "n": 10,
+        "p50_ms": 55.730094,
+        "p95_ms": 57.558244
+      }
+    },
+    {
+      "scene": "two_origami_sky_bird",
+      "section": 7,
+      "observed_frames": 129,
+      "window_seconds": 1.801108,
+      "native_full_scene_passes": 0,
+      "clear_or_untracked_scans": 0,
+      "warp_presentations": 129,
+      "warp_only_scans": 89,
+      "warp_with_band_scans": 40,
+      "complete_band_images": 8,
+      "complete_source_images_per_second": 4.4417,
+      "native_full_scene_gpu": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null
+      },
+      "all_presentation_warp_gpu": {
+        "n": 129,
+        "p50_ms": 3.951458,
+        "p95_ms": 3.99151
+      },
+      "single_band_producer_gpu": {
+        "n": 40,
+        "p50_ms": 6.226667,
+        "p95_ms": 7.368125
+      },
+      "complete_banded_scene_summed_gpu": {
+        "n": 8,
+        "p50_ms": 28.659401,
+        "p95_ms": 28.853697
+      },
+      "complete_banded_scene_first_to_last_scan_latch": {
+        "n": 8,
+        "p50_ms": 56.042637,
+        "p95_ms": 56.865608
+      }
+    },
+    {
+      "scene": "two_porcelain_spirit",
+      "section": 8,
+      "observed_frames": 130,
+      "window_seconds": 1.801274,
+      "native_full_scene_passes": 0,
+      "clear_or_untracked_scans": 0,
+      "warp_presentations": 130,
+      "warp_only_scans": 90,
+      "warp_with_band_scans": 40,
+      "complete_band_images": 8,
+      "complete_source_images_per_second": 4.4413,
+      "native_full_scene_gpu": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null
+      },
+      "all_presentation_warp_gpu": {
+        "n": 130,
+        "p50_ms": 3.952761,
+        "p95_ms": 3.987239
+      },
+      "single_band_producer_gpu": {
+        "n": 40,
+        "p50_ms": 5.828256,
+        "p95_ms": 7.403333
+      },
+      "complete_banded_scene_summed_gpu": {
+        "n": 8,
+        "p50_ms": 28.073334,
+        "p95_ms": 28.337605
+      },
+      "complete_banded_scene_first_to_last_scan_latch": {
+        "n": 8,
+        "p50_ms": 56.036961,
+        "p95_ms": 57.78032
+      }
+    },
+    {
+      "scene": "two_light_only",
+      "section": 9,
+      "observed_frames": 130,
+      "window_seconds": 1.801355,
+      "native_full_scene_passes": 0,
+      "clear_or_untracked_scans": 0,
+      "warp_presentations": 130,
+      "warp_only_scans": 90,
+      "warp_with_band_scans": 40,
+      "complete_band_images": 8,
+      "complete_source_images_per_second": 4.4411,
+      "native_full_scene_gpu": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null
+      },
+      "all_presentation_warp_gpu": {
+        "n": 130,
+        "p50_ms": 3.947291,
+        "p95_ms": 3.978542
+      },
+      "single_band_producer_gpu": {
+        "n": 40,
+        "p50_ms": 5.763828,
+        "p95_ms": 7.404166
+      },
+      "complete_banded_scene_summed_gpu": {
+        "n": 8,
+        "p50_ms": 27.816354,
+        "p95_ms": 27.940989
+      },
+      "complete_banded_scene_first_to_last_scan_latch": {
+        "n": 8,
+        "p50_ms": 56.06209,
+        "p95_ms": 57.215754
+      }
+    },
+    {
+      "scene": "transition_liuxia",
+      "section": 10,
+      "observed_frames": 78,
+      "window_seconds": 1.082838,
+      "native_full_scene_passes": 0,
+      "clear_or_untracked_scans": 0,
+      "warp_presentations": 78,
+      "warp_only_scans": 23,
+      "warp_with_band_scans": 55,
+      "complete_band_images": 11,
+      "complete_source_images_per_second": 10.1585,
+      "native_full_scene_gpu": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null
+      },
+      "all_presentation_warp_gpu": {
+        "n": 78,
+        "p50_ms": 3.929453,
+        "p95_ms": 3.973229
+      },
+      "single_band_producer_gpu": {
+        "n": 55,
+        "p50_ms": 5.735417,
+        "p95_ms": 7.460469
+      },
+      "complete_banded_scene_summed_gpu": {
+        "n": 11,
+        "p50_ms": 27.876562,
+        "p95_ms": 28.049949
+      },
+      "complete_banded_scene_first_to_last_scan_latch": {
+        "n": 11,
+        "p50_ms": 55.290081,
+        "p95_ms": 56.529367
+      }
+    },
+    {
+      "scene": "transition_xingye",
+      "section": 11,
+      "observed_frames": 87,
+      "window_seconds": 1.210738,
+      "native_full_scene_passes": 0,
+      "clear_or_untracked_scans": 0,
+      "warp_presentations": 87,
+      "warp_only_scans": 22,
+      "warp_with_band_scans": 65,
+      "complete_band_images": 13,
+      "complete_source_images_per_second": 10.7373,
+      "native_full_scene_gpu": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null
+      },
+      "all_presentation_warp_gpu": {
+        "n": 87,
+        "p50_ms": 3.926094,
+        "p95_ms": 3.947396
+      },
+      "single_band_producer_gpu": {
+        "n": 65,
+        "p50_ms": 5.801406,
+        "p95_ms": 7.415416
+      },
+      "complete_banded_scene_summed_gpu": {
+        "n": 13,
+        "p50_ms": 27.843594,
+        "p95_ms": 28.11125
+      },
+      "complete_banded_scene_first_to_last_scan_latch": {
+        "n": 13,
+        "p50_ms": 55.492992,
+        "p95_ms": 56.453328
+      }
+    },
+    {
+      "scene": "transition_lingtou",
+      "section": 12,
+      "observed_frames": 77,
+      "window_seconds": 1.138468,
+      "native_full_scene_passes": 9,
+      "clear_or_untracked_scans": 1,
+      "warp_presentations": 67,
+      "warp_only_scans": 1,
+      "warp_with_band_scans": 66,
+      "complete_band_images": 10,
+      "complete_source_images_per_second": 16.6891,
+      "native_full_scene_gpu": {
+        "n": 9,
+        "p50_ms": 13.683281,
+        "p95_ms": 17.446875
+      },
+      "all_presentation_warp_gpu": {
+        "n": 67,
+        "p50_ms": 3.944115,
+        "p95_ms": 4.443802
+      },
+      "single_band_producer_gpu": {
+        "n": 66,
+        "p50_ms": 4.798126,
+        "p95_ms": 7.000313
+      },
+      "complete_banded_scene_summed_gpu": {
+        "n": 10,
+        "p50_ms": 27.147917,
+        "p95_ms": 27.879584
+      },
+      "complete_banded_scene_first_to_last_scan_latch": {
+        "n": 10,
+        "p50_ms": 54.832803,
+        "p95_ms": 68.452609
+      }
+    },
+    {
+      "scene": "transition_qingkong",
+      "section": 13,
+      "observed_frames": 77,
+      "window_seconds": 1.091372,
+      "native_full_scene_passes": 4,
+      "clear_or_untracked_scans": 0,
+      "warp_presentations": 73,
+      "warp_only_scans": 12,
+      "warp_with_band_scans": 61,
+      "complete_band_images": 12,
+      "complete_source_images_per_second": 14.6604,
+      "native_full_scene_gpu": {
+        "n": 4,
+        "p50_ms": 15.126015,
+        "p95_ms": 20.290261
+      },
+      "all_presentation_warp_gpu": {
+        "n": 73,
+        "p50_ms": 3.948698,
+        "p95_ms": 4.205834
+      },
+      "single_band_producer_gpu": {
+        "n": 61,
+        "p50_ms": 5.635729,
+        "p95_ms": 7.419219
+      },
+      "complete_banded_scene_summed_gpu": {
+        "n": 12,
+        "p50_ms": 27.876536,
+        "p95_ms": 29.244481
+      },
+      "complete_banded_scene_first_to_last_scan_latch": {
+        "n": 12,
+        "p50_ms": 55.467472,
+        "p95_ms": 83.413416
+      }
+    },
+    {
+      "scene": "two_idle",
+      "section": 14,
+      "observed_frames": 130,
+      "window_seconds": 1.80057,
+      "native_full_scene_passes": 0,
+      "clear_or_untracked_scans": 0,
+      "warp_presentations": 130,
+      "warp_only_scans": 90,
+      "warp_with_band_scans": 40,
+      "complete_band_images": 8,
+      "complete_source_images_per_second": 4.443,
+      "native_full_scene_gpu": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null
+      },
+      "all_presentation_warp_gpu": {
+        "n": 130,
+        "p50_ms": 3.949948,
+        "p95_ms": 3.970781
+      },
+      "single_band_producer_gpu": {
+        "n": 40,
+        "p50_ms": 6.186484,
+        "p95_ms": 7.404323
+      },
+      "complete_banded_scene_summed_gpu": {
+        "n": 8,
+        "p50_ms": 28.587526,
+        "p95_ms": 28.721353
+      },
+      "complete_banded_scene_first_to_last_scan_latch": {
+        "n": 8,
+        "p50_ms": 55.683456,
+        "p95_ms": 56.37755
+      }
+    },
+    {
+      "scene": "halo_without_widget",
+      "section": 15,
+      "observed_frames": 131,
+      "window_seconds": 1.801449,
+      "native_full_scene_passes": 0,
+      "clear_or_untracked_scans": 0,
+      "warp_presentations": 131,
+      "warp_only_scans": 86,
+      "warp_with_band_scans": 45,
+      "complete_band_images": 9,
+      "complete_source_images_per_second": 4.996,
+      "native_full_scene_gpu": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null
+      },
+      "all_presentation_warp_gpu": {
+        "n": 131,
+        "p50_ms": 3.94776,
+        "p95_ms": 3.980833
+      },
+      "single_band_producer_gpu": {
+        "n": 45,
+        "p50_ms": 6.227552,
+        "p95_ms": 7.39875
+      },
+      "complete_banded_scene_summed_gpu": {
+        "n": 9,
+        "p50_ms": 28.81677,
+        "p95_ms": 29.240782
+      },
+      "complete_banded_scene_first_to_last_scan_latch": {
+        "n": 9,
+        "p50_ms": 55.283363,
+        "p95_ms": 55.928084
+      }
+    },
+    {
+      "scene": "working",
+      "section": 16,
+      "observed_frames": 129,
+      "window_seconds": 1.801271,
+      "native_full_scene_passes": 0,
+      "clear_or_untracked_scans": 0,
+      "warp_presentations": 129,
+      "warp_only_scans": 89,
+      "warp_with_band_scans": 40,
+      "complete_band_images": 8,
+      "complete_source_images_per_second": 4.4413,
+      "native_full_scene_gpu": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null
+      },
+      "all_presentation_warp_gpu": {
+        "n": 129,
+        "p50_ms": 3.947343,
+        "p95_ms": 3.984584
+      },
+      "single_band_producer_gpu": {
+        "n": 40,
+        "p50_ms": 6.297891,
+        "p95_ms": 7.404948
+      },
+      "complete_banded_scene_summed_gpu": {
+        "n": 8,
+        "p50_ms": 29.250442,
+        "p95_ms": 29.442032
+      },
+      "complete_banded_scene_first_to_last_scan_latch": {
+        "n": 8,
+        "p50_ms": 55.537522,
+        "p95_ms": 56.178701
+      }
+    },
+    {
+      "scene": "saturated",
+      "section": 17,
+      "observed_frames": 216,
+      "window_seconds": 3.001301,
+      "native_full_scene_passes": 0,
+      "clear_or_untracked_scans": 0,
+      "warp_presentations": 216,
+      "warp_only_scans": 146,
+      "warp_with_band_scans": 70,
+      "complete_band_images": 14,
+      "complete_source_images_per_second": 4.6646,
+      "native_full_scene_gpu": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null
+      },
+      "all_presentation_warp_gpu": {
+        "n": 216,
+        "p50_ms": 3.946328,
+        "p95_ms": 3.975729
+      },
+      "single_band_producer_gpu": {
+        "n": 70,
+        "p50_ms": 6.214688,
+        "p95_ms": 7.442448
+      },
+      "complete_banded_scene_summed_gpu": {
+        "n": 14,
+        "p50_ms": 29.175937,
+        "p95_ms": 29.345051
+      },
+      "complete_banded_scene_first_to_last_scan_latch": {
+        "n": 14,
+        "p50_ms": 55.964436,
+        "p95_ms": 57.205754
+      }
+    },
+    {
+      "scene": "kill_to_recovery",
+      "section": 18,
+      "observed_frames": 43,
+      "window_seconds": 0.595317,
+      "native_full_scene_passes": 0,
+      "clear_or_untracked_scans": 0,
+      "warp_presentations": 43,
+      "warp_only_scans": 30,
+      "warp_with_band_scans": 13,
+      "complete_band_images": 2,
+      "complete_source_images_per_second": 3.3596,
+      "native_full_scene_gpu": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null
+      },
+      "all_presentation_warp_gpu": {
+        "n": 43,
+        "p50_ms": 3.945677,
+        "p95_ms": 4.005208
+      },
+      "single_band_producer_gpu": {
+        "n": 13,
+        "p50_ms": 6.12,
+        "p95_ms": 7.433698
+      },
+      "complete_banded_scene_summed_gpu": {
+        "n": 2,
+        "p50_ms": 28.682709,
+        "p95_ms": 28.718127
+      },
+      "complete_banded_scene_first_to_last_scan_latch": {
+        "n": 2,
+        "p50_ms": 56.46476,
+        "p95_ms": 57.613294
+      }
+    },
+    {
+      "scene": "recovered",
+      "section": 19,
+      "observed_frames": 129,
+      "window_seconds": 1.801392,
+      "native_full_scene_passes": 0,
+      "clear_or_untracked_scans": 0,
+      "warp_presentations": 129,
+      "warp_only_scans": 84,
+      "warp_with_band_scans": 45,
+      "complete_band_images": 9,
+      "complete_source_images_per_second": 4.9961,
+      "native_full_scene_gpu": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null
+      },
+      "all_presentation_warp_gpu": {
+        "n": 129,
+        "p50_ms": 3.953438,
+        "p95_ms": 3.978386
+      },
+      "single_band_producer_gpu": {
+        "n": 45,
+        "p50_ms": 6.135208,
+        "p95_ms": 7.429323
+      },
+      "complete_banded_scene_summed_gpu": {
+        "n": 9,
+        "p50_ms": 28.681562,
+        "p95_ms": 28.878177
+      },
+      "complete_banded_scene_first_to_last_scan_latch": {
+        "n": 9,
+        "p50_ms": 55.7609,
+        "p95_ms": 56.361404
+      }
+    }
+  ]
+}

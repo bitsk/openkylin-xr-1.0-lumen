@@ -1,0 +1,146 @@
+--- a/panel-readback.cpp
++++ b/panel-readback.cpp
+@@ -63,7 +63,7 @@
+     float begin[16], end[16];
+ };
+ struct DirectShape {
+-    Vec centre, right, down, pixels, material, tint;
++    Vec centre, right, down, pixels, material, tint; Vec effect{};
+ };
+ struct DirectBlock {
+     Vec sky[3], glass, foreground, accent, optics, settings;
+@@ -120,7 +120,8 @@
+     const bool overlay = mode == "transparent-ui";
+     const bool underlay = mode == "underlay";
+     const bool stack = mode == "depth-stack";
+-    const bool chart = mode == "multidraw-chart";
++    const bool cropped = mode == "multidraw-crop";
++    const bool chart = cropped || mode == "multidraw-chart";
+     const bool dual = chart || mode == "multidraw";
+     const bool layers = dual || mode == "layers";
+     if (layers && argc != 9) throw runtime_error("layers requires a Scene block and sample-count output");
+@@ -217,10 +218,10 @@
+         const auto attach = ImageUsageFlagBits::eColorAttachment;
+         const auto frag = ShaderStageFlagBits::eFragment, vert = ShaderStageFlagBits::eVertex;
+         const ShaderStageFlags both = frag | vert;
+-        const uint32_t sw = layers && !chart ? 64 : SW, sh = layers && !chart ? 64 : SH;
++        const uint32_t sw = 420, sh = 300;
+         // Layers 0, 2 and 3 enter through independent exported allocations on Turnip.
+         // Window 1 and the panorama use bytes staged from the shared memory file descriptor.
+-        const unsigned nimages = layers && !chart ? 5 : 1;
++        const unsigned nimages = 2;
+         struct Source { ImageRes local; UbwcInput dma; bool imported; };
+         std::vector<Source> sources(nimages);
+         auto image_for = [&](unsigned i, bool consumer) -> const ImageRes & {
+@@ -230,7 +231,7 @@
+         for (unsigned i=0;i<nimages;++i) {
+             auto &input=sources[i];
+             input.imported=ubwc && (!layers || i==0 || i==2 || i==3);
+-            const auto fmt=layers && !chart && i<3 ? Format::eR8G8B8A8Unorm : color;
++            const auto fmt=Format::eR8G8B8A8Unorm;
+             if (input.imported) input.dma=make_ubwc(*dev,phys,sw,sh,fmt);
+             else input.local=make_image(sw,sh,fmt,sampled | ImageUsageFlagBits::eTransferDst);
+         }
+@@ -242,10 +243,21 @@
+         std::memcpy(stagesrc.map, raw.data(), 4 * raw.size());
+         const auto resultbuf = buffer(W * H * 8, BufferUsageFlagBits::eTransferDst);
+         const auto vertices = load((prefix + ".vertices").c_str()),
+-                   indices = load((prefix + ".indices").c_str());
++                   indices = load(cropped ? "cropped.indices" : (prefix + ".indices").c_str());
+         constexpr uint32_t eye_count = 164 * (2 * 165 + 2);
+         vector<uint32_t> ranges{0, eye_count, eye_count, eye_count};
+         vector<uint32_t> draws;
++        if (cropped) {
++            draws=load("cropped.draws");
++            if (draws.empty() || draws.size()%8!=0) throw runtime_error("invalid crop command count");
++            for(size_t k=0;k<draws.size();k+=8) {
++                if(draws[k]>1 || draws[k+1]>1 || !draws[k+4] || !draws[k+5]
++                    || uint64_t(draws[k+2])+draws[k+4]>W || draws[k+3]<draws[k]*H
++                    || uint64_t(draws[k+3])+draws[k+5]>(draws[k]+1)*H
++                    || uint64_t(draws[k+6])+draws[k+7]>indices.size())
++                    throw runtime_error("invalid calibrated GTK crop command");
++            }
++        }
+         if (tiled) {
+             draws = load(fixture ? argv[8] : (prefix + ".draws").c_str());
+             if ((!fixture && draws.empty()) || draws.size() % draw_words)
+@@ -262,7 +274,7 @@
+             ranges = load((prefix + ".ranges").c_str());
+         if (vertices.size() != 2 * 165 * 165 * 8 || ranges.size() != 4 ||
+             ranges[0] != 0 || ranges[1] == 0 || ranges[2] != ranges[1] || ranges[3] == 0 ||
+-            (!tiled && uint64_t(ranges[2]) + ranges[3] != indices.size()))
++            (!tiled && !cropped && uint64_t(ranges[2]) + ranges[3] != indices.size()))
+             throw runtime_error("unexpected calibrated stereo mesh range");
+         const auto vb = buffer(4 * vertices.size(), BufferUsageFlagBits::eVertexBuffer);
+         const auto ib = buffer(4 * indices.size(), BufferUsageFlagBits::eIndexBuffer);
+@@ -452,7 +464,7 @@
+         };
+         std::array<DescriptorPoolSize, 3> sizes = {
+             DescriptorPoolSize(DescriptorType::eCombinedImageSampler, dual ? 338 : 26),
+-            DescriptorPoolSize(DescriptorType::eStorageBuffer, 2),
++            DescriptorPoolSize(DescriptorType::eStorageBuffer, 60),
+             DescriptorPoolSize(DescriptorType::eUniformBuffer, dual ? 26 : 2)};
+         auto pool = dev->createDescriptorPoolUnique(DescriptorPoolCreateInfo({}, dual ? 26 : 3, sizes));
+         auto setFor = [&](DescriptorSetLayout layout) {
+@@ -538,11 +550,11 @@
+             dev->unmapMemory(*uniform.memory);
+             dev->unmapMemory(*storage.memory);
+         } else {
+-            std::array<DescriptorSetLayoutBinding,3> bindings = {
++            std::array<DescriptorSetLayoutBinding,4> bindings = {
+                 DescriptorSetLayoutBinding(0, DescriptorType::eUniformBuffer, 1, both),
+                 DescriptorSetLayoutBinding(1, DescriptorType::eCombinedImageSampler, 13, frag),
+-                DescriptorSetLayoutBinding(2, DescriptorType::eStorageBuffer,1,frag)};
+-            auto dl = dev->createDescriptorSetLayoutUnique(DescriptorSetLayoutCreateInfo({}, measure_counts ? 3u : 2u, bindings.data()));
++                DescriptorSetLayoutBinding(2, DescriptorType::eStorageBuffer,1,frag),DescriptorSetLayoutBinding(9,DescriptorType::eStorageBuffer,1,frag)};
++            auto dl = dev->createDescriptorSetLayoutUnique(DescriptorSetLayoutCreateInfo({}, 4u, bindings.data()));
+             PushConstantRange push(both, 0, dual ? 80 : 64);
+             auto pl = dev->createPipelineLayoutUnique(PipelineLayoutCreateInfo({}, *dl, push));
+             auto pipe = createPipeline(*pl, RenderKind::Direct);
+@@ -623,6 +635,10 @@
+                 for(unsigned i=0;i<4;++i) desc[i]=descriptor(*surfaceSampler,*image_for(i,true).view);
+                 desc[12]=descriptor(*surfaceSampler,*image_for(4,true).view);
+             }
++            desc[1]=descriptor(*surfaceSampler,*image_for(1,true).view);
++            auto dummy=buffer(16,BufferUsageFlagBits::eStorageBuffer);
++            std::memset(dummy.map,0,16); dev->unmapMemory(*dummy.memory);
++            DescriptorBufferInfo meshInfo(*dummy.buf,0,16);
+             std::array<std::vector<DescriptorSet>,2> layerSets;
+             for(unsigned eye=0;eye<2;++eye) {
+                 for(int i=0;i<int(block.settings[0]);++i)
+@@ -644,6 +660,7 @@
+                             WriteDescriptorSet(layer,0,0,1,DescriptorType::eUniformBuffer,nullptr,&buf),
+                             WriteDescriptorSet(layer,1,0,13,DescriptorType::eCombinedImageSampler,selected.data())};
+                         dev->updateDescriptorSets(writes,{});
++                        dev->updateDescriptorSets(WriteDescriptorSet(layer,9,0,1,DescriptorType::eStorageBuffer,nullptr,&meshInfo),{});
+                     }
+                 }
+                 if(measure_counts) {
+@@ -658,14 +675,23 @@
+                 Vec pose[4] = {{0, 0, 0, 1}, {offsets[eye], 0, 0, 0}, {-TX, TX, TY, -TY}, {0, 1, -1, 0}};
+                 c.pushConstants(*pl, both, 0, sizeof(pose), pose);
+                 if (dual) {
+-                    for (int rank=0;rank<int(block.settings[0]);++rank) {
+-                        for (int i=0;i<int(block.settings[0]);++i) {
++                    for (int rank=0;rank<1;++rank) {
++                        for (int i=int(block.settings[0])-1;i>=0;--i) {
+                             c.bindPipeline(PipelineBindPoint::eGraphics,
+                                 block.shapes[i].material[0]<0 ? *glassPipe : *pipe);
+                             c.bindDescriptorSets(PipelineBindPoint::eGraphics,*pl,0,layerSets[eye][i],{});
+-                            const std::array<int,4> draw{i,rank,0,0};
++                            const std::array<int,4> draw{i,chart ? -1 : rank,0,-1};
+                             c.pushConstants(*pl,both,64,16,draw.data());
+-                            drawEyeMesh(eye);
++                            if (cropped) {
++                                viewport(eye * H,W,H);
++                                c.bindVertexBuffers(0,*vb.buf,DeviceSize(0));
++                                c.bindIndexBuffer(*ib.buf,0,IndexType::eUint32);
++                                for(size_t k=0;k<draws.size();k+=8) {
++                                    if(draws[k]!=eye || draws[k+1]!=unsigned(i)) continue;
++                                    c.setScissor(0,Rect2D({int32_t(draws[k+2]),int32_t(draws[k+3])},{draws[k+4],draws[k+5]}));
++                                    c.drawIndexed(draws[k+7],1,draws[k+6],0,0);
++                                }
++                            } else drawEyeMesh(eye);
+                         }
+                     }
+                 } else drawEyeMesh(eye, *pipe, *skyPipe);

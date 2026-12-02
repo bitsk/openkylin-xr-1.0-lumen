@@ -1,0 +1,432 @@
+{
+  "scope": "Offscreen calibrated panel readback. Two 420x300 GTK3 control rasters with premultiplied soft borders, geometric rounded edges, focus marker, transparency hole and overlapping independent planes. Forced ordered production generic and flat-window pipelines. Timings are excluded. No display scanout or wearer measurement.",
+  "revisions": {
+    "reference": "e19b8d0ce92b39eb05316a7bcb2c35bd095e5be0",
+    "rejected": "7dee40d3630155bde2a1922547cb5e611f73ea35",
+    "corrected": "833c4b9e77137b9596feb041524aa24e5d42c8ba"
+  },
+  "prepare": "prepare-gtk-optics.py",
+  "run": "./run.sh local and ./run.sh ubwc",
+  "panel_per_eye": [
+    1920,
+    1832
+  ],
+  "anisotropy": 16,
+  "gate": "Every eye, scene and RGB channel differs by at most one 8-bit sRGB code. Both controls must visibly overlap and mix.",
+  "host_rejected_vertex_preprojection": {
+    "scope": "llvmpipe, overlapping GTK composition, historical generic versus the initial decorated planar variant",
+    "max_rgb_delta_per_eye": [
+      [
+        2,
+        3,
+        2
+      ],
+      [
+        28,
+        140,
+        3
+      ]
+    ],
+    "pixels_over_one_per_eye": [
+      14,
+      50
+    ]
+  },
+  "host_corrected": {
+    "renderer": "llvmpipe",
+    "domain": "local",
+    "validated_runs": 6,
+    "vulkan_validation_errors": 0,
+    "vulkan_validation_warnings": 0,
+    "result": {
+      "eyes": [
+        {
+          "focus_pixels_covering_rear_rgb": 286047,
+          "overlap_pixels_distinct_from_both_controls": 41489,
+          "scenes": [
+            {
+              "scene": "front",
+              "max_rgb_delta": [
+                0,
+                0,
+                0
+              ],
+              "changed_pixels": 0,
+              "pixels_over_one": 0
+            },
+            {
+              "scene": "rear",
+              "max_rgb_delta": [
+                0,
+                0,
+                0
+              ],
+              "changed_pixels": 0,
+              "pixels_over_one": 0
+            },
+            {
+              "scene": "overlap",
+              "max_rgb_delta": [
+                0,
+                0,
+                0
+              ],
+              "changed_pixels": 0,
+              "pixels_over_one": 0
+            }
+          ]
+        },
+        {
+          "focus_pixels_covering_rear_rgb": 286760,
+          "overlap_pixels_distinct_from_both_controls": 39063,
+          "scenes": [
+            {
+              "scene": "front",
+              "max_rgb_delta": [
+                0,
+                0,
+                0
+              ],
+              "changed_pixels": 0,
+              "pixels_over_one": 0
+            },
+            {
+              "scene": "rear",
+              "max_rgb_delta": [
+                0,
+                0,
+                0
+              ],
+              "changed_pixels": 0,
+              "pixels_over_one": 0
+            },
+            {
+              "scene": "overlap",
+              "max_rgb_delta": [
+                0,
+                0,
+                0
+              ],
+              "changed_pixels": 0,
+              "pixels_over_one": 0
+            }
+          ]
+        }
+      ],
+      "passed": true
+    }
+  },
+  "mix_corrected": {
+    "local": {
+      "renderer": "Turnip Adreno 650",
+      "sampled_images": "GPU-local staged input",
+      "validated_runs": 6,
+      "vulkan_validation_errors": 0,
+      "vulkan_validation_warnings": 0,
+      "result": {
+        "eyes": [
+          {
+            "focus_pixels_covering_rear_rgb": 286551,
+            "overlap_pixels_distinct_from_both_controls": 54790,
+            "scenes": [
+              {
+                "scene": "front",
+                "max_rgb_delta": [
+                  0,
+                  0,
+                  0
+                ],
+                "changed_pixels": 0,
+                "pixels_over_one": 0
+              },
+              {
+                "scene": "rear",
+                "max_rgb_delta": [
+                  0,
+                  0,
+                  0
+                ],
+                "changed_pixels": 0,
+                "pixels_over_one": 0
+              },
+              {
+                "scene": "overlap",
+                "max_rgb_delta": [
+                  0,
+                  0,
+                  0
+                ],
+                "changed_pixels": 0,
+                "pixels_over_one": 0
+              }
+            ]
+          },
+          {
+            "focus_pixels_covering_rear_rgb": 287237,
+            "overlap_pixels_distinct_from_both_controls": 52828,
+            "scenes": [
+              {
+                "scene": "front",
+                "max_rgb_delta": [
+                  0,
+                  0,
+                  0
+                ],
+                "changed_pixels": 0,
+                "pixels_over_one": 0
+              },
+              {
+                "scene": "rear",
+                "max_rgb_delta": [
+                  0,
+                  0,
+                  0
+                ],
+                "changed_pixels": 0,
+                "pixels_over_one": 0
+              },
+              {
+                "scene": "overlap",
+                "max_rgb_delta": [
+                  0,
+                  0,
+                  0
+                ],
+                "changed_pixels": 0,
+                "pixels_over_one": 0
+              }
+            ]
+          }
+        ],
+        "passed": true
+      }
+    },
+    "ubwc": {
+      "renderer": "Turnip Adreno 650",
+      "sampled_images": "Foreground: QCOM_COMPRESSED allocation imported via DMA-BUF. Background: staged RGBA.",
+      "validated_runs": 6,
+      "vulkan_validation_errors": 0,
+      "vulkan_validation_warnings": 0,
+      "result": {
+        "eyes": [
+          {
+            "focus_pixels_covering_rear_rgb": 286551,
+            "overlap_pixels_distinct_from_both_controls": 54790,
+            "scenes": [
+              {
+                "scene": "front",
+                "max_rgb_delta": [
+                  0,
+                  0,
+                  0
+                ],
+                "changed_pixels": 0,
+                "pixels_over_one": 0
+              },
+              {
+                "scene": "rear",
+                "max_rgb_delta": [
+                  0,
+                  0,
+                  0
+                ],
+                "changed_pixels": 0,
+                "pixels_over_one": 0
+              },
+              {
+                "scene": "overlap",
+                "max_rgb_delta": [
+                  0,
+                  0,
+                  0
+                ],
+                "changed_pixels": 0,
+                "pixels_over_one": 0
+              }
+            ]
+          },
+          {
+            "focus_pixels_covering_rear_rgb": 287237,
+            "overlap_pixels_distinct_from_both_controls": 52828,
+            "scenes": [
+              {
+                "scene": "front",
+                "max_rgb_delta": [
+                  0,
+                  0,
+                  0
+                ],
+                "changed_pixels": 0,
+                "pixels_over_one": 0
+              },
+              {
+                "scene": "rear",
+                "max_rgb_delta": [
+                  0,
+                  0,
+                  0
+                ],
+                "changed_pixels": 0,
+                "pixels_over_one": 0
+              },
+              {
+                "scene": "overlap",
+                "max_rgb_delta": [
+                  0,
+                  0,
+                  0
+                ],
+                "changed_pixels": 0,
+                "pixels_over_one": 0
+              }
+            ]
+          }
+        ],
+        "passed": true
+      }
+    }
+  },
+  "fixture_sha256": {
+    "front.block": "d3888fa844f7090d7e7e2656699fdb8d9e68bdd0af50669e2d1cabcc0e71b220",
+    "generic/raycast.frag.spv": "e6266086db054032242bed1a00af3a4a3afcdc036fb5228b9358d77c0c1b5899",
+    "generic/raycast.vert.spv": "1097b349e344b6b96f583114559007e6a2b48ee7ea99ab3fa6063f0b946212ab",
+    "gtk.texels": "c9703d9634a0b3f9ab5278013fe1fe89b2b46513f49d92c41a5aeef6f3c11f09",
+    "overlap.block": "a11b5b085ef32db4b99380cb75dc3c56a4852edba0656f7c87ca6981248382f5",
+    "planar/raycast.frag.spv": "95b4c191ce0cbcb5e461e09e7609edba1b7b0392edecfd7757c8f4b3e1e52170",
+    "planar/raycast.vert.spv": "1097b349e344b6b96f583114559007e6a2b48ee7ea99ab3fa6063f0b946212ab",
+    "rear.block": "df94b1b5ed75f7f4733d9a43997d910f9c819b288ed6ec92c66a91e7f8f46e73"
+  },
+  "partial_occlusion": {
+    "revision": "d71156d1e3427825e4848ba329ce702b258e4df9",
+    "optical_grid": [
+      32,
+      32
+    ],
+    "removed_rear_scissor_pixels_per_eye": [
+      306176,
+      324714
+    ],
+    "scope": "Ordered overlapping windows. Replays the calibrated production scissor and packed native index commands with the same UBO, images, per-eye offsets, RGB rays, anisotropy and shader.",
+    "exporter_test": "visibility_tests::export_gtk_optical_occlusion",
+    "reference": "Historical generic window fragment, complete native mesh.",
+    "host_max_rgb_delta_per_eye": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "mix_local": {
+      "max_rgb_delta_per_eye": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "changed_pixels_per_eye": [
+        9,
+        8
+      ],
+      "pixels_over_one_per_eye": [
+        0,
+        0
+      ],
+      "validated_runs": 2,
+      "validation_errors": 0,
+      "validation_warnings": 0
+    },
+    "mix_ubwc": {
+      "validated_runs": 7,
+      "validation_errors": 0,
+      "validation_warnings": 0,
+      "result": {
+        "eyes": [
+          {
+            "focus_pixels_covering_rear_rgb": 286546,
+            "overlap_pixels_distinct_from_both_controls": 54795,
+            "scenes": [
+              {
+                "scene": "front",
+                "max_rgb_delta": [
+                  0,
+                  0,
+                  0
+                ],
+                "changed_pixels": 0,
+                "pixels_over_one": 0
+              },
+              {
+                "scene": "rear",
+                "max_rgb_delta": [
+                  0,
+                  0,
+                  0
+                ],
+                "changed_pixels": 0,
+                "pixels_over_one": 0
+              },
+              {
+                "scene": "overlap",
+                "max_rgb_delta": [
+                  1,
+                  1,
+                  1
+                ],
+                "changed_pixels": 9,
+                "pixels_over_one": 0
+              }
+            ]
+          },
+          {
+            "focus_pixels_covering_rear_rgb": 287232,
+            "overlap_pixels_distinct_from_both_controls": 52833,
+            "scenes": [
+              {
+                "scene": "front",
+                "max_rgb_delta": [
+                  0,
+                  0,
+                  0
+                ],
+                "changed_pixels": 0,
+                "pixels_over_one": 0
+              },
+              {
+                "scene": "rear",
+                "max_rgb_delta": [
+                  0,
+                  0,
+                  0
+                ],
+                "changed_pixels": 0,
+                "pixels_over_one": 0
+              },
+              {
+                "scene": "overlap",
+                "max_rgb_delta": [
+                  1,
+                  1,
+                  1
+                ],
+                "changed_pixels": 8,
+                "pixels_over_one": 0
+              }
+            ]
+          }
+        ],
+        "passed": true
+      }
+    }
+  }
+}

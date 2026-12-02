@@ -1,0 +1,172 @@
+{
+  "test": "Constant GTK pixel fields on the calibrated MIX panel",
+  "commits": {
+    "hyperspace-wm": "b6287267e2b1919610b18c9c7ebc20dd759a58dc",
+    "vultra-compositor": "4e9db8cc8440a74f7eaae56d40c53b9a49a625e6",
+    "reference_opaque_core": "8596bde22f3b1aef157d666110264836b7b6d3e9"
+  },
+  "capture": {
+    "device": "MIX A081, Turnip Adreno 650",
+    "pixels_per_eye": [
+      1920,
+      1832
+    ],
+    "eyes": 2,
+    "anisotropy": 16,
+    "scene": "Two overlapping GTK3 snapshots with text, progress indicators, transparent aperture and alpha borders over illuminated sky. Each eye uses three independent optical rays through its own native mesh.",
+    "reference": "Full exact window and sky draws, including edge and colour sampling.",
+    "candidate": "Two certified constant-colour subrectangles per panel, three-ray footprint test, original shader outside the eye-specific native rectangles. Includes certified foreground/rear/sky clipping and opaque colour-write interiors.",
+    "material": "Actual captured GTK pixels are provided in RGBA to the texture; coverage passes through the production BGRA-to-RGB recording convention.",
+    "negative_control": "Override only the certified linear colour to magenta, with unchanged draws, mesh, region and texture. Report changed pixels vs normal candidate."
+  },
+  "production_scope": "PanelImages updates coverage from completed shared-memory pixel uploads and validates dirty intersections on partial updates. A DMA-BUF advertised as opaque without accessible source bytes cannot establish a uniform colour.",
+  "eligibility": "Static, ordered flat textured panes outside ATW. Counter constant_field_px sums certified scissor areas before nearer-layer occlusion.",
+  "mix": {
+    "local": {
+      "front_texture": "local texture",
+      "capture_count": 5,
+      "validation_errors": 0,
+      "validation_warnings": 0,
+      "bordered": [
+        {
+          "eye": 0,
+          "changed_pixels": 0,
+          "max_rgb_delta": [
+            0,
+            0,
+            0
+          ],
+          "pixels_over_one": 0
+        },
+        {
+          "eye": 1,
+          "changed_pixels": 0,
+          "max_rgb_delta": [
+            0,
+            0,
+            0
+          ],
+          "pixels_over_one": 0
+        }
+      ],
+      "planar": [
+        {
+          "eye": 0,
+          "changed_pixels": 0,
+          "max_rgb_delta": [
+            0,
+            0,
+            0
+          ],
+          "pixels_over_one": 0
+        },
+        {
+          "eye": 1,
+          "changed_pixels": 0,
+          "max_rgb_delta": [
+            0,
+            0,
+            0
+          ],
+          "pixels_over_one": 0
+        }
+      ],
+      "magenta_control": [
+        {
+          "eye": 0,
+          "changed_pixels": 160379,
+          "max_rgb_delta": [
+            5,
+            250,
+            5
+          ],
+          "pixels_over_one": 160170
+        },
+        {
+          "eye": 1,
+          "changed_pixels": 146902,
+          "max_rgb_delta": [
+            5,
+            250,
+            5
+          ],
+          "pixels_over_one": 146696
+        }
+      ]
+    },
+    "ubwc": {
+      "front_texture": "export/import DMA-BUF with QCOM_COMPRESSED",
+      "capture_count": 5,
+      "validation_errors": 0,
+      "validation_warnings": 0,
+      "bordered": [
+        {
+          "eye": 0,
+          "changed_pixels": 0,
+          "max_rgb_delta": [
+            0,
+            0,
+            0
+          ],
+          "pixels_over_one": 0
+        },
+        {
+          "eye": 1,
+          "changed_pixels": 0,
+          "max_rgb_delta": [
+            0,
+            0,
+            0
+          ],
+          "pixels_over_one": 0
+        }
+      ],
+      "planar": [
+        {
+          "eye": 0,
+          "changed_pixels": 0,
+          "max_rgb_delta": [
+            0,
+            0,
+            0
+          ],
+          "pixels_over_one": 0
+        },
+        {
+          "eye": 1,
+          "changed_pixels": 0,
+          "max_rgb_delta": [
+            0,
+            0,
+            0
+          ],
+          "pixels_over_one": 0
+        }
+      ],
+      "magenta_control": [
+        {
+          "eye": 0,
+          "changed_pixels": 160379,
+          "max_rgb_delta": [
+            5,
+            250,
+            5
+          ],
+          "pixels_over_one": 160170
+        },
+        {
+          "eye": 1,
+          "changed_pixels": 146902,
+          "max_rgb_delta": [
+            5,
+            250,
+            5
+          ],
+          "pixels_over_one": 146696
+        }
+      ]
+    }
+  },
+  "reproduce": "prepare-sky-optics.py --constant-field COMPOSITOR GTK_KIT NATIVE_EXPORTER OUTPUT; in OUTPUT run sh run.sh local local and sh run.sh ubwc ubwc.",
+  "scope": "Full-colour GPU target readback. Sustained full-session GPU timing, scanout and wearer confirmation are separate measurements."
+}

@@ -1,0 +1,2177 @@
+{
+  "measurement": "Per-scene uploads include first frame deltas. Lifetime counters include startup. Present bounds come from completion polls and actual hardware vblank readings; boundary uncertainty can yield a signed deficit of -1.",
+  "fault_scope": "Cgroup CPU throttling and agent-bridge child death are observed in benchmark runs carrying CPU samples. The DSH inference worker has no separate kill test in these captures. The kill interval includes the wait for docked acknowledgement and settling.",
+  "captures": {
+    "abcontrol": {
+      "input_direct_sha256": "fcf31bceeb9c884981b83775de8d50682fbdcb8b5db15a9a85da8d326ddd1abb",
+      "first_frame": 1,
+      "last_frame": 1487,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 46313984,
+        "copy_regions": 30
+      },
+      "fault": null
+    },
+    "analytic1": {
+      "input_direct_sha256": "7bfc498c98bfd5cbf785adf52968242dd5ac40416fc5b9c2d3b0366f47dad8a3",
+      "first_frame": 1,
+      "last_frame": 2142,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 40930304,
+        "copy_regions": 27
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 4988038,
+          "user_usec": 4965387,
+          "system_usec": 22651,
+          "nice_usec": 0,
+          "nr_periods": 33,
+          "nr_throttled": 32,
+          "throttled_usec": 7804692,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "analytic2": {
+      "input_direct_sha256": "67bf660a13d8c64ad8af2845033a9fac74449afb6c79f6c7b37eea2e90b17141",
+      "first_frame": 1,
+      "last_frame": 2203,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 46690304,
+        "copy_regions": 30
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 5085388,
+          "user_usec": 5078396,
+          "system_usec": 6992,
+          "nice_usec": 0,
+          "nr_periods": 33,
+          "nr_throttled": 33,
+          "throttled_usec": 7893588,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "aperturescan": {
+      "input_direct_sha256": "080ed8836aa351cd96a08a3cddc5571b3d12a6df3267fe5ec428b57afaf04e2f",
+      "first_frame": 1,
+      "last_frame": 3924,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 28450304,
+        "copy_regions": 23
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 5017182,
+          "user_usec": 5005803,
+          "system_usec": 11378,
+          "nice_usec": 0,
+          "nr_periods": 34,
+          "nr_throttled": 33,
+          "throttled_usec": 8070264,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "kernel cgroup.kill on the whole cognitive slice",
+        "input_receipt_sha256": "fa670005ab47bba373685fbc6932fc6dfff856b1c5f449b6695b4b8613bd697d",
+        "pre_kill_member_counts": {
+          "lumen-steady-bridge.service": 2,
+          "lumen-steady-load.service": 4
+        },
+        "cpu_max": "150000 100000",
+        "after_populated": 0,
+        "exit_observation_us": 123265
+      }
+    },
+    "asyncprobe": {
+      "input_direct_sha256": "164a7092334266ab8bcf1b96567d6f5125c7a6fc98039a25c836ea79d7a4015f",
+      "first_frame": 1,
+      "last_frame": 2377,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 827834368,
+        "copy_regions": 973
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 5108326,
+          "user_usec": 5093290,
+          "system_usec": 15035,
+          "nice_usec": 0,
+          "nr_periods": 33,
+          "nr_throttled": 33,
+          "throttled_usec": 7971374,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "avatar": {
+      "input_direct_sha256": "baf16f38ad75fef339bd1c7c5da5184c319663a7b727a7f8640e1d89aa0c487d",
+      "first_frame": 1,
+      "last_frame": 1639,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 43386880,
+        "copy_regions": 30
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 5109332,
+          "user_usec": 5094500,
+          "system_usec": 14831,
+          "nice_usec": 0,
+          "nr_periods": 33,
+          "nr_throttled": 33,
+          "throttled_usec": 7869407,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "base": {
+      "input_direct_sha256": "17f54307c5eca46ee9523cd20aec56fee277a1dba7f4dab92c699a030ae13a0c",
+      "first_frame": 1,
+      "last_frame": 1661,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 43778560,
+        "copy_regions": 31
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 5044614,
+          "user_usec": 5019898,
+          "system_usec": 24716,
+          "nice_usec": 0,
+          "nr_periods": 33,
+          "nr_throttled": 33,
+          "throttled_usec": 8022595,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "cached90": {
+      "input_direct_sha256": "47eb86459ff8078d13f9fd467a5e2a3ddfadbb7241b92f7fe4ca17a04b9e2ab4",
+      "first_frame": 1,
+      "last_frame": 3524,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 21730304,
+        "copy_regions": 22
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 5029891,
+          "user_usec": 5026633,
+          "system_usec": 3258,
+          "nice_usec": 0,
+          "nr_periods": 34,
+          "nr_throttled": 33,
+          "throttled_usec": 7967723,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "certificate": {
+      "input_direct_sha256": "a685ef6d52105a01c2ee1c7b5036d9ef027b8d1e721a99dfa48a56e156c33264",
+      "first_frame": 1,
+      "last_frame": 1117,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 36322304,
+        "copy_regions": 24
+      },
+      "fault": null,
+      "focus_certificate_samples": {
+        "5_two_light_only": [
+          {
+            "type": "cert",
+            "reason": "occluded",
+            "eye": 0,
+            "samples": 9
+          },
+          {
+            "type": "cert",
+            "reason": "occluded",
+            "eye": 1,
+            "samples": 9
+          }
+        ]
+      }
+    },
+    "clip": {
+      "input_direct_sha256": "a0fa6faaae2a6e383941a05e191542f3728f2bf63c297b3f9e3c01b4644ddb49",
+      "first_frame": 1,
+      "last_frame": 2010,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 40930304,
+        "copy_regions": 27
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 5104987,
+          "user_usec": 5084298,
+          "system_usec": 20688,
+          "nice_usec": 0,
+          "nr_periods": 33,
+          "nr_throttled": 33,
+          "throttled_usec": 7870224,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "core90": {
+      "input_direct_sha256": "67f0bba14812e511490be632f2395d04b10a90b6a45eb71011be896cbf2fc4a4",
+      "first_frame": 1,
+      "last_frame": 3291,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 717946880,
+        "copy_regions": 856
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 5105775,
+          "user_usec": 5098170,
+          "system_usec": 7606,
+          "nice_usec": 0,
+          "nr_periods": 33,
+          "nr_throttled": 33,
+          "throttled_usec": 7689379,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "exactscan": {
+      "input_direct_sha256": "07f95683fe09cbbdda788ee9841349655dfaa7cac8e076f83e51b823ac73166b",
+      "first_frame": 1,
+      "last_frame": 3942,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 35561984,
+        "copy_regions": 25
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 5086935,
+          "user_usec": 5072315,
+          "system_usec": 14620,
+          "nice_usec": 0,
+          "nr_periods": 33,
+          "nr_throttled": 32,
+          "throttled_usec": 7856860,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "kernel cgroup.kill on the whole cognitive slice",
+        "input_receipt_sha256": "00d321bbe60f9249cb5c4da814f642db7b848f4e9628516f8f1f954af40bf6d2",
+        "pre_kill_member_counts": {
+          "lumen-steady-bridge.service": 2,
+          "lumen-steady-load.service": 4
+        },
+        "cpu_max": "150000 100000",
+        "after_populated": 0,
+        "exit_observation_us": 120438
+      }
+    },
+    "fieldpair": {
+      "input_direct_sha256": "b4f0d2ecda2ed15d95102fb4de6e6e2b8f3c55cb2280b6f09dd8366a6c3460a5",
+      "first_frame": 1,
+      "last_frame": 2054,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 42473984,
+        "copy_regions": 28
+      },
+      "fault": null
+    },
+    "final72": {
+      "input_direct_sha256": "34a566e0a59380e072ae823f5f2913fb86b84a694374f04c640e29c9f8283ee1",
+      "first_frame": 1,
+      "last_frame": 3125,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 23650304,
+        "copy_regions": 23
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 5005009,
+          "user_usec": 4974672,
+          "system_usec": 30336,
+          "nice_usec": 0,
+          "nr_periods": 34,
+          "nr_throttled": 33,
+          "throttled_usec": 8006312,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "final90": {
+      "input_direct_sha256": "bcb13ee4732737b84f381569c17752e212e74d0af1fb4f8a0401c7375df0cbfd",
+      "first_frame": 1,
+      "last_frame": 3869,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 35170304,
+        "copy_regions": 24
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 5107302,
+          "user_usec": 5071869,
+          "system_usec": 35433,
+          "nice_usec": 0,
+          "nr_periods": 33,
+          "nr_throttled": 33,
+          "throttled_usec": 7757437,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "flat90": {
+      "input_direct_sha256": "3bbf0ae13dc1fc538f84fadcc1e146f46ef635fc94c76d57586550b504985f26",
+      "first_frame": 1,
+      "last_frame": 2129,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 32681984,
+        "copy_regions": 26
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 5108017,
+          "user_usec": 5096659,
+          "system_usec": 11358,
+          "nice_usec": 0,
+          "nr_periods": 33,
+          "nr_throttled": 33,
+          "throttled_usec": 7855660,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "flatm0": {
+      "input_direct_sha256": "60067821e51b1c7ff38436906835b7cc863b11473bc9c84a325acc6c4351aed6",
+      "first_frame": 1,
+      "last_frame": 2061,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 42850304,
+        "copy_regions": 28
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 5004520,
+          "user_usec": 4938400,
+          "system_usec": 66120,
+          "nice_usec": 0,
+          "nr_periods": 34,
+          "nr_throttled": 33,
+          "throttled_usec": 7947347,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "focusside": {
+      "input_direct_sha256": "86d9496d10a62a8429ccf172633160dfb6431867f52d4d57a2d0cad603044e28",
+      "first_frame": 1,
+      "last_frame": 1140,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 36322304,
+        "copy_regions": 24
+      },
+      "fault": null,
+      "focus_certificate_samples": {
+        "5_two_light_only": [
+          {
+            "type": "occluder",
+            "reason": null,
+            "eye": 0,
+            "hidden_px": 460528,
+            "solid_bits": 64,
+            "empty_bits": 0,
+            "transparent_px": 0,
+            "samples": 8
+          },
+          {
+            "type": "cert",
+            "reason": null,
+            "eye": 0,
+            "native_px": 0,
+            "hidden_px": 460528,
+            "focus_bounds_px": 737100,
+            "samples": 8
+          },
+          {
+            "type": "occluder",
+            "reason": null,
+            "eye": 1,
+            "hidden_px": 460528,
+            "solid_bits": 64,
+            "empty_bits": 0,
+            "transparent_px": 0,
+            "samples": 8
+          },
+          {
+            "type": "cert",
+            "reason": null,
+            "eye": 1,
+            "native_px": 0,
+            "hidden_px": 460528,
+            "focus_bounds_px": 737100,
+            "samples": 8
+          }
+        ]
+      }
+    },
+    "focustext": {
+      "input_direct_sha256": "f5705fda93c750874c51fe3d236ab8b8aec0d7047429f683e7417aedfdc24908",
+      "first_frame": 1,
+      "last_frame": 1494,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 34402304,
+        "copy_regions": 23
+      },
+      "fault": null,
+      "focus_certificate_samples": {
+        "5_two_light_only": [
+          {
+            "type": "occluder",
+            "reason": null,
+            "eye": 0,
+            "hidden_px": 460528,
+            "solid_bits": 64,
+            "empty_bits": 0,
+            "transparent_px": 0,
+            "samples": 9
+          },
+          {
+            "type": "cert",
+            "reason": null,
+            "eye": 0,
+            "native_px": 0,
+            "hidden_px": 460528,
+            "focus_bounds_px": 737100,
+            "samples": 9
+          },
+          {
+            "type": "occluder",
+            "reason": null,
+            "eye": 1,
+            "hidden_px": 460528,
+            "solid_bits": 64,
+            "empty_bits": 0,
+            "transparent_px": 0,
+            "samples": 9
+          },
+          {
+            "type": "cert",
+            "reason": null,
+            "eye": 1,
+            "native_px": 0,
+            "hidden_px": 460528,
+            "focus_bounds_px": 737100,
+            "samples": 9
+          }
+        ],
+        "6_readable_two_spaced": [
+          {
+            "type": "cert",
+            "reason": null,
+            "eye": 0,
+            "native_px": 152576,
+            "hidden_px": 0,
+            "focus_bounds_px": 355860,
+            "samples": 14
+          },
+          {
+            "type": "cert",
+            "reason": null,
+            "eye": 1,
+            "native_px": 142484,
+            "hidden_px": 0,
+            "focus_bounds_px": 340740,
+            "samples": 14
+          }
+        ]
+      }
+    },
+    "forcedgmem": {
+      "input_direct_sha256": "43a38f8b5b407a162590210a828fb8bec6b6053bc1bc0a17ae42527d69754054",
+      "first_frame": 1,
+      "last_frame": 879,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 44002304,
+        "copy_regions": 28
+      },
+      "fault": null
+    },
+    "forcedsysmem": {
+      "input_direct_sha256": "e4bf006a61690c2eeef5b69105ef97192ca71414b67f3a32c32e1f738cd62096",
+      "first_frame": 1,
+      "last_frame": 1005,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 45922304,
+        "copy_regions": 29
+      },
+      "fault": null
+    },
+    "holescan": {
+      "input_direct_sha256": "902a81014000d4d4157dcc63b26ab3dd65b146bf6d23809e75317c7577590f76",
+      "first_frame": 1,
+      "last_frame": 1474,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 24410624,
+        "copy_regions": 22
+      },
+      "fault": null
+    },
+    "localcovercompare": {
+      "input_direct_sha256": "aed2c5a099fad70d97de46b58b46b670b989f17a595e08b2c8c67849343417e2",
+      "first_frame": 1,
+      "last_frame": 1883,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 40553984,
+        "copy_regions": 27
+      },
+      "fault": null
+    },
+    "locked72": {
+      "input_direct_sha256": "7f4cc1de5f61583b99c5d02365c1289afe03a51f62d894157a14699ffcbac81c",
+      "first_frame": 1,
+      "last_frame": 3161,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 30370304,
+        "copy_regions": 24
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 5106228,
+          "user_usec": 5056392,
+          "system_usec": 49837,
+          "nice_usec": 0,
+          "nr_periods": 33,
+          "nr_throttled": 32,
+          "throttled_usec": 7865619,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "locked90": {
+      "input_direct_sha256": "2901fa2fd7fb6d069951417b86632a7024c4b6f26b119d9e672025b1f8a7a591",
+      "first_frame": 1,
+      "last_frame": 3911,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 37090304,
+        "copy_regions": 25
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 5029631,
+          "user_usec": 5015027,
+          "system_usec": 14603,
+          "nice_usec": 0,
+          "nr_periods": 33,
+          "nr_throttled": 32,
+          "throttled_usec": 7889543,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "lockedkill72": {
+      "input_direct_sha256": "f43b1a89c3d79786fc706d0551c6d1b6f9579e3df54b3c06114c6dd04b43b021",
+      "first_frame": 1,
+      "last_frame": 3192,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 31898624,
+        "copy_regions": 24
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 4996996,
+          "user_usec": 4954014,
+          "system_usec": 42983,
+          "nice_usec": 0,
+          "nr_periods": 34,
+          "nr_throttled": 33,
+          "throttled_usec": 8048646,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "kernel cgroup.kill on the whole cognitive slice",
+        "input_receipt_sha256": "39d79208f16e571bacb950f8c1778db0789876f332625b695fc2aeb8a180be0f",
+        "pre_kill_member_counts": {
+          "lumen-steady-bridge.service": 2,
+          "lumen-steady-load.service": 4
+        },
+        "cpu_max": "150000 100000",
+        "after_populated": 0,
+        "exit_observation_us": 121258
+      }
+    },
+    "lockedkill90": {
+      "input_direct_sha256": "036dcc8932f851194d755ac668b3044972f0949d0af3bd2c8a5a323e7b5defda",
+      "first_frame": 1,
+      "last_frame": 3907,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 35561984,
+        "copy_regions": 25
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 5029904,
+          "user_usec": 5022103,
+          "system_usec": 7800,
+          "nice_usec": 0,
+          "nr_periods": 34,
+          "nr_throttled": 33,
+          "throttled_usec": 8057225,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "kernel cgroup.kill on the whole cognitive slice",
+        "input_receipt_sha256": "e486298911e21047d84bdbffdf82ebffbb2f502895881f0ce83742e86a63e258",
+        "pre_kill_member_counts": {
+          "lumen-steady-bridge.service": 2,
+          "lumen-steady-load.service": 4
+        },
+        "cpu_max": "150000 100000",
+        "after_populated": 0,
+        "exit_observation_us": 121224
+      }
+    },
+    "lockedmixed": {
+      "input_direct_sha256": "a299244b892886ecfba42b6b911d4e82a76fd8798fe00da21c7a8a2bff1f1d86",
+      "first_frame": 1,
+      "last_frame": 2814,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 36713984,
+        "copy_regions": 25
+      },
+      "fault": null,
+      "openxr_client": {
+        "input_sha256": "c3a8ef28443eb45dbfa5c46b84725bcaaa7c770cef75e68fe0fbd1a7b698b98f",
+        "workload": "stereo_depth_alpha",
+        "validation_errors": 0,
+        "validation_warnings": 0,
+        "submitted_projection_frames": 1200,
+        "swapchains": 1,
+        "application_shaders": 0,
+        "application_semaphores": 0,
+        "application_image_allocations": 0
+      }
+    },
+    "lockedscene": {
+      "input_direct_sha256": "683b544706e53d4bb9187817ddab668ed90efa5a690ede9a0c9a091ca5110ca1",
+      "first_frame": 1,
+      "last_frame": 2460,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 39010304,
+        "copy_regions": 26
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 4972360,
+          "user_usec": 4950262,
+          "system_usec": 22099,
+          "nice_usec": 0,
+          "nr_periods": 34,
+          "nr_throttled": 33,
+          "throttled_usec": 7977129,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "lut": {
+      "input_direct_sha256": "f2dfb5af7de2a9224741205a21883674ba8793681279b231c4bbdd81f9d6ce4e",
+      "first_frame": 1,
+      "last_frame": 2614,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 779128832,
+        "copy_regions": 913
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 5031564,
+          "user_usec": 5008821,
+          "system_usec": 22742,
+          "nice_usec": 0,
+          "nr_periods": 33,
+          "nr_throttled": 32,
+          "throttled_usec": 7829073,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "merged_before_flat_fix": {
+      "input_direct_sha256": "b8f538821f89c0ca3998caf63eacbd649f1db0871a9e4f5218ff2166c01c0124",
+      "first_frame": 1,
+      "last_frame": 2263,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 42850304,
+        "copy_regions": 28
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 5049531,
+          "user_usec": 5027179,
+          "system_usec": 22351,
+          "nice_usec": 0,
+          "nr_periods": 33,
+          "nr_throttled": 33,
+          "throttled_usec": 7860730,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "mixed2": {
+      "input_direct_sha256": "fbeb7856b2aa69138a257fe5c137dff70bc276c348dcfd629a14a7c2afeff889",
+      "first_frame": 1,
+      "last_frame": 2991,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 36713984,
+        "copy_regions": 25
+      },
+      "fault": null,
+      "openxr_client": {
+        "input_sha256": "3ca968f54a5c488f84f85da382a3aa9f4dab70970d3c20b041dafe89d3814418",
+        "workload": "stereo_depth_alpha",
+        "validation_errors": 0,
+        "validation_warnings": 0,
+        "submitted_projection_frames": 1200,
+        "swapchains": 1,
+        "application_shaders": 0,
+        "application_semaphores": 0,
+        "application_image_allocations": 0
+      }
+    },
+    "mixed72": {
+      "input_direct_sha256": "65fe22101829b09de8a34314fb2624ab1f4a1023ec56007ce79d824a43231bbf",
+      "first_frame": 1,
+      "last_frame": 2509,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 34402304,
+        "copy_regions": 23
+      },
+      "fault": null,
+      "openxr_client": {
+        "input_sha256": "14ab363bbffca0604d66e14ebc3c019e7c1190c2778021e7c54dead602abf9e9",
+        "workload": "stereo_depth_alpha",
+        "validation_errors": 0,
+        "validation_warnings": 0,
+        "submitted_projection_frames": 1200,
+        "swapchains": 1,
+        "application_shaders": 0,
+        "application_semaphores": 0,
+        "application_image_allocations": 0
+      }
+    },
+    "mixedfeedback": {
+      "input_direct_sha256": "fe5869e85a0263e64f6bc38988865582933e36fe9942a32629279eb6ecdfe7f1",
+      "first_frame": 1,
+      "last_frame": 3404,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 34793984,
+        "copy_regions": 24
+      },
+      "fault": null,
+      "openxr_client": {
+        "input_sha256": "243fdbcc86f71ab09449e8e828b16a710d89e35c490835bb10866202845d3061",
+        "workload": "stereo_depth_alpha",
+        "validation_errors": 0,
+        "validation_warnings": 0,
+        "submitted_projection_frames": 1200,
+        "swapchains": 1,
+        "application_shaders": 0,
+        "application_semaphores": 0,
+        "application_image_allocations": 0
+      }
+    },
+    "mixedlatch": {
+      "input_direct_sha256": "9204777184a0bb1774c8bb827e598ec4ee8b61e55ef5d75d3fd1efebf48fb0fe",
+      "first_frame": 1,
+      "last_frame": 2779,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 36322304,
+        "copy_regions": 24
+      },
+      "fault": null,
+      "openxr_client": {
+        "input_sha256": "39dc35ae23f9c1c253dc9088a43637c5e1d7d6d912f4084a3c77678d9e749bff",
+        "workload": "stereo_depth_alpha",
+        "validation_errors": 0,
+        "validation_warnings": 0,
+        "submitted_projection_frames": 1200,
+        "swapchains": 1,
+        "application_shaders": 0,
+        "application_semaphores": 0,
+        "application_image_allocations": 0
+      }
+    },
+    "mixednative": {
+      "input_direct_sha256": "d41428b8c984de4dd984b23d99b03b2fa027d70cba9a2ee4751f1feb8ca5ab53",
+      "first_frame": 1,
+      "last_frame": 3141,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 34402304,
+        "copy_regions": 23
+      },
+      "fault": null,
+      "openxr_client": {
+        "input_sha256": "5214190acfe9482705f164068125c0a15573379e500b19200132ba9e519ff899",
+        "workload": "stereo_depth_alpha",
+        "validation_errors": 0,
+        "validation_warnings": 0,
+        "submitted_projection_frames": 1200,
+        "swapchains": 1,
+        "application_shaders": 0,
+        "application_semaphores": 0,
+        "application_image_allocations": 0
+      }
+    },
+    "mixedplan": {
+      "input_direct_sha256": "565f607335b90ed133d893f956499d947ad74ac33536574ab7280c99bbf2f45c",
+      "first_frame": 1,
+      "last_frame": 2889,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 29210624,
+        "copy_regions": 22
+      },
+      "fault": null,
+      "openxr_client": {
+        "input_sha256": "1c28dd130682fb9d2833ff53528e95429709022a0f659c7662856c879a6f18a3",
+        "workload": "stereo_depth_alpha",
+        "validation_errors": 0,
+        "validation_warnings": 0,
+        "submitted_projection_frames": 1200,
+        "swapchains": 1,
+        "application_shaders": 0,
+        "application_semaphores": 0,
+        "application_image_allocations": 0
+      }
+    },
+    "mixedqueue": {
+      "input_direct_sha256": "bb0f6a0ee29d2b70c469a0da6169060acd2d7eeed00015834cb123e6cbcb3a01",
+      "first_frame": 1,
+      "last_frame": 2971,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 34793984,
+        "copy_regions": 24
+      },
+      "fault": null,
+      "openxr_client": {
+        "input_sha256": "0f31f1443339726b2b3de68d90f441a8fd92f16881a2976bc3433a1bf58a3a86",
+        "workload": "stereo_depth_alpha",
+        "validation_errors": 0,
+        "validation_warnings": 0,
+        "submitted_projection_frames": 1200,
+        "swapchains": 1,
+        "application_shaders": 0,
+        "application_semaphores": 0,
+        "application_image_allocations": 0
+      }
+    },
+    "mixedweighted": {
+      "input_direct_sha256": "473245d28faf1ce65ba1c1a21413af0f4b69b15a66c91633350d677bf7862245",
+      "first_frame": 1,
+      "last_frame": 2826,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 38633984,
+        "copy_regions": 26
+      },
+      "fault": null,
+      "openxr_client": {
+        "input_sha256": "2ea0eba6dd7764a02a31fc797a59e3bbbe3fd8c569bdf420485d47de004ccdd8",
+        "workload": "stereo_depth_alpha",
+        "validation_errors": 0,
+        "validation_warnings": 0,
+        "submitted_projection_frames": 1200,
+        "swapchains": 1,
+        "application_shaders": 0,
+        "application_semaphores": 0,
+        "application_image_allocations": 0
+      }
+    },
+    "nativefocus": {
+      "input_direct_sha256": "4270d8370afe128fd91037f1157d42bb5001024f10f63902adca399cf37da7c7",
+      "first_frame": 1,
+      "last_frame": 2496,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 46690304,
+        "copy_regions": 30
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 4976037,
+          "user_usec": 4954145,
+          "system_usec": 21892,
+          "nice_usec": 0,
+          "nr_periods": 33,
+          "nr_throttled": 32,
+          "throttled_usec": 7779380,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "nodepth": {
+      "input_direct_sha256": "cdb8d6fc7b8e4888aef5662e490b4cbdf5795325010caafc5e3aad60fdfc7475",
+      "first_frame": 1,
+      "last_frame": 2031,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 44770304,
+        "copy_regions": 29
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 5063754,
+          "user_usec": 5041332,
+          "system_usec": 22421,
+          "nice_usec": 0,
+          "nr_periods": 33,
+          "nr_throttled": 33,
+          "throttled_usec": 7954571,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "onescan": {
+      "input_direct_sha256": "f0cfa6b9525e42ad5af41ec6063a6763a7af0931bb406ac9acc5f0156ae458e5",
+      "first_frame": 1,
+      "last_frame": 1486,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 28073984,
+        "copy_regions": 23
+      },
+      "fault": null
+    },
+    "ownership": {
+      "input_direct_sha256": "7f28a36bf3149e2074237bba30db217f743610b6960eb768db3fe5bc40a2eae9",
+      "first_frame": 1,
+      "last_frame": 1489,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 38242304,
+        "copy_regions": 25
+      },
+      "fault": null,
+      "focus_certificate_samples": {
+        "5_two_light_only": [
+          {
+            "type": "occluder",
+            "reason": null,
+            "eye": 0,
+            "hidden_px": 460528,
+            "solid_bits": 64,
+            "empty_bits": 0,
+            "transparent_px": 0,
+            "samples": 8
+          },
+          {
+            "type": "cert",
+            "reason": null,
+            "eye": 0,
+            "native_px": 0,
+            "hidden_px": 460528,
+            "focus_bounds_px": 737100,
+            "samples": 8
+          },
+          {
+            "type": "occluder",
+            "reason": null,
+            "eye": 1,
+            "hidden_px": 460528,
+            "solid_bits": 64,
+            "empty_bits": 0,
+            "transparent_px": 0,
+            "samples": 8
+          },
+          {
+            "type": "cert",
+            "reason": null,
+            "eye": 1,
+            "native_px": 0,
+            "hidden_px": 460528,
+            "focus_bounds_px": 737100,
+            "samples": 8
+          }
+        ],
+        "6_readable_two_spaced": [
+          {
+            "type": "occluder",
+            "reason": null,
+            "eye": 0,
+            "hidden_px": 460528,
+            "solid_bits": 64,
+            "empty_bits": 0,
+            "transparent_px": 0,
+            "samples": 14
+          },
+          {
+            "type": "cert",
+            "reason": null,
+            "eye": 0,
+            "native_px": 0,
+            "hidden_px": 460528,
+            "focus_bounds_px": 737100,
+            "samples": 14
+          },
+          {
+            "type": "occluder",
+            "reason": null,
+            "eye": 1,
+            "hidden_px": 460528,
+            "solid_bits": 64,
+            "empty_bits": 0,
+            "transparent_px": 0,
+            "samples": 14
+          },
+          {
+            "type": "cert",
+            "reason": null,
+            "eye": 1,
+            "native_px": 0,
+            "hidden_px": 460528,
+            "focus_bounds_px": 737100,
+            "samples": 14
+          }
+        ]
+      }
+    },
+    "phase72": {
+      "input_direct_sha256": "75f98428713a17d88b23a221f1700ce8645710d49e3b0b241d6454e0b1f8829c",
+      "first_frame": 1,
+      "last_frame": 2755,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 701043712,
+        "copy_regions": 829
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 4979888,
+          "user_usec": 4949108,
+          "system_usec": 30781,
+          "nice_usec": 0,
+          "nr_periods": 33,
+          "nr_throttled": 32,
+          "throttled_usec": 7730834,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "phase90": {
+      "input_direct_sha256": "645c10264dd7bd03a6255133217742a5aac47f9351d305f6e7d2f68a293f391f",
+      "first_frame": 1,
+      "last_frame": 3353,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 714756096,
+        "copy_regions": 846
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 4978989,
+          "user_usec": 4948521,
+          "system_usec": 30468,
+          "nice_usec": 0,
+          "nr_periods": 34,
+          "nr_throttled": 33,
+          "throttled_usec": 8000220,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "profile": {
+      "input_direct_sha256": "887400b3a775b99d2d2f4bb45fa78cfcd5308ee890407594eaf11c2248e6b809",
+      "first_frame": 1,
+      "last_frame": 1678,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 34746880,
+        "copy_regions": 28
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 5038805,
+          "user_usec": 5023922,
+          "system_usec": 14883,
+          "nice_usec": 0,
+          "nr_periods": 33,
+          "nr_throttled": 33,
+          "throttled_usec": 7917076,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "proof": {
+      "input_direct_sha256": "33a599b22a3c4956a3508b240cd67eb4f1bed2f403b6509d8f836b92ded1e389",
+      "first_frame": 1,
+      "last_frame": 1481,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 40162304,
+        "copy_regions": 26
+      },
+      "fault": null
+    },
+    "proofnew": {
+      "input_direct_sha256": "024b3c3d3328660bc3bb39406425d6dde6dc0d977b4ae186113d75d0c739585e",
+      "first_frame": 1,
+      "last_frame": 1871,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 44770304,
+        "copy_regions": 29
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 5054205,
+          "user_usec": 5035474,
+          "system_usec": 18732,
+          "nice_usec": 0,
+          "nr_periods": 33,
+          "nr_throttled": 32,
+          "throttled_usec": 7852101,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "releaseavatars": {
+      "input_direct_sha256": "3ebce550ec0f8605b2bc86e1b9110f81e2b17315df7763724355ec62ca135294",
+      "first_frame": 1,
+      "last_frame": 2063,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 35561984,
+        "copy_regions": 25
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 4981410,
+          "user_usec": 4970119,
+          "system_usec": 11291,
+          "nice_usec": 0,
+          "nr_periods": 34,
+          "nr_throttled": 33,
+          "throttled_usec": 7969894,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "releasepixels": {
+      "input_direct_sha256": "54ff7158fb186e97fd8c609bf9466aeeb5c6f312bfd7b886ae748c442f19dafe",
+      "first_frame": 1,
+      "last_frame": 1655,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 33050624,
+        "copy_regions": 24
+      },
+      "fault": null
+    },
+    "sliced72": {
+      "input_direct_sha256": "3fa1de3894e4c1966cbc9468ceb41b86b2f355ddaff35b05cbe61ac215ec130a",
+      "first_frame": 1,
+      "last_frame": 2716,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 717178880,
+        "copy_regions": 855
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 5030459,
+          "user_usec": 5023277,
+          "system_usec": 7181,
+          "nice_usec": 0,
+          "nr_periods": 34,
+          "nr_throttled": 33,
+          "throttled_usec": 7855043,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "sliced90": {
+      "input_direct_sha256": "7b1928af620eaf815c664049c55f01e97d2ec9a62c5085b2929dcc5c1e542f6a",
+      "first_frame": 1,
+      "last_frame": 3396,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 696784896,
+        "copy_regions": 836
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 5099808,
+          "user_usec": 5077346,
+          "system_usec": 22461,
+          "nice_usec": 0,
+          "nr_periods": 33,
+          "nr_throttled": 32,
+          "throttled_usec": 7648060,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "solidcore": {
+      "input_direct_sha256": "3487548a91048c3f277da9bd1c6a894d219639e3e8ea93e25d844f81cdd66d55",
+      "first_frame": 1,
+      "last_frame": 2375,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 39010304,
+        "copy_regions": 26
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 4998652,
+          "user_usec": 4987822,
+          "system_usec": 10831,
+          "nice_usec": 0,
+          "nr_periods": 33,
+          "nr_throttled": 32,
+          "throttled_usec": 7802801,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "split": {
+      "input_direct_sha256": "9665e618c58a93ea6aa1f78a5a6f63a206ce6a18eac5a8d1ab0af401cb4c3e20",
+      "first_frame": 1,
+      "last_frame": 1042,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 194781184,
+        "copy_regions": 199
+      },
+      "fault": null
+    },
+    "split72sys": {
+      "input_direct_sha256": "4ee46501928a12bd500a2c410b738eec858d39dd8856459ce3d66a4586621a89",
+      "first_frame": 1,
+      "last_frame": 2567,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 837587968,
+        "copy_regions": 979
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 4996456,
+          "user_usec": 4958420,
+          "system_usec": 38036,
+          "nice_usec": 0,
+          "nr_periods": 33,
+          "nr_throttled": 32,
+          "throttled_usec": 7854794,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "split90sys": {
+      "input_direct_sha256": "5c934406391a5b8efa0ce3353ea92590732e9e1e18fbf0c3e50799c89f8374cc",
+      "first_frame": 1,
+      "last_frame": 3032,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 836051968,
+        "copy_regions": 977
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 5036082,
+          "user_usec": 5012718,
+          "system_usec": 23363,
+          "nice_usec": 0,
+          "nr_periods": 33,
+          "nr_throttled": 32,
+          "throttled_usec": 7854864,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "static72": {
+      "input_direct_sha256": "55f6a62ae7bd3c5cc8463c29a5a4e8b972f7923e98bb72ced151dd2d7e8120c1",
+      "first_frame": 1,
+      "last_frame": 2769,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 28841984,
+        "copy_regions": 24
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 4998037,
+          "user_usec": 4962943,
+          "system_usec": 35094,
+          "nice_usec": 0,
+          "nr_periods": 34,
+          "nr_throttled": 33,
+          "throttled_usec": 8071842,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "static90": {
+      "input_direct_sha256": "968a45a3ec92f4f74d57cf14a8344e9900e6e4fc7b4c977a8030e3fc7cb0329b",
+      "first_frame": 1,
+      "last_frame": 3468,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 35170304,
+        "copy_regions": 24
+      },
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 5069032,
+          "user_usec": 5042012,
+          "system_usec": 27019,
+          "nice_usec": 0,
+          "nr_periods": 33,
+          "nr_throttled": 33,
+          "throttled_usec": 7745683,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      }
+    },
+    "visualcheck": {
+      "input_direct_sha256": "829168ddd14ae9584f8b6b827f44a8c3ab6a894228a863332f55e823f1e0880a",
+      "first_frame": 1,
+      "last_frame": 1679,
+      "first_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 0,
+        "copy_regions": 0
+      },
+      "last_frame_cumulative_uploads": {
+        "sky_upload_bytes": 100663296,
+        "panel_upload_bytes": 27290624,
+        "copy_regions": 21
+      },
+      "fault": null
+    }
+  }
+}

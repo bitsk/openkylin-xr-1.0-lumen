@@ -1,0 +1,249 @@
+{
+  "device": "MIX A081 Adreno 650, Turnip",
+  "source_change": "2b526aa7aaceedf3f900d8879de88f41c0c8a29c",
+  "comparison": "hole",
+  "variants": [
+    "full",
+    "hole"
+  ],
+  "embedded_renderer": {
+    "sha256": "817d365f1af8e2d20490713efd9f15cab431dade58f0c359cd49f464082d7f53",
+    "matching_shader_modules": 6
+  },
+  "focus_scissor_eye_local_xywh": [
+    500,
+    490,
+    920,
+    830
+  ],
+  "background_step": 4,
+  "index_generator": "Unmodified FocusMesh::bounds and FocusMesh::background bodies from the pinned compositor change, run with private native mesh and a recording index buffer.",
+  "indexes_per_eye": [
+    {
+      "clipped_indices": 3196,
+      "indices_sha256": "20ae94bb477075e1ee0590eaf9762c5b5f5559b5839f8b1103ae9c6ed1bd1499"
+    },
+    {
+      "clipped_indices": 3196,
+      "indices_sha256": "95d5dea3e8b3930288f61edfac6892ecb9225fbca91a7010bca523816fed261e"
+    }
+  ],
+  "validation": {
+    "reference": [
+      0,
+      0
+    ],
+    "unity-full": [
+      0,
+      0
+    ],
+    "unity-hole": [
+      0,
+      0
+    ],
+    "yaw-full": [
+      0,
+      0
+    ],
+    "yaw-hole": [
+      0,
+      0
+    ]
+  },
+  "poses": {
+    "unity": {
+      "yaw_degrees": 0,
+      "eyes": [
+        {
+          "max_abs_rgba_codes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "different_pixels": 0,
+          "pixels_above_one_code": 0,
+          "pixels": 3517440,
+          "mtf50_cycles_per_panel_pixel_reference": {
+            "left": {
+              "R": 0.6270128477345764,
+              "G": 0.564524574746938,
+              "B": 0.5672030130329927
+            },
+            "center": {
+              "R": 0.3270353976098991,
+              "G": 0.32422497511769444,
+              "B": 0.3335721315466616
+            },
+            "right": {
+              "R": 0.5354681234776173,
+              "G": 0.5135368629948966,
+              "B": 0.517523640164939
+            }
+          },
+          "mtf50_cycles_per_panel_pixel_candidate": {
+            "left": {
+              "R": 0.6270128477345764,
+              "G": 0.564524574746938,
+              "B": 0.5672030130329927
+            },
+            "center": {
+              "R": 0.3270353976098991,
+              "G": 0.32422497511769444,
+              "B": 0.3335721315466616
+            },
+            "right": {
+              "R": 0.5354681234776173,
+              "G": 0.5135368629948966,
+              "B": 0.517523640164939
+            }
+          }
+        },
+        {
+          "max_abs_rgba_codes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "different_pixels": 0,
+          "pixels_above_one_code": 0,
+          "pixels": 3517440,
+          "mtf50_cycles_per_panel_pixel_reference": {
+            "left": {
+              "R": 0.4496229667794571,
+              "G": 0.5281659358314112,
+              "B": 0.5292229191134687
+            },
+            "center": {
+              "R": 0.32825826425845517,
+              "G": 0.3254907889210874,
+              "B": 0.3323419389104496
+            },
+            "right": {
+              "R": 0.5241691920792609,
+              "G": 0.5140535457447467,
+              "B": 0.5127748790935961
+            }
+          },
+          "mtf50_cycles_per_panel_pixel_candidate": {
+            "left": {
+              "R": 0.4496229667794571,
+              "G": 0.5281659358314112,
+              "B": 0.5292229191134687
+            },
+            "center": {
+              "R": 0.32825826425845517,
+              "G": 0.3254907889210874,
+              "B": 0.3323419389104496
+            },
+            "right": {
+              "R": 0.5241691920792609,
+              "G": 0.5140535457447467,
+              "B": 0.5127748790935961
+            }
+          }
+        }
+      ],
+      "reference_panel_sha256": "28ef57f430e5d8c5f1ca7d47ebb76cd320f4eaef63acd7dabe502f0dadde9f25",
+      "candidate_panel_sha256": "28ef57f430e5d8c5f1ca7d47ebb76cd320f4eaef63acd7dabe502f0dadde9f25"
+    },
+    "yaw": {
+      "yaw_degrees": 0.5,
+      "eyes": [
+        {
+          "max_abs_rgba_codes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "different_pixels": 0,
+          "pixels_above_one_code": 0,
+          "pixels": 3517440,
+          "mtf50_cycles_per_panel_pixel_reference": {
+            "left": {
+              "R": 0.30045299400847153,
+              "G": 0.2914860384278424,
+              "B": 0.296533390764275
+            },
+            "center": {
+              "R": 0.3307430385724408,
+              "G": 0.3239827213565378,
+              "B": 0.32902080926202637
+            },
+            "right": {
+              "R": 0.42280112923351054,
+              "G": 0.4064280993793347,
+              "B": 0.40958038210184794
+            }
+          },
+          "mtf50_cycles_per_panel_pixel_candidate": {
+            "left": {
+              "R": 0.30045299400847153,
+              "G": 0.2914860384278424,
+              "B": 0.296533390764275
+            },
+            "center": {
+              "R": 0.3307430385724408,
+              "G": 0.3239827213565378,
+              "B": 0.32902080926202637
+            },
+            "right": {
+              "R": 0.42280112923351054,
+              "G": 0.4064280993793347,
+              "B": 0.40958038210184794
+            }
+          }
+        },
+        {
+          "max_abs_rgba_codes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "different_pixels": 0,
+          "pixels_above_one_code": 0,
+          "pixels": 3517440,
+          "mtf50_cycles_per_panel_pixel_reference": {
+            "left": {
+              "R": 0.3374750053066407,
+              "G": 0.35981255088950004,
+              "B": 0.34931343668797427
+            },
+            "center": {
+              "R": 0.32441624754954806,
+              "G": 0.32369043258629543,
+              "B": 0.33983091669026677
+            },
+            "right": {
+              "R": 0.29639543760951303,
+              "G": 0.29074915941305174,
+              "B": 0.29355662911379155
+            }
+          },
+          "mtf50_cycles_per_panel_pixel_candidate": {
+            "left": {
+              "R": 0.3374750053066407,
+              "G": 0.35981255088950004,
+              "B": 0.34931343668797427
+            },
+            "center": {
+              "R": 0.32441624754954806,
+              "G": 0.32369043258629543,
+              "B": 0.33983091669026677
+            },
+            "right": {
+              "R": 0.29639543760951303,
+              "G": 0.29074915941305174,
+              "B": 0.29355662911379155
+            }
+          }
+        }
+      ],
+      "reference_panel_sha256": "b96c136b057534d46d77f32e0097b36496c01c0c0863cda14825fd8d1ffd081a",
+      "candidate_panel_sha256": "b96c136b057534d46d77f32e0097b36496c01c0c0863cda14825fd8d1ffd081a"
+    }
+  }
+}

@@ -1,0 +1,1202 @@
+{
+  "capture": "flat90",
+  "input_sha256": {
+    "direct.log": "3bbf0ae13dc1fc538f84fadcc1e146f46ef635fc94c76d57586550b504985f26",
+    "turnip.jsonl.gz": "1cccde0959d5bdf7346e13eb8fe5798306a82ef18dba7cc02cd57edc9f2947e5",
+    "app.log": "816118106604ade4498b3c5c0b8aedee24c8b6a24262f580c05c38cec98e38b2",
+    "sections.jsonl": "95f89814d18506eed1192ddb108eb212d2dd7d3db2ef3c4ba0c09104f47ecde7",
+    "monitor.log": "10dec23c374c486f10981c4525fbc4e5e611d4be858af36b08c517f0823312e1"
+  },
+  "direct_frames": 2129,
+  "all_direct_frames_with_turnip": 2129,
+  "all_matched_frame_pass_counts": {
+    "1": 2129
+  },
+  "all_matched_pass_configs": [
+    {
+      "width": 1920,
+      "height": 3664,
+      "ubwc": "y",
+      "attachments": 1,
+      "load_cpp": 0,
+      "store_cpp": 4,
+      "tiled": "false",
+      "count": 417
+    },
+    {
+      "width": 1920,
+      "height": 3664,
+      "ubwc": "y",
+      "attachments": 1,
+      "load_cpp": 0,
+      "store_cpp": 4,
+      "tiled": "true",
+      "count": 1700
+    },
+    {
+      "width": 1920,
+      "height": 3664,
+      "ubwc": "y|y",
+      "attachments": 2,
+      "load_cpp": 0,
+      "store_cpp": 4,
+      "tiled": "true",
+      "count": 12
+    }
+  ],
+  "image_allocation_audit_observed": true,
+  "successful_image_creation_records": 39,
+  "swapchains": [
+    {
+      "height": 3664,
+      "width": 1920,
+      "format": 50,
+      "usage": 16,
+      "layers": 1,
+      "min_images": 3
+    }
+  ],
+  "additional_color_image_allocations": [],
+  "depth_image_allocations": [
+    {
+      "width": 1920,
+      "height": 3664,
+      "format": 124,
+      "usage": 96,
+      "count": 3
+    }
+  ],
+  "validation_ids": {},
+  "diagnostic_layer_manifest_warnings": 0,
+  "validation_messages_at_exit": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "wm_resources_at_exit": {
+    "capture_count": 0,
+    "component_count": 0,
+    "window_count": 0
+  },
+  "cpu_fault_injection": {
+    "cpu_before": {
+      "usage_usec": 31127266,
+      "user_usec": 30828003,
+      "system_usec": 299263,
+      "nice_usec": 0,
+      "nr_periods": 313,
+      "nr_throttled": 203,
+      "throttled_usec": 48920521,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    },
+    "cpu_after": {
+      "usage_usec": 36235283,
+      "user_usec": 35924662,
+      "system_usec": 310621,
+      "nice_usec": 0,
+      "nr_periods": 346,
+      "nr_throttled": 236,
+      "throttled_usec": 56776181,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    },
+    "quota_us_per_period": [
+      150000,
+      100000
+    ],
+    "widget_surfaces_after_recovery": 0
+  },
+  "portal_dbus_schemes": [
+    1,
+    0,
+    2
+  ],
+  "sampled_render_passes_with_audit": 266,
+  "audit_passes_with_draw_join": 0,
+  "audit_passes_without_draw_join": 266,
+  "turnip_fs_to_spirv": {},
+  "known_spirv_modules": {},
+  "body_skin_gpu_pass_median_delta_vs_pooled_light_only_ms": {
+    "light_only": 0.0,
+    "optical_crystal_core": 0.015156,
+    "origami_sky_bird": 0.005938,
+    "porcelain_spirit": -0.002031
+  },
+  "halo_without_widget_minus_two_idle_median_ms": 0.023724,
+  "working_including_widget_minus_two_idle_median_ms": 0.411641,
+  "atw_section_frames_by_mode": {},
+  "sections": [
+    {
+      "id": 1,
+      "scene": "empty_light",
+      "first_frame": 36,
+      "last_frame": 197,
+      "frames": 162,
+      "turnip_gpu_pass": {
+        "n": 162,
+        "p50_ms": 5.653724,
+        "p95_ms": 5.660105
+      },
+      "command_buffer_gpu": {
+        "n": 162,
+        "p50_ms": 5.654843,
+        "p95_ms": 5.661145
+      },
+      "ib_gpu_per_frame_when_observed": {
+        "binning_ib": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null
+        },
+        "draw_ib_gmem": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null
+        },
+        "draw_ib_sysmem": {
+          "n": 162,
+          "p50_ms": 5.651927,
+          "p95_ms": 5.658177
+        }
+      },
+      "frames_with_command_draw_timestamps": 0,
+      "scanout": {
+        "duration_ms": 1789.243206,
+        "vblank_counter_increment": 161,
+        "counter_hz": 89.982,
+        "present_completions_wholly_in_window": 161,
+        "present_completions_possibly_in_window": 162,
+        "refreshes_minus_possible_completions": -1,
+        "refreshes_minus_certain_completions": 0,
+        "host_observed_vblank_events": 161
+      },
+      "shader_family_sum_per_frame": {},
+      "turnip_shader_sum_per_frame": {},
+      "qsp1_logged_frames": 0,
+      "qsp1_fresh_frames": 0,
+      "window_begin_relative_ns": 1236794334,
+      "window_end_relative_ns": 3038096364
+    },
+    {
+      "id": 2,
+      "scene": "empty_porcelain",
+      "first_frame": 230,
+      "last_frame": 391,
+      "frames": 162,
+      "turnip_gpu_pass": {
+        "n": 162,
+        "p50_ms": 5.653073,
+        "p95_ms": 5.659167
+      },
+      "command_buffer_gpu": {
+        "n": 162,
+        "p50_ms": 5.654374,
+        "p95_ms": 5.660416
+      },
+      "ib_gpu_per_frame_when_observed": {
+        "binning_ib": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null
+        },
+        "draw_ib_gmem": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null
+        },
+        "draw_ib_sysmem": {
+          "n": 162,
+          "p50_ms": 5.651276,
+          "p95_ms": 5.657343
+        }
+      },
+      "frames_with_command_draw_timestamps": 0,
+      "scanout": {
+        "duration_ms": 1789.679277,
+        "vblank_counter_increment": 161,
+        "counter_hz": 89.96,
+        "present_completions_wholly_in_window": 161,
+        "present_completions_possibly_in_window": 162,
+        "refreshes_minus_possible_completions": -1,
+        "refreshes_minus_certain_completions": 0,
+        "host_observed_vblank_events": 161
+      },
+      "shader_family_sum_per_frame": {},
+      "turnip_shader_sum_per_frame": {},
+      "qsp1_logged_frames": 0,
+      "qsp1_fresh_frames": 0,
+      "window_begin_relative_ns": 3391351718,
+      "window_end_relative_ns": 5191958966
+    },
+    {
+      "id": 3,
+      "scene": "dock",
+      "first_frame": 422,
+      "last_frame": 555,
+      "frames": 134,
+      "turnip_gpu_pass": {
+        "n": 134,
+        "p50_ms": 12.790703,
+        "p95_ms": 13.074792
+      },
+      "command_buffer_gpu": {
+        "n": 134,
+        "p50_ms": 12.793332,
+        "p95_ms": 13.077395
+      },
+      "ib_gpu_per_frame_when_observed": {
+        "binning_ib": {
+          "n": 134,
+          "p50_ms": 0.228594,
+          "p95_ms": 0.233802
+        },
+        "draw_ib_gmem": {
+          "n": 134,
+          "p50_ms": 12.449117,
+          "p95_ms": 12.731771
+        },
+        "draw_ib_sysmem": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null
+        }
+      },
+      "frames_with_command_draw_timestamps": 0,
+      "scanout": {
+        "duration_ms": 1784.373791,
+        "vblank_counter_increment": 161,
+        "counter_hz": 90.228,
+        "present_completions_wholly_in_window": 133,
+        "present_completions_possibly_in_window": 134,
+        "refreshes_minus_possible_completions": 27,
+        "refreshes_minus_certain_completions": 28,
+        "host_observed_vblank_events": 133
+      },
+      "shader_family_sum_per_frame": {},
+      "turnip_shader_sum_per_frame": {},
+      "qsp1_logged_frames": 0,
+      "qsp1_fresh_frames": 0,
+      "window_begin_relative_ns": 5611009171,
+      "window_end_relative_ns": 7412142279
+    },
+    {
+      "id": 4,
+      "scene": "dock_ui",
+      "first_frame": 570,
+      "last_frame": 692,
+      "frames": 123,
+      "turnip_gpu_pass": {
+        "n": 123,
+        "p50_ms": 14.257031,
+        "p95_ms": 14.490209
+      },
+      "command_buffer_gpu": {
+        "n": 123,
+        "p50_ms": 14.26026,
+        "p95_ms": 14.493489
+      },
+      "ib_gpu_per_frame_when_observed": {
+        "binning_ib": {
+          "n": 123,
+          "p50_ms": 0.277865,
+          "p95_ms": 0.280521
+        },
+        "draw_ib_gmem": {
+          "n": 123,
+          "p50_ms": 13.864427,
+          "p95_ms": 14.097655
+        },
+        "draw_ib_sysmem": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null
+        }
+      },
+      "frames_with_command_draw_timestamps": 0,
+      "scanout": {
+        "duration_ms": 1789.915707,
+        "vblank_counter_increment": 161,
+        "counter_hz": 89.948,
+        "present_completions_wholly_in_window": 122,
+        "present_completions_possibly_in_window": 123,
+        "refreshes_minus_possible_completions": 38,
+        "refreshes_minus_certain_completions": 39,
+        "host_observed_vblank_events": 122
+      },
+      "shader_family_sum_per_frame": {},
+      "turnip_shader_sum_per_frame": {},
+      "qsp1_logged_frames": 0,
+      "qsp1_fresh_frames": 0,
+      "window_begin_relative_ns": 7777173441,
+      "window_end_relative_ns": 9577849155
+    },
+    {
+      "id": 5,
+      "scene": "two_light_only",
+      "first_frame": 784,
+      "last_frame": 872,
+      "frames": 89,
+      "turnip_gpu_pass": {
+        "n": 89,
+        "p50_ms": 20.341302,
+        "p95_ms": 20.488385
+      },
+      "command_buffer_gpu": {
+        "n": 89,
+        "p50_ms": 20.344582,
+        "p95_ms": 20.491561
+      },
+      "ib_gpu_per_frame_when_observed": {
+        "binning_ib": {
+          "n": 89,
+          "p50_ms": 0.418698,
+          "p95_ms": 0.422083
+        },
+        "draw_ib_gmem": {
+          "n": 89,
+          "p50_ms": 19.805939,
+          "p95_ms": 19.948596
+        },
+        "draw_ib_sysmem": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null
+        }
+      },
+      "frames_with_command_draw_timestamps": 0,
+      "scanout": {
+        "duration_ms": 1794.957683,
+        "vblank_counter_increment": 162,
+        "counter_hz": 90.253,
+        "present_completions_wholly_in_window": 88,
+        "present_completions_possibly_in_window": 89,
+        "refreshes_minus_possible_completions": 73,
+        "refreshes_minus_certain_completions": 74,
+        "host_observed_vblank_events": 88
+      },
+      "shader_family_sum_per_frame": {},
+      "turnip_shader_sum_per_frame": {},
+      "qsp1_logged_frames": 0,
+      "qsp1_fresh_frames": 0,
+      "window_begin_relative_ns": 11350363160,
+      "window_end_relative_ns": 13150930840
+    },
+    {
+      "id": 6,
+      "scene": "two_optical_crystal_core",
+      "first_frame": 890,
+      "last_frame": 978,
+      "frames": 89,
+      "turnip_gpu_pass": {
+        "n": 89,
+        "p50_ms": 20.328333,
+        "p95_ms": 20.454479
+      },
+      "command_buffer_gpu": {
+        "n": 89,
+        "p50_ms": 20.331457,
+        "p95_ms": 20.457655
+      },
+      "ib_gpu_per_frame_when_observed": {
+        "binning_ib": {
+          "n": 89,
+          "p50_ms": 0.418594,
+          "p95_ms": 0.423698
+        },
+        "draw_ib_gmem": {
+          "n": 89,
+          "p50_ms": 19.792657,
+          "p95_ms": 19.919065
+        },
+        "draw_ib_sysmem": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null
+        }
+      },
+      "frames_with_command_draw_timestamps": 0,
+      "scanout": {
+        "duration_ms": 1797.18688,
+        "vblank_counter_increment": 162,
+        "counter_hz": 90.141,
+        "present_completions_wholly_in_window": 88,
+        "present_completions_possibly_in_window": 89,
+        "refreshes_minus_possible_completions": 73,
+        "refreshes_minus_certain_completions": 74,
+        "host_observed_vblank_events": 88
+      },
+      "shader_family_sum_per_frame": {},
+      "turnip_shader_sum_per_frame": {},
+      "qsp1_logged_frames": 0,
+      "qsp1_fresh_frames": 0,
+      "window_begin_relative_ns": 13512112574,
+      "window_end_relative_ns": 15313402619
+    },
+    {
+      "id": 7,
+      "scene": "two_origami_sky_bird",
+      "first_frame": 997,
+      "last_frame": 1084,
+      "frames": 88,
+      "turnip_gpu_pass": {
+        "n": 88,
+        "p50_ms": 20.319115,
+        "p95_ms": 20.470469
+      },
+      "command_buffer_gpu": {
+        "n": 88,
+        "p50_ms": 20.32216,
+        "p95_ms": 20.473697
+      },
+      "ib_gpu_per_frame_when_observed": {
+        "binning_ib": {
+          "n": 88,
+          "p50_ms": 0.41901,
+          "p95_ms": 0.426407
+        },
+        "draw_ib_gmem": {
+          "n": 88,
+          "p50_ms": 19.783331,
+          "p95_ms": 19.93401
+        },
+        "draw_ib_sysmem": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null
+        }
+      },
+      "frames_with_command_draw_timestamps": 0,
+      "scanout": {
+        "duration_ms": 1772.231589,
+        "vblank_counter_increment": 160,
+        "counter_hz": 90.282,
+        "present_completions_wholly_in_window": 87,
+        "present_completions_possibly_in_window": 88,
+        "refreshes_minus_possible_completions": 72,
+        "refreshes_minus_certain_completions": 73,
+        "host_observed_vblank_events": 87
+      },
+      "shader_family_sum_per_frame": {},
+      "turnip_shader_sum_per_frame": {},
+      "qsp1_logged_frames": 0,
+      "qsp1_fresh_frames": 0,
+      "window_begin_relative_ns": 15694743362,
+      "window_end_relative_ns": 17495931942
+    },
+    {
+      "id": 8,
+      "scene": "two_porcelain_spirit",
+      "first_frame": 1103,
+      "last_frame": 1190,
+      "frames": 88,
+      "turnip_gpu_pass": {
+        "n": 88,
+        "p50_ms": 20.311146,
+        "p95_ms": 20.450989
+      },
+      "command_buffer_gpu": {
+        "n": 88,
+        "p50_ms": 20.314218,
+        "p95_ms": 20.454062
+      },
+      "ib_gpu_per_frame_when_observed": {
+        "binning_ib": {
+          "n": 88,
+          "p50_ms": 0.418959,
+          "p95_ms": 0.425833
+        },
+        "draw_ib_gmem": {
+          "n": 88,
+          "p50_ms": 19.773802,
+          "p95_ms": 19.917134
+        },
+        "draw_ib_sysmem": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null
+        }
+      },
+      "frames_with_command_draw_timestamps": 0,
+      "scanout": {
+        "duration_ms": 1778.664989,
+        "vblank_counter_increment": 160,
+        "counter_hz": 89.955,
+        "present_completions_wholly_in_window": 88,
+        "present_completions_possibly_in_window": 89,
+        "refreshes_minus_possible_completions": 71,
+        "refreshes_minus_certain_completions": 72,
+        "host_observed_vblank_events": 87
+      },
+      "shader_family_sum_per_frame": {},
+      "turnip_shader_sum_per_frame": {},
+      "qsp1_logged_frames": 0,
+      "qsp1_fresh_frames": 0,
+      "window_begin_relative_ns": 17861459121,
+      "window_end_relative_ns": 19663078407
+    },
+    {
+      "id": 9,
+      "scene": "two_light_only",
+      "first_frame": 1209,
+      "last_frame": 1296,
+      "frames": 88,
+      "turnip_gpu_pass": {
+        "n": 88,
+        "p50_ms": 20.305677,
+        "p95_ms": 20.478334
+      },
+      "command_buffer_gpu": {
+        "n": 88,
+        "p50_ms": 20.308958,
+        "p95_ms": 20.48177
+      },
+      "ib_gpu_per_frame_when_observed": {
+        "binning_ib": {
+          "n": 88,
+          "p50_ms": 0.418672,
+          "p95_ms": 0.425885
+        },
+        "draw_ib_gmem": {
+          "n": 88,
+          "p50_ms": 19.768281,
+          "p95_ms": 19.939581
+        },
+        "draw_ib_sysmem": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null
+        }
+      },
+      "frames_with_command_draw_timestamps": 0,
+      "scanout": {
+        "duration_ms": 1778.031769,
+        "vblank_counter_increment": 160,
+        "counter_hz": 89.987,
+        "present_completions_wholly_in_window": 87,
+        "present_completions_possibly_in_window": 88,
+        "refreshes_minus_possible_completions": 72,
+        "refreshes_minus_certain_completions": 73,
+        "host_observed_vblank_events": 86
+      },
+      "shader_family_sum_per_frame": {},
+      "turnip_shader_sum_per_frame": {},
+      "qsp1_logged_frames": 0,
+      "qsp1_fresh_frames": 0,
+      "window_begin_relative_ns": 20028504963,
+      "window_end_relative_ns": 21829046300
+    },
+    {
+      "id": 10,
+      "scene": "transition_liuxia",
+      "first_frame": 1297,
+      "last_frame": 1350,
+      "frames": 54,
+      "turnip_gpu_pass": {
+        "n": 54,
+        "p50_ms": 20.351406,
+        "p95_ms": 20.503906
+      },
+      "command_buffer_gpu": {
+        "n": 54,
+        "p50_ms": 20.354661,
+        "p95_ms": 20.507239
+      },
+      "ib_gpu_per_frame_when_observed": {
+        "binning_ib": {
+          "n": 54,
+          "p50_ms": 0.418411,
+          "p95_ms": 0.421979
+        },
+        "draw_ib_gmem": {
+          "n": 54,
+          "p50_ms": 19.814632,
+          "p95_ms": 19.969376
+        },
+        "draw_ib_sysmem": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null
+        }
+      },
+      "frames_with_command_draw_timestamps": 0,
+      "scanout": {
+        "duration_ms": 1083.576373,
+        "vblank_counter_increment": 98,
+        "counter_hz": 90.441,
+        "present_completions_wholly_in_window": 53,
+        "present_completions_possibly_in_window": 54,
+        "refreshes_minus_possible_completions": 44,
+        "refreshes_minus_certain_completions": 45,
+        "host_observed_vblank_events": 53
+      },
+      "shader_family_sum_per_frame": {},
+      "turnip_shader_sum_per_frame": {},
+      "qsp1_logged_frames": 0,
+      "qsp1_fresh_frames": 0,
+      "transition_600ms": {
+        "observed": true,
+        "first_frame": 1300,
+        "last_frame": 1329,
+        "frames": 30,
+        "gpu_pass": {
+          "n": 30,
+          "p50_ms": 20.391666,
+          "p95_ms": 20.556667
+        },
+        "gtk_draws_by_window": [
+          0,
+          0
+        ],
+        "gtk_portal_schemes": [],
+        "sky_upload_bytes": 0,
+        "panel_upload_bytes": 0,
+        "panel_copy_regions": 0,
+        "turnip_copies_to_image": 0
+      },
+      "window_begin_relative_ns": 21829257024,
+      "window_end_relative_ns": 22931382037
+    },
+    {
+      "id": 11,
+      "scene": "transition_xingye",
+      "first_frame": 1351,
+      "last_frame": 1404,
+      "frames": 54,
+      "turnip_gpu_pass": {
+        "n": 54,
+        "p50_ms": 20.362344,
+        "p95_ms": 20.538802
+      },
+      "command_buffer_gpu": {
+        "n": 54,
+        "p50_ms": 20.365364,
+        "p95_ms": 20.543697
+      },
+      "ib_gpu_per_frame_when_observed": {
+        "binning_ib": {
+          "n": 54,
+          "p50_ms": 0.418047,
+          "p95_ms": 0.422188
+        },
+        "draw_ib_gmem": {
+          "n": 54,
+          "p50_ms": 19.826587,
+          "p95_ms": 20.003855
+        },
+        "draw_ib_sysmem": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null
+        }
+      },
+      "frames_with_command_draw_timestamps": 0,
+      "scanout": {
+        "duration_ms": 1095.568686,
+        "vblank_counter_increment": 98,
+        "counter_hz": 89.451,
+        "present_completions_wholly_in_window": 53,
+        "present_completions_possibly_in_window": 54,
+        "refreshes_minus_possible_completions": 44,
+        "refreshes_minus_certain_completions": 45,
+        "host_observed_vblank_events": 53
+      },
+      "shader_family_sum_per_frame": {},
+      "turnip_shader_sum_per_frame": {},
+      "qsp1_logged_frames": 0,
+      "qsp1_fresh_frames": 0,
+      "transition_600ms": {
+        "observed": true,
+        "first_frame": 1354,
+        "last_frame": 1383,
+        "frames": 30,
+        "gpu_pass": {
+          "n": 30,
+          "p50_ms": 20.380495,
+          "p95_ms": 20.538802
+        },
+        "gtk_draws_by_window": [
+          0,
+          0
+        ],
+        "gtk_portal_schemes": [
+          1
+        ],
+        "sky_upload_bytes": 0,
+        "panel_upload_bytes": 391680,
+        "panel_copy_regions": 1,
+        "turnip_copies_to_image": 1
+      },
+      "window_begin_relative_ns": 22932236388,
+      "window_end_relative_ns": 24041519319
+    },
+    {
+      "id": 12,
+      "scene": "transition_lingtou",
+      "first_frame": 1405,
+      "last_frame": 1460,
+      "frames": 56,
+      "turnip_gpu_pass": {
+        "n": 56,
+        "p50_ms": 17.271745,
+        "p95_ms": 20.210834
+      },
+      "command_buffer_gpu": {
+        "n": 56,
+        "p50_ms": 18.039427,
+        "p95_ms": 20.213905
+      },
+      "ib_gpu_per_frame_when_observed": {
+        "binning_ib": {
+          "n": 56,
+          "p50_ms": 0.432239,
+          "p95_ms": 0.482864
+        },
+        "draw_ib_gmem": {
+          "n": 56,
+          "p50_ms": 16.708099,
+          "p95_ms": 19.678179
+        },
+        "draw_ib_sysmem": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null
+        }
+      },
+      "frames_with_command_draw_timestamps": 0,
+      "scanout": {
+        "duration_ms": 1078.294434,
+        "vblank_counter_increment": 97,
+        "counter_hz": 89.957,
+        "present_completions_wholly_in_window": 55,
+        "present_completions_possibly_in_window": 56,
+        "refreshes_minus_possible_completions": 41,
+        "refreshes_minus_certain_completions": 42,
+        "host_observed_vblank_events": 55
+      },
+      "shader_family_sum_per_frame": {},
+      "turnip_shader_sum_per_frame": {},
+      "qsp1_logged_frames": 53,
+      "qsp1_fresh_frames": 42,
+      "transition_600ms": {
+        "observed": true,
+        "first_frame": 1408,
+        "last_frame": 1439,
+        "frames": 32,
+        "gpu_pass": {
+          "n": 32,
+          "p50_ms": 17.242317,
+          "p95_ms": 17.447188
+        },
+        "gtk_draws_by_window": [
+          0,
+          0
+        ],
+        "gtk_portal_schemes": [
+          0
+        ],
+        "sky_upload_bytes": 0,
+        "panel_upload_bytes": 0,
+        "panel_copy_regions": 0,
+        "turnip_copies_to_image": 0
+      },
+      "window_begin_relative_ns": 24041727907,
+      "window_end_relative_ns": 25136930558
+    },
+    {
+      "id": 13,
+      "scene": "transition_qingkong",
+      "first_frame": 1461,
+      "last_frame": 1513,
+      "frames": 53,
+      "turnip_gpu_pass": {
+        "n": 53,
+        "p50_ms": 20.353177,
+        "p95_ms": 20.525157
+      },
+      "command_buffer_gpu": {
+        "n": 53,
+        "p50_ms": 20.356197,
+        "p95_ms": 20.529374
+      },
+      "ib_gpu_per_frame_when_observed": {
+        "binning_ib": {
+          "n": 53,
+          "p50_ms": 0.418958,
+          "p95_ms": 0.431614
+        },
+        "draw_ib_gmem": {
+          "n": 53,
+          "p50_ms": 19.820207,
+          "p95_ms": 19.965053
+        },
+        "draw_ib_sysmem": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null
+        }
+      },
+      "frames_with_command_draw_timestamps": 0,
+      "scanout": {
+        "duration_ms": 1053.2666,
+        "vblank_counter_increment": 95,
+        "counter_hz": 90.196,
+        "present_completions_wholly_in_window": 52,
+        "present_completions_possibly_in_window": 53,
+        "refreshes_minus_possible_completions": 42,
+        "refreshes_minus_certain_completions": 43,
+        "host_observed_vblank_events": 52
+      },
+      "shader_family_sum_per_frame": {},
+      "turnip_shader_sum_per_frame": {},
+      "qsp1_logged_frames": 2,
+      "qsp1_fresh_frames": 2,
+      "transition_600ms": {
+        "observed": true,
+        "first_frame": 1463,
+        "last_frame": 1492,
+        "frames": 30,
+        "gpu_pass": {
+          "n": 30,
+          "p50_ms": 20.361953,
+          "p95_ms": 20.575677
+        },
+        "gtk_draws_by_window": [
+          0,
+          0
+        ],
+        "gtk_portal_schemes": [
+          2
+        ],
+        "sky_upload_bytes": 0,
+        "panel_upload_bytes": 0,
+        "panel_copy_regions": 0,
+        "turnip_copies_to_image": 0
+      },
+      "window_begin_relative_ns": 25138238854,
+      "window_end_relative_ns": 26216288136
+    },
+    {
+      "id": 14,
+      "scene": "two_idle",
+      "first_frame": 1531,
+      "last_frame": 1618,
+      "frames": 88,
+      "turnip_gpu_pass": {
+        "n": 88,
+        "p50_ms": 20.320365,
+        "p95_ms": 20.478594
+      },
+      "command_buffer_gpu": {
+        "n": 88,
+        "p50_ms": 20.323488,
+        "p95_ms": 20.481509
+      },
+      "ib_gpu_per_frame_when_observed": {
+        "binning_ib": {
+          "n": 88,
+          "p50_ms": 0.418594,
+          "p95_ms": 0.425521
+        },
+        "draw_ib_gmem": {
+          "n": 88,
+          "p50_ms": 19.784664,
+          "p95_ms": 19.944115
+        },
+        "draw_ib_sysmem": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null
+        }
+      },
+      "frames_with_command_draw_timestamps": 0,
+      "scanout": {
+        "duration_ms": 1778.031062,
+        "vblank_counter_increment": 160,
+        "counter_hz": 89.987,
+        "present_completions_wholly_in_window": 87,
+        "present_completions_possibly_in_window": 88,
+        "refreshes_minus_possible_completions": 72,
+        "refreshes_minus_certain_completions": 73,
+        "host_observed_vblank_events": 87
+      },
+      "shader_family_sum_per_frame": {},
+      "turnip_shader_sum_per_frame": {},
+      "qsp1_logged_frames": 0,
+      "qsp1_fresh_frames": 0,
+      "window_begin_relative_ns": 26567883046,
+      "window_end_relative_ns": 28368956005
+    },
+    {
+      "id": 15,
+      "scene": "halo_without_widget",
+      "first_frame": 1648,
+      "last_frame": 1735,
+      "frames": 88,
+      "turnip_gpu_pass": {
+        "n": 88,
+        "p50_ms": 20.344089,
+        "p95_ms": 20.473281
+      },
+      "command_buffer_gpu": {
+        "n": 88,
+        "p50_ms": 20.347238,
+        "p95_ms": 20.476509
+      },
+      "ib_gpu_per_frame_when_observed": {
+        "binning_ib": {
+          "n": 88,
+          "p50_ms": 0.41875,
+          "p95_ms": 0.426979
+        },
+        "draw_ib_gmem": {
+          "n": 88,
+          "p50_ms": 19.806458,
+          "p95_ms": 19.937605
+        },
+        "draw_ib_sysmem": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null
+        }
+      },
+      "frames_with_command_draw_timestamps": 0,
+      "scanout": {
+        "duration_ms": 1777.746423,
+        "vblank_counter_increment": 160,
+        "counter_hz": 90.002,
+        "present_completions_wholly_in_window": 87,
+        "present_completions_possibly_in_window": 88,
+        "refreshes_minus_possible_completions": 72,
+        "refreshes_minus_certain_completions": 73,
+        "host_observed_vblank_events": 87
+      },
+      "shader_family_sum_per_frame": {},
+      "turnip_shader_sum_per_frame": {},
+      "qsp1_logged_frames": 0,
+      "qsp1_fresh_frames": 0,
+      "window_begin_relative_ns": 28965269067,
+      "window_end_relative_ns": 30767152669
+    },
+    {
+      "id": 16,
+      "scene": "working",
+      "first_frame": 1754,
+      "last_frame": 1839,
+      "frames": 86,
+      "turnip_gpu_pass": {
+        "n": 86,
+        "p50_ms": 20.732005,
+        "p95_ms": 20.913489
+      },
+      "command_buffer_gpu": {
+        "n": 86,
+        "p50_ms": 20.735208,
+        "p95_ms": 20.916614
+      },
+      "ib_gpu_per_frame_when_observed": {
+        "binning_ib": {
+          "n": 86,
+          "p50_ms": 0.430391,
+          "p95_ms": 0.437344
+        },
+        "draw_ib_gmem": {
+          "n": 86,
+          "p50_ms": 20.182032,
+          "p95_ms": 20.365778
+        },
+        "draw_ib_sysmem": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null
+        }
+      },
+      "frames_with_command_draw_timestamps": 0,
+      "scanout": {
+        "duration_ms": 1785.890818,
+        "vblank_counter_increment": 161,
+        "counter_hz": 90.151,
+        "present_completions_wholly_in_window": 85,
+        "present_completions_possibly_in_window": 86,
+        "refreshes_minus_possible_completions": 75,
+        "refreshes_minus_certain_completions": 76,
+        "host_observed_vblank_events": 85
+      },
+      "shader_family_sum_per_frame": {},
+      "turnip_shader_sum_per_frame": {},
+      "qsp1_logged_frames": 0,
+      "qsp1_fresh_frames": 0,
+      "window_begin_relative_ns": 31140065824,
+      "window_end_relative_ns": 32940604767
+    },
+    {
+      "id": 17,
+      "scene": "saturated",
+      "first_frame": 1857,
+      "last_frame": 2000,
+      "frames": 144,
+      "turnip_gpu_pass": {
+        "n": 144,
+        "p50_ms": 20.740651,
+        "p95_ms": 20.886093
+      },
+      "command_buffer_gpu": {
+        "n": 144,
+        "p50_ms": 20.743775,
+        "p95_ms": 20.889322
+      },
+      "ib_gpu_per_frame_when_observed": {
+        "binning_ib": {
+          "n": 144,
+          "p50_ms": 0.43013,
+          "p95_ms": 0.437344
+        },
+        "draw_ib_gmem": {
+          "n": 144,
+          "p50_ms": 20.192993,
+          "p95_ms": 20.340055
+        },
+        "draw_ib_sysmem": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null
+        }
+      },
+      "frames_with_command_draw_timestamps": 0,
+      "scanout": {
+        "duration_ms": 2984.652516,
+        "vblank_counter_increment": 269,
+        "counter_hz": 90.128,
+        "present_completions_wholly_in_window": 143,
+        "present_completions_possibly_in_window": 144,
+        "refreshes_minus_possible_completions": 125,
+        "refreshes_minus_certain_completions": 126,
+        "host_observed_vblank_events": 143
+      },
+      "shader_family_sum_per_frame": {},
+      "turnip_shader_sum_per_frame": {},
+      "qsp1_logged_frames": 0,
+      "qsp1_fresh_frames": 0,
+      "window_begin_relative_ns": 33299540817,
+      "window_end_relative_ns": 36300787653
+    },
+    {
+      "id": 18,
+      "scene": "kill_to_recovery",
+      "first_frame": 2001,
+      "last_frame": 2019,
+      "frames": 19,
+      "turnip_gpu_pass": {
+        "n": 19,
+        "p50_ms": 20.328282,
+        "p95_ms": 20.849739
+      },
+      "command_buffer_gpu": {
+        "n": 19,
+        "p50_ms": 20.331509,
+        "p95_ms": 20.852864
+      },
+      "ib_gpu_per_frame_when_observed": {
+        "binning_ib": {
+          "n": 19,
+          "p50_ms": 0.41901,
+          "p95_ms": 0.429792
+        },
+        "draw_ib_gmem": {
+          "n": 19,
+          "p50_ms": 19.794325,
+          "p95_ms": 20.306142
+        },
+        "draw_ib_sysmem": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null
+        }
+      },
+      "frames_with_command_draw_timestamps": 0,
+      "scanout": {
+        "duration_ms": 394.761799,
+        "vblank_counter_increment": 35,
+        "counter_hz": 88.661,
+        "present_completions_wholly_in_window": 18,
+        "present_completions_possibly_in_window": 20,
+        "refreshes_minus_possible_completions": 15,
+        "refreshes_minus_certain_completions": 17,
+        "host_observed_vblank_events": 19
+      },
+      "shader_family_sum_per_frame": {},
+      "turnip_shader_sum_per_frame": {},
+      "qsp1_logged_frames": 0,
+      "qsp1_fresh_frames": 0,
+      "window_begin_relative_ns": 36300787653,
+      "window_end_relative_ns": 36701250071
+    },
+    {
+      "id": 19,
+      "scene": "recovered",
+      "first_frame": 2020,
+      "last_frame": 2108,
+      "frames": 89,
+      "turnip_gpu_pass": {
+        "n": 89,
+        "p50_ms": 20.293021,
+        "p95_ms": 20.454219
+      },
+      "command_buffer_gpu": {
+        "n": 89,
+        "p50_ms": 20.296145,
+        "p95_ms": 20.457291
+      },
+      "ib_gpu_per_frame_when_observed": {
+        "binning_ib": {
+          "n": 89,
+          "p50_ms": 0.418854,
+          "p95_ms": 0.425729
+        },
+        "draw_ib_gmem": {
+          "n": 89,
+          "p50_ms": 19.755678,
+          "p95_ms": 19.918019
+        },
+        "draw_ib_sysmem": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null
+        }
+      },
+      "frames_with_command_draw_timestamps": 0,
+      "scanout": {
+        "duration_ms": 1799.578737,
+        "vblank_counter_increment": 162,
+        "counter_hz": 90.021,
+        "present_completions_wholly_in_window": 88,
+        "present_completions_possibly_in_window": 88,
+        "refreshes_minus_possible_completions": 74,
+        "refreshes_minus_certain_completions": 74,
+        "host_observed_vblank_events": 88
+      },
+      "shader_family_sum_per_frame": {},
+      "turnip_shader_sum_per_frame": {},
+      "qsp1_logged_frames": 0,
+      "qsp1_fresh_frames": 0,
+      "window_begin_relative_ns": 36701250071,
+      "window_end_relative_ns": 38503110931
+    }
+  ],
+  "frames_csv": {
+    "rows": 1754,
+    "file": "flat90-frames.csv.gz",
+    "sha256": "06bd1bfe69b6d8a970d7238262c7300af31816a0181dbb5da5a1f78d09736c1c"
+  },
+  "draws_csv": null,
+  "display_csv": {
+    "rows": 8508,
+    "file": "flat90-display.csv.gz",
+    "sha256": "4915c407a605d4d193ee234e7a9dced649d3d08772a43cc74785f88d53b6b817"
+  },
+  "body_skin_delta_scope": "Scene timing conditioned on requested skin. Verify geometry emission and eye readback before accepting a visible-body performance threshold.",
+  "controlled_companion_visibility": null,
+  "renderer_input_record": {
+    "index": "renderer-inputs.json",
+    "capture": "flat90"
+  }
+}

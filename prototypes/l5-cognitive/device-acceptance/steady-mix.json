@@ -1,0 +1,812 @@
+{
+  "device": "MIX (A081)",
+  "gpu": "Adreno 650 / Turnip",
+  "display": "Vultra-Direct KMS, 1920 x 3664 BGRA8 sRGB, two native 1920 x 1832 viewports",
+  "release_scope": "Isolated 1.0 candidate; performance and optical gates open. Not promoted to the stock desktop.",
+  "reference_medians_ms": {
+    "previous_empty_desktop": 13.76,
+    "previous_two_gtk": 26.77,
+    "previous_two_gtk_widget_halo": 29.18
+  },
+  "component_lock": "350d712eb15ec5e7a7ce8bddafc682669966804b",
+  "component_revisions": {
+    "xr-protocols": "2725dc235fa56922e785aaeb40dd074769712c2c",
+    "hyperspace-wm": "b6287267e2b1919610b18c9c7ebc20dd759a58dc",
+    "xr-wayland": "e4f48c4745d0a10afde58de854e983758b5e191b",
+    "xr-agent-avatar": "fee44a5519ccf11693a9658d641d8ccf11471bff",
+    "xr-monado": "451f183c3bf8aa7170bab1d2d4dfbb23d4247598",
+    "vultra-compositor": "4e9db8cc8440a74f7eaae56d40c53b9a49a625e6"
+  },
+  "physical_runs": {
+    "full_scene": {
+      "empty_light": {
+        "scene": "empty_light",
+        "trace": "lockedscene",
+        "frame_gpu": {
+          "n": 162,
+          "p50_ms": 5.700859,
+          "p95_ms": 5.706458
+        },
+        "physical_hz": 89.99,
+        "vblanks": 161,
+        "new_presentations": [
+          161,
+          162
+        ],
+        "frames": 162
+      },
+      "dock_ui": {
+        "scene": "dock_ui",
+        "trace": "lockedscene",
+        "frame_gpu": {
+          "n": 120,
+          "p50_ms": 14.21763,
+          "p95_ms": 14.421927
+        },
+        "physical_hz": 89.95,
+        "vblanks": 158,
+        "new_presentations": [
+          119,
+          120
+        ],
+        "frames": 120
+      },
+      "two_idle": {
+        "scene": "two_idle",
+        "trace": "lockedscene",
+        "frame_gpu": {
+          "n": 90,
+          "p50_ms": 19.321562,
+          "p95_ms": 19.758021
+        },
+        "physical_hz": 90.034,
+        "vblanks": 161,
+        "new_presentations": [
+          89,
+          90
+        ],
+        "frames": 90
+      },
+      "working": {
+        "scene": "working",
+        "trace": "lockedscene",
+        "frame_gpu": {
+          "n": 81,
+          "p50_ms": 21.554166,
+          "p95_ms": 21.998854
+        },
+        "physical_hz": 89.843,
+        "vblanks": 161,
+        "new_presentations": [
+          80,
+          81
+        ],
+        "frames": 81
+      },
+      "saturated": {
+        "scene": "saturated",
+        "trace": "lockedscene",
+        "frame_gpu": {
+          "n": 135,
+          "p50_ms": 21.486927,
+          "p95_ms": 21.868125
+        },
+        "physical_hz": 90.04,
+        "vblanks": 267,
+        "new_presentations": [
+          134,
+          135
+        ],
+        "frames": 135
+      }
+    },
+    "scan_modes": {
+      "locked90": {
+        "empty_light": {
+          "scene": "empty_light",
+          "trace": "locked90",
+          "frame_gpu": {
+            "n": 162,
+            "p50_ms": 1.696719,
+            "p95_ms": 1.712135
+          },
+          "physical_hz": 89.984,
+          "vblanks": 161,
+          "new_presentations": [
+            161,
+            162
+          ],
+          "frames": 162
+        },
+        "readable_two_spaced": {
+          "scene": "readable_two_spaced",
+          "trace": "locked90",
+          "frame_gpu": {
+            "n": 270,
+            "p50_ms": 3.006432,
+            "p95_ms": 10.189583
+          },
+          "physical_hz": 90.026,
+          "vblanks": 269,
+          "new_presentations": [
+            269,
+            270
+          ],
+          "frames": 270
+        },
+        "two_idle": {
+          "scene": "two_idle",
+          "trace": "locked90",
+          "frame_gpu": {
+            "n": 158,
+            "p50_ms": 3.008307,
+            "p95_ms": 14.798125
+          },
+          "physical_hz": 90.015,
+          "vblanks": 161,
+          "new_presentations": [
+            156,
+            157
+          ],
+          "frames": 158
+        },
+        "working": {
+          "scene": "working",
+          "trace": "locked90",
+          "frame_gpu": {
+            "n": 156,
+            "p50_ms": 3.009479,
+            "p95_ms": 12.914063
+          },
+          "physical_hz": 89.941,
+          "vblanks": 161,
+          "new_presentations": [
+            155,
+            156
+          ],
+          "frames": 156
+        },
+        "saturated": {
+          "scene": "saturated",
+          "trace": "locked90",
+          "frame_gpu": {
+            "n": 259,
+            "p50_ms": 3.010313,
+            "p95_ms": 12.436354
+          },
+          "physical_hz": 89.928,
+          "vblanks": 269,
+          "new_presentations": [
+            258,
+            259
+          ],
+          "frames": 259
+        },
+        "kill_to_recovery": {
+          "scene": "kill_to_recovery",
+          "trace": "locked90",
+          "frame_gpu": {
+            "n": 36,
+            "p50_ms": 3.006823,
+            "p95_ms": 16.829739
+          },
+          "physical_hz": 90.835,
+          "vblanks": 38,
+          "new_presentations": [
+            35,
+            36
+          ],
+          "frames": 36
+        },
+        "recovered": {
+          "scene": "recovered",
+          "trace": "locked90",
+          "frame_gpu": {
+            "n": 158,
+            "p50_ms": 3.010442,
+            "p95_ms": 14.813802
+          },
+          "physical_hz": 89.902,
+          "vblanks": 161,
+          "new_presentations": [
+            157,
+            158
+          ],
+          "frames": 158
+        }
+      },
+      "locked72": {
+        "empty_light": {
+          "scene": "empty_light",
+          "trace": "locked72",
+          "frame_gpu": {
+            "n": 130,
+            "p50_ms": 1.699558,
+            "p95_ms": 5.7025
+          },
+          "physical_hz": 72.037,
+          "vblanks": 129,
+          "new_presentations": [
+            129,
+            130
+          ],
+          "frames": 130
+        },
+        "readable_two_spaced": {
+          "scene": "readable_two_spaced",
+          "trace": "locked72",
+          "frame_gpu": {
+            "n": 216,
+            "p50_ms": 3.007344,
+            "p95_ms": 14.568541
+          },
+          "physical_hz": 71.957,
+          "vblanks": 215,
+          "new_presentations": [
+            215,
+            216
+          ],
+          "frames": 216
+        },
+        "two_idle": {
+          "scene": "two_idle",
+          "trace": "locked72",
+          "frame_gpu": {
+            "n": 130,
+            "p50_ms": 3.010391,
+            "p95_ms": 8.640782
+          },
+          "physical_hz": 72.177,
+          "vblanks": 129,
+          "new_presentations": [
+            129,
+            130
+          ],
+          "frames": 130
+        },
+        "working": {
+          "scene": "working",
+          "trace": "locked72",
+          "frame_gpu": {
+            "n": 123,
+            "p50_ms": 3.009896,
+            "p95_ms": 17.075521
+          },
+          "physical_hz": 71.985,
+          "vblanks": 129,
+          "new_presentations": [
+            122,
+            123
+          ],
+          "frames": 123
+        },
+        "saturated": {
+          "scene": "saturated",
+          "trace": "locked72",
+          "frame_gpu": {
+            "n": 211,
+            "p50_ms": 3.00776,
+            "p95_ms": 17.077864
+          },
+          "physical_hz": 71.962,
+          "vblanks": 215,
+          "new_presentations": [
+            210,
+            211
+          ],
+          "frames": 211
+        },
+        "kill_to_recovery": {
+          "scene": "kill_to_recovery",
+          "trace": "locked72",
+          "frame_gpu": {
+            "n": 28,
+            "p50_ms": 3.00552,
+            "p95_ms": 16.980833
+          },
+          "physical_hz": 71.737,
+          "vblanks": 28,
+          "new_presentations": [
+            27,
+            28
+          ],
+          "frames": 28
+        },
+        "recovered": {
+          "scene": "recovered",
+          "trace": "locked72",
+          "frame_gpu": {
+            "n": 129,
+            "p50_ms": 3.009844,
+            "p95_ms": 15.831146
+          },
+          "physical_hz": 71.903,
+          "vblanks": 128,
+          "new_presentations": [
+            128,
+            129
+          ],
+          "frames": 129
+        }
+      }
+    },
+    "mixed_depth_alpha": {
+      "scene": "two_plus_openxr_depth_alpha",
+      "trace": "lockedmixed",
+      "frame_gpu": {
+        "n": 315,
+        "p50_ms": 9.248751,
+        "p95_ms": 10.661302
+      },
+      "physical_hz": 90.098,
+      "vblanks": 359,
+      "new_presentations": [
+        314,
+        314
+      ],
+      "frames": 315
+    }
+  },
+  "visible_body_and_halo": {
+    "source_trace": "releaseavatars",
+    "median_delta_ms_from_bracketed_absent": {
+      "light_only": 0.050156,
+      "optical_crystal_core": 0.32651,
+      "origami_sky_bird": 0.355781,
+      "porcelain_spirit": 0.317526
+    },
+    "working_halo_delta_ms_same_skin": 0.227838,
+    "stereo_pixel_evidence": "../../l4-direct/steady/companion-release-pixels.json",
+    "method": "Bracketed hidden controls, same executable and scene, both eyes positive on a separate native-resolution board readback. Values are median increments."
+  },
+  "renderer_validation": {
+    "lockedmixed": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "locked90": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "lockedscene": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "releaseavatars": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "locked72": {
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "sensor": {
+    "provider": "QRTR SEE low-latency stream through the existing QVR producer tap",
+    "wire": "a081_tracking_packet.v2",
+    "received": 2584,
+    "observation_seconds": 3.00024,
+    "sequence_skips": 0,
+    "gyro": {
+      "unique": 2584,
+      "span_hz": 861.159,
+      "median_interval_ms": 1.01299
+    },
+    "acceleration": {
+      "unique": 2584,
+      "span_hz": 861.159,
+      "median_interval_ms": 1.01299
+    },
+    "sample": {
+      "unique": 2584,
+      "span_hz": 861.159,
+      "median_interval_ms": 1.01299
+    },
+    "producer_send": {
+      "unique": 2584,
+      "span_hz": 861.241,
+      "median_interval_ms": 1.04044
+    },
+    "pose_timestamp": {
+      "unique": 2584,
+      "span_hz": 861.159,
+      "median_interval_ms": 1.01299
+    }
+  },
+  "handoff": {
+    "quiescent": {
+      "candidate_processes": 0,
+      "candidate_dmabuf_fd_count": 0,
+      "other_process_dmabuf_objects": 0,
+      "fastrpc_scope": "process-held-fds",
+      "process_fastrpc_objects": 0,
+      "process_fastrpc_bytes": 0,
+      "open_cdsp_fds": 0,
+      "producer_return": 1,
+      "tracker_report_errors": [],
+      "candidate_pose_socket": false,
+      "candidate_scene_socket": false,
+      "private_credential_removed": true,
+      "capture_retired_by_service": true,
+      "global_kernel_reclamation_verified": false,
+      "active_trial_unix_sockets": 0,
+      "trial_cgroup_with_pids": 0,
+      "global_dmabuf_objects": 0,
+      "global_dmabuf_bytes": 0
+    },
+    "stock_session": {
+      "services": {
+        "qiyu-openkylin-xr-boot": true,
+        "qiyu-openkylin-xr": true,
+        "qiyu-openkylin-xr-tracking": true,
+        "qiyu-remote-video": true,
+        "lightdm": false
+      },
+      "stock_ready": true,
+      "stock_shell_socket_live": true,
+      "stock_pose_socket_live": true,
+      "dev_null_valid": true,
+      "battery_percent": 78
+    },
+    "fresh_stock_pose": {
+      "real_fresh_packet": true,
+      "version": 2,
+      "wire_bytes": 240,
+      "clock_age_ms": 0.51,
+      "producer_peer_uid": 0,
+      "camera_submitted": true
+    },
+    "final_checks": {
+      "same_kernel_boot": true,
+      "recovery_readback_matches_entry": true,
+      "protected_partition_writes": 0,
+      "trial_tmpfs_tree_removed": true,
+      "active_trial_units": 0,
+      "gpu_and_tracking_ownership": "stock session",
+      "stock_socket_and_live_pose_verified_after_cleanup": true
+    },
+    "owner": "user",
+    "tracker_exit_note": "The isolated tracker recorded producer return code 1 on teardown and an empty cleanup-error list. Resource observations were taken after the process exited. Kernel DMA-BUF counts are a quiescent snapshot before stock restart; FastRPC coverage is process-held references.",
+    "window_returned": true
+  },
+  "gallery": {
+    "required": 5,
+    "captured": 0,
+    "status": "deferred_until_scene_gpu_pacing_and_full_field_optical_acceptance",
+    "wearer_review": "pending",
+    "wearer_items": [
+      "Chinese and English focused text across the lenses",
+      "head-turn judder and binocular edges",
+      "four companion forms and halo visibility",
+      "live QSP1 alignment and comfort",
+      "readability and occlusion of settings, A2XRUI and the physical approval card"
+    ],
+    "manifest": "screenshots/manifest.json"
+  },
+  "analysis": "../../l4-direct/steady/measured-results.json",
+  "per_draw": "../../l4-direct/steady/profile.json",
+  "turnip_placement_experiment": [
+    "../../l4-direct/steady/forcedgmem.json",
+    "../../l4-direct/steady/forcedsysmem.json"
+  ],
+  "optics": [
+    "../../l4-direct/steady/focal-chart.json",
+    "../../l4-direct/steady/gtk-optics.json",
+    "../../l4-direct/steady/sky-optics.json",
+    "../../l4-direct/steady/opaque-core-optics.json",
+    "../../l4-direct/steady/atw-optics-cropped.json",
+    "../../l4-direct/steady/atw-optics-single.json",
+    "../../l4-direct/steady/atw-optics-hole.json",
+    "../../l4-direct/steady/constant-field-optics.json"
+  ],
+  "offline_build": {
+    "profile": "lumen-direct-acceptance",
+    "component_lock_sha256": "ea149a8e6b80fdcc0929341f25d7af48591f6be5274343f231c370349cae7364",
+    "architecture": "aarch64-unknown-linux-gnu",
+    "configuration": "Cargo release, --locked --offline, local git archives at component pins; native library from the matching CMake release source",
+    "sources": {
+      "vultra-compositor": "4e9db8cc8440a74f7eaae56d40c53b9a49a625e6",
+      "xr-agent-avatar": "fee44a5519ccf11693a9658d641d8ccf11471bff",
+      "xr-protocols": "2725dc235fa56922e785aaeb40dd074769712c2c",
+      "hyperspace-wm": "b6287267e2b1919610b18c9c7ebc20dd759a58dc",
+      "xr-spatial-kit": "9908910f1255e6fecbf8025906ce02627892ce5c",
+      "xr-input-avatars": "c1164d3e6ec23ffe3c31bd3e297a39aa78601bae",
+      "xr-agxrui-bridge": "ec935d85beca0327c5601c621dbc5906a2e97907",
+      "xr-wayland": "e4f48c4745d0a10afde58de854e983758b5e191b",
+      "xr-monado": "451f183c3bf8aa7170bab1d2d4dfbb23d4247598"
+    },
+    "artifacts": {
+      "xr-shell-direct": "9fd01d61b8740784eafba4a1dda6dae6aa91b2f031d62acc834673a45c16dbf2",
+      "xr-window-server": "cd4a9fbfbe0eb17b51d8df95783dcb3f075e03f8aff66e45dd4da2e0b648b1de",
+      "libvultra-direct.so": "10b97565c51a0ac4420e817cb7297410534397b616889129a46f95c8d0c75eb5"
+    },
+    "glslang_sha256": "bfcc2479c85bdab08c7f7e20425f35d8b9aad176ab5fbbbad3427166c7a259a5",
+    "shader_inputs_sha256": "3cd439819fcb49d418a92282fbbc59085fede22c432e8e85eb1d22b1231faeb0",
+    "embedded_programs": 43,
+    "local_and_remote_commits_verified": true
+  },
+  "gpu_operating_conditions": {
+    "governor": "performance",
+    "sample_count": 30,
+    "nominal_sampling_interval_s": 0.3,
+    "clock_hz_histogram": {
+      "587000000": 30
+    },
+    "gpu_temp_c_ranges": {
+      "gpu-top-thermal": [
+        53.1,
+        57.0
+      ],
+      "gpu-bottom-thermal": [
+        52.6,
+        53.8
+      ]
+    },
+    "scope": "Read-only sample during mixed workload testing. No clock or thermal setting was changed."
+  },
+  "hard_kill": {
+    "aperturescan": {
+      "trigger": "cgroup.kill",
+      "unit": "xr-cognitive.slice",
+      "cpu_max": "150000 100000",
+      "pre_kill_member_counts": {
+        "lumen-steady-bridge.service": 2,
+        "lumen-steady-load.service": 4
+      },
+      "after_populated": 0,
+      "exit_observation_us": 123265,
+      "vblanks": 42,
+      "new_presentations": [
+        40,
+        41
+      ]
+    },
+    "exactscan": {
+      "trigger": "cgroup.kill",
+      "unit": "xr-cognitive.slice",
+      "cpu_max": "150000 100000",
+      "pre_kill_member_counts": {
+        "lumen-steady-bridge.service": 2,
+        "lumen-steady-load.service": 4
+      },
+      "after_populated": 0,
+      "exit_observation_us": 120438,
+      "vblanks": 42,
+      "new_presentations": [
+        40,
+        41
+      ]
+    },
+    "lockedkill90": {
+      "trigger": "cgroup.kill",
+      "unit": "xr-cognitive.slice",
+      "cpu_max": "150000 100000",
+      "pre_kill_member_counts": {
+        "lumen-steady-bridge.service": 2,
+        "lumen-steady-load.service": 4
+      },
+      "after_populated": 0,
+      "exit_observation_us": 121224,
+      "vblanks": 44,
+      "new_presentations": [
+        41,
+        42
+      ]
+    },
+    "lockedkill72": {
+      "trigger": "cgroup.kill",
+      "unit": "xr-cognitive.slice",
+      "cpu_max": "150000 100000",
+      "pre_kill_member_counts": {
+        "lumen-steady-bridge.service": 2,
+        "lumen-steady-load.service": 4
+      },
+      "after_populated": 0,
+      "exit_observation_us": 121258,
+      "vblanks": 34,
+      "new_presentations": [
+        34,
+        35
+      ]
+    }
+  },
+  "architecture": {
+    "native_direct": "One full-panel compressed colour pass, no undistorted eye-colour intermediate. Certain overlapping geometry also uses transient depth.",
+    "atw": "A mature full-resolution distorted history, a source update in bounded strips, and original focus sampling for optically certified coverage. A producer strip plus a warp records two passes, and a history-only warp one. Static client content stays resident.",
+    "scheduling": "Fresh hardware pose after command recording. Scene and scan share the available graphics queue. A display interval can expire before a new presentation completes.",
+    "limitations": "At prescribed +0.5 degree yaw, the native-sampled central focus chart retained all 18 MTF50 readings. Stereo whole-field maximum difference from a fresh reference was 128 RGB8 codes. Equivalence between successive warp implementations is a separate measurement.",
+    "activation": "Isolated xr-shell-direct --atw; the validated stock session and default launcher were preserved."
+  },
+  "native_pacer_test": {
+    "architecture": "aarch64",
+    "device": "MIX",
+    "passed_assertions": 1097,
+    "passed_cases": 6,
+    "source_commit": "451f183c3bf8aa7170bab1d2d4dfbb23d4247598"
+  },
+  "direct_pass_configurations": [
+    {
+      "width": 1920,
+      "height": 3664,
+      "ubwc": "y",
+      "attachments": 1,
+      "load_cpp": 0,
+      "store_cpp": 4,
+      "tiled": "false",
+      "count": 420
+    },
+    {
+      "width": 1920,
+      "height": 3664,
+      "ubwc": "y",
+      "attachments": 1,
+      "load_cpp": 0,
+      "store_cpp": 4,
+      "tiled": "true",
+      "count": 2021
+    },
+    {
+      "width": 1920,
+      "height": 3664,
+      "ubwc": "y|y",
+      "attachments": 2,
+      "load_cpp": 0,
+      "store_cpp": 4,
+      "tiled": "false",
+      "count": 5
+    },
+    {
+      "width": 1920,
+      "height": 3664,
+      "ubwc": "y|y",
+      "attachments": 2,
+      "load_cpp": 0,
+      "store_cpp": 4,
+      "tiled": "true",
+      "count": 14
+    }
+  ],
+  "per_draw_interpretation": {
+    "baseline_replay": "Real same-workspace dual-GTK control, full-frame classes and per-draw times in the profile trace. The earlier 26.77 ms headline was from a separate capture.",
+    "area": "Recorded scissors bound submitted area. Opaque and directly resampled focus rectangles are independently certified per eye; fragment executions cannot be inferred from the scissor alone.",
+    "gmem_sysmem": "The forcedgmem and forcedsysmem traces use the same intermediate renderer and overlapping layout. They do not force a global mode in the production candidate."
+  },
+  "change_controls": {
+    "direct_sky": "../../l4-direct/steady/sky-optics.json",
+    "direct_opaque": "../../l4-direct/steady/opaque-core-optics.json",
+    "solid_colour": "../../l4-direct/steady/constant-field-optics.json",
+    "skin_readbacks": "../../l4-direct/steady/companion-release-pixels.json",
+    "old_layout_label_limits": "../../l4-direct/steady/capture-notes.json"
+  },
+  "transition_and_recovery": {
+    "locked90": {
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 5029631,
+          "user_usec": 5015027,
+          "system_usec": 14603,
+          "nice_usec": 0,
+          "nr_periods": 33,
+          "nr_throttled": 32,
+          "throttled_usec": 7889543,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      },
+      "transitions": {
+        "transition_liuxia": {
+          "frames": 94,
+          "fresh_qsp1_frames": 0
+        },
+        "transition_xingye": {
+          "frames": 100,
+          "fresh_qsp1_frames": 0
+        },
+        "transition_lingtou": {
+          "frames": 95,
+          "fresh_qsp1_frames": 53
+        },
+        "transition_qingkong": {
+          "frames": 92,
+          "fresh_qsp1_frames": 7
+        }
+      },
+      "uploads_evidence": "../../l4-direct/steady/transition-uploads.csv",
+      "xdg_portal_schemes": [
+        1,
+        0,
+        2
+      ]
+    },
+    "locked72": {
+      "fault": {
+        "slice": "xr-cognitive.slice",
+        "load": "four runnable CPU workers",
+        "bridge_unit_workload": "supervised xr-agxrui-bridge agent protocol client",
+        "quota_us_per_period": [
+          150000,
+          100000
+        ],
+        "counter_changes": {
+          "usage_usec": 5106228,
+          "user_usec": 5056392,
+          "system_usec": 49837,
+          "nice_usec": 0,
+          "nr_periods": 33,
+          "nr_throttled": 32,
+          "throttled_usec": 7865619,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "widget_surfaces_after_recovery": 0,
+        "recovered_scene_requires_docked_ack": true,
+        "operation": "SIGKILL to two service units within the slice",
+        "units_signalled_SIGKILL": [
+          "lumen-steady-load.service",
+          "lumen-steady-bridge.service"
+        ]
+      },
+      "transitions": {
+        "transition_liuxia": {
+          "frames": 77,
+          "fresh_qsp1_frames": 0
+        },
+        "transition_xingye": {
+          "frames": 78,
+          "fresh_qsp1_frames": 0
+        },
+        "transition_lingtou": {
+          "frames": 69,
+          "fresh_qsp1_frames": 51
+        },
+        "transition_qingkong": {
+          "frames": 79,
+          "fresh_qsp1_frames": 6
+        }
+      },
+      "uploads_evidence": "../../l4-direct/steady/transition-uploads.csv",
+      "xdg_portal_schemes": [
+        1,
+        0,
+        2
+      ]
+    }
+  },
+  "input_index": "../../l4-direct/steady/renderer-inputs.json",
+  "optical_validation_scope": "Calibrated GPU readback; no through-lens measurement.",
+  "hard_kill_production_traces": [
+    "lockedkill90",
+    "lockedkill72"
+  ],
+  "controlled_experiments": {
+    "per_window_cover": "../../l4-direct/steady/local-cover-experiment.json",
+    "black_aperture": "../../l4-direct/steady/aperture-exact-comparison.json",
+    "decision": "Neither experimental shader or clip scheduling change was selected in the component lock."
+  },
+  "gates": {
+    "native_resolution": true,
+    "visible_companion_and_halo_median_increment_at_most_half_ms": true,
+    "render_validation_zero_errors_zero_warnings": true,
+    "static_gtk_and_compositor_upload_zero_during_transitions": true,
+    "direct_focus_chart_mtf50_unchanged": true,
+    "native_two_window_under_12_5_ms": false,
+    "focus_warp_under_3_ms": false,
+    "whole_field_rotation_at_most_one_rgb8_code": false,
+    "zero_missed_presentations_under_load": false,
+    "physical_wearer_accepted": null
+  }
+}

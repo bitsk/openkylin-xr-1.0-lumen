@@ -1,0 +1,162 @@
+{
+  "test": "certified colour replacement in an opaque GTK interior",
+  "component_commit": "8596bde22f3b1aef157d666110264836b7b6d3e9",
+  "panel": "stereo MIX calibrated mesh, 1920 by 1832 per eye, independent RGB optical rays",
+  "workload": "two real GTK3 windows with overlapping glyphs, progress bars, transparent aperture and alpha borders, over lit procedural sky",
+  "arms": {
+    "reference": "complete sky and complete exact window draw for every pixel",
+    "candidate": "certified sky and rear-window cuts, plus single-source opaque colour writes for certified interiors. Edges retain the original shader, gradients and alpha blend."
+  },
+  "interior_scissor_pixels_per_eye": [
+    {
+      "front": 306176,
+      "rear_after_front_occlusion": 191678
+    },
+    {
+      "front": 340860,
+      "rear_after_front_occlusion": 163954
+    }
+  ],
+  "eligible_paths": {
+    "bordered": {
+      "source_pipeline": 22,
+      "certified_pipeline": 27
+    },
+    "planar": {
+      "source_pipeline": 10,
+      "certified_pipeline": 28
+    }
+  },
+  "mix": {
+    "local": {
+      "bordered": {
+        "eyes": [
+          {
+            "eye": 0,
+            "changed_pixels": 0,
+            "max_rgb_delta": [
+              0,
+              0,
+              0
+            ],
+            "pixels_over_one": 0
+          },
+          {
+            "eye": 1,
+            "changed_pixels": 0,
+            "max_rgb_delta": [
+              0,
+              0,
+              0
+            ],
+            "pixels_over_one": 0
+          }
+        ],
+        "passed": true,
+        "gpu": "Turnip Adreno 650",
+        "validation": {
+          "captures": 2,
+          "errors": 0,
+          "warnings": 0
+        }
+      },
+      "planar": {
+        "eyes": [
+          {
+            "eye": 0,
+            "changed_pixels": 0,
+            "max_rgb_delta": [
+              0,
+              0,
+              0
+            ],
+            "pixels_over_one": 0
+          },
+          {
+            "eye": 1,
+            "changed_pixels": 0,
+            "max_rgb_delta": [
+              0,
+              0,
+              0
+            ],
+            "pixels_over_one": 0
+          }
+        ],
+        "passed": true,
+        "gpu": "Turnip Adreno 650",
+        "validation": {
+          "captures": 2,
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "ubwc": {
+      "bordered": {
+        "eyes": [
+          {
+            "eye": 0,
+            "changed_pixels": 0,
+            "max_rgb_delta": [
+              0,
+              0,
+              0
+            ],
+            "pixels_over_one": 0
+          },
+          {
+            "eye": 1,
+            "changed_pixels": 0,
+            "max_rgb_delta": [
+              0,
+              0,
+              0
+            ],
+            "pixels_over_one": 0
+          }
+        ],
+        "passed": true,
+        "gpu": "Turnip Adreno 650",
+        "validation": {
+          "captures": 2,
+          "errors": 0,
+          "warnings": 0
+        }
+      },
+      "planar": {
+        "eyes": [
+          {
+            "eye": 0,
+            "changed_pixels": 0,
+            "max_rgb_delta": [
+              0,
+              0,
+              0
+            ],
+            "pixels_over_one": 0
+          },
+          {
+            "eye": 1,
+            "changed_pixels": 0,
+            "max_rgb_delta": [
+              0,
+              0,
+              0
+            ],
+            "pixels_over_one": 0
+          }
+        ],
+        "passed": true,
+        "gpu": "Turnip Adreno 650",
+        "validation": {
+          "captures": 2,
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    }
+  },
+  "limits": "Full-target render readback verifies optical RGB. Comparative sustained frame timing and wearer perception are measured separately.",
+  "reproduce": "prepare-sky-optics.py --certified-interiors COMPOSITOR GTK_KIT NATIVE_EXPORTER OUTPUT, then sh run.sh local local and sh run.sh ubwc ubwc"
+}
