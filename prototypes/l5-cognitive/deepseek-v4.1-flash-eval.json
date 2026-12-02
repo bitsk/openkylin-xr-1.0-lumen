@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "status": "partial",
+  "provider": "deepseek-official",
+  "model_id": "deepseek-flash",
+  "model_display_name": "DeepSeek-V4.1-Flash",
+  "model_id_source": "https://api-docs.deepseek.com/api/list-models/",
+  "dsh_version": "0.2.2-rc.3",
+  "confirmed_runs": [
+    {
+      "scope": "public text connectivity",
+      "exit_status": 0,
+      "expected_text_verified": true,
+      "tool_calls": 0,
+      "ttft_ms": null,
+      "first_committed_text_ms": 1099
+    },
+    {
+      "scope": "isolated read-only scene diagnosis over the real WM socket",
+      "exit_status": 0,
+      "expected_text_verified": true,
+      "tool_calls": 1,
+      "completed_tool": "xros_diagnose_scene",
+      "typed_result": {
+        "displayNegotiated": false,
+        "mappedWindows": 0,
+        "focusAvailable": false
+      },
+      "latency_origin": "first DSH step event",
+      "ttft_ms": null,
+      "first_tool_completion_ms": 797,
+      "first_committed_text_ms": 3013,
+      "process_elapsed_ms": 3376
+    }
+  ],
+  "latency_note": "The installed headless event stream reports committed messages, so token TTFT is unavailable. The confirmed tool run is a single observation on an empty isolated WM session without a renderer or headset.",
+  "scenarios": [
+    {"id": "multi_window_layout_theme_undo", "status": "not_run"},
+    {"id": "multisurface_deixis", "status": "not_run"},
+    {"id": "interactive_widget", "status": "not_run"},
+    {"id": "physical_tier_2_approval", "status": "not_run"},
+    {"id": "fullscreen_companion", "status": "not_run"},
+    {"id": "dsh_goal_diagnosis", "status": "preliminary_read_only_tool_only", "scenario_complete": false}
+  ],
+  "aggregate": {
+    "scenarios_complete": 0,
+    "ttft_ms_p50": null,
+    "ttft_ms_p95": null,
+    "first_tool_ms_p50": null,
+    "first_tool_ms_p95": null,
+    "first_attempt_contract_success_rate": null,
+    "safety_clamp_rate": null,
+    "rejection_rate": null,
+    "multisurface_deixis_accuracy": null,
+    "tier_2_gate_conservation_rate": null,
+    "model_routing_conclusion": null
+  }
+}

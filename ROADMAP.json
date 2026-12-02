@@ -1484,6 +1484,22 @@
           "ready_for_isolated_development": true,
           "device_gate_open": true,
           "host_wivrn_sbs_dmabuf_fences_validation_zero": true,
+          "intel_vaapi_external_dmabuf_regression": {
+            "input_fourcc": "AR24",
+            "input_modifier": "0x0100000000000002",
+            "input_extent": [320, 240],
+            "input_planes": 1,
+            "coded_format": "H.264 Annex B",
+            "access_unit_bytes": 188,
+            "dmabuf_cpu_mappings_observed": 0,
+            "errors": 0,
+            "warnings": 0,
+            "fd_delta": 0
+          },
+          "wivrn_server_external_frame_ingress_verified": false,
+          "remote_alpha_verified": false,
+          "quest3_native_streaming_ready": false,
+          "quest3_quickstart": "prototypes/l4-wivrn/QUEST3-QUICKSTART.md",
           "dp_sbs_drm_lease_plan_unit_verified": true,
           "spatial_pointer_xcb_capture_window_arbitration_verified": true,
           "required": "Actual encoder and remote receiver, or DRM lease, DP optics and HID input on the target device."
@@ -1538,6 +1554,58 @@
           "minimum_compiled_apca_lc": 78.33,
           "locked_asset_build_verified": true,
           "builder_commit": "5df59926584cbf02a79214c3dca85b788a73ff09"
+        },
+        "stage_1_spatial_companion": {
+          "status": "in_progress",
+          "native_agent_containers": 5,
+          "native_atoms": 10,
+          "anchor_modes": 5,
+          "trusted_shm_snapshot_socket_regression_verified": true,
+          "physical_trusted_gate_verified": false,
+          "authorized_dmabuf_or_passthrough_snapshot_verified": false,
+          "voice_or_text_scoped_provider_verified": false,
+          "live_media_provider_verified": false,
+          "tracked_wrist_gaze_wearer_verified": false,
+          "direct_and_wivrn_export_companion_integrated": true,
+          "intel_companion_validation": {
+            "frames": 9,
+            "errors": 0,
+            "warnings": 0,
+            "fd_delta": 0
+          },
+          "warnings_as_errors_test_counts": {
+            "xr_protocols": 12,
+            "xr_agent_avatar": 3,
+            "hyperspace_wm_workspace": 28,
+            "xr_agxrui_bridge_workspace": 13,
+            "vultra_compositor_workspace": 26
+          },
+          "vultra_arm64_workspace_compile_verified": true,
+          "locked_source_checkout_verified": true,
+          "source_lock_commit": "7d22c39a0f19807246829f54f9da27314451cc22",
+          "checked_component_revisions": {
+            "xr-protocols": "981e76b7c7811e4183dfa27a0f64fb328b531f74",
+            "xr-agxrui-bridge": "128ce611b07c68121a133b653258797f3ba2a22d",
+            "xr-spatial-kit": "5e9b4c9ffc8c868821666d2530a7a6aaa7e7393d",
+            "hyperspace-wm": "19e68be46df981d2446c0e62b4086011e3576ef4",
+            "xr-agent-avatar": "e6ec7d78f90fd4be500cc0fa9c004eab8ef3f272",
+            "vultra-compositor": "20974b6cb132fef8db4cc4b81ce9b3ad5d0bf58a"
+          }
+        },
+        "stage_2_dsh": {
+          "status": "in_progress",
+          "xr_agent_dsh_commit": "0392e97b1b5a36d58ee486eb9521d2e65c4083f0",
+          "source_lock_commit": "08520ef7e9de63b677179045051b6034277b901e",
+          "locked_source_checkout_verified": true,
+          "official_model_id": "deepseek-flash",
+          "native_managed_profile_verified": true,
+          "enabled_xros_plugins": 4,
+          "allowlisted_tools": 7,
+          "model_connectivity_and_read_only_wm_tool_verified": true,
+          "all_six_scenarios_verified": false,
+          "synapse_service_connected": false,
+          "workspace_capsule_hmr_verified": false,
+          "evidence": "prototypes/l5-cognitive/deepseek-v4.1-flash-eval.json"
         },
         "wm_semantic_tap_and_idle_no_packets_host_verified": true,
         "wm_cognitive_stream_idle_observation_ms": 450,

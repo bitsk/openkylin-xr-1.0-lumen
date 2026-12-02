@@ -248,6 +248,8 @@ QSP1 逐眼相机投影移到校准网格顶点。公开 TUM-VI 相机参数按 
 
 L4.5 的 WiVRn 输出在 Intel GPU 验证双目 SBS、Alpha、AR24 DMA-BUF 导出和显式围栏交接，Khronos 0/0，FD 增量为 0。AR DP 骨架通过 NON_DESKTOP 租约、90/120 Hz SBS 时序规划、纯黑增透和伴侣态等离线验证。宿主 Spatial Pointer 在 Xvfb/XTEST 验证获焦捕获、两空间窗口的输入归属及失焦释放，合流工作区离线 46 项通过，宿主集成单独复验通过，ARM64 锁定构建通过。实际 WiVRn 编码器与 Quest/PICO 串流、DP 眼镜扫描输出与 HID 仍开放。MIX 原 XR 与首个头姿包已在清除隔离运行目录和试验单元后复核。L5 保持计划状态。统一 NVMe 构建区收回至 7.14 GiB，根盘可用 542.63 GiB。本轮临时及调试目录已清理，冷盘零写入，12 个 0.x 仓库和默认组件锁核对通过。[MIX 交还回执](prototypes/l4-direct/phase3/mix-final-handoff.json) · [存储与隔离账目](prototypes/l4-direct/phase3/storage-and-isolation.json)
 
+**Stage 3 Intel 零拷贝硬编门禁**。独立宿主回归将 320×240、单平面 Intel tiled AR24 DMA-BUF 通过显式围栏交给 VAAPI VPP，输出 NV12 后由 `vah264lpenc` 编码出 188 字节 H.264 Annex B。跟踪中未见 DMA-BUF CPU 映射，Vulkan 错误和警告均为 0，FD 增量为 0。正式 WiVRn 外部帧入口、服务端闭包、远端 Alpha 与 Quest 3 仍待验。[Quest 3 联调](prototypes/l4-wivrn/QUEST3-QUICKSTART.md)
+
 ### Phase 4 单遍深度、柱面排序与投影混排
 
 MIX 587 MHz 最终候选使用同一 1920×3664 UBWC 图形 Pass 和瞬态 D16 深度附件。27 面桌面从 125 次左右绘制降到双眼合计 82–93 次，GPU P50 从 35.74 ms 降到 25.12 ms，显示 38.40 Hz。OpenXR 深度与 Alpha 投影和活跃 Files 融合后，GPU P50 从短测的 34.45 ms 降到 14.95 ms，最终长测 62.02 秒确认 4,110 个混合帧。自然退出、强杀、重开 Wayland 窗均通过，双端正常退出 validation 为 0/0，未观察到 GPU fault 或候选进程持有的 DMA-BUF、FastRPC、CDSP 残留。[工作负载与逐帧数据](prototypes/l4-direct/phase4/mix-workloads.json) · [Turnip 分阶段计时](prototypes/l4-direct/phase4/mix-turnip-timestamps.json)
@@ -278,9 +280,12 @@ MIX 587 MHz 的 611 个全视口 Files 追踪帧全部使用单颜色附件、�
 
 L5 已开始接入 1.0 独立仓。第一阶段的 MIX 隔离试验覆盖了认知平面打满 150% CPU 配额和重复强杀，直显分别确认 865/865、147/147 帧。标定和原始相机目录均拒绝访问。七类 AG-XRUI 消息通过主机与 ARM64 QEMU 用户态回归。[L5 第一阶段证据](prototypes/l5-cognitive/phase1/README.md)
 
-- **L5.2 主机离线**。真实 WM socket 提供按变化投递的只读场景语义，频率上限 5 Hz。静止 450 ms 无新增语义包。40 ms 错峰事务通过已有窗口几何验证，撤销在一次 WM 更新中恢复布局与天象。被动 `OrbitCard` 和 `StatusChip` 的增量更新保持原几何，桥接连接断开后回收节点与栅格。独立 D-Bus 会话通过真实 XDG Portal 验证晴空切换星野时 `color-scheme` 由 2 变为 1，并发出 `SettingChanged`。完整控件目录、受保护面板身份、可信物理回执、单次视觉授权、认知服务隔离部署与头显验证待完成。
-- **L5.3 资产与 OpenXR 接入**。流霞和星野全景通过 SHA-256、接缝和极点检查，最大 U 接缝差为 1 个 sRGB 码值。星野按 72 Hz、180°/s 软件转头代理测得帧间亮度差 P99 为 2.14、最大 7.27 个码值。五项主题的正文与强调色最低 APCA `Lc` 为 78.33。资产已从锁定提交打包。伴生体的晶核、折纸晶鸟、瓷釉小宠及纯光影模式接入 OpenXR 双目绘制，真实 WM socket 测试覆盖状态切换和断连恢复。直显/WiVRn 伴生体、真实扫描输出、光学透视下的可读性及佩戴观感待验。[天象资产与验收方法](../xr-environments/README.md) [伴生体组件](../xr-agent-avatar/README.md)
+- **L5.2 第一阶段主机离线**。真实 WM socket 提供按变化投递的只读场景语义，频率上限 5 Hz。静止 450 ms 无新增语义包。40 ms 错峰事务通过已有窗口几何验证，撤销在一次 WM 更新中恢复布局与天象。被动 `OrbitCard` 和 `StatusChip` 的增量更新保持原几何，桥接连接断开后回收节点与栅格。独立 D-Bus 会话通过真实 XDG Portal 验证晴空切换星野时 `color-scheme` 由 2 变为 1，并发出 `SettingChanged`。完整控件目录、受保护面板身份、可信物理回执、单次视觉授权、认知服务隔离部署与头显验证待完成。
+- **L5.3 第一阶段资产与 OpenXR 接入**。流霞和星野全景通过 SHA-256、接缝和极点检查，最大 U 接缝差为 1 个 sRGB 码值。星野按 72 Hz、180°/s 软件转头代理测得帧间亮度差 P99 为 2.14、最大 7.27 个码值。五项主题的正文与强调色最低 APCA `Lc` 为 78.33。资产已从锁定提交打包。伴生体的晶核、折纸晶鸟、瓷釉小宠及纯光影模式接入 OpenXR 双目绘制，真实 WM socket 测试覆盖状态切换和断连恢复。直显/WiVRn 伴生体、真实扫描输出、光学透视下的可读性及佩戴观感待验。[天象资产与验收方法](../xr-environments/README.md) [伴生体组件](../xr-agent-avatar/README.md)
 - **Stage 0 流霞连续性修订**。重烘焙使用周期低频经度曝光和色度均衡，并平滑六向采样权重。以 6° 经度跨距计，`U=0.375` 内部面带最大 RGB 阶跃由 28 降到 14，最大 R−B 暖度阶跃由 30 降到 17。全周最大邻接 RGB 阶跃由 9 降到 3。新门禁覆盖全周、四条内部面边界及星野顶盖。星野顶盖邻接最大值为 1，五套主题最低 APCA `Lc=78.33`。[烘焙与验证](../xr-environments/README.md)
+- **Stage 1 控件与快照**。5 类普通容器、10 种原生控件和 5 种锚定模式已接入。真实 SeqPacket 验证了受控交互事件、增量更新、到期释放输入捕获及断连回收。合成器内部 `xr-panel-shell` 为可见焦点 SHM 窗口签发一次性快照回执。协议回归覆盖批准前拒绝、过期、重放及只读密封 FD。腕部、眼动和实体审批仍待头显验证。`VoiceOrTextInput`、动态媒体预览、DMA-BUF/透视授权读回与其他 Tier 2 服务操作仍需各自提供方。[桥接与可信快照](../xr-agxrui-bridge/README.md)
+- **Stage 1 光学伴生体**。OpenXR、Direct 与 WiVRn 导出共用模型和双目放置规则。Intel 验证层下的 9 帧双目读回覆盖三种皮肤、任务光环、两种收敛条件和纯光影，Vulkan 错误和警告均为 0，FD 增量为 0。Direct 实际扫描输出与 XR 佩戴观感仍待验。[伴生体组件](../xr-agent-avatar/README.md)
+- **Stage 2 DSH 实际模型预检**。原生 `dsh 0.2.2-rc.3` 的 `xros` 配置加载了四个 XROS 插件和七项允许调用。DeepSeek V4.1 Flash 使用官方 ID `deepseek-flash`，通过纯文本连通性及真实隔离 WM 的 `xros_diagnose_scene` 只读调用。一次已核对的首工具完成耗时 797 ms。Headless 仅报告已提交消息，TTFT、六场景统计、复杂诊断和路由结论待测。Synapse 后端与空间胶囊 HMR 门禁仍开放。[真实模型记录](prototypes/l5-cognitive/deepseek-v4.1-flash-eval.json)
 
 | 任务 ID | 归属目录 / 仓库 | 具体实施内容 | 约束与非目标 | 验收门禁（`wearer_accepted`） |
 | :--- | :--- | :--- | :--- | :--- |
