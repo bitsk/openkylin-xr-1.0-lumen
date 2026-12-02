@@ -341,7 +341,7 @@ Synapse 已通过本机真实 Unix 包套接字连接受管 DSH 和 WM。配对�
 
 ### MIX 双目实机图集
 
-MIX 原生 KMS 在真实头追下退役五个 Vulkan 交换链帧。每张图保留左右眼，各为 1920×1832，按 A081 分色光学网格正置。晴空图显示两扇可编辑的 Pluma 窗口，流霞图显示受管 DSH 建立的 A2XRUI 面板，星野图显示原生空间设置与瓷釉小宠。灵透帧的左右相机样本均新鲜。第五张保留工作光环和物理手柄不可用时受保护面板给出的拒绝结果。实际按键批准与戴机观感留给真人终审。逐帧 GPU 时间和图像摘要见[图集清单](prototypes/l5-cognitive/device-acceptance/screenshots/manifest.json)。
+MIX 原生 KMS 在真实头追下退役五个 Vulkan 交换链帧。每张图保留左右眼，各为 1920×1832，按 A081 分色光学网格正置。晴空图显示两扇可编辑的 Pluma 窗口，流霞图显示受管 DSH 建立的 A2XRUI 面板，星野图显示原生空间设置与瓷釉小宠。灵透帧的左右相机样本均新鲜。第五张保留工作光环和物理手柄不可用时受保护面板给出的拒绝结果。因涉及实机相机透视与真实设备画面，五张原图仅留存本机私有目录、不入 Git 仓库；实际按键批准与戴机观感留给真人终审。逐帧 GPU 时间和图像摘要见[图集清单](prototypes/l5-cognitive/device-acceptance/screenshots/manifest.json)。
 
 ### MIX 原生系统根与冷启动准备
 
@@ -351,7 +351,7 @@ L3 空间直启基座已合入 1.0 集成分支。MIX 的 ARM64 系统根在断�
 
 回环工作台复用 settingsd、DSH、Synapse、会话管理器与 WM 的现有接口。已在主机验证真实 GTK 文本与剪贴板、两窗操作、一次性鉴权 PTY、沙箱流式文件和真实 DSH 工具调用。MIX 空载对照中，72 Hz 与 90 Hz 安静双窗采样均有前后零漏扫的配对记录，进程约 2.05 MiB RSS，CPU 计数无增量，未持有图形或视频设备描述符。另一次活动中的 90 Hz 样本出现过漏扫。[工作台覆盖](prototypes/l5-cognitive/device-acceptance/workbench.json) · [实机对照](prototypes/l5-cognitive/device-acceptance/workbench/acceptance.json)
 
-Venus 导出 30.00 秒、960×916 的正置左眼 H.264。300 个视频帧使用 114 个独立光学读回，全部关联到 GPU 时间。剧本从已经启动的晴空双窗开始，依次展示三种伴生体、天象、射线拖窗、空间设置、真实 DeepSeek 工具调用及受保护确认演练。演练台账记为 rehearsal_selected，授权资源数为零。录制区间输入实际 799.47 Hz，错过 16 个发送时限，两条流合计 21 次背压。主动读回时面板维持 89.99 Hz，实际新扫描为 29.03 次/秒。[实机视频](prototypes/l5-cognitive/device-acceptance/workbench/demo.mp4) · [逐帧报告](prototypes/l5-cognitive/device-acceptance/workbench/performance.html)
+Venus 导出 30.00 秒、960×916 的正置左眼 H.264。300 个视频帧使用 114 个独立光学读回，全部关联到 GPU 时间。剧本从已经启动的晴空双窗开始，依次展示三种伴生体、天象、射线拖窗、空间设置、真实 DeepSeek 工具调用及受保护确认演练。演练台账记为 rehearsal_selected，授权资源数为零。录制区间输入实际 799.47 Hz，错过 16 个发送时限，两条流合计 21 次背压。主动读回时面板维持 89.99 Hz，实际新扫描为 29.03 次/秒。实机录屏 MP4 仅保留于本机私有归档、不入 Git 仓库。[逐帧报告](prototypes/l5-cognitive/device-acceptance/workbench/performance.html)
 
 MIX 原 0.x 桌面及远端视频服务均已恢复，头追首包包龄 0.44 ms。候选进程、socket、DMA-BUF、进程 FastRPC 与 CDSP 句柄归零，恢复分区读回摘要与入场一致，硬件窗口已归还原所有者。隔离 tracker 的清理报告保留一项 imu_session 错误。[退场核验](prototypes/l5-cognitive/device-acceptance/mix-gallery-handoff.json)
 

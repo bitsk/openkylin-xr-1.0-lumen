@@ -8,3 +8,19 @@
 *.dsc
 *.tar.*
 .DS_Store
+
+# Never commit real-device screenshots, camera passthrough frames, or screen recordings
+prototypes/l5-cognitive/device-acceptance/screenshots/*.png
+prototypes/l5-cognitive/device-acceptance/screenshots/*.jpg
+prototypes/l5-cognitive/device-acceptance/screenshots/*.jpeg
+prototypes/l5-cognitive/device-acceptance/screenshots/*.webp
+prototypes/l5-cognitive/device-acceptance/workbench/*.mp4
+prototypes/l5-cognitive/device-acceptance/workbench/*.mkv
+prototypes/l5-cognitive/device-acceptance/workbench/*.webm
+**/*passthrough*.png
+**/*passthrough*.jpg
+**/*passthrough*.jpeg
+**/*passthrough*.webp
+**/*passthrough*.mp4
+**/*passthrough*.mkv
+**/*passthrough*.webm
