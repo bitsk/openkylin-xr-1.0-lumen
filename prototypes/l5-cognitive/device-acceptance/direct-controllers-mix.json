@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "device": "MIX / A081",
+  "gpu": "Adreno 650",
+  "renderer": "Vultra-Direct --atw",
+  "physical_input": "Authenticated stock left and right controller relay; no synthetic poses or button events.",
+  "fresh_pose_probe": {
+    "left": [
+      99,
+      99
+    ],
+    "right": [
+      98,
+      98
+    ],
+    "columns": [
+      "received",
+      "fresh_tracked"
+    ]
+  },
+  "artwork": {
+    "per_hand_vertices": 15966,
+    "per_hand_texture_px": [
+      1024,
+      1024
+    ],
+    "binding": "board model rotation applied to grip only; ray follows independently anchored aim"
+  },
+  "occlusion_query": {
+    "channel": "green",
+    "columns": [
+      "left_model",
+      "right_model",
+      "left_aim",
+      "right_aim"
+    ],
+    "interpretation": "Nonzero GPU visibility in each eye. Queries are issued on capture runs only.",
+    "scan_counts_are_sampled": true,
+    "native": {
+      "all_four_draws_both_eyes_frames": 7,
+      "example_frame": 8385,
+      "occlusion_query_results": [
+        [
+          51288,
+          28132,
+          3334,
+          2391
+        ],
+        [
+          44529,
+          35536,
+          3422,
+          2365
+        ]
+      ]
+    },
+    "atw": {
+      "all_four_draws_both_eyes_frames": 424,
+      "example_frame": 8433,
+      "occlusion_query_results": [
+        [
+          48134,
+          28762,
+          3020,
+          2549
+        ],
+        [
+          42457,
+          36903,
+          3144,
+          2508
+        ]
+      ]
+    }
+  },
+  "readback": [
+    {
+      "frame": 7564,
+      "path": "scene",
+      "gpu_ns": 14791457,
+      "local_filename": "direct-controllers-scene.png",
+      "sha256": "0e2fac8f058e252c22e86ffb10b442f037dfcbb91efe4052cb82543e0485debe",
+      "stereo_png_extent_px": [
+        3664,
+        1920
+      ]
+    },
+    {
+      "frame": 7448,
+      "path": "warp",
+      "gpu_ns": 6818176,
+      "local_filename": "direct-controllers-warp.png",
+      "sha256": "b75a0d27e5dbeb6ec098e6d237afbf35214dfab1786c8d940cf05b58a28bd856",
+      "stereo_png_extent_px": [
+        3664,
+        1920
+      ]
+    }
+  ],
+  "gpu_time_scope": "Individual captured frames including instrumentation.",
+  "validation": {
+    "final_errors": 0,
+    "final_warnings": 0,
+    "initial_attempt": "Older installed passthrough library lacked the dim-state symbol. Aligned the provider and repeated the device run."
+  },
+  "production": {
+    "head_tracking": "fresh",
+    "session": "native",
+    "atw_enabled": true,
+    "validation_override_removed": true,
+    "hardware_window_owner": "user",
+    "shell_sha256": "ff0287e89cce5321f9b17e1d8f5019eb65ac08ec7e61a5742fea8eb51b0cbd21"
+  },
+  "offline": {
+    "tests_passed": 29,
+    "optional_fixture_tests_skipped": 3,
+    "reproduced_packages": 6,
+    "apt_snapshot_test": "Verified InRelease and repo.lock signatures using a disposable local test key."
+  },
+  "source_commits": {
+    "xr-input-avatars": "191545a43bc0f31d15c899466268593595174246",
+    "xr-monado": "e0f76986fec80d435e95ea0e6cd802243576c9ef",
+    "openkylin-xr-integration": "e39fd16116826dd2a5371f6777806d56c2e6758d",
+    "vultra-compositor": "18909623aa62c03d7eab1bf349cc30aa3d2e4ca7",
+    "xr-image-tools": "667e52f4f82e8a94cfe576476dc87e1d42901308"
+  },
+  "wearer_pending": [
+    "natural grip orientation of each hand",
+    "aim alignment at a real click target"
+  ]
+}
