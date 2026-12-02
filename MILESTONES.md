@@ -343,6 +343,10 @@ Synapse 已通过本机真实 Unix 包套接字连接受管 DSH 和 WM。配对�
 
 MIX 原生 KMS 在真实头追下退役五个 Vulkan 交换链帧。每张图保留左右眼，各为 1920×1832，按 A081 分色光学网格正置。晴空图显示两扇可编辑的 Pluma 窗口，流霞图显示受管 DSH 建立的 A2XRUI 面板，星野图显示原生空间设置与瓷釉小宠。灵透帧的左右相机样本均新鲜。第五张保留工作光环和物理手柄不可用时受保护面板给出的拒绝结果。实际按键批准与戴机观感留给真人终审。逐帧 GPU 时间和图像摘要见[图集清单](prototypes/l5-cognitive/device-acceptance/screenshots/manifest.json)。
 
+### MIX 原生系统根与冷启动准备
+
+L3 空间直启基座已合入 1.0 集成分支。MIX 的 ARM64 系统根在断网环境通过 APT 实际装入 571 个软件包，默认服务启动 Vultra-Direct 的 ATW 路径。已核对 systemd 依赖、14 个可执行文件与库、QSP1 动态符号、Turnip、Node 24、DSH 受管五插件、FCITX5、Wayland Portal 和编码器。两次独立封装同一完成安装的根得到相同的压缩档摘要。MIX 的 osstore 未提供独立的 1.0 测试槽，实际冷启动仍待验证。主机已用同一份完整归档执行空槽落盘，复核 571 个已安装软件包、启用的空间会话和默认 ATW。重复覆盖和生产槽写入均被拒绝，模拟选择器逐字节不变。实际新槽需导入私有配置与标定。[系统根清单](prototypes/l5-cognitive/device-acceptance/mix-cold-root.json) · [独立槽回归](prototypes/l5-cognitive/device-acceptance/mix-host-slot-staging.json) · [独立槽落盘说明](https://github.com/bitsk/xr-image-tools/blob/lumen/main/docs/lumen-distribution.md)
+
 ### 工作台与 MIX 隔离演示
 
 回环工作台复用 settingsd、DSH、Synapse、会话管理器与 WM 的现有接口。已在主机验证真实 GTK 文本与剪贴板、两窗操作、一次性鉴权 PTY、沙箱流式文件和真实 DSH 工具调用。MIX 空载对照中，72 Hz 与 90 Hz 安静双窗采样均有前后零漏扫的配对记录，进程约 2.05 MiB RSS，CPU 计数无增量，未持有图形或视频设备描述符。另一次活动中的 90 Hz 样本出现过漏扫。[工作台覆盖](prototypes/l5-cognitive/device-acceptance/workbench.json) · [实机对照](prototypes/l5-cognitive/device-acceptance/workbench/acceptance.json)
