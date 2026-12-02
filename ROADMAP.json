@@ -1839,13 +1839,27 @@
         "evidence": "prototypes/l5-cognitive/device-acceptance/settings.json"
       },
       "debug_workbench_1_0": {
-        "status": "unifying_onto_0_x_console_base",
+        "status": "device_partial",
         "previous_standalone_evidence": "prototypes/l5-cognitive/device-acceptance/workbench.json",
         "replay_evidence": "prototypes/l5-cognitive/device-acceptance/workbench/acceptance.json",
         "hardware_handoff": "prototypes/l5-cognitive/device-acceptance/mix-gallery-handoff.json",
         "repository": "xr-debug-console (lumen/main)",
+        "mix_acceptance": {
+          "package_version": "0.1.18",
+          "source_commit": "4d5f4419dd6d06731ad5c0ef21008b1f944506b3",
+          "arm64_locked_build": true,
+          "screen_webrtc_jpeg_camera_and_head_pose_verified": true,
+          "settings_desktop_files_and_hardware_checks_verified": true,
+          "production_replay_rejected": true,
+          "post_view_idle_rss_kib": 5256,
+          "post_view_idle_cpu_percent_one_core": 0.0,
+          "post_view_idle_device_fds": 0,
+          "dsh_tool_trace_verified": false,
+          "dsh_blocker": "Managed DSH has no systemd provider credential on the tested root.",
+          "optical_hands_and_controller_battery_verified": false
+        },
         "direction": "Retire the separate improvised workbench.html UI; integrate all 1.0 management, DSH cognitive trace, Synapse remote-Android/multi-realm status, hardware self-checks, isolated 6DoF replay/recording, and opt-in PTY directly as first-class views inside the battle-tested 0.x frontend/index.html console (retaining WebRTC live video, 3-phase/passthrough cameras, 3D tracking space canvas, live hand/controller input inspector, and timing/thermal dashboards).",
-        "architecture": "Unified pure-Rust authenticated single binary (idle <= 8 MiB RSS, ~0% CPU and 0 GPU/camera/codec FDs when unviewed, assigned to xr-cognitive.slice); zero duplicated protocols via direct reuse of xr-settingsd, xr-agent-dsh, xr-synapse, xr-session-manager, and hyperspace-wm sockets.",
+        "architecture": "One LAN-authenticated Rust listener in xr-cognitive.slice and a Unix-socket-activated media worker. The console reuses the xr-settingsd, xr-agent-dsh, xr-synapse, xr-session-manager and hyperspace-wm sockets.",
         "capabilities": [
           "0.x live instrumentation preserved & upgraded for Vultra-Direct: WebRTC hardware-encoded headset preview, 3-phase & passthrough camera grid, interactive 3D tracking space canvas, live hand/controller input & battery telemetry, timing/FFR/thermal charts",
           "1.0 Web system settings & controller pairing/battery control via xr-settingsd",
@@ -1885,7 +1899,7 @@
           {
             "id": "L6.P2",
             "title": "调试台回归 0.x 功能基座合流升级",
-            "status": "planned",
+            "status": "device_partial",
             "repos": [
               "xr-debug-console"
             ],
