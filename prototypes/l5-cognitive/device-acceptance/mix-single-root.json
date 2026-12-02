@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "device_model": "MIX A081",
+  "system": "openKylin XR 1.0 Lumen",
+  "base_distribution": "openKylin 3.0 ARM64",
+  "base_archive_sha256": "293b5c93285e06ae32d8068b78a5685befb00a50fc43790f7bd9d0417fada0fa",
+  "commissioned_on_device": true,
+  "factory_android_b_root_observed_before_entering_recovery": true,
+  "recovery_partition_written": "recovery_b",
+  "recovery_bytes_compared": 104857600,
+  "previous_recovery_sha256": "7475c35abb5cdd05f772fb8d22f7488d12db33497e499b639ced3256bacf8965",
+  "new_recovery_sha256": "4d01d8a6a640aef2be02bac18451807693cd32064d6602ca334f0d18daf2d76d",
+  "matching_modules_archive_sha256": "7b95987407848d73ca8d12b11e9f9a0c9aa2ec91254b4492685be5f7ea5d3693",
+  "original_backup_verified_on_host_and_device": true,
+  "older_recovery_restore_prerequisite": "Restore the matching Debian fallback root before booting the preceding recovery.",
+  "retired_installations": [
+    "debian",
+    "steamos",
+    "previous-openkylin"
+  ],
+  "removed_empty_slot": "android16",
+  "first_boot": "Reached the commissioned root via the recovery selector. The native desktop passed after correcting local runtime configuration during this boot.",
+  "verification_before_removal": {
+    "recovery_b_full_readback_sha256": "4d01d8a6a640aef2be02bac18451807693cd32064d6602ca334f0d18daf2d76d",
+    "fresh_boot": true,
+    "root": "openkylin",
+    "desktop_mode": "native",
+    "atw": true,
+    "processes": [
+      "xr-dock",
+      "xr-shell-direct",
+      "xr-system-ui",
+      "xr-window-server"
+    ],
+    "wayland_socket": true,
+    "shell_query_ok": true,
+    "pose_protocol": 2,
+    "pose_bytes": 240,
+    "pose_age_ms": 0.73,
+    "head_camera_submitted": true
+  },
+  "verification_after_removal": {
+    "recovery_b_full_readback_sha256": "4d01d8a6a640aef2be02bac18451807693cd32064d6602ca334f0d18daf2d76d",
+    "fresh_boot": true,
+    "root": "openkylin",
+    "desktop_mode": "native",
+    "atw": true,
+    "processes": [
+      "xr-dock",
+      "xr-shell-direct",
+      "xr-system-ui",
+      "xr-window-server"
+    ],
+    "wayland_socket": true,
+    "shell_query_ok": true,
+    "pose_protocol": 2,
+    "pose_bytes": 240,
+    "pose_age_ms": 0.989,
+    "head_camera_submitted": true
+  },
+  "final": {
+    "default_system": "openkylin",
+    "installed_systems": [
+      "openkylin"
+    ],
+    "active_root": "/systems/openkylin/rootfs",
+    "kernel": "7.3.0-qiyu-mix-scheduling",
+    "pose_socket": true,
+    "scene_socket": true,
+    "one_shot_pending": false,
+    "osstore_available_bytes": 91533680640,
+    "battery_percent": 81,
+    "kernel_tracking_session": "native",
+    "dpkg_installed": 588,
+    "archive_user_data": [
+      "debian",
+      "openkylin-previous",
+      "steamos"
+    ],
+    "temp_units_present": false
+  },
+  "osstore_available_bytes_before": 30969933824,
+  "osstore_available_bytes_after": 91533680640,
+  "net_reclaimed_bytes": 60563746816,
+  "user_data_retained": true,
+  "hardware_window_returned_to_user": true,
+  "commissioning_inputs": [
+    "Board firmware, wireless connection and same-device key-based maintenance access",
+    "Camera calibration, controller anchors, SDK assets and the dedicated QSP1 reader group",
+    "Native camera tools and buffering library, Wi-Fi supplicant and PAM configuration",
+    "MIX KMS controller and measured Turnip settings; native optical pose and ATW verified"
+  ],
+  "source_heads": {
+    "openkylin-xr-integration": "63dd403dd138d0a14da076830f515167706ad163",
+    "xr-image-tools": "af3171a57cfb58a2e7dbc102b4e4263eebb21f93"
+  },
+  "wearer_check_performed": false
+}

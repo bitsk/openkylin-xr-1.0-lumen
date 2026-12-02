@@ -347,6 +347,10 @@ MIX 原生 KMS 在真实头追下退役五个 Vulkan 交换链帧。每张图保
 
 L3 空间直启基座已合入 1.0 集成分支。MIX 的 ARM64 系统根在断网环境通过 APT 实际装入 571 个软件包，默认服务启动 Vultra-Direct 的 ATW 路径。已核对 systemd 依赖、14 个可执行文件与库、QSP1 动态符号、Turnip、Node 24、DSH 受管五插件、FCITX5、Wayland Portal 和编码器。两次独立封装同一完成安装的根得到相同的压缩档摘要。MIX 的 osstore 未提供独立的 1.0 测试槽，实际冷启动仍待验证。主机已用同一份完整归档执行空槽落盘，复核 571 个已安装软件包、启用的空间会话和默认 ATW。重复覆盖和生产槽写入均被拒绝，模拟选择器逐字节不变。实际新槽需导入私有配置与标定。[系统根清单](prototypes/l5-cognitive/device-acceptance/mix-cold-root.json) · [独立槽回归](prototypes/l5-cognitive/device-acceptance/mix-host-slot-staging.json) · [独立槽落盘说明](https://github.com/bitsk/xr-image-tools/blob/lumen/main/docs/lumen-distribution.md)
 
+### MIX 单系统实机部署
+
+MIX 已通过更新后的 recovery 启动到唯一的 openKylin XR 1.0 根。原生 ATW 桌面、Wayland、Dock、系统 UI 与相机头追均有实测记录。安装时补入板级固件、私有标定、手柄锚点和网络服务，并在首启中校正 KMS 与跟踪配置。移除旧安装后的头追样本包龄为 0.989 ms。osstore 净释放 56.40 GiB，用户目录与标定保存在共享区。详见 [设备验收记录](prototypes/l5-cognitive/device-acceptance/mix-single-root.json)。
+
 ### 工作台与 MIX 隔离演示
 
 回环工作台复用 settingsd、DSH、Synapse、会话管理器与 WM 的现有接口。已在主机验证真实 GTK 文本与剪贴板、两窗操作、一次性鉴权 PTY、沙箱流式文件和真实 DSH 工具调用。MIX 空载对照中，72 Hz 与 90 Hz 安静双窗采样均有前后零漏扫的配对记录，进程约 2.05 MiB RSS，CPU 计数无增量，未持有图形或视频设备描述符。另一次活动中的 90 Hz 样本出现过漏扫。[工作台覆盖](prototypes/l5-cognitive/device-acceptance/workbench.json) · [实机对照](prototypes/l5-cognitive/device-acceptance/workbench/acceptance.json)
