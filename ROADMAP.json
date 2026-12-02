@@ -1488,7 +1488,10 @@
           "intel_vaapi_external_dmabuf_regression": {
             "input_fourcc": "AR24",
             "input_modifier": "0x0100000000000002",
-            "input_extent": [320, 240],
+            "input_extent": [
+              320,
+              240
+            ],
             "input_planes": 1,
             "coded_format": "H.264 Annex B",
             "access_unit_bytes": 188,
@@ -1541,7 +1544,10 @@
           "lockedmixed"
         ],
         "gallery_pngs": 5,
-        "gallery_eye_size_px": [1920, 1832],
+        "gallery_eye_size_px": [
+          1920,
+          1832
+        ],
         "physical_snapshot_gate": "hardware_rejection_captured_approval_requires_awake_controller",
         "required_gallery_pngs": 5,
         "evidence": "prototypes/l5-cognitive/device-acceptance/steady-mix.json",
@@ -1561,6 +1567,30 @@
           "decision": "approved_for_gallery_and_l6_image_assembly",
           "rationale": "With --atw layered scanout on MIX Adreno 650, empty desktop reached 1.70 ms, dual-window scanout median reached 3.01 ms with zero missed refreshes in 72 Hz two_idle (129/129) and 90 Hz readable_two_spaced (269/269), all four companion skins + working halo are <= 0.36 ms, and central direct focus preserved 18/18 MTF50 readings. Nonzero-yaw whole-field <=1 RGB8 code is a parallax/occlusion physics property of history warp and no longer blocks gallery capture or L6.1 image assembly; saturation overlap misses remain tracked independently."
         }
+      },
+      "mix_dynamic_motion": {
+        "acceptance": "prototypes/l5-cognitive/device-acceptance/dynamic-motion-mix.json",
+        "hardware": "A081",
+        "72_hz_dynamic_gate": "passed",
+        "90_hz_dynamic_gate": "partial",
+        "latest_hit_percent": {
+          "72": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "90": [
+            100.0,
+            98.095,
+            95.556,
+            98.333
+          ]
+        },
+        "physical_wearer_review": "pending",
+        "screenshots_manifest": "prototypes/l5-cognitive/device-acceptance/screenshots/manifest.json",
+        "video_manifest": "prototypes/l5-cognitive/device-acceptance/workbench/acceptance.json",
+        "package_lock_commit": "b2e4502795b70ae14ad46e81c97e16cb1b24cefb"
       }
     },
     {
@@ -1601,12 +1631,30 @@
         "aether_seam_revision": {
           "xr_environments_commit": "657bc6452ee061d076c721edbb849b3135bd9eec",
           "liuxia_sha256": "0cd6c9baf9cc49c594bb10b2a08891bb9dd58ceb458cc72c38d1a4c2bf500b51",
-          "u_0_375_6deg_rgb_before_after": [28, 14],
-          "u_0_375_6deg_warmth_before_after": [30, 17],
-          "u_0_375_6deg_warmth_p99_before_after": [17, 9],
-          "longitude_adjacent_rgb_before_after": [9, 3],
-          "longitude_6deg_rgb_before_after": [64, 19],
-          "longitude_6deg_warmth_before_after": [74, 27],
+          "u_0_375_6deg_rgb_before_after": [
+            28,
+            14
+          ],
+          "u_0_375_6deg_warmth_before_after": [
+            30,
+            17
+          ],
+          "u_0_375_6deg_warmth_p99_before_after": [
+            17,
+            9
+          ],
+          "longitude_adjacent_rgb_before_after": [
+            9,
+            3
+          ],
+          "longitude_6deg_rgb_before_after": [
+            64,
+            19
+          ],
+          "longitude_6deg_warmth_before_after": [
+            74,
+            27
+          ],
           "xingye_north_cap_adjacent_max_srgb_code": 1,
           "minimum_compiled_apca_lc": 78.33,
           "locked_asset_build_verified": true,

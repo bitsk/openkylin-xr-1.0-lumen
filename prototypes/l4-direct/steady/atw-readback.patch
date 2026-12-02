@@ -44,7 +44,7 @@
                  kind == RenderKind::Spatial ? "spatial" : (kind == RenderKind::Mesh ? "mesh" : "raycast");
              auto codeV = load((shaders / (string(name) + ".vert.spv")).c_str()),
                   codeF = load((shaders / (string(name) + ".frag.spv")).c_str());
-@@ -460,6 +461,106 @@
+@@ -460,6 +461,108 @@
          };
          auto panelFb = framebuffer(panel);
          const float offsets[2] = {-.0317f, .0317f};
@@ -66,17 +66,18 @@
 +    auto lut_stage=upload(lut,string(std::getenv("XR_FIXTURE_LUT")),384,384*6);
 +    auto clamp=si;clamp.addressModeU=clamp.addressModeV=clamp.addressModeW=SamplerAddressMode::eClampToEdge;
 +    auto history_sampler=dev->createSamplerUnique(clamp);
-+    std::array<DescriptorSetLayoutBinding,4> warp_bindings{
++    std::array<DescriptorSetLayoutBinding,5> warp_bindings{
 +        DescriptorSetLayoutBinding(0,DescriptorType::eUniformBuffer,1,both),
 +        DescriptorSetLayoutBinding(1,DescriptorType::eCombinedImageSampler,1,frag),
 +        DescriptorSetLayoutBinding(3,DescriptorType::eCombinedImageSampler,1,frag),
-+        DescriptorSetLayoutBinding(10,DescriptorType::eCombinedImageSampler,1,vert)}; auto dl=dev->createDescriptorSetLayoutUnique(DescriptorSetLayoutCreateInfo({},warp_bindings));
++        DescriptorSetLayoutBinding(10,DescriptorType::eCombinedImageSampler,1,vert),
++        DescriptorSetLayoutBinding(11,DescriptorType::eCombinedImageSampler,1,frag)}; auto dl=dev->createDescriptorSetLayoutUnique(DescriptorSetLayoutCreateInfo({},warp_bindings));
 +    auto pl=dev->createPipelineLayoutUnique(PipelineLayoutCreateInfo({},*dl));
 +    auto background=createPipeline(*pl,RenderKind::WarpBackground);
 +    auto foreground=createPipeline(*pl,RenderKind::WarpFocus);
 +    UniquePipeline core; if(std::getenv("XR_FIXTURE_CORE") && !std::getenv("XR_FIXTURE_SINGLE"))core=createPipeline(*pl,RenderKind::WarpCore);
-+    struct Uniform{Vec delta, rotation, fov, panel, rect, right, down, offset, origin;std::array<int32_t,4> grid;};
-+    static_assert(sizeof(Uniform)==160);
++    struct Uniform{Vec delta, rotation, fov, panel, rect, right, down, offset, origin;std::array<int32_t,4> grid;Vec sky{}; std::array<Vec,3> sky_colours{};};
++    static_assert(sizeof(Uniform)==224);
 +    const auto align=phys.getProperties().limits.minUniformBufferOffsetAlignment;
 +    const size_t stride=(sizeof(Uniform)+align-1)/align*align;
 +    auto uniforms=buffer(2*stride,BufferUsageFlagBits::eUniformBuffer);
@@ -97,11 +98,12 @@
 +        std::memcpy(static_cast<char*>(uniforms.map)+i*stride,&u,sizeof(u));
 +        DescriptorBufferInfo b(*uniforms.buf,i*stride,sizeof(u));
 +        auto rd=descriptor(*history_sampler,*hist.view),fd=descriptor(*surfaceSampler,*texture.view),ld=descriptor(*history_sampler,*lut.view);
-+        std::array<WriteDescriptorSet,4> writes{
++        std::array<WriteDescriptorSet,5> writes{
 +          WriteDescriptorSet(sets[i],0,0,1,DescriptorType::eUniformBuffer,nullptr,&b),
 +          WriteDescriptorSet(sets[i],1,0,1,DescriptorType::eCombinedImageSampler,&rd),
 +          WriteDescriptorSet(sets[i],3,0,1,DescriptorType::eCombinedImageSampler,&fd),
-+          WriteDescriptorSet(sets[i],10,0,1,DescriptorType::eCombinedImageSampler,&ld)};
++          WriteDescriptorSet(sets[i],10,0,1,DescriptorType::eCombinedImageSampler,&ld),
++          WriteDescriptorSet(sets[i],11,0,1,DescriptorType::eCombinedImageSampler,&rd)};
 +        dev->updateDescriptorSets(writes,{});
 +        const uint32_t base=indices[ranges[i*2]],cols=indices[ranges[i*2]+2]-base,rows=1+ranges[i*2+1]/(2*cols+2);
 +        coarse[i][0]=compact.size();
@@ -151,7 +153,7 @@
          if (!direct) {
              auto lEye = make_image(EW, EH, color, attach | sampled),
                   rEye = make_image(EW, EH, color, attach | sampled);
-@@ -656,6 +757,7 @@
+@@ -656,6 +759,7 @@
              for (unsigned eye = 0; eye < 2; ++eye) {
                  c.bindDescriptorSets(PipelineBindPoint::eGraphics,*pl,0,sets[eye],{});
                  Vec pose[4] = {{0, 0, 0, 1}, {offsets[eye], 0, 0, 0}, {-TX, TX, TY, -TY}, {0, 1, -1, 0}};
@@ -159,7 +161,7 @@
                  c.pushConstants(*pl, both, 0, sizeof(pose), pose);
                  if (dual) {
                      for (int rank=0;rank<int(block.settings[0]);++rank) {
-@@ -663,7 +765,7 @@
+@@ -663,7 +767,7 @@
                              c.bindPipeline(PipelineBindPoint::eGraphics,
                                  block.shapes[i].material[0]<0 ? *glassPipe : *pipe);
                              c.bindDescriptorSets(PipelineBindPoint::eGraphics,*pl,0,layerSets[eye][i],{});

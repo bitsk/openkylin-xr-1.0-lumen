@@ -4,6 +4,16 @@
 
 ---
 
+## MIX 动态转头与图集复审
+
+MIX 已在真实 KMS 面板上完成带颈部平移的双 Pluma 转头对照。注入目标为 800 Hz，交付版本在 72 Hz 与 90 Hz 两次回放中实测为 793.04 Hz 和 795.08 Hz。72 Hz 的背向、入窗、快速扫窗和正面阅读四段全部命中物理 VBlank。90 Hz 入窗命中率由 92.675% 提高到 98.095%，快速扫窗由 89.778% 提高到 95.556%，正面阅读由 100% 降至 98.333%。交付版本在两档刷新率下均未出现连续两次漏帧、跟踪空帧或历史复用失败后的同步重绘。四种皮肤的原生 GPU 净增量为 0.078–0.430 ms，晶核上叠加工作光环另增 0.248 ms。
+
+实机光学图板 18 个 RGB 通道的 MTF50 一致。晴空、流霞和星野之间的三次 600 ms 过渡中，双 Pluma 提交、面板上传及全景上传增量均为零。星野下 GTK 文本区实测为 RGB(45,45,45)。冷启动 Pluma 后立即切换的另一组测量中，每段另有 1 次客户端提交及 240 字节上传。前述零增量测量在双窗内容静止后开始。最终录像头 110 帧中，边缘近黑区域超过整帧 0.1% 的采样由 30 帧降至 0 帧。五张双眼读回和单眼 30 秒 Venus 录像仅在本机保存。受保护卡片记录的是隔离演练，物理授权与佩戴舒适度仍待确认。
+
+[逐帧动态数据](prototypes/l5-cognitive/device-acceptance/dynamic-motion-mix.json) · [五张图的摘要](prototypes/l5-cognitive/device-acceptance/screenshots/manifest.json) · [演示录像指标](prototypes/l5-cognitive/device-acceptance/workbench/acceptance.json) · [离线安装闭包](prototypes/l5-cognitive/device-acceptance/mix-cold-root.json)
+
+真人终审约 15 分钟。先用 5 分钟在 72 Hz 慢速入窗、快速扫窗和双窗阅读中检查卡顿与边缘闪烁。再用 5 分钟检查星野文字、晴空焦点窗、透视下的 Dock、伴生体与工作光环。最后用 5 分钟比较 90 Hz 快扫，并以真实手柄完成一次保护卡确认和一次拒绝。
+
 ## 里程碑依赖拓扑
 
 ```text

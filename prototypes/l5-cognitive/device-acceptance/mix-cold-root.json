@@ -246,5 +246,43 @@
       "branch": "lumen/main",
       "local_and_remote": "a86a3388e1dbc82bada08e1e585bf1c3315adac1"
     }
+  },
+  "latest_verified_candidate": {
+    "rootfs": {
+      "file": "lumen-mix-arm64.rootfs.tar.zst",
+      "sha256": "cea6496ba9fa1f12065fe02b2f3b9b0224deabc22b367f255c7f8a7032f4941e",
+      "bytes": 639691292
+    },
+    "image_tools_commit": "b2e4502795b70ae14ad46e81c97e16cb1b24cefb",
+    "signed_archive": {
+      "keyring_sha256": "997a56119c88801e6daea15985a088a4f842985ce7e55936e16352c7b6c33c83",
+      "inrelease_sha256": "edd28eb55398722b367e65057723cc17c85fa81c6432eb3c53dc5ed69944f62c",
+      "layers": [
+        "base",
+        "core",
+        "board-mix"
+      ],
+      "snapshot_sha256": "49de0fe83656ad254ce7989fe577b530a217544aa16bf48c1d6006cd595ae5c5"
+    },
+    "checks": {
+      "arm64_offline_apt": true,
+      "dpkg_audit": true,
+      "systemd_system": true,
+      "elf_dependency_closure": 14,
+      "qsp1_loader_symbols": 4,
+      "node": "24.13.0",
+      "dsh": "0.2.2-rc.3",
+      "managed_plugins": 5,
+      "ffmpeg_encoders": [
+        "h264_v4l2m2m",
+        "libx264"
+      ],
+      "private_tracking_and_calibration_required": true
+    },
+    "installed_packages": 571,
+    "on_device_cold_boot_observed": false,
+    "component_lock_sha256": "9faa1e0f1b9cf24e92295b714208b4feccc2e181a205b5fb53d096480b39da78",
+    "installation_sha256": "7b056bd91db80575a4c5c36d24b5158c6194aa3937659f0979e7fc8c27fb0db3",
+    "base_sha256": "83b7e3bfa052f68a8922e94fe1c28db545208b610538918f98388cfdc973e47c"
   }
 }
