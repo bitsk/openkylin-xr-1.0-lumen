@@ -1957,7 +1957,15 @@
     "themes_forbidding_sky_textures": [
       "aether.lingtou (VST camera / remote ALPHA_BLEND passthrough)",
       "aether.jingtou (OST ADDITIVE pure-black transparent AR glasses)"
-    ]
+    ],
+    "mix_theme_revision": {
+      "version": "1.0.3~lumen1",
+      "source": "b389818b2ed779e26efe109b9317f2c134bc7d7a",
+      "evidence": "prototypes/l5-cognitive/device-acceptance/aether-panorama-mix.json",
+      "authoring_skill": "xr-environments/skills/xr-panorama-authoring",
+      "device_theme_load": "verified",
+      "wearer_visual_confirmation": "pending"
+    }
   },
   "image_support_matrix": {
     "hardware_decoupling_policy": "MIX and VR700 are primary development reference devices, but final 1.0 images must decouple from hardware binding. Component-level hardware optimizations (UBWC, cpuset, board optics, VAAPI/QSV/NVENC/V4L2) remain opt-in via runtime capability detection or xr-board-* overlay packages while generic amd64/arm64 GPU and UEFI paths are first-class release gates.",
