@@ -5078,7 +5078,16 @@
       "controller long Back",
       "persistent Dock button"
     ],
-    "wearer_entry_point_verification": null,
+    "wearer_entry_point_verification": {
+      "production_companion_ray_trigger": {
+        "tested": true,
+        "capsule_visible": true,
+        "operator_report": "已点开，看到知微胶囊",
+        "after_production_cold_boot": true
+      },
+      "controller_long_back": "not observed by wearer",
+      "dock": "isolated on-device spatial ray verified"
+    },
     "isolated_dock_entry": {
       "launch": "isolated-entry",
       "world_plane_probe": true,
