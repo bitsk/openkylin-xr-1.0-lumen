@@ -1945,7 +1945,27 @@
           {
             "id": "L6.P5",
             "title": "远程安卓系统融合实机验证（LAN Redroid / Waydroid → xr-synapse）",
-            "status": "planned",
+            "status": "in_progress",
+            "device_observation": {
+              "catalogue_apps": 22,
+              "verified_png_icons": 22,
+              "concurrent_mapped_android_windows": 2,
+              "codec": "H.264",
+              "decoded_format": "linear two-plane NV12 DMA-BUF",
+              "validation_errors": 0,
+              "validation_warnings": 0,
+              "sample_seconds": 7.64,
+              "mapped_samples": 26,
+              "scrolling_window_commits": 74,
+              "static_window_commits": 0,
+              "remote_virtual_displays_after_disconnect": 0,
+              "remote_media_forwards_after_disconnect": 0,
+              "local_android_window_processes_after_disconnect": 0,
+              "window_server_cold_to_warm_keymap_fd_delta": 1,
+              "physical_wearer_verified": false,
+              "clipboard_transfer_verified": false,
+              "notification_delivery_verified": false
+            },
             "repos": [
               "xr-synapse",
               "dsh-plugin-synapse",
