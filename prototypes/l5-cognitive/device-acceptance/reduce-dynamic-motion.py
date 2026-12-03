@@ -53,7 +53,7 @@ def reduce(path):
             d = dict(re.findall(r'(\w+)=([^\s]+)',line))
             if tag == "DIRECT_ATW":
                 frames[int(d["frame"])]=d
-            elif tag == "A081_COMP_TIMING" and d["gpu_duration_valid"]=="1":
+            elif tag == "A081_COMP_TIMING" and d.get("gpu_duration_valid")=="1" and "gpu_duration_ns" in d and "frame" in d:
                 timing[int(d["frame"])]=int(d["gpu_duration_ns"])/1e6
             elif tag == "DIRECT_OPENXR":
                 projections[int(d["frame_id"])] = int(d["projection_layers"])
@@ -111,6 +111,7 @@ def reduce(path):
             max_consecutive_misses=longest,intervals=dist([(vblanks[b]-vblanks[a])/1e6 for a,b in zip(done,done[1:]) if a in vblanks and b in vblanks]),
             gpu=dist([timing[k] for k in ids if k in timing]),
             native_gpu=dist([timing[k] for k in ids if k in timing and frames[k]["mode"]=="scene"]),
+            distinct_sources=len({frames[k]["source_frame"] for k in ids}),
             native_frames=modes["scene"],warp_frames=modes["warp"],scan_pose_none=sum(frames[k]["tracked"]=="0" for k in ids),
             reuse_fallback_count=sum(int(frames[k]["reuse_fallback"]) for k in ids) if all("reuse_fallback" in frames[k] for k in ids) else None)
     return dict(segments=report, scenario=track.get("scenario", "desktop"),

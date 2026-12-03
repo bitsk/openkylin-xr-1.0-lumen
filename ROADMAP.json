@@ -1981,18 +1981,22 @@
           {
             "id": "L6.P6",
             "title": "大窗口 GPU 性能深优与空间影院沉浸防卡（自动隐藏 Dock/壳层）",
-            "status": "implemented_pending_device",
+            "status": "device_partial",
             "offline_evidence": {
               "direct_fifo": "e49dadd80, 1102 assertions across 7 ARM64 pacing cases",
               "direct_api": "54 assertions across 2 ARM64 cases",
               "desktop": "31 WM tests passed, including opaque session, menu selection and restoration",
-              "renderer": "23 backend tests passed, 2 ignored; 43 embedded Direct SPIR-V modules matched the compiled sources",
+              "renderer": "23 backend tests passed, 2 ignored; all 51 modules in the installed Direct ELF matched the compiled sources",
               "cinema": "ARM64 binary built; 16 tests passed under emulation, 4 hardware-dependent cases ignored"
             },
             "device_acceptance": {
-              "status": "pending",
+              "status": "verified_on_vr700",
+              "device": "VR700",
+              "evidence": "prototypes/l5-cognitive/device-acceptance/vr700-large-windows.json",
               "scenes": ["single-rgb", "dual-rgb", "android-nv12", "cinema"],
-              "pending": ["GPU P50/P95, KMS hit rate and missed vblanks", "18-site RGB MTF50 comparison", "stereo cinema and menu readbacks", "Vulkan validation and production root update"]
+              "passed": ["18-site RGB MTF50", "single and dual RGB and NV12 DMA-BUF at 72 Hz", "cinema, overlay, exit and restored Dock", "Vulkan validation 0/0", "in-place upgrade and native cold boot"],
+              "single_rgb_tail": "GPU P95 rose from 10.9131 to 12.2561 ms; every scan presented",
+              "pending": ["MIX production root update when available"]
             },
             "repos": [
               "vultra-compositor",

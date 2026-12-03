@@ -1,0 +1,370 @@
+{
+  "device": "VR700",
+  "profile": "Lumen Direct, isolated virtual 6DoF and controller input on physical KMS",
+  "reference": "6de45ff",
+  "candidate": "47bbb98",
+  "period_hz": 72,
+  "scenes": {
+    "single-rgb": {
+      "A": {
+        "physical_vblanks": 921,
+        "new_presents": 921,
+        "missed_vblanks": 0,
+        "physical_hz": 72.002,
+        "hit_percent": 100.0,
+        "gpu": {
+          "n": 921,
+          "p50_ms": 10.5682,
+          "p95_ms": 10.9131,
+          "p99_ms": 10.9239
+        },
+        "native_frames": 921,
+        "warp_frames": 0,
+        "distinct_sources": 921,
+        "reuse_fallback_count": 0,
+        "raw_sha256": {
+          ".json": "9b824c33f923505b8ae004ce21dd68c2d74d473725003ec2747dc6330aabd89f",
+          ".trace.gz": "cbb99f76fd19ceb1fa9a7df0bb292c2148d6254b3cf39402309e3da760d6eb34",
+          ".direct.gz": "550b723384b04eed8171c7a61ed1318ffb24c5426f0670c4feb65361123e6a29"
+        },
+        "coverage": 1.0
+      },
+      "B": {
+        "physical_vblanks": 920,
+        "new_presents": 920,
+        "missed_vblanks": 0,
+        "physical_hz": 72.002,
+        "hit_percent": 100.0,
+        "gpu": {
+          "n": 920,
+          "p50_ms": 5.4826,
+          "p95_ms": 12.2561,
+          "p99_ms": 13.1071
+        },
+        "native_frames": 812,
+        "warp_frames": 108,
+        "distinct_sources": 837,
+        "reuse_fallback_count": 0,
+        "raw_sha256": {
+          ".json": "c59a5da14d91d25ffc3cd7ba093f49d88a9d59f9c1c55dbd1ee28a5e7cd8e574",
+          ".trace.gz": "25260efcc0b610955fb50982657178ec368f7738cf56773e64dd2e0fc2e491c5",
+          ".direct.gz": "4f217e51e1e29272fe921fe02f9af2eecdb443bddc11027a64596ade0a6af891"
+        },
+        "coverage": 1.0
+      }
+    },
+    "dual-rgb": {
+      "A": {
+        "physical_vblanks": 920,
+        "new_presents": 723,
+        "missed_vblanks": 197,
+        "physical_hz": 72.002,
+        "hit_percent": 78.587,
+        "gpu": {
+          "n": 724,
+          "p50_ms": 14.34,
+          "p95_ms": 65.6272,
+          "p99_ms": 77.0478
+        },
+        "native_frames": 38,
+        "warp_frames": 686,
+        "distinct_sources": 58,
+        "reuse_fallback_count": 38,
+        "raw_sha256": {
+          ".json": "1edd110313bab8deea5e235608f561aa2380c35699f0083cdc0d547794024369",
+          ".trace.gz": "9591a0a23fa4663577f94ab6b8fd1ed426ca615e5fa4e6f76491b610a9a92e19",
+          ".direct.gz": "454f74d4ab75ee11ae909e01a044e6228de27a043d59512ed0063fb9f6994fa8"
+        },
+        "coverage": 0.9930795847750865
+      },
+      "B": {
+        "physical_vblanks": 920,
+        "new_presents": 920,
+        "missed_vblanks": 0,
+        "physical_hz": 72.002,
+        "hit_percent": 100.0,
+        "gpu": {
+          "n": 920,
+          "p50_ms": 12.5405,
+          "p95_ms": 13.3323,
+          "p99_ms": 13.7387
+        },
+        "native_frames": 0,
+        "warp_frames": 920,
+        "distinct_sources": 67,
+        "reuse_fallback_count": 0,
+        "raw_sha256": {
+          ".json": "8e8a95bc863566db9c192ec9f92a9fc315475fdecc606f26ccceff40b0461093",
+          ".trace.gz": "0e580db747221b8488027dfcc2c91755236612d1812826c218eab7bc85c12e40",
+          ".direct.gz": "224aa0a54ee9f48533a1d5900fcaae88dcf9c1d7960dae17bd5ee8adfcaafc3c"
+        },
+        "coverage": 0.9930795847750865
+      }
+    },
+    "android-nv12": {
+      "A": {
+        "physical_vblanks": 921,
+        "new_presents": 921,
+        "missed_vblanks": 0,
+        "physical_hz": 72.002,
+        "hit_percent": 100.0,
+        "gpu": {
+          "n": 921,
+          "p50_ms": 12.2845,
+          "p95_ms": 12.3292,
+          "p99_ms": 12.3514
+        },
+        "native_frames": 921,
+        "warp_frames": 0,
+        "distinct_sources": 921,
+        "reuse_fallback_count": 0,
+        "raw_sha256": {
+          ".json": "a50be65e91c59872d5cb56cb3216923dc7c0659be3990b006f9df419c49ebd37",
+          ".trace.gz": "d83eda49b3497b4781e7e0ba7d3113ab3d92211bb24c97ac2151094462774a95",
+          ".direct.gz": "1937a818dc830214c4586a7b085ac15ee5d0047b9ae7067f302b5914a1da9364"
+        },
+        "coverage": 1.0
+      },
+      "B": {
+        "physical_vblanks": 920,
+        "new_presents": 920,
+        "missed_vblanks": 0,
+        "physical_hz": 72.002,
+        "hit_percent": 100.0,
+        "gpu": {
+          "n": 920,
+          "p50_ms": 7.6181,
+          "p95_ms": 8.4766,
+          "p99_ms": 9.2972
+        },
+        "native_frames": 0,
+        "warp_frames": 920,
+        "distinct_sources": 231,
+        "reuse_fallback_count": 0,
+        "raw_sha256": {
+          ".json": "d5a95aaf3f17bf639855db970420d7a71900440805c39b010497afed6b639deb",
+          ".trace.gz": "b18eb72b413fd56dfa2e462def66633251a134ed51f069e86697ef7e0c7e9dfc",
+          ".direct.gz": "29de9adc01520f34268ea2f08e2982f242fb42bb2c48e240558b6dc4f7dabfbc"
+        },
+        "coverage": 1.0
+      }
+    },
+    "cinema": {
+      "B": {
+        "physical_vblanks": 461,
+        "new_presents": 461,
+        "missed_vblanks": 0,
+        "physical_hz": 72.002,
+        "hit_percent": 100.0,
+        "gpu": {
+          "n": 461,
+          "p50_ms": 7.6578,
+          "p95_ms": 7.6673,
+          "p99_ms": 7.6711
+        },
+        "native_frames": 461,
+        "warp_frames": 0,
+        "distinct_sources": 461,
+        "reuse_fallback_count": 0,
+        "raw_sha256": {
+          ".json": "cd306867beea21accc9b6d449497f7fba68cad6e4ee937d3eb8115d6a93678f6",
+          ".trace.gz": "be8c98ef322a7fcfb7e4d9c797d82834b2f0dca4a4b5a8acc071fa1ae221f1e8",
+          ".direct.gz": "37a9e95bee72a9e3a069199df933adc3ccd9ffe27a711c1251648b50c6e85458"
+        },
+        "playback": {
+          "decoded_frames": 249,
+          "submitted_frames": 476
+        },
+        "video_size": [
+          1280,
+          720
+        ]
+      }
+    }
+  },
+  "rgb_mtf50": [
+    {
+      "eye": 0,
+      "region": "left",
+      "channel": "R",
+      "before": 0.44547263614843363,
+      "after": 0.44547263614843363,
+      "passed": true
+    },
+    {
+      "eye": 0,
+      "region": "left",
+      "channel": "G",
+      "before": 0.4602185213665816,
+      "after": 0.4602185213665816,
+      "passed": true
+    },
+    {
+      "eye": 0,
+      "region": "left",
+      "channel": "B",
+      "before": 0.44214935195963107,
+      "after": 0.44214935195963107,
+      "passed": true
+    },
+    {
+      "eye": 0,
+      "region": "center",
+      "channel": "R",
+      "before": 0.34365489436187524,
+      "after": 0.34365489436187524,
+      "passed": true
+    },
+    {
+      "eye": 0,
+      "region": "center",
+      "channel": "G",
+      "before": 0.3447915048989707,
+      "after": 0.3447915048989707,
+      "passed": true
+    },
+    {
+      "eye": 0,
+      "region": "center",
+      "channel": "B",
+      "before": 0.34022096199177077,
+      "after": 0.34022096199177077,
+      "passed": true
+    },
+    {
+      "eye": 0,
+      "region": "right",
+      "channel": "R",
+      "before": 0.27806626290010783,
+      "after": 0.27806626290010783,
+      "passed": true
+    },
+    {
+      "eye": 0,
+      "region": "right",
+      "channel": "G",
+      "before": 0.26693771379313685,
+      "after": 0.26693771379313685,
+      "passed": true
+    },
+    {
+      "eye": 0,
+      "region": "right",
+      "channel": "B",
+      "before": 0.2729642165902468,
+      "after": 0.2729642165902468,
+      "passed": true
+    },
+    {
+      "eye": 1,
+      "region": "left",
+      "channel": "R",
+      "before": 0.27977683959508304,
+      "after": 0.27977683959508304,
+      "passed": true
+    },
+    {
+      "eye": 1,
+      "region": "left",
+      "channel": "G",
+      "before": 0.28725542615463295,
+      "after": 0.28725542615463295,
+      "passed": true
+    },
+    {
+      "eye": 1,
+      "region": "left",
+      "channel": "B",
+      "before": 0.28339249055926397,
+      "after": 0.28339249055926397,
+      "passed": true
+    },
+    {
+      "eye": 1,
+      "region": "center",
+      "channel": "R",
+      "before": 0.3402044813602523,
+      "after": 0.3402044813602523,
+      "passed": true
+    },
+    {
+      "eye": 1,
+      "region": "center",
+      "channel": "G",
+      "before": 0.34386675855798476,
+      "after": 0.34386675855798476,
+      "passed": true
+    },
+    {
+      "eye": 1,
+      "region": "center",
+      "channel": "B",
+      "before": 0.34221044434401704,
+      "after": 0.34221044434401704,
+      "passed": true
+    },
+    {
+      "eye": 1,
+      "region": "right",
+      "channel": "R",
+      "before": 0.5173095303719433,
+      "after": 0.5173095303719433,
+      "passed": true
+    },
+    {
+      "eye": 1,
+      "region": "right",
+      "channel": "G",
+      "before": 0.48934985047181906,
+      "after": 0.48934985047181906,
+      "passed": true
+    },
+    {
+      "eye": 1,
+      "region": "right",
+      "channel": "B",
+      "before": 0.4930154278293772,
+      "after": 0.4930154278293772,
+      "passed": true
+    }
+  ],
+  "nv12_source": "Synapse Wayland window, looped H.264, V4L2 decode and NV12 DMA-BUF",
+  "cinema": {
+    "projection_layers": 1,
+    "draws_per_eye": 1,
+    "desktop_visible": 0,
+    "sky_pixels": 0,
+    "menu_open_close": true,
+    "exit_restored_dock": true,
+    "validation_frames": 1800,
+    "validation_errors": 0,
+    "validation_warnings": 0,
+    "stereo_readback_frames": {
+      "cinema": 177,
+      "overlay": 794,
+      "desktop": 864
+    },
+    "verified_single_projection_frames": 461,
+    "hardware_decoder": "v4l2h264dec",
+    "cpu_pixel_bytes": 0,
+    "audio": "Unverified in the isolated session (OpenAL PipeWire connection failed)."
+  },
+  "status": "verified_on_vr700",
+  "open": [
+    "MIX is unavailable."
+  ],
+  "package": "0.3.28+lumen14",
+  "evidence_scope": "Paired runs on physical VR700 at 72 Hz. Distinct sources include scene jobs; KMS presents include head-pose reprojection. GPU durations are scan-frame timestamps. An isolated H.264 replay supplied the Android-format NV12 window.",
+  "notes": [
+    "Single RGB P95 rose from 10.9131 ms to 12.2561 ms; both runs presented every physical scan."
+  ],
+  "production": {
+    "profile": "0.1.20+lumen14",
+    "target": "xr-lumen-vr700.target",
+    "direct_elf_sha256": "207500251fab4ecadda367fe47f704f760000960d2e3f77fdadaa2f349793653",
+    "verified_modules": 51,
+    "cold_boot_shell_and_tracking": true,
+    "linger": true,
+    "dock_and_system_ui": true
+  }
+}

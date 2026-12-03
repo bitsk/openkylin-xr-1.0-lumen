@@ -14,7 +14,25 @@ def main():
     ap.add_argument("panel", type=Path)
     ap.add_argument("out", type=Path)
     ap.add_argument("--baseline", type=Path, help="compare all 18 sites against a matching baseline report")
+    ap.add_argument("--vr700-layout", type=Path,
+                    help="front-facing chart surface from the VR700 Direct GetLayout response")
     args = ap.parse_args()
+    channel_indices = (0, 1, 2)
+    origins = [(-.0317, 0., 0.), (.0317, 0., 0.)]
+    centre, size = (0., 0., -1.), (1.8, 1.0125)
+    half_width, half_height = .0609, .068
+    if args.vr700_layout:
+        geometry = json.loads(args.vr700_layout.read_bytes())
+        meta = json.loads(args.panel.with_suffix(".json").read_bytes())
+        if (meta["mode"] != "scene" or meta["rotations"] != [[0, 0, 0, 1]] * 2
+                or meta["viewports"] != [[0, 0, 1920, 1832], [0, 1832, 1920, 1832]]
+                or geometry["logical_size"] != list(SOURCE)
+                or geometry["right"] != [1, 0, 0] or geometry["down"] != [0, -1, 0]
+                or geometry["curve_radius_m"] != 0):
+            raise ValueError("Expected a native, unrotated full-resolution VR700 chart")
+        channel_indices = {"BGRA8_SRGB": (2, 1, 0), "RGBA8_SRGB": (0, 1, 2)}[meta["format"]]
+        origins, centre, size = meta["positions"], geometry["position_m"], geometry["size_m"]
+        half_width = half_height = .0594416876  # qiyu_vr700_profile
     exact = np.memmap(args.exact, mode="r", dtype="<f4", shape=(*PANEL, 3, 2))
     panel = np.memmap(args.panel, mode="r", dtype="u1", shape=(*PANEL, 4))
     assert exact.nbytes == args.exact.stat().st_size and panel.nbytes == args.panel.stat().st_size
@@ -30,10 +48,10 @@ def main():
         reports = {}
         for channel, label in enumerate(("R", "G", "B")):
             u, v = exact[eye, ..., channel, :].transpose(2, 0, 1)
-            x = ((u - 0.5) * (2 * 0.0609 / 0.0578449) + [-0.0317, 0.0317][eye]) * SOURCE[
-                0
-            ] / 1.8 + SOURCE[0] / 2
-            y = (v - 0.5) * (2 * 0.068 / 0.0578449) * SOURCE[1] / 1.0125 + SOURCE[1] / 2
+            ox, oy, oz = origins[eye]
+            distance_z = oz - centre[2]
+            x = ((ox - centre[0] + (u - .5)*2*half_width*distance_z/.0578449) / size[0] + .5) * SOURCE[0]
+            y = ((centre[1] - oy + (v - .5)*2*half_height*distance_z/.0578449) / size[1] + .5) * SOURCE[1]
             for name, center in REGIONS.items():
                 bars = (abs(x - center) < 62) & (y >= 350) & (y < 430)
                 distance = x - center - SLOPE * (y - 530)
@@ -43,10 +61,10 @@ def main():
                     s = values.astype(float) / 255
                     return np.where(s <= 0.04045, s / 12.92, ((s + 0.055) / 1.055) ** 2.4)
 
-                lo, hi = np.percentile(decode(panel[eye, :, :, channel][bars]), [5, 95])
+                lo, hi = np.percentile(decode(panel[eye, :, :, channel_indices[channel]][bars]), [5, 95])
                 n, _ = np.histogram(distance[edge], bins)
                 weights, _ = np.histogram(
-                    distance[edge], bins, weights=decode(panel[eye, :, :, channel][edge])
+                    distance[edge], bins, weights=decode(panel[eye, :, :, channel_indices[channel]][edge])
                 )
                 if np.any(n == 0):
                     raise ValueError(name + " empty ESF bin")
