@@ -2013,10 +2013,44 @@
           {
             "id": "L6.P7",
             "title": "全功能空间键盘重塑（大写锁定/方向键/修饰与编辑快捷键）",
-            "status": "planned",
+            "status": "device_partial",
+            "offline_evidence": {
+              "keyboard": 6,
+              "spatial_kit": 2,
+              "wm_scene_and_raster": 37,
+              "android_control_packets": 2,
+              "component_lock": "aabbe808a603084f2159f33b4f367888fdaed590",
+              "arm64_and_architecture_independent_packages": 12
+            },
+            "device_acceptance": {
+              "status": "verified_on_vr700",
+              "input": "isolated virtual 6DoF head and controller rays on native Direct KMS",
+              "key_geometry_px": [
+                66,
+                54
+              ],
+              "rim_width_px": 1,
+              "live_case_labels_verified": 26,
+              "grab_translation_m": 0.277,
+              "grab_pitch_change_deg": -5.89,
+              "terminal": "MATE VTE/readline verified cursor placement, held delete and arrow, Alt word motion and masked password digest. Fcitx switched between pinyin and keyboard-us. A literal Chinese comma arrived via text-input-v3.",
+              "writer": "LibreOffice Writer UNO verified document and selection after Ctrl+A/C/V/Z, then verified the saved FODT.",
+              "android": "The packaged decoder window and per-display scrcpy control delivered real key events to Android SearchView. Final query zAbXc, selection [4,4].",
+              "private_stereo_readbacks": [
+                "qingkong",
+                "xingye"
+              ],
+              "mix_device_verified": false,
+              "mix_production_root_updated": false,
+              "pending": "MIX isolated device acceptance and production root update when connected."
+            },
             "repos": [
               "xr-system-ui",
-              "xr-spatial-kit"
+              "xr-spatial-kit",
+              "hyperspace-wm",
+              "xr-synapse",
+              "vultra-compositor",
+              "xr-image-tools"
             ],
             "key_deliverables": [
               "Rebuild spatial keyboard with >=48px ergonomic keys, bottom grab handle, Shift, Caps Lock (with active indicator and live upper/lower keycap labels), arrow cluster (Left/Up/Down/Right), Tab, Esc, Delete, Home/End, sticky Ctrl/Alt, quick edit bar (Select All/Copy/Paste/Undo/IME), and long-press repeat for Backspace and arrows"
