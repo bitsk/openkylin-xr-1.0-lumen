@@ -13,12 +13,14 @@ def main():
     ap.add_argument("exact", type=Path)
     ap.add_argument("panel", type=Path)
     ap.add_argument("out", type=Path)
+    ap.add_argument("--baseline", type=Path, help="compare all 18 sites against a matching baseline report")
     args = ap.parse_args()
     exact = np.memmap(args.exact, mode="r", dtype="<f4", shape=(*PANEL, 3, 2))
     panel = np.memmap(args.panel, mode="r", dtype="u1", shape=(*PANEL, 4))
     assert exact.nbytes == args.exact.stat().st_size and panel.nbytes == args.panel.stat().st_size
     result = {
         "method": "Each colour uses its own polynomial at physical pixel centres. The chart edge is sampled in 0.25 source-pixel intervals. MTF50 uses the normalized Fourier magnitude of the Hann-windowed ESF derivative. Signed edge50 is in source texels relative to the prescribed slanted edge.",
+        "optical_map_sha256": hashlib.sha256(exact).hexdigest(),
         "eyes": [],
     }
     bins = np.linspace(-16, 16, 129)
@@ -88,7 +90,26 @@ def main():
                 "regions": reports,
             }
         )
+    if args.baseline:
+        baseline = json.loads(args.baseline.read_bytes())
+        if baseline.get("optical_map_sha256") != result["optical_map_sha256"]:
+            raise ValueError("measure the baseline and candidate with the same calibrated map")
+        reference = baseline["eyes"]
+        if [e["eye"] for e in reference] != [0, 1] or baseline["method"] != result["method"]:
+            raise ValueError("incompatible baseline chart report")
+        comparisons = []
+        for eye, ref in zip(result["eyes"], reference):
+            for name in REGIONS:
+                for channel in "RGB":
+                    metric = "mtf50_cycles_per_panel_pixel"
+                    before = ref["regions"][name][channel][metric]
+                    after = eye["regions"][name][channel][metric]
+                    comparisons.append(dict(eye=eye["eye"], region=name, channel=channel,
+                                            before=before, after=after, passed=after >= before))
+        result["comparison"] = comparisons
     args.out.write_text(json.dumps(result, indent=2) + "\n")
+    if args.baseline and not all(c["passed"] for c in comparisons):
+        raise SystemExit("MTF50 regression in one or more chart sites")
 
 
 if __name__ == "__main__":

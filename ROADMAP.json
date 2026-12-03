@@ -1981,7 +1981,19 @@
           {
             "id": "L6.P6",
             "title": "大窗口 GPU 性能深优与空间影院沉浸防卡（自动隐藏 Dock/壳层）",
-            "status": "planned",
+            "status": "implemented_pending_device",
+            "offline_evidence": {
+              "direct_fifo": "e49dadd80, 1102 assertions across 7 ARM64 pacing cases",
+              "direct_api": "54 assertions across 2 ARM64 cases",
+              "desktop": "31 WM tests passed, including opaque session, menu selection and restoration",
+              "renderer": "23 backend tests passed, 2 ignored; 43 embedded Direct SPIR-V modules matched the compiled sources",
+              "cinema": "ARM64 binary built; 16 tests passed under emulation, 4 hardware-dependent cases ignored"
+            },
+            "device_acceptance": {
+              "status": "pending",
+              "scenes": ["single-rgb", "dual-rgb", "android-nv12", "cinema"],
+              "pending": ["GPU P50/P95, KMS hit rate and missed vblanks", "18-site RGB MTF50 comparison", "stereo cinema and menu readbacks", "Vulkan validation and production root update"]
+            },
             "repos": [
               "vultra-compositor",
               "xr-monado",

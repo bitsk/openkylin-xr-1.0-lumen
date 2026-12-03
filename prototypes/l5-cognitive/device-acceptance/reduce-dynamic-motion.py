@@ -44,18 +44,29 @@ def reduce(path):
     track = json.loads(path.with_suffix(".json").read_bytes())
     vblanks, flips = read_kms(path.with_suffix(".trace.gz"))
     frames, timing, visible = {}, {}, {}
+    projections = {}
     with gzip.open(path.with_suffix(".direct.gz"), "rt") as log:
         for line in log:
             tag = line.partition(" ")[0]
-            if tag not in ("DIRECT_ATW","A081_COMP_TIMING","DIRECT_FRAME"):
+            if tag not in ("DIRECT_ATW","A081_COMP_TIMING","DIRECT_FRAME","DIRECT_OPENXR"):
                 continue
             d = dict(re.findall(r'(\w+)=([^\s]+)',line))
             if tag == "DIRECT_ATW":
                 frames[int(d["frame"])]=d
             elif tag == "A081_COMP_TIMING" and d["gpu_duration_valid"]=="1":
                 timing[int(d["frame"])]=int(d["gpu_duration_ns"])/1e6
+            elif tag == "DIRECT_OPENXR":
+                projections[int(d["frame_id"])] = int(d["projection_layers"])
             elif tag == "DIRECT_FRAME":
                 visible[int(d["frame_id"])]=d
+    if track.get("scenario") == "cinema":
+        for state, app, overlay in [("cinema", "1", "0"), ("overlay", "1", "1"), ("desktop", "0", "0")]:
+            frame = track["stereo_readback_frames"][state]
+            g = visible.get(frame, {})
+            if (g.get("opaque_app"), g.get("system_overlay")) != (app, overlay):
+                raise ValueError(f"stereo readback {frame} missed the {state} transition")
+            if state == "overlay" and int(g["visible"]) < 1:
+                raise ValueError("system overlay has no visible geometry")
     onset_lo,onset_hi=track["onset_bounds_ns"]
     report = {}
     per_frame=[]
@@ -75,6 +86,17 @@ def reduce(path):
             missed=0 if k in flips else missed+1
             longest=max(longest,missed)
         ids=[k for k,d in frames.items() if lo<=int(d["latch_ns"])<hi]
+        if track.get("scenario") in {"single-rgb", "dual-rgb", "android-nv12", "cinema"}:
+            if not ids or not any(k in timing for k in ids):
+                raise ValueError("missing frame telemetry or GPU timestamps")
+        if track.get("scenario") == "cinema":
+            expected = dict(opaque_app="1", system_overlay="0", visible="0", sky_px_l="0",
+                            sky_px_r="0", companion_model="none", draws="2")
+            for k in ids:
+                g = visible.get(k, {})
+                if (frames[k]["mode"] != "scene" or projections.get(k) != 1
+                        or any(g.get(field) != value for field, value in expected.items())):
+                    raise ValueError(f"frame {k} did not render one exclusive projection per eye")
         modes=Counter(frames[k]["mode"] for k in ids)
         rows=[]
         for k in ids:
@@ -83,7 +105,7 @@ def reduce(path):
                          int(g.get("opaque_colour_px",0)),int(d["tracked"]),int(d.get("reuse_fallback",-1))])
         per_frame.append(dict(scene=name,frames=rows,
                               present_by_physical_vblank=[int(k in flips) for k in ticks]))
-        report[name]=dict(physical_vblanks=len(ticks),new_presents=len(done),
+        report[name]=dict(physical_vblanks=len(ticks),new_presents=len(done),missed_vblanks=len(ticks)-len(done),
             present_hz=round(len(done)*1e9/(vblanks[ticks[-1]]-vblanks[ticks[0]]+interval),3),
             physical_hz=round(1e9/interval,3),hit_percent=round(100*len(done)/len(ticks),3),
             max_consecutive_misses=longest,intervals=dist([(vblanks[b]-vblanks[a])/1e6 for a,b in zip(done,done[1:]) if a in vblanks and b in vblanks]),
@@ -91,7 +113,9 @@ def reduce(path):
             native_gpu=dist([timing[k] for k in ids if k in timing and frames[k]["mode"]=="scene"]),
             native_frames=modes["scene"],warp_frames=modes["warp"],scan_pose_none=sum(frames[k]["tracked"]=="0" for k in ids),
             reuse_fallback_count=sum(int(frames[k]["reuse_fallback"]) for k in ids) if all("reuse_fallback" in frames[k] for k in ids) else None)
-    return dict(segments=report,trace_onset_uncertainty_ms=round((onset_hi-onset_lo)/1e6,3),
+    return dict(segments=report, scenario=track.get("scenario", "desktop"),
+                playback=track.get("playback"), video_size=track.get("video_size"),
+                window_coverage=track.get("window_coverage"), fourcc=track.get("fourcc"),trace_onset_uncertainty_ms=round((onset_hi-onset_lo)/1e6,3),
                 input_missed_ticks=track["missed_ticks_delta"],input_backpressure=track["backpressure_delta"],
                 raw_sha256={ext:hashlib.sha256(path.with_suffix(ext).read_bytes()).hexdigest()
                             for ext in (".json",".trace.gz",".direct.gz")}),per_frame
