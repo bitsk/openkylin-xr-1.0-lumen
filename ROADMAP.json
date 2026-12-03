@@ -1913,7 +1913,8 @@
           {
             "id": "L6.P3",
             "title": "手柄全生命周期管理（开机无手柄自动配对 / 手动配对解绑 / 实时电量）",
-            "status": "planned",
+            "status": "device_partial",
+            "device_evidence": "MIX retained both bonds across a Linux cold start. Live left battery was 70%, right 70–80%. Both 20 ms test pulses reached the Nordic SPI owner. Settings, Control Center and Dock were read back on the headset. Physical motor sensation, unbond/rebond and cold boot with both bonds cleared await an operator.",
             "repos": [
               "xr-device-io",
               "xr-controller-tracking",
