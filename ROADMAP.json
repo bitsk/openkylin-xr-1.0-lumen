@@ -1866,7 +1866,8 @@
           {
             "id": "L6.P1",
             "title": "空间 UI 统一设计标准与五大核心界面重做（应用库/控制面板/Dock/知微胶囊/空间设置）",
-            "status": "planned",
+            "status": "device_partial",
+            "device_evidence": "MIX rendered the native command capsule and split settings panel. Closing released both applets. Spatial keyboard focus, theme and avatar selection, and close actions passed isolated integration. Wearer review is pending.",
             "repos": [
               "xr-spatial-kit",
               "xr-dock",
@@ -1915,7 +1916,8 @@
           {
             "id": "L6.P4",
             "title": "实用 2D 办公生态安装与适配（LibreOffice / WPS）",
-            "status": "planned",
+            "status": "device_partial",
+            "device_evidence": "MIX Writer committed fcitx5 Pinyin, saved and reopened an ODT, and restored FD and SHM counts. Calc and Impress launched from the catalog. WPS ARM64 reached its Xwayland license screen. Document editing in WPS is pending.",
             "repos": [
               "openkylin-xr-integration",
               "xr-image-tools"
