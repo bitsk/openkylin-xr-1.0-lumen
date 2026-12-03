@@ -2059,7 +2059,7 @@
           {
             "id": "L6.P8",
             "title": "遗留系统面板视觉统一、全局拖动柄与浅色控件边界精修",
-            "status": "planned",
+            "status": "device_partial",
             "repos": [
               "xr-spatial-kit",
               "xr-system-ui",
@@ -2072,7 +2072,39 @@
               "Attach unified PANEL_WINDOW_CONTROLS bottom grab handles to all floating panels (Control Center, Settings, Zhiwei, Wi-Fi, Bluetooth, Notifications, Clipboard, Window Picker, Keyboard, Launcher)",
               "Refactor remaining legacy 0.x panels (Wi-Fi removing its duplicate mini-keyboard, Notifications multi-item list, Clipboard, XR Controls/Details, Window Picker) to docs/spatial-ui-standard.md",
               "Fix light-theme secondary button/chip contrast borders, light_only companion thumbnail aspect ratio, Control Center Notifications icon size, and Dock running Android app real PNG icons"
-            ]
+            ],
+            "offline_evidence": {
+              "component_lock": "4280bf1",
+              "arm64_packages": 14,
+              "remote_icon": "The running group resolves xr-synapse package identity and the private catalog PNG hash. Regression tested with the launcher closed.",
+              "secure_entry": "The shared keyboard edits the component-local field. Tests cover masked vs revealed glyphs, Shift, UTF-8 cursor editing, replacement and dismissal."
+            },
+            "device_acceptance": {
+              "device": "VR700",
+              "method": "Isolated Direct KMS with virtual head pose and two controller rays.",
+              "themes": [
+                "qingkong",
+                "xingye"
+              ],
+              "panels_dragged_and_closed_per_theme": [
+                "control",
+                "settings",
+                "zhiwei",
+                "wifi",
+                "notifications",
+                "clipboard",
+                "keyboard",
+                "launcher"
+              ],
+              "grab_distance_m": [
+                0.1053,
+                0.124
+              ],
+              "window_picker": "Two native terminal windows opened the picker from the running slot. Its handle moved 0.1244 m and its shell close control dismissed it.",
+              "notifications": "Four D-Bus notices exercised paging, individual dismissal and clear-all.",
+              "private_stereo_pairs": 12,
+              "production": "VR700 desktop and tracking restored. MIX unavailable for production update and device acceptance."
+            }
           },
           {
             "id": "L6.P9",
