@@ -460,6 +460,17 @@ VR700 正式系统已按组件锁 `d480a75` 升级 10 个包，核对了运行�
 
 - 维持 MIX 唯一生产根稳定、安全基线（`recovery_b` 只读不动、隐私媒体零入 Git、NVMe 热区 `<= 20 GiB`）。
 
+### 自底向上全栈性能深优专项（`L6.PERF1–L6.PERF4`，详见 [`docs/performance-architecture.md`](docs/performance-architecture.md)）
+
+在不依赖特定单一头显（VR700 与 MIX 通用推进、同热稳态 A/B 实测门禁）的前提下，自底向上系统根除调度抢占、时钟爬坡、忙等耗电、多 Pass 带宽与用户态内存拷贝：
+
+| 任务 ID | 归属目录 / 仓库 | 具体实施内容 | 约束与非目标 | 验收门禁 |
+| :--- | :--- | :--- | :--- | :--- |
+| **L6.PERF1** | `openkylin-xr-integration` + `xr-session-manager` + `xr-head-tracking` + `xr-monado` + `vultra-compositor` + `xr-image-tools` | **底层调度、核隔离与 SoC 时钟防跌频**：<br>1. 生产 `desktop.json` 启用 `xr-shell-direct --fifo`，服务补齐 `Slice=xr-realtime.slice` 与 `AmbientCapabilities=CAP_SYS_NICE`，为 `xr-head-tracking` 与 Monado `VBlank Events` 补齐 `SCHED_FIFO` + `mlockall`；<br>2. 开机落地 `xr-slice-profile` 大小核硬隔离（大核/超大核专属追踪与直显扫描，将 2D 应用、认知与后台服务迁出实时核）；<br>3. 为 XR 活跃态增加 GPU 最低保底频点与 `uclamp_min` 消除 `simple_ondemand` 爬频卡顿（空闲/熄屏自动回落省电），理顺关键 IRQ 亲和性与 `zram`/`vm.swappiness`。 | 严禁为了压频率牺牲热安全上限或破坏熄屏低功耗；严禁写死单一机型核编号（必须基于 `cpu_capacity` 自动识别大小核）。 | 并发满载 2D CPU/GPU 与认知压力下，72 Hz 隔离扫描 0 漏帧；确认扫描/VBlank 线程实跑 `SCHED_FIFO` 且无低频爬坡毛刺。 |
+| **L6.PERF2** | `xr-monado` + `vultra-compositor` + `xr-session-manager` | **帧时序、零忙等 Late-Latch 与 GPU 实时队列抢占**：<br>1. 改造 `comp_direct_prepare_latch()` 忙等自旋循环，改用 `PR_SET_TIMERSLACK(1)` + `clock_nanosleep` 睡至 `target - 150 µs` 再极短自旋；<br>2. 实测验证 `VK_QUEUE_GLOBAL_PRIORITY_REALTIME_EXT` 在 Turnip/MSM DRM 真正生效并在并发重 GPU 应用时优先抢占；<br>3. 优化 VBlank 时间戳精度与唤醒提前量，压低动作到光子尾延迟。 | 锁存精度与 P99 间隔只允许持平或更优，严禁引入额外唤醒气泡。 | 忙等 CPU 占用显著下降，重 GPU 干扰下直显优先抢占并保持 72/90 Hz 锁相。 |
+| **L6.PERF3** | `vultra-compositor` + `xr-environments` + `xr-monado` | **`Vultra-Direct` 单 Pass 手柄合批、`< 1.8 ms` 天空与 ATW/多窗深优**：<br>1. 当 `!copy_native_history` 时，将手柄与射线并入主 GMEM RenderPass，消灭每帧 `ALL_COMMANDS` 停顿与 `1920×3664` 二次 Load/Store（省 ~56 MB/帧带宽）；<br>2. 天空全景升级为 mipmapped ASTC 4×4（或立方体贴图）+ 低频单次查表，将纯天空 GPU P50 从 `3.92 ms` 压至 `<= 1.8 ms`；实心窗核前置 Early-Z 裁剪天空过绘；<br>3. `atw.frag` 复用 `L6.P6` 无损采样路径并压低双大窗与 `SceneJob` Warp 帧耗时。 | 中心 18 测点 RGB MTF50 零退化，Vulkan Validation 保持 `0/0`，零肉眼色带或接缝。 | 实机 A/B 同热稳态对比：纯天空 `<= 1.8 ms`，双手柄+双大窗 GPU P50/P95 明显下降，72/90 Hz 稳帧余量大幅拓宽。 |
+| **L6.PERF4** | `vultra-compositor` + `hyperspace-wm` + `xr-wayland` + `xr-synapse` + `openkylin-xr-integration` | **用户态数据面零拷贝、局部光栅缓存与低延迟流控**：<br>1. 消除 `direct_scan/mod.rs` 对 SHM 表面的每帧全量 `.to_vec()` 堆拷贝（改不可变共享缓冲 + 严格 `damage_rects` 局部上传）；<br>2. 评估并打通 Xwayland GLAMOR DMA-BUF 零拷贝（减少 WPS/终端等 X11 应用 CPU 搬运）；<br>3. 为 `xr-shell-raster` 增加脏节点/脏区局部重绘缓存；<br>4. 核实 `xr-synapse` 单帧 drop-late 低延迟解码队列并精简无用后台定时器。 | 保持全部 2D 应用兼容基准与零 FD/SHM 泄漏门禁。 | 高频滚动/打字/滑块拖动 CPU 峰值明显下降，远端安卓解码零堆积，混合重载长稳无泄漏。 |
+
 ## 下一期规划（1.1+ 原生空间应用生态，明确移出 1.0 阻塞范围）
 
 以下原生 XR 桌面应用组件基于 1.0 稳定的 `xr-protocols` / `xr-app-sdk` / `spatial_applet` 底座在下一期迭代展开，**不阻塞 1.0 GA 发布**：

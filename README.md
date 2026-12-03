@@ -40,6 +40,7 @@
 - [`docs/ag-xrui-and-dsh.md`](docs/ag-xrui-and-dsh.md)：**A2XRUI / AG-XRUI v0.1 组件协议与 DSH 认知控制面规范**——五大空间跃迁、完整容器/原子组件目录、6 大深度空间场景、空间编译器（`xr-agxrui-bridge`）、三级权限沙箱与 DSH Cordis 插件体系。
 - [`docs/spatial-aesthetics-lumen.md`](docs/spatial-aesthetics-lumen.md)：**澄光美学、可热插拔 3D 空间伴生体（`xr-agent-avatar`）与「天象 · Aether」图像生成及实时演化规范**。
 - [`docs/spatial-ui-standard.md`](docs/spatial-ui-standard.md)：**空间 UI 设计与交互统一规范（1.0 打磨 & 1.1+ 标准）**——禁止擅自 UI 发挥红线、手柄/手势人体工学尺寸表、主流 XR 图标式应用库、大磁贴控制面板、原生知微胶囊、双栏空间设置（含手柄配对/电量）及 0.x+1.0 调试台合流设计。
+- [`docs/performance-architecture.md`](docs/performance-architecture.md)：**自底向上全栈性能优化架构蓝图（`L6.PERF1–L6.PERF4`）**——涵盖核隔离/实时调度/SoC 时钟、零忙等 Late-Latch 与 GPU 实时队列抢占、`Vultra-Direct` 单 Pass 手柄合批/ASTC 立方体天空/Early-Z/ATW 优化，以及 Wayland/Xwayland/光栅化零拷贝瘦身。
 - [`docs/concepts/`](docs/concepts/)：**1.0 视觉概念图与组件细节规范图**（晴空驾驶舱 + 3D 灵宠、A2XRUI 组件规范、灵透实景书桌与灵犀跨端融合）。
 - [`prototypes/`](prototypes/)：供 `L0`–`L5` 阶段存放独立协议 Schema、解析几何求解器、Aether 色彩对比度编译器与性能采集探针的沙箱目录。
 

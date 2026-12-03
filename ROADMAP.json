@@ -2188,6 +2188,75 @@
                 "pager": "Both directions operated in each panel using the installed binaries with isolated controller rays; four private stereo captures."
               }
             }
+          },
+          {
+            "id": "L6.PERF1",
+            "title": "自底向上性能深优 P1：实时调度（--fifo）、大小核隔离、CAP_SYS_NICE 与 GPU 防跌频",
+            "status": "planned",
+            "spec": "docs/performance-architecture.md",
+            "repos": [
+              "openkylin-xr-integration",
+              "xr-session-manager",
+              "xr-head-tracking",
+              "xr-monado",
+              "vultra-compositor",
+              "xr-image-tools"
+            ],
+            "key_deliverables": [
+              "Enable --fifo on xr-shell-direct in production desktop.json, attach Slice=xr-realtime.slice and AmbientCapabilities=CAP_SYS_NICE, and apply SCHED_FIFO + mlockall to VBlank Events and xr-head-tracking",
+              "Activate capacity-based CPU core partitioning (xr-slice-profile) at boot: big/prime cores for tracking/scanout, little cores/isolated slice for 2D apps, cognitive plane and background daemons",
+              "Add XR active-session GPU min-freq floor and uclamp_min to prevent simple_ondemand clock-drop stutter while restoring power saving when idle, plus IRQ affinity and zram/vm tuning"
+            ]
+          },
+          {
+            "id": "L6.PERF2",
+            "title": "自底向上性能深优 P2：零忙等 Late-Latch、GPU 实时队列抢占与时序收口",
+            "status": "planned",
+            "spec": "docs/performance-architecture.md",
+            "repos": [
+              "xr-monado",
+              "vultra-compositor",
+              "xr-session-manager"
+            ],
+            "key_deliverables": [
+              "Replace busy-spin loop in comp_direct_prepare_latch() with PR_SET_TIMERSLACK(1) + clock_nanosleep to target-150us + short micro-spin",
+              "Verify VK_QUEUE_GLOBAL_PRIORITY_REALTIME_EXT genuinely succeeds and preempts concurrent heavy 2D GPU load on Turnip/MSM",
+              "Tighten VBlank event latency and wake-up lead budget to lower motion-to-photon tail jitter"
+            ]
+          },
+          {
+            "id": "L6.PERF3",
+            "title": "自底向上性能深优 P3：Vultra-Direct 单 Pass 手柄合批、<=1.8ms 天空与 ATW/多窗减负",
+            "status": "planned",
+            "spec": "docs/performance-architecture.md",
+            "repos": [
+              "vultra-compositor",
+              "xr-environments",
+              "xr-monado"
+            ],
+            "key_deliverables": [
+              "Merge controller and ray rendering into the primary GMEM RenderPass whenever !copy_native_history to eliminate per-frame ALL_COMMANDS barrier and 56 MB DDR load/store",
+              "Upgrade sky panorama from 3x uncompressed 4096x2048 RGBA8 fetches (3.92 ms) to mipmapped ASTC 4x4 / cubemap single-fetch (<=1.8 ms) and draw opaque window cores front-to-back for Early-Z/LRZ sky rejection",
+              "Apply lossless L6.P6 sample_plane/opaque_window to atw.frag focus resampling and trim dual-window SceneJob warp overhead while preserving 18-site RGB MTF50"
+            ]
+          },
+          {
+            "id": "L6.PERF4",
+            "title": "自底向上性能深优 P4：用户态零拷贝、Xwayland DMA-BUF、局部光栅缓存与流控瘦身",
+            "status": "planned",
+            "spec": "docs/performance-architecture.md",
+            "repos": [
+              "vultra-compositor",
+              "hyperspace-wm",
+              "xr-wayland",
+              "xr-synapse",
+              "openkylin-xr-integration"
+            ],
+            "key_deliverables": [
+              "Remove per-commit full-buffer p.bgra.read().to_vec() heap copies in direct_scan/mod.rs in favor of shared immutable buffers and strict damage_rects uploads",
+              "Enable zero-copy GLAMOR DMA-BUF for Xwayland where supported and add dirty-widget partial raster caching in xr-shell-raster",
+              "Verify 1-frame drop-late low-latency decode queueing in xr-synapse and prune noisy background timers"
+            ]
           }
         ]
       },
@@ -2203,20 +2272,23 @@
         "L6.P7",
         "L6.P8",
         "L6.P9",
+        "L6.PERF1",
+        "L6.PERF2",
+        "L6.PERF3",
+        "L6.PERF4",
         "L6.3"
       ]
     }
   ],
   "next_task_ids": [
+    "L6.PERF1",
+    "L6.PERF2",
+    "L6.PERF3",
+    "L6.PERF4",
     "L6.P6",
     "L6.P7",
     "L6.P8",
     "L6.P9",
-    "L6.P1",
-    "L6.P2",
-    "L6.P3",
-    "L6.P4",
-    "L6.P5",
     "L6.1",
     "L6.2",
     "L6.3"
