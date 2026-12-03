@@ -2144,7 +2144,30 @@
               "private_stereo_pairs": 2,
               "paired_devices": 0,
               "connected_devices": 0,
-              "production": "VR700 desktop and tracking restored. MIX unreachable. MIX production deployment, physical headset audio and physical keyboard/mouse input remain open."
+              "production": "VR700 native desktop and tracking active after package upgrade. Installed files and live desktop processes verified. MIX unreachable during prior acceptance. Physical headset audio and physical keyboard/mouse input remain open.",
+              "vr700_production_update": {
+                "component_lock": "d480a75",
+                "installed_packages": 10,
+                "system_ui": "0.3.8+lumen11",
+                "settings": "1.0.8",
+                "settings_broker": "0.3.42+lumen3",
+                "sort": "Connected, paired, named devices, then address-only devices. Strongest reported RSSI first within each group.",
+                "real_scan_groups_connected_paired_named_address_only": {
+                  "quick": [
+                    0,
+                    0,
+                    4,
+                    14
+                  ],
+                  "settings": [
+                    0,
+                    0,
+                    2,
+                    15
+                  ]
+                },
+                "pager": "Both directions operated in each panel using the installed binaries with isolated controller rays; four private stereo captures."
+              }
             }
           }
         ]
