@@ -1,0 +1,994 @@
+{
+  "milestone": "L6.PERF1",
+  "status": "in_progress",
+  "device": "VR700",
+  "reference_spec": "646a679",
+  "device_ab_verified": false,
+  "method": {
+    "order": [
+      "baseline",
+      "candidate",
+      "restored_baseline"
+    ],
+    "image_quality_prelude": "Candidate and restored baseline captured a static synthetic chart before pressure and thermal warmup. The first baseline omitted this prelude. Window sizes matched across all motion captures.",
+    "scanout": "Real KMS, CRTC vblank and DPU completed flips. Misses count physical slots without a new flip.",
+    "motion": "800 Hz target, recorded synthetic neck-pivot poses and two controllers in an isolated Direct desktop with two mapped Pluma windows.",
+    "load": "Eight continuously runnable Cairo raster processes, four vector-scoring processes in the production user cognitive slice (150% quota and weight 50), one FD650 EGL pbuffer clear/readback loop at 2048x2048.",
+    "cpu_percent": "100% is one logical CPU. Percentages are observed usage per group, not requested load.",
+    "thermal": "Both GPU sensors must stay within 1 C between successive 30-second block means before sampling. Each arm reached its own plateau. Arm temperatures differed.",
+    "frame_timing": "GPU timestamps and intervals between completed physical flips are separate populations. GPU ms/s sums timed rendering over elapsed scan slots.",
+    "clock": "MSM GPU frequency transition tracepoints plus approximately 80 ms sysfs samples. Counts are target transitions inside each segment, excluding its initial state.",
+    "power": "Signed net battery-terminal W. Charger reports zero and Type-C contract is not input consumption. Whole-system W unavailable."
+  },
+  "native_candidate": {
+    "cpu_capacity_by_observed_cpu_group": {
+      "0-3": 284,
+      "4-6": 871,
+      "7": 1024
+    },
+    "realtime_cpus": "4-7",
+    "apps_cognitive_system_user_cpus": "0-3",
+    "scan_fifo_priority": 50,
+    "vblank_fifo_priority": 55,
+    "head_pose_fifo_priority": 45,
+    "scene_worker": "SCHED_OTHER",
+    "scan_uclamp_min": 512,
+    "scene_worker_uclamp_min": 0,
+    "scan_vblank_process_locked_kib": 624276,
+    "head_tracking_locked_kib": 892816,
+    "vulkan_graphics_queue": "QUEUE_GLOBAL_PRIORITY_REALTIME",
+    "service_rtprio_limit": 95,
+    "service_memlock_limit": "infinity",
+    "scan_effective_capability": "CAP_SYS_NICE",
+    "window_and_ime_effective_caps": 0,
+    "gpu_floor_mhz": {
+      "active": 490,
+      "session_exit": 305,
+      "max": 587
+    },
+    "governor": "simple_ondemand",
+    "swap_total_kib": 0,
+    "swappiness": 60
+  },
+  "measurements": {
+    "baseline": {
+      "segments": {
+        "S1_backside_yaw": {
+          "slots": 216,
+          "missed": 2,
+          "present_hz": 71.335,
+          "longest_run_missed": 1,
+          "present_interval_ms": {
+            "n": 213,
+            "p50_ms": 13.8885,
+            "p95_ms": 13.8901,
+            "p99_ms": 13.8905
+          },
+          "gpu_ms": {
+            "n": 214,
+            "p50_ms": 5.309,
+            "p95_ms": 5.9682,
+            "p99_ms": 6.5011
+          },
+          "timed_gpu_ms_per_second": 389.07,
+          "gpu_over_period": 0,
+          "raster_cpu_percent": 586.8,
+          "cognitive_cpu_percent": 149.6,
+          "scan_process_cpu_percent": 14.1,
+          "gpu_load_cpu_percent": 13.5,
+          "gpu_min_mhz": 587.0,
+          "gpu_max_mhz": 587.0,
+          "gpu_top_c": 67.35,
+          "gpu_bottom_c": 69.97,
+          "battery_net_w": -2.45,
+          "native_frames": 214,
+          "warp_frames": 0,
+          "distinct_sources": 214,
+          "physical_hz": 72.002,
+          "gpu_frequency_transition_targets_mhz": {
+            "442": 2,
+            "587": 347
+          },
+          "misses_with_both_physical_timestamps_and_gpu_trace": 2,
+          "misses_with_587mhz_requested_entire_preceding_refresh": 2
+        },
+        "S2_enter_windows_60dps": {
+          "slots": 252,
+          "missed": 30,
+          "present_hz": 63.43,
+          "longest_run_missed": 4,
+          "present_interval_ms": {
+            "n": 221,
+            "p50_ms": 13.8885,
+            "p95_ms": 27.7775,
+            "p99_ms": 55.5537
+          },
+          "gpu_ms": {
+            "n": 222,
+            "p50_ms": 6.1969,
+            "p95_ms": 14.5239,
+            "p99_ms": 23.4421
+          },
+          "timed_gpu_ms_per_second": 500.99,
+          "gpu_over_period": 14,
+          "raster_cpu_percent": 580.2,
+          "cognitive_cpu_percent": 149.7,
+          "scan_process_cpu_percent": 16.4,
+          "gpu_load_cpu_percent": 11.9,
+          "gpu_min_mhz": 525.0,
+          "gpu_max_mhz": 587.0,
+          "gpu_top_c": 68.12,
+          "gpu_bottom_c": 70.1,
+          "battery_net_w": -2.655,
+          "native_frames": 98,
+          "warp_frames": 124,
+          "distinct_sources": 109,
+          "physical_hz": 72.002,
+          "gpu_frequency_transition_targets_mhz": {
+            "305": 4,
+            "490": 22,
+            "525": 4,
+            "587": 343
+          },
+          "misses_with_both_physical_timestamps_and_gpu_trace": 25,
+          "misses_with_587mhz_requested_entire_preceding_refresh": 20
+        },
+        "S3_sweep_windows_120dps": {
+          "slots": 180,
+          "missed": 44,
+          "present_hz": 54.402,
+          "longest_run_missed": 4,
+          "present_interval_ms": {
+            "n": 135,
+            "p50_ms": 13.8887,
+            "p95_ms": 41.6664,
+            "p99_ms": 55.5546
+          },
+          "gpu_ms": {
+            "n": 136,
+            "p50_ms": 8.2041,
+            "p95_ms": 24.0887,
+            "p99_ms": 37.9502
+          },
+          "timed_gpu_ms_per_second": 567.52,
+          "gpu_over_period": 20,
+          "raster_cpu_percent": 581.3,
+          "cognitive_cpu_percent": 150.6,
+          "scan_process_cpu_percent": 21.1,
+          "gpu_load_cpu_percent": 10.5,
+          "gpu_min_mhz": 305.0,
+          "gpu_max_mhz": 587.0,
+          "gpu_top_c": 68.81,
+          "gpu_bottom_c": 70.52,
+          "battery_net_w": -2.992,
+          "native_frames": 40,
+          "warp_frames": 96,
+          "distinct_sources": 47,
+          "physical_hz": 72.002,
+          "gpu_frequency_transition_targets_mhz": {
+            "305": 1,
+            "400": 3,
+            "442": 2,
+            "525": 2,
+            "587": 193
+          },
+          "misses_with_both_physical_timestamps_and_gpu_trace": 35,
+          "misses_with_587mhz_requested_entire_preceding_refresh": 30
+        },
+        "S4_front_reading_motion": {
+          "slots": 288,
+          "missed": 116,
+          "present_hz": 43.001,
+          "longest_run_missed": 3,
+          "present_interval_ms": {
+            "n": 171,
+            "p50_ms": 13.8893,
+            "p95_ms": 55.5535,
+            "p99_ms": 55.5554
+          },
+          "gpu_ms": {
+            "n": 172,
+            "p50_ms": 10.4819,
+            "p95_ms": 18.0521,
+            "p99_ms": 22.5782
+          },
+          "timed_gpu_ms_per_second": 463.8,
+          "gpu_over_period": 28,
+          "raster_cpu_percent": 574.5,
+          "cognitive_cpu_percent": 149.7,
+          "scan_process_cpu_percent": 24.7,
+          "gpu_load_cpu_percent": 11.7,
+          "gpu_min_mhz": 305.0,
+          "gpu_max_mhz": 587.0,
+          "gpu_top_c": 67.93,
+          "gpu_bottom_c": 69.89,
+          "battery_net_w": -3.187,
+          "native_frames": 0,
+          "warp_frames": 172,
+          "distinct_sources": 30,
+          "physical_hz": 72.002,
+          "gpu_frequency_transition_targets_mhz": {
+            "305": 2,
+            "400": 20,
+            "442": 17,
+            "490": 13,
+            "525": 4,
+            "587": 376
+          },
+          "misses_with_both_physical_timestamps_and_gpu_trace": 78,
+          "misses_with_587mhz_requested_entire_preceding_refresh": 55
+        }
+      },
+      "missed": 192,
+      "total_slots": 936,
+      "missed_replay_ticks": 4282,
+      "replay_backpressure": 0,
+      "source_sha256": {
+        ".json": "4f2ab5956d7d619015777b74ed64c1d075a28aa2fee5b6210a6289e3c926ec3e",
+        ".trace.gz": "2ef345491048d8768ce5bcd590ddef78197ac1ae1f96b7eb972d72e9a31b691c",
+        ".direct.gz": "57debc218b144fd521e4802cfe9126c8b82d55cab2c3488ce6c6e72232c6fad5"
+      },
+      "replay_delivered_hz": 576.0,
+      "replay_requested_samples": 15201,
+      "warmup_seconds_sampled": 89,
+      "warmup_final_two_block_mean_delta_c": [
+        0.92,
+        0.903
+      ],
+      "cognitive_nr_periods_delta": 222,
+      "cognitive_nr_throttled_delta": 203,
+      "cognitive_throttled_usec_delta": 3705557,
+      "cognitive_effective_cpus": "0-7",
+      "cognitive_quota": "1.500000s"
+    },
+    "candidate": {
+      "segments": {
+        "S1_backside_yaw": {
+          "slots": 216,
+          "missed": 0,
+          "present_hz": 72.003,
+          "longest_run_missed": 0,
+          "present_interval_ms": {
+            "n": 215,
+            "p50_ms": 13.8883,
+            "p95_ms": 13.8899,
+            "p99_ms": 13.8901
+          },
+          "gpu_ms": {
+            "n": 216,
+            "p50_ms": 4.961,
+            "p95_ms": 5.5083,
+            "p99_ms": 6.3146
+          },
+          "timed_gpu_ms_per_second": 369.84,
+          "gpu_over_period": 0,
+          "raster_cpu_percent": 226.1,
+          "cognitive_cpu_percent": 150.4,
+          "scan_process_cpu_percent": 29.9,
+          "gpu_load_cpu_percent": 14.9,
+          "gpu_min_mhz": 490.0,
+          "gpu_max_mhz": 587.0,
+          "gpu_top_c": 53.96,
+          "gpu_bottom_c": 54.15,
+          "battery_net_w": -0.041,
+          "native_frames": 216,
+          "warp_frames": 0,
+          "distinct_sources": 216,
+          "physical_hz": 72.003,
+          "gpu_frequency_transition_targets_mhz": {
+            "490": 10,
+            "587": 313
+          },
+          "misses_with_both_physical_timestamps_and_gpu_trace": 0,
+          "misses_with_587mhz_requested_entire_preceding_refresh": 0
+        },
+        "S2_enter_windows_60dps": {
+          "slots": 252,
+          "missed": 1,
+          "present_hz": 71.717,
+          "longest_run_missed": 1,
+          "present_interval_ms": {
+            "n": 250,
+            "p50_ms": 13.8883,
+            "p95_ms": 13.89,
+            "p99_ms": 13.8904
+          },
+          "gpu_ms": {
+            "n": 251,
+            "p50_ms": 5.4317,
+            "p95_ms": 10.5304,
+            "p99_ms": 16.9412
+          },
+          "timed_gpu_ms_per_second": 458.17,
+          "gpu_over_period": 3,
+          "raster_cpu_percent": 220.2,
+          "cognitive_cpu_percent": 149.7,
+          "scan_process_cpu_percent": 36.2,
+          "gpu_load_cpu_percent": 12.7,
+          "gpu_min_mhz": 490.0,
+          "gpu_max_mhz": 587.0,
+          "gpu_top_c": 54.39,
+          "gpu_bottom_c": 54.34,
+          "battery_net_w": -0.099,
+          "native_frames": 136,
+          "warp_frames": 115,
+          "distinct_sources": 155,
+          "physical_hz": 72.003,
+          "gpu_frequency_transition_targets_mhz": {
+            "490": 7,
+            "587": 345
+          },
+          "misses_with_both_physical_timestamps_and_gpu_trace": 1,
+          "misses_with_587mhz_requested_entire_preceding_refresh": 1
+        },
+        "S3_sweep_windows_120dps": {
+          "slots": 180,
+          "missed": 0,
+          "present_hz": 72.003,
+          "longest_run_missed": 0,
+          "present_interval_ms": {
+            "n": 179,
+            "p50_ms": 13.8884,
+            "p95_ms": 13.8897,
+            "p99_ms": 13.89
+          },
+          "gpu_ms": {
+            "n": 180,
+            "p50_ms": 6.6025,
+            "p95_ms": 12.9116,
+            "p99_ms": 14.2627
+          },
+          "timed_gpu_ms_per_second": 521.09,
+          "gpu_over_period": 3,
+          "raster_cpu_percent": 223.7,
+          "cognitive_cpu_percent": 148.7,
+          "scan_process_cpu_percent": 34.5,
+          "gpu_load_cpu_percent": 11.4,
+          "gpu_min_mhz": 490.0,
+          "gpu_max_mhz": 587.0,
+          "gpu_top_c": 54.83,
+          "gpu_bottom_c": 54.6,
+          "battery_net_w": -0.059,
+          "native_frames": 31,
+          "warp_frames": 149,
+          "distinct_sources": 60,
+          "physical_hz": 72.003,
+          "gpu_frequency_transition_targets_mhz": {
+            "490": 11,
+            "525": 32,
+            "587": 187
+          },
+          "misses_with_both_physical_timestamps_and_gpu_trace": 0,
+          "misses_with_587mhz_requested_entire_preceding_refresh": 0
+        },
+        "S4_front_reading_motion": {
+          "slots": 288,
+          "missed": 1,
+          "present_hz": 71.753,
+          "longest_run_missed": 1,
+          "present_interval_ms": {
+            "n": 286,
+            "p50_ms": 13.8883,
+            "p95_ms": 13.89,
+            "p99_ms": 13.8904
+          },
+          "gpu_ms": {
+            "n": 287,
+            "p50_ms": 7.1616,
+            "p95_ms": 12.0733,
+            "p99_ms": 12.8127
+          },
+          "timed_gpu_ms_per_second": 545.82,
+          "gpu_over_period": 0,
+          "raster_cpu_percent": 208.0,
+          "cognitive_cpu_percent": 149.5,
+          "scan_process_cpu_percent": 44.4,
+          "gpu_load_cpu_percent": 10.8,
+          "gpu_min_mhz": 587.0,
+          "gpu_max_mhz": 587.0,
+          "gpu_top_c": 55.57,
+          "gpu_bottom_c": 55.0,
+          "battery_net_w": -0.104,
+          "native_frames": 0,
+          "warp_frames": 287,
+          "distinct_sources": 59,
+          "physical_hz": 72.003,
+          "gpu_frequency_transition_targets_mhz": {
+            "587": 368
+          },
+          "misses_with_both_physical_timestamps_and_gpu_trace": 1,
+          "misses_with_587mhz_requested_entire_preceding_refresh": 1
+        }
+      },
+      "missed": 2,
+      "total_slots": 936,
+      "missed_replay_ticks": 678,
+      "replay_backpressure": 0,
+      "source_sha256": {
+        ".json": "bbaf5366f29b987a5cf40c25da20adad5e456a0e1037ee5720229918e4db396b",
+        ".trace.gz": "34ab2af7f36454e32f2f2f15bee3a034c74f2fc4a3e66bcaa64bd359e345597b",
+        ".direct.gz": "0c803c540e4bb9400bfdf559b6f43b94efb271f9783d0747d773294690ab101f"
+      },
+      "replay_delivered_hz": 764.52,
+      "replay_requested_samples": 15201,
+      "warmup_seconds_sampled": 68,
+      "warmup_final_two_block_mean_delta_c": [
+        0.72,
+        0.993
+      ],
+      "cognitive_nr_periods_delta": 340,
+      "cognitive_nr_throttled_delta": 193,
+      "cognitive_throttled_usec_delta": 2791255,
+      "cognitive_effective_cpus": "0-3",
+      "cognitive_quota": "1.500000s"
+    },
+    "restored_baseline": {
+      "segments": {
+        "S1_backside_yaw": {
+          "slots": 216,
+          "missed": 2,
+          "present_hz": 71.336,
+          "longest_run_missed": 1,
+          "present_interval_ms": {
+            "n": 213,
+            "p50_ms": 13.8885,
+            "p95_ms": 13.8899,
+            "p99_ms": 13.8905
+          },
+          "gpu_ms": {
+            "n": 214,
+            "p50_ms": 5.3832,
+            "p95_ms": 6.0468,
+            "p99_ms": 6.2466
+          },
+          "timed_gpu_ms_per_second": 392.24,
+          "gpu_over_period": 0,
+          "raster_cpu_percent": 587.6,
+          "cognitive_cpu_percent": 147.6,
+          "scan_process_cpu_percent": 14.7,
+          "gpu_load_cpu_percent": 13.4,
+          "gpu_min_mhz": 587.0,
+          "gpu_max_mhz": 587.0,
+          "gpu_top_c": 67.33,
+          "gpu_bottom_c": 69.74,
+          "battery_net_w": -1.959,
+          "native_frames": 213,
+          "warp_frames": 1,
+          "distinct_sources": 213,
+          "physical_hz": 72.002,
+          "gpu_frequency_transition_targets_mhz": {
+            "587": 319
+          },
+          "misses_with_both_physical_timestamps_and_gpu_trace": 2,
+          "misses_with_587mhz_requested_entire_preceding_refresh": 2
+        },
+        "S2_enter_windows_60dps": {
+          "slots": 252,
+          "missed": 18,
+          "present_hz": 66.86,
+          "longest_run_missed": 3,
+          "present_interval_ms": {
+            "n": 233,
+            "p50_ms": 13.8884,
+            "p95_ms": 27.7766,
+            "p99_ms": 27.7788
+          },
+          "gpu_ms": {
+            "n": 234,
+            "p50_ms": 5.687,
+            "p95_ms": 10.9993,
+            "p99_ms": 16.558
+          },
+          "timed_gpu_ms_per_second": 451.04,
+          "gpu_over_period": 4,
+          "raster_cpu_percent": 586.7,
+          "cognitive_cpu_percent": 149.3,
+          "scan_process_cpu_percent": 17.1,
+          "gpu_load_cpu_percent": 13.5,
+          "gpu_min_mhz": 305.0,
+          "gpu_max_mhz": 587.0,
+          "gpu_top_c": 67.77,
+          "gpu_bottom_c": 69.83,
+          "battery_net_w": -2.048,
+          "native_frames": 132,
+          "warp_frames": 102,
+          "distinct_sources": 148,
+          "physical_hz": 72.003,
+          "gpu_frequency_transition_targets_mhz": {
+            "305": 4,
+            "400": 4,
+            "525": 1,
+            "587": 306
+          },
+          "misses_with_both_physical_timestamps_and_gpu_trace": 14,
+          "misses_with_587mhz_requested_entire_preceding_refresh": 11
+        },
+        "S3_sweep_windows_120dps": {
+          "slots": 180,
+          "missed": 11,
+          "present_hz": 67.602,
+          "longest_run_missed": 2,
+          "present_interval_ms": {
+            "n": 168,
+            "p50_ms": 13.8884,
+            "p95_ms": 27.7757,
+            "p99_ms": 27.7788
+          },
+          "gpu_ms": {
+            "n": 168,
+            "p50_ms": 6.2792,
+            "p95_ms": 13.4518,
+            "p99_ms": 14.9809
+          },
+          "timed_gpu_ms_per_second": 491.05,
+          "gpu_over_period": 4,
+          "raster_cpu_percent": 585.7,
+          "cognitive_cpu_percent": 147.3,
+          "scan_process_cpu_percent": 18.1,
+          "gpu_load_cpu_percent": 11.0,
+          "gpu_min_mhz": 441.6,
+          "gpu_max_mhz": 587.0,
+          "gpu_top_c": 67.99,
+          "gpu_bottom_c": 70.07,
+          "battery_net_w": -2.588,
+          "native_frames": 30,
+          "warp_frames": 138,
+          "distinct_sources": 57,
+          "physical_hz": 72.003,
+          "gpu_frequency_transition_targets_mhz": {
+            "442": 5,
+            "490": 11,
+            "587": 227
+          },
+          "misses_with_both_physical_timestamps_and_gpu_trace": 11,
+          "misses_with_587mhz_requested_entire_preceding_refresh": 9
+        },
+        "S4_front_reading_motion": {
+          "slots": 288,
+          "missed": 25,
+          "present_hz": 65.752,
+          "longest_run_missed": 2,
+          "present_interval_ms": {
+            "n": 262,
+            "p50_ms": 13.8886,
+            "p95_ms": 27.7769,
+            "p99_ms": 27.7787
+          },
+          "gpu_ms": {
+            "n": 263,
+            "p50_ms": 7.6281,
+            "p95_ms": 13.3239,
+            "p99_ms": 14.9753
+          },
+          "timed_gpu_ms_per_second": 535.0,
+          "gpu_over_period": 11,
+          "raster_cpu_percent": 578.4,
+          "cognitive_cpu_percent": 147.9,
+          "scan_process_cpu_percent": 23.0,
+          "gpu_load_cpu_percent": 9.6,
+          "gpu_min_mhz": 400.0,
+          "gpu_max_mhz": 587.0,
+          "gpu_top_c": 68.54,
+          "gpu_bottom_c": 70.3,
+          "battery_net_w": -2.791,
+          "native_frames": 0,
+          "warp_frames": 263,
+          "distinct_sources": 53,
+          "physical_hz": 72.002,
+          "gpu_frequency_transition_targets_mhz": {
+            "400": 2,
+            "490": 18,
+            "587": 363
+          },
+          "misses_with_both_physical_timestamps_and_gpu_trace": 25,
+          "misses_with_587mhz_requested_entire_preceding_refresh": 21
+        }
+      },
+      "missed": 56,
+      "total_slots": 936,
+      "missed_replay_ticks": 5404,
+      "replay_backpressure": 0,
+      "source_sha256": {
+        ".json": "a2f278247ec2c6d1ec616448c685e24a67f7338eed8052c8628c8fe291a0eded",
+        ".trace.gz": "cfd3b74b60f0426c0ddafb19c527efa82889f00310a2210309bf398176d0f487",
+        ".direct.gz": "b94d60554023c98f04fd695da7ab23153ff05e0aa2737ed5f8200bb4f8bd5ca6"
+      },
+      "replay_delivered_hz": 517.47,
+      "replay_requested_samples": 15201,
+      "warmup_seconds_sampled": 114,
+      "warmup_final_two_block_mean_delta_c": [
+        0.783,
+        0.97
+      ],
+      "cognitive_nr_periods_delta": 220,
+      "cognitive_nr_throttled_delta": 167,
+      "cognitive_throttled_usec_delta": 3126856,
+      "cognitive_effective_cpus": "0-7",
+      "cognitive_quota": "1.500000s"
+    }
+  },
+  "irq_trial": {
+    "method": "Separate exploratory workload with four unrestricted cognitive workers; GPU IRQ on first non-prime big CPU, camera IRQs distributed across non-prime big CPUs. Original affinity restored.",
+    "original_misses": [
+      0,
+      5,
+      31,
+      39
+    ],
+    "redistributed_misses": [
+      0,
+      12,
+      21,
+      25
+    ]
+  },
+  "gates": {
+    "zero_missed": false,
+    "thermal_match": false,
+    "idle_wake_policy_synthetic_sysfs_verified": true,
+    "whole_system_watts": false,
+    "physical_wearer_motion": false,
+    "physical_screen_off": false,
+    "mix_device_tested": false,
+    "device_restored_to_previous_packages": true
+  },
+  "rgb_mtf50": [
+    {
+      "eye": 0,
+      "region": "left",
+      "channel": "R",
+      "before": 0.44547263614843363,
+      "after": 0.44547263614843363,
+      "passed": true
+    },
+    {
+      "eye": 0,
+      "region": "left",
+      "channel": "G",
+      "before": 0.4602185213665816,
+      "after": 0.4602185213665816,
+      "passed": true
+    },
+    {
+      "eye": 0,
+      "region": "left",
+      "channel": "B",
+      "before": 0.44214935195963107,
+      "after": 0.44214935195963107,
+      "passed": true
+    },
+    {
+      "eye": 0,
+      "region": "center",
+      "channel": "R",
+      "before": 0.34365489436187524,
+      "after": 0.34365489436187524,
+      "passed": true
+    },
+    {
+      "eye": 0,
+      "region": "center",
+      "channel": "G",
+      "before": 0.3447915048989707,
+      "after": 0.3447915048989707,
+      "passed": true
+    },
+    {
+      "eye": 0,
+      "region": "center",
+      "channel": "B",
+      "before": 0.34022096199177077,
+      "after": 0.34022096199177077,
+      "passed": true
+    },
+    {
+      "eye": 0,
+      "region": "right",
+      "channel": "R",
+      "before": 0.27806626290010783,
+      "after": 0.27806626290010783,
+      "passed": true
+    },
+    {
+      "eye": 0,
+      "region": "right",
+      "channel": "G",
+      "before": 0.26693771379313685,
+      "after": 0.26693771379313685,
+      "passed": true
+    },
+    {
+      "eye": 0,
+      "region": "right",
+      "channel": "B",
+      "before": 0.2729642165902468,
+      "after": 0.2729642165902468,
+      "passed": true
+    },
+    {
+      "eye": 1,
+      "region": "left",
+      "channel": "R",
+      "before": 0.27977683959508304,
+      "after": 0.27977683959508304,
+      "passed": true
+    },
+    {
+      "eye": 1,
+      "region": "left",
+      "channel": "G",
+      "before": 0.28725542615463295,
+      "after": 0.28725542615463295,
+      "passed": true
+    },
+    {
+      "eye": 1,
+      "region": "left",
+      "channel": "B",
+      "before": 0.28339249055926397,
+      "after": 0.28339249055926397,
+      "passed": true
+    },
+    {
+      "eye": 1,
+      "region": "center",
+      "channel": "R",
+      "before": 0.3402044813602523,
+      "after": 0.3402044813602523,
+      "passed": true
+    },
+    {
+      "eye": 1,
+      "region": "center",
+      "channel": "G",
+      "before": 0.34386675855798476,
+      "after": 0.34386675855798476,
+      "passed": true
+    },
+    {
+      "eye": 1,
+      "region": "center",
+      "channel": "B",
+      "before": 0.34221044434401704,
+      "after": 0.34221044434401704,
+      "passed": true
+    },
+    {
+      "eye": 1,
+      "region": "right",
+      "channel": "R",
+      "before": 0.5173095303719433,
+      "after": 0.5173095303719433,
+      "passed": true
+    },
+    {
+      "eye": 1,
+      "region": "right",
+      "channel": "G",
+      "before": 0.48934985047181906,
+      "after": 0.48934985047181906,
+      "passed": true
+    },
+    {
+      "eye": 1,
+      "region": "right",
+      "channel": "B",
+      "before": 0.4930154278293772,
+      "after": 0.4930154278293772,
+      "passed": true
+    }
+  ],
+  "capacity_affinity_trial": {
+    "candidate_repeat": {
+      "method": "Same production quota, chart prelude and workload; B6 pins scan to the highest-capacity tier and other Direct threads to remaining realtime CPUs before warmup. No change to packages or IRQ placement.",
+      "missed": 1,
+      "total_slots": 936,
+      "segments": {
+        "S1_backside_yaw": {
+          "missed": 0,
+          "slots": 216,
+          "gpu_top_c": 54.67,
+          "gpu_bottom_c": 54.86,
+          "gpu_ms": {
+            "n": 216,
+            "p50_ms": 4.9555,
+            "p95_ms": 5.4879,
+            "p99_ms": 5.7504
+          },
+          "present_interval_ms": {
+            "n": 215,
+            "p50_ms": 13.8883,
+            "p95_ms": 13.8899,
+            "p99_ms": 13.8902
+          }
+        },
+        "S2_enter_windows_60dps": {
+          "missed": 1,
+          "slots": 252,
+          "gpu_top_c": 55.27,
+          "gpu_bottom_c": 55.18,
+          "gpu_ms": {
+            "n": 251,
+            "p50_ms": 5.4467,
+            "p95_ms": 10.6595,
+            "p99_ms": 16.2967
+          },
+          "present_interval_ms": {
+            "n": 250,
+            "p50_ms": 13.8883,
+            "p95_ms": 13.8901,
+            "p99_ms": 13.8907
+          }
+        },
+        "S3_sweep_windows_120dps": {
+          "missed": 0,
+          "slots": 180,
+          "gpu_top_c": 55.51,
+          "gpu_bottom_c": 55.4,
+          "gpu_ms": {
+            "n": 180,
+            "p50_ms": 6.106,
+            "p95_ms": 12.4491,
+            "p99_ms": 14.621
+          },
+          "present_interval_ms": {
+            "n": 179,
+            "p50_ms": 13.8884,
+            "p95_ms": 13.89,
+            "p99_ms": 13.8904
+          }
+        },
+        "S4_front_reading_motion": {
+          "missed": 0,
+          "slots": 288,
+          "gpu_top_c": 56.2,
+          "gpu_bottom_c": 55.75,
+          "gpu_ms": {
+            "n": 288,
+            "p50_ms": 7.206,
+            "p95_ms": 12.1052,
+            "p99_ms": 13.0854
+          },
+          "present_interval_ms": {
+            "n": 287,
+            "p50_ms": 13.8884,
+            "p95_ms": 13.8901,
+            "p99_ms": 13.8903
+          }
+        }
+      }
+    },
+    "prime_only_scan": {
+      "method": "Same production quota, chart prelude and workload; B6 pins scan to the highest-capacity tier and other Direct threads to remaining realtime CPUs before warmup. No change to packages or IRQ placement.",
+      "missed": 4,
+      "total_slots": 936,
+      "segments": {
+        "S1_backside_yaw": {
+          "missed": 0,
+          "slots": 216,
+          "gpu_top_c": 53.56,
+          "gpu_bottom_c": 53.69,
+          "gpu_ms": {
+            "n": 216,
+            "p50_ms": 4.9879,
+            "p95_ms": 5.9863,
+            "p99_ms": 6.3499
+          },
+          "present_interval_ms": {
+            "n": 215,
+            "p50_ms": 13.8885,
+            "p95_ms": 13.89,
+            "p99_ms": 13.8903
+          }
+        },
+        "S2_enter_windows_60dps": {
+          "missed": 0,
+          "slots": 252,
+          "gpu_top_c": 54.14,
+          "gpu_bottom_c": 54.03,
+          "gpu_ms": {
+            "n": 252,
+            "p50_ms": 5.4548,
+            "p95_ms": 10.5945,
+            "p99_ms": 15.9148
+          },
+          "present_interval_ms": {
+            "n": 251,
+            "p50_ms": 13.8884,
+            "p95_ms": 13.8899,
+            "p99_ms": 13.8903
+          }
+        },
+        "S3_sweep_windows_120dps": {
+          "missed": 2,
+          "slots": 180,
+          "gpu_top_c": 54.55,
+          "gpu_bottom_c": 54.31,
+          "gpu_ms": {
+            "n": 178,
+            "p50_ms": 6.2369,
+            "p95_ms": 12.7525,
+            "p99_ms": 15.6631
+          },
+          "present_interval_ms": {
+            "n": 177,
+            "p50_ms": 13.8884,
+            "p95_ms": 13.8899,
+            "p99_ms": 27.7765
+          }
+        },
+        "S4_front_reading_motion": {
+          "missed": 2,
+          "slots": 288,
+          "gpu_top_c": 55.18,
+          "gpu_bottom_c": 54.7,
+          "gpu_ms": {
+            "n": 286,
+            "p50_ms": 7.1999,
+            "p95_ms": 12.1598,
+            "p99_ms": 12.9283
+          },
+          "present_interval_ms": {
+            "n": 285,
+            "p50_ms": 13.8884,
+            "p95_ms": 13.89,
+            "p99_ms": 13.8908
+          }
+        }
+      }
+    }
+  },
+  "rgb_mtf50_method": "Same front-facing stereo chart on the VR700 native Direct path, separate calibrated polynomials for every eye/channel, three chart regions, strict candidate >= baseline per site. The two full panel readbacks were byte-identical.",
+  "reproduction": {
+    "motion": "xr-debug-console/tools/measure-dynamic-motion",
+    "reducer": "prototypes/l5-cognitive/device-acceptance/reduce-dynamic-motion.py",
+    "chart_reducer": "prototypes/l4-direct/check-rgb-mtf.py",
+    "raster_worker": "Each of eight processes continuously blends circles of radius 380 on a 1536x1024 Cairo ARGB32 surface.",
+    "cognitive_worker": "Each of four processes exhaustively scores a 32 by 192 vector table with scalar dot products.",
+    "gpu_worker": "2048x2048 EGL pbuffer; alternating glClear and synchronous one-pixel readback."
+  },
+  "candidate_packages": {
+    "xr-head-tracking": {
+      "file": "xr-head-tracking_0.1.35_arm64.deb",
+      "sha256": "2303f3f3504344e17008b212513cf67653d1a08660f0a0f52b0fca885bd29b5a",
+      "source": "xr-head-tracking",
+      "commit": "a523e2062fb81f949860b816b4c0772a9956350b"
+    },
+    "xr-shell-direct": {
+      "file": "xr-shell-direct_0.3.28+lumen19_arm64.deb",
+      "sha256": "70d8e9bce66d671ca432e7c39f92123df9c87587db1e01292f5bbb0b4c29b1dc",
+      "source": "vultra-compositor",
+      "commit": "ec862337307ff3da01cd7b178cd3b6004b615396"
+    },
+    "xr-session-manager": {
+      "file": "xr-session-manager_0.3.42+lumen7_all.deb",
+      "sha256": "877e32c6c460db919ea5f6dba0b9bb2265d5e3c48e4f959c1baca99f7195afbb",
+      "source": "xr-session-manager",
+      "commit": "de8d8f4ed430310de520c3e97df3827541171165"
+    },
+    "xr-monado-native-runtime": {
+      "file": "xr-monado-native-runtime_25.0.0+xr32~lumen12_arm64.deb",
+      "sha256": "a5b23c7890f148bbb6ea370b2d13003d1e5bf58b13a6b18217dcf6b9bcd40964",
+      "source": "xr-monado",
+      "commit": "8f7ecdf5dd831aef5cb1d266e3fa859b37457f85"
+    },
+    "xr-monado-direct": {
+      "file": "xr-monado-direct_25.0.0+xr32~lumen12_arm64.deb",
+      "sha256": "d6121f7d8ddb954515a49a4a6ebb7084034e8fcae02f38bf6e1e3b31c6174ea5",
+      "source": "xr-monado",
+      "commit": "8f7ecdf5dd831aef5cb1d266e3fa859b37457f85"
+    },
+    "xr-lumen-vr700-profile": {
+      "file": "xr-lumen-vr700-profile_0.1.20+lumen16_all.deb",
+      "sha256": "0335d4454a02d119497b2fa677f32ad67c0cc03f10548d0e33d5fb7f99545af2",
+      "source": "openkylin-xr-integration",
+      "commit": "4060e466769ecafe58f43ba2aa0daa19153ae6e2"
+    },
+    "openkylin-xr-appliance-profile": {
+      "file": "openkylin-xr-appliance-profile_0.1.20+lumen16_all.deb",
+      "sha256": "ca149fbd6ce3a4d9704fdc39e9ccea504e18f212cd8a940ffc1ae7cc107f1e77",
+      "source": "openkylin-xr-integration",
+      "commit": "4060e466769ecafe58f43ba2aa0daa19153ae6e2"
+    }
+  }
+}

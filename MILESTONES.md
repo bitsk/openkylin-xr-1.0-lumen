@@ -473,6 +473,8 @@ VR700 正式系统已按组件锁 `d480a75` 升级 10 个包，核对了运行�
 | **L6.PERF3** | `vultra-compositor` + `xr-environments` + `xr-monado` | **`Vultra-Direct` 单 Pass 手柄合批、`< 1.8 ms` 天空与 ATW/多窗深优**：<br>1. 当 `!copy_native_history` 时，将手柄与射线并入主 GMEM RenderPass，消灭每帧 `ALL_COMMANDS` 停顿与 `1920×3664` 二次 Load/Store（省 ~56 MB/帧带宽）；<br>2. 天空全景升级为 mipmapped ASTC 4×4（或立方体贴图）+ 低频单次查表，将纯天空 GPU P50 从 `3.92 ms` 压至 `<= 1.8 ms`；实心窗核前置 Early-Z 裁剪天空过绘；<br>3. `atw.frag` 复用 `L6.P6` 无损采样路径并压低双大窗与 `SceneJob` Warp 帧耗时。 | 中心 18 测点 RGB MTF50 零退化，Vulkan Validation 保持 `0/0`，零肉眼色带或接缝。 | 实机 A/B 同热稳态对比：纯天空 `<= 1.8 ms`，双手柄+双大窗 GPU P50/P95 明显下降，72/90 Hz 稳帧余量大幅拓宽。 |
 | **L6.PERF4** | `vultra-compositor` + `hyperspace-wm` + `xr-wayland` + `xr-synapse` + `openkylin-xr-integration` | **用户态数据面零拷贝、局部光栅缓存与低延迟流控**：<br>1. 消除 `direct_scan/mod.rs` 对 SHM 表面的每帧全量 `.to_vec()` 堆拷贝（改不可变共享缓冲 + 严格 `damage_rects` 局部上传）；<br>2. 评估并打通 Xwayland GLAMOR DMA-BUF 零拷贝（减少 WPS/终端等 X11 应用 CPU 搬运）；<br>3. 为 `xr-shell-raster` 增加脏节点/脏区局部重绘缓存；<br>4. 核实 `xr-synapse` 单帧 drop-late 低延迟解码队列并精简无用后台定时器。 | 保持全部 2D 应用兼容基准与零 FD/SHM 泄漏门禁。 | 高频滚动/打字/滑块拖动 CPU 峰值明显下降，远端安卓解码零堆积，混合重载长稳无泄漏。 |
 
+**L6.PERF1 实测进度。** VR700 原生产包、候选包、恢复原包依次完成并发压力测试。以物理 VBlank 计数，60°/s 转头入窗依次漏 30/252 → 1/252 → 18/252，四段合计 192/936 → 2/936 → 56/936。候选生产桌面实测扫描 FIFO 50、VBlank FIFO 55、头姿发布 FIFO 45，普通桌面 worker 为 SCHED_OTHER。按 cpu_capacity 生成的掩码隔开了实时线程与应用、认知和普通系统服务。GPU 活跃下限为 490 MHz，会话退出后为 305 MHz。三组均达到各自温度平台，跨组温度不同。保留 72 Hz 零漏帧门禁；原候选复跑漏 1/936；单独将扫描固定至容量最高的核后漏 4/936，沿用大核组调度。双眼 18 个 RGB MTF50 测点差值均为 0。候选包已构建，设备恢复上一组生产包。MIX 已核对生产配方与包，实机待测。[逐段 GPU、扫描、温度、负载及测试边界](prototypes/lumen-bench/baselines/vr700-perf1.json)。
+
 ## 下一期规划（1.1+ 原生空间应用生态，明确移出 1.0 阻塞范围）
 
 以下原生 XR 桌面应用组件基于 1.0 稳定的 `xr-protocols` / `xr-app-sdk` / `spatial_applet` 底座在下一期迭代展开，**不阻塞 1.0 GA 发布**：
