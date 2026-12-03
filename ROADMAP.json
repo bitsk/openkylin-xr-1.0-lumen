@@ -1977,6 +1977,67 @@
               "Project remote Android apps & icons into MIX App Library ('跨端' category) and launch into independent spatial windows",
               "Decode remote H.264/H.265 stream via hardware V4L2 Venus DMA-BUF zero-copy into Vultra-Direct with controller-ray touch/scroll, keyboard/IME, clipboard, notification, and DSH orchestration"
             ]
+          },
+          {
+            "id": "L6.P6",
+            "title": "大窗口 GPU 性能深优与空间影院沉浸防卡（自动隐藏 Dock/壳层）",
+            "status": "planned",
+            "repos": [
+              "vultra-compositor",
+              "xr-monado",
+              "hyperspace-wm",
+              "xr-cinema"
+            ],
+            "key_deliverables": [
+              "Eliminate per-pixel 3x redundant YCbCr->RGB / 9x pow() / 6x anisotropic textureGrad in NV12 big windows and optimize large-FOV RGB window fragment cost without degrading central text MTF50",
+              "Enable ATW head-rotation protection for NV12 video/Android surfaces, stop disruptive mid-turn synchronous full-frame probes, and land the xr-monado Direct FIFO late-wake pacing fix",
+              "Enter immersive OpenXR focus mode when opaque xr-cinema is active: auto-hide Dock, status islands, desktop windows, skybox and companion so Vultra-Direct renders a single projection pass at steady 72/90 Hz with menu-button overlay escape"
+            ]
+          },
+          {
+            "id": "L6.P7",
+            "title": "全功能空间键盘重塑（大写锁定/方向键/修饰与编辑快捷键）",
+            "status": "planned",
+            "repos": [
+              "xr-system-ui",
+              "xr-spatial-kit"
+            ],
+            "key_deliverables": [
+              "Rebuild spatial keyboard with >=48px ergonomic keys, bottom grab handle, Shift, Caps Lock (with active indicator and live upper/lower keycap labels), arrow cluster (Left/Up/Down/Right), Tab, Esc, Delete, Home/End, sticky Ctrl/Alt, quick edit bar (Select All/Copy/Paste/Undo/IME), and long-press repeat for Backspace and arrows"
+            ]
+          },
+          {
+            "id": "L6.P8",
+            "title": "遗留系统面板视觉统一、全局拖动柄与浅色控件边界精修",
+            "status": "planned",
+            "repos": [
+              "xr-spatial-kit",
+              "xr-system-ui",
+              "xr-dock",
+              "xr-settings",
+              "xr-agent-dsh",
+              "hyperspace-wm"
+            ],
+            "key_deliverables": [
+              "Attach unified PANEL_WINDOW_CONTROLS bottom grab handles to all floating panels (Control Center, Settings, Zhiwei, Wi-Fi, Bluetooth, Notifications, Clipboard, Window Picker, Keyboard, Launcher)",
+              "Refactor remaining legacy 0.x panels (Wi-Fi removing its duplicate mini-keyboard, Notifications multi-item list, Clipboard, XR Controls/Details, Window Picker) to docs/spatial-ui-standard.md",
+              "Fix light-theme secondary button/chip contrast borders, light_only companion thumbnail aspect ratio, Control Center Notifications icon size, and Dock running Android app real PNG icons"
+            ]
+          },
+          {
+            "id": "L6.P9",
+            "title": "蓝牙设备完整管理与无线音频/键鼠外设联动",
+            "status": "planned",
+            "repos": [
+              "xr-session-manager",
+              "xr-system-ui",
+              "xr-settings",
+              "openkylin-xr-integration"
+            ],
+            "key_deliverables": [
+              "Implement BlueZ D-Bus Adapter1/Device1/Agent1 discovery, pairing, connect, disconnect, trust and forget in xr-settingsd and xr-system-ui",
+              "Provide unified draggable Bluetooth quick panel from Control Center and full Bluetooth section in xr-settings with device-class icons (audio/keyboard/mouse/gamepad) and automatic PipeWire audio sink handoff"
+            ]
           }
         ]
       },
@@ -1988,11 +2049,19 @@
         "L6.P3",
         "L6.P4",
         "L6.P5",
+        "L6.P6",
+        "L6.P7",
+        "L6.P8",
+        "L6.P9",
         "L6.3"
       ]
     }
   ],
   "next_task_ids": [
+    "L6.P6",
+    "L6.P7",
+    "L6.P8",
+    "L6.P9",
     "L6.P1",
     "L6.P2",
     "L6.P3",
@@ -2000,9 +2069,7 @@
     "L6.P5",
     "L6.1",
     "L6.2",
-    "L6.3",
-    "L4.4",
-    "L5.6"
+    "L6.3"
   ],
   "brand_matrix": {
     "desktop": "寰宇 · HyperSpace (hyperspace-wm)",
