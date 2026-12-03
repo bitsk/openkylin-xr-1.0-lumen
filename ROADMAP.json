@@ -2109,17 +2109,43 @@
           {
             "id": "L6.P9",
             "title": "蓝牙设备完整管理与无线音频/键鼠外设联动",
-            "status": "planned",
+            "status": "device_partial",
             "repos": [
               "xr-session-manager",
               "xr-system-ui",
               "xr-settings",
-              "openkylin-xr-integration"
+              "openkylin-xr-integration",
+              "xr-spatial-kit",
+              "vultra-compositor",
+              "xr-image-tools"
             ],
             "key_deliverables": [
               "Implement BlueZ D-Bus Adapter1/Device1/Agent1 discovery, pairing, connect, disconnect, trust and forget in xr-settingsd and xr-system-ui",
               "Provide unified draggable Bluetooth quick panel from Control Center and full Bluetooth section in xr-settings with device-class icons (audio/keyboard/mouse/gamepad) and automatic PipeWire audio sink handoff"
-            ]
+            ],
+            "offline_evidence": {
+              "component_lock": "6f0d947",
+              "mix_package_recipe": "1e872b6",
+              "arm64_packages": 26,
+              "bluez": "Private D-Bus service exercised both scan owners, timeout, confirmation accept/reject, JustWorks, trust, connect, disconnect, forget, missing devices and errors.",
+              "audio": "A simulated connection selected the matching sink in a private PipeWire/WirePlumber graph. Control Center volume action set the selected sink to 43%.",
+              "hid": "A private evdev stream delivered a mouse click and the character a through the native Bluetooth seat, HyperSpace and xr-window-server to a GTK Wayland client.",
+              "mix_install_plan": "APT resolved the archived MIX root with nine upgrades, six new packages and zero removals."
+            },
+            "device_acceptance": {
+              "device": "VR700",
+              "method": "Isolated Direct KMS with virtual head pose and controller ray; independently observed system BlueZ adapter.",
+              "quick_scan_devices": 14,
+              "settings_scan_devices": 16,
+              "quick_close_stopped_discovery": true,
+              "settings_scan_timeout_s": 15.28,
+              "quick_drag_m": 0.1375,
+              "settings_drag_m": 0.1361,
+              "private_stereo_pairs": 2,
+              "paired_devices": 0,
+              "connected_devices": 0,
+              "production": "VR700 desktop and tracking restored. MIX unreachable. MIX production deployment, physical headset audio and physical keyboard/mouse input remain open."
+            }
           }
         ]
       },
