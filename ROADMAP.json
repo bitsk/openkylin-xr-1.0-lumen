@@ -1915,6 +1915,12 @@
             "title": "手柄全生命周期管理（开机无手柄自动配对 / 手动配对解绑 / 实时电量）",
             "status": "device_partial",
             "device_evidence": "MIX retained both bonds across a Linux cold start. Live left battery was 70%, right 70–80%. Both 20 ms test pulses reached the Nordic SPI owner. Settings, Control Center and Dock were read back on the headset. A repeat boot encountered an early CDSP firmware lookup error before the radio started. Physical motor sensation, unbond/rebond and cold boot with both bonds cleared await an operator.",
+            "vr700_receiver_recovery": {
+              "component_lock": "34a91b4",
+              "monado": "b15b6f173",
+              "cause": "A regressing SDK measurement time on an increasing packet sequence terminated the receiver for both hands.",
+              "verification": "ARM64 receiver regressions include pose expiry, radio button release, duplicate sequence rejection and the next ordered measurement. Three production stereo frames showed nonzero model and beam coverage for both physical hands in both eyes."
+            },
             "vr700_pose_relay": {
               "component_lock": "6fc0271",
               "session_manager": "6020d54",
@@ -2109,6 +2115,12 @@
               ],
               "window_picker": "Two native terminal windows opened the picker from the running slot. Its handle moved 0.1244 m and its shell close control dismissed it.",
               "notifications": "Four D-Bus notices exercised paging, individual dismissal and clear-all.",
+              "vr700_settings_launch": {
+                "component_lock": "34a91b4",
+                "shell_version": "0.3.28+lumen18",
+                "gear": "Old binary reproduced the scan-thread failure. Installed fix opened Settings from Control Center three times on one compositor PID. Each cycle produced a dual-eye readback with both panels present and Settings exited cleanly.",
+                "remaining": "The Wayland launcher may report a mapped-window timeout for the native spatial applet."
+              },
               "private_stereo_pairs": 12,
               "production": "VR700 desktop and tracking restored. MIX unavailable for production update and device acceptance."
             }
