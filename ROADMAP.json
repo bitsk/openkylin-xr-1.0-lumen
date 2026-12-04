@@ -2251,7 +2251,9 @@
             "title": "Vultra-Direct 静态 FFR、手柄同步与三项入窗 GPU P95",
             "status": "device_partial",
             "device_ab_verified": false,
-            "pending_acceptance": "Run the normal C3 thermal and graphics regression matrix, including a matched bimanual native pair, with zero GPU faults, recoveries and device losses throughout.",
+            "pending_acceptance": "The thermally matched 72 Hz C3 entry had 0/288 missed refreshes and lower Warp plus band P95. Band P95 rose from 3.971510 to 4.022917 ms. Promotion requires all three P95 improvements and the remaining graphics and stability checks.",
+            "mix_hardware_verified": false,
+            "wearer_accepted": false,
             "spec": "docs/performance-architecture.md",
             "repos": [
               "vultra-compositor",
