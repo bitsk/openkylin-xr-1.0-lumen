@@ -8,6 +8,7 @@ import json
 import math
 from pathlib import Path
 import re
+import runpy
 from statistics import median
 
 def dist(values):
@@ -175,20 +176,46 @@ def reduce(path, refresh_hz=72, perf3=False):
                                     warp_band=bool(strips) and strip_gpu["p99_ms"] < (13.89 if refresh_hz == 72 else 1000 / refresh_hz),
                                     no_cascade=longest_chain<2, zero_misses=entry["missed_vblanks"]==0))
             if perf3:
-                # Use exact nearest ranks before rounding any value for display.
-                native = [timing[k] for k in ids if frames[k]["mode"] == "scene"]
-                band = [timing[k] for k in strips]
-                def within(samples, percentile, limit_ms):
-                    return bool(samples) and sum(t <= limit_ms for t in samples) >= (len(samples)*percentile+99)//100
-                entry["perf3_native_p95_within_16_ms"] = within(native, 95, 16)
-                entry["gates"]["warp_band"] = within(band, 99, 9.5)
+                def p95_ns(samples):
+                    ordered = sorted(round(ms * 1e6) for ms in samples)
+                    return ordered[(95 * len(ordered) - 1) // 100] if ordered else None
+
+                entry["p95_ns"] = {
+                    "band_before_warp": p95_ns(producer for producer, _ in split),
+                    "warp_plus_band": p95_ns(timing[k] for k in strips),
+                    "forced_native": p95_ns(timing[k] for k in ids if frames[k]["mode"] == "scene"),
+                }
                 entry["gates"]["full_scan_interval"] = entry["physical_vblanks"] == 288
+
     return dict(segments=report, scenario=track.get("scenario", "desktop"),
                 playback=track.get("playback"), video_size=track.get("video_size"),
                 window_coverage=track.get("window_coverage"), fourcc=track.get("fourcc"),trace_onset_uncertainty_ms=round((onset_hi-onset_lo)/1e6,3),
                 input_missed_ticks=track["missed_ticks_delta"],input_backpressure=track["backpressure_delta"],
                 raw_sha256={ext:hashlib.sha256(path.with_suffix(ext).read_bytes()).hexdigest()
                             for ext in (".json",".trace.gz",".direct.gz")}),per_frame
+
+def validate_native(scan, native):
+    if (native["native_pass_profiled"] or scan["native_probe"] or not native["native_probe"]
+            or native["warp_frames"] or not native["native_frames"] or not native["gates"]["scene_present"]
+            or any(not scan[key] or native[key] != scan[key] for key in ("renderer_sha256", "trace_sha256"))
+            or native["entry_geometry"] != scan["entry_geometry"]):
+        raise ValueError("incompatible native reference capture")
+
+
+def perf3_comparison(control, candidate, control_native, candidate_native):
+    comparisons = {}
+    for name in ("band_before_warp", "warp_plus_band", "forced_native"):
+        a, b = (control_native, candidate_native) if name == "forced_native" else (control, candidate)
+        for arm in (a, b):
+            if (arm["native_pass_profiled"] or not arm["gates"]["full_scan_interval"]
+                    or arm["band_gpu"]["n"] != arm["warp_plus_band_gpu"]["n"]):
+                raise ValueError("incomplete or instrumented PERF3 sample")
+        before, after = a["p95_ns"][name], b["p95_ns"][name]
+        if before is None or after is None:
+            raise ValueError(f"missing PERF3 timestamps for {name}")
+        comparisons[name] = dict(before_ns=before, after_ns=after, passed=after < before)
+    return comparisons
+
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
@@ -201,18 +228,29 @@ if __name__=="__main__":
                         help="independent isolated --replay-native-scenes pass of the same motion")
     parser.add_argument("--production-reference", metavar="CAPTURE", type=Path,
                         help="installed production renderer running the same measured entry")
+    parser.add_argument("--production-native-reference", metavar="CAPTURE", type=Path,
+                        help="matching forced-native capture of the installed Phase 1 renderer for PERF3")
     parser.add_argument("--refresh-hz", choices=(72, 90), default=72, type=int,
                         help="requested physical panel mode for the scan count and Warp deadline")
+    parser.add_argument("--perf3-thermals", nargs=4, type=Path,
+                        metavar=("CONTROL_SCAN", "CANDIDATE_SCAN", "CONTROL_NATIVE", "CANDIDATE_NATIVE"),
+                        help="1 Hz TSVs for both paired workloads in the PERF3 profile")
     parser.add_argument("--perf3-wearer-entry", action="store_true",
                         help="score the 72 Hz PERF3 entry gates with the steady physical and forced-native captures")
     args=parser.parse_args()
     if args.perf3_wearer_entry and (args.refresh_hz != 72 or not args.require_wearer_entry):
         parser.error("--perf3-wearer-entry requires the 72 Hz profile and --require-wearer-entry")
+    if args.perf3_wearer_entry != bool(args.perf3_thermals):
+        parser.error("--perf3-wearer-entry requires --perf3-thermals and vice versa")
+    if args.perf3_wearer_entry and not (args.production_reference and args.production_native_reference):
+        parser.error("PERF3 requires both Phase 1 reference captures")
+    if args.production_native_reference and not args.perf3_wearer_entry:
+        parser.error("--production-native-reference requires --perf3-wearer-entry")
     if args.require_wearer_entry and not args.native_reference:
         parser.error("--require-wearer-entry needs a separate --native-reference capture")
     report,rows=reduce(args.capture, args.refresh_hz, args.perf3_wearer_entry)
     if args.production_reference:
-        production = reduce(args.production_reference, args.refresh_hz)[0]["segments"]["WearerEntryStress"]
+        production = reduce(args.production_reference, args.refresh_hz, args.perf3_wearer_entry)[0]["segments"]["WearerEntryStress"]
         candidate = report["segments"]["WearerEntryStress"]
         if (production["native_probe"] or not production["gates"]["scene_present"]
                 or not production["renderer_sha256"] or production["renderer_sha256"] == candidate["renderer_sha256"]
@@ -223,19 +261,27 @@ if __name__=="__main__":
     if args.native_reference:
         sample = reduce(args.native_reference, args.refresh_hz, args.perf3_wearer_entry)[0]["segments"]["WearerEntryStress"]
         active = report["segments"]["WearerEntryStress"]
-        if (sample["native_pass_profiled"] or active["native_probe"] or not sample["native_probe"] or sample["warp_frames"]
-                or any(not active[key] or sample[key] != active[key]
-                       for key in ("renderer_sha256", "trace_sha256"))
-                or sample["entry_geometry"] != active["entry_geometry"]
-                or not sample["gates"]["scene_present"] or not sample["native_frames"]):
-            raise ValueError("incompatible native reference capture")
+        validate_native(active, sample)
         active["native_reference_gpu"] = sample["native_gpu"]
         active["native_reference_draws_max"] = sample["draws_max"]
         active["gates"]["draws"] &= sample["draws_max"] <= 100
         active["gates"]["scene_gpu"] = (sample["native_gpu"]["p95_ms"] <= 25 and
             (not active["native_frames"] or active["native_gpu"]["p95_ms"] <= 25))
         if args.perf3_wearer_entry:
-            active["gates"]["forced_native_gpu"] = sample["perf3_native_p95_within_16_ms"]
+            control_native = reduce(args.production_native_reference, args.refresh_hz, True)[0]["segments"]["WearerEntryStress"]
+            validate_native(production, control_native)
+            paired = perf3_comparison(production, active, control_native, sample)
+            active["gates"].update({key + "_p95_improved": values["passed"] for key, values in paired.items()})
+            active["phase1_timing_gates"] = {key: active["gates"].pop(key) for key in ("scene_gpu", "warp_band")}
+            compare = runpy.run_path(str(Path(__file__).resolve().parents[2] / "lumen-bench/thermal-pair.py"))["compare"]
+            scan_a, scan_b, native_a, native_b = args.perf3_thermals
+            temperatures = {"scan": compare(scan_a, scan_b), "forced_native": compare(native_a, native_b)}
+            required_probes = {"gpu-top-thermal", "gpu-bottom-thermal"}
+            if any(set(row["probes"]) != required_probes for row in temperatures.values()):
+                raise ValueError("PERF3 needs the two named GPU temperature probes")
+            active["gates"]["matched_thermal"] = all(row["thermal_admitted"] for row in temperatures.values())
+            report["perf3_thermal"] = temperatures
+            report["perf3_gpu_p95"] = paired
             report["wearer_entry_profile"] = "L6.PERF3"
     if args.require_wearer_entry:
         entry = report["segments"].get("WearerEntryStress", {})

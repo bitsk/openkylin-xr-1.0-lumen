@@ -6,7 +6,8 @@ import tempfile
 import unittest
 
 
-read_kms = runpy.run_path(str(Path(__file__).with_name("reduce-dynamic-motion.py")))["read_kms"]
+reducer = runpy.run_path(str(Path(__file__).with_name("reduce-dynamic-motion.py")))
+read_kms = reducer["read_kms"]
 
 
 class KmsTraceTest(unittest.TestCase):
@@ -31,6 +32,33 @@ class KmsTraceTest(unittest.TestCase):
             vblanks, flips = read_kms(path)
         self.assertEqual(vblanks, {10: 1000000000, 11: 1014000000, 12: 1028000000, 13: 1042000000})
         self.assertEqual(flips, {10, 12})
+
+
+class Perf3Test(unittest.TestCase):
+    def sample(self, before_band, combined, forced):
+        return dict(
+            native_pass_profiled=False, gates={"full_scan_interval": True},
+            band_gpu={"n": 285}, warp_plus_band_gpu={"n": 285},
+            p95_ns=dict(band_before_warp=before_band, warp_plus_band=combined, forced_native=forced),
+        )
+
+    def test_strict_paired_p95_uses_independent_native_capture(self):
+        a = self.sample(4100000, 10900000, 5000000)
+        b = self.sample(4099999, 10900000, 4800000)
+        native_a = self.sample(None, None, 20200000)
+        native_b = self.sample(None, None, 20200001)
+        paired = reducer["perf3_comparison"](a, b, native_a, native_b)
+        self.assertTrue(paired["band_before_warp"]["passed"])
+        self.assertFalse(paired["warp_plus_band"]["passed"])
+        self.assertFalse(paired["forced_native"]["passed"])
+        self.assertEqual(paired["forced_native"]["before_ns"], 20200000)
+
+    def test_missing_split_timing_rejects_comparison(self):
+        a = self.sample(4100000, 10900000, 20200000)
+        b = self.sample(4000000, 10800000, 20100000)
+        b["band_gpu"]["n"] -= 1
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            reducer["perf3_comparison"](a, b, a, b)
 
 
 if __name__ == "__main__":

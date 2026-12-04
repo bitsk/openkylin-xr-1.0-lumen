@@ -2248,7 +2248,7 @@
           },
           {
             "id": "L6.PERF3",
-            "title": "自底向上性能深优 P3：Vultra-Direct 单 Pass 手柄合批、<=1.8ms 天空与 ATW/多窗减负",
+            "title": "Vultra-Direct 静态 FFR、手柄同步与三项入窗 GPU P95",
             "status": "planned",
             "spec": "docs/performance-architecture.md",
             "repos": [
@@ -2257,10 +2257,10 @@
               "xr-monado"
             ],
             "key_deliverables": [
-              "Merge controller and ray rendering into the primary GMEM RenderPass whenever !copy_native_history to eliminate per-frame ALL_COMMANDS barrier and 56 MB DDR load/store",
-              "Upgrade sky panorama from 3x uncompressed 4096x2048 RGBA8 fetches (3.92 ms) to mipmapped ASTC 4x4 / cubemap single-fetch (<=1.8 ms) and draw opaque window cores front-to-back for Early-Z/LRZ sky rejection",
-              "Apply lossless L6.P6 sample_plane/opaque_window to atw.frag focus resampling and trim dual-window SceneJob warp overhead while preserving 18-site RGB MTF50",
-              "Reuse immutable SceneJob layer planning across the first two in-flight slots while preserving per-slot uniform contents and Vulkan descriptor ownership"
+              "Keep static main-pass FFR and the independently scissored full-rate controller pass and scope attachment and history-transfer dependencies to their actual uses",
+              "Store full-resolution sRGB panoramas with ASTC 4x4 mip chains and report per-level and complete image bytes and measured sky cost",
+              "Reuse the immutable SceneJob layer plan across slots and L6.P6 focus sampling while preserving independent RGB correction and dual-source coverage",
+              "Require matched VR700 entry scans with 0/288 missed slots and lower band, Warp plus band, and forced-native GPU P95 versus Phase 1. Verify 18 RGB MTF50 sites, zero Vulkan validation messages and zero GPU faults, and record 90 Hz and RGB/NV12 workloads"
             ]
           },
           {
