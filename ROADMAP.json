@@ -2197,6 +2197,13 @@
           },
           {
             "id": "L6.PERF1",
+            "vr700_wearer_entry_stress": {
+              "passed": true,
+              "package": "xr-shell-direct 0.3.28+lumen20",
+              "evidence": "prototypes/lumen-bench/baselines/vr700-perf1.json",
+              "section": "wearer_entry_stress",
+              "mix_hardware_verified": false
+            },
             "title": "自底向上性能深优 P1：实时调度（--fifo）、大小核隔离、CAP_SYS_NICE 与 GPU 防跌频",
             "status": "in_progress",
             "device_ab_verified": false,

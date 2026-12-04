@@ -45,16 +45,25 @@ def reduce(path):
     vblanks, flips = read_kms(path.with_suffix(".trace.gz"))
     frames, timing, visible = {}, {}, {}
     projections = {}
+    bands, strip_times = {}, {}
+    profiled_frames = set()
     with gzip.open(path.with_suffix(".direct.gz"), "rt") as log:
         for line in log:
             tag = line.partition(" ")[0]
-            if tag not in ("DIRECT_ATW","A081_COMP_TIMING","DIRECT_FRAME","DIRECT_OPENXR"):
+            if tag == "DIRECT_NATIVE_TIMING":
+                profiled_frames.add(int(re.search(r"\bframe=(\d+)", line)[1]))
+                continue
+            if tag not in ("DIRECT_ATW","A081_COMP_TIMING","DIRECT_FRAME","DIRECT_OPENXR","DIRECT_ATW_BAND","DIRECT_BAND_TIMING"):
                 continue
             d = dict(re.findall(r'(\w+)=([^\s]+)',line))
             if tag == "DIRECT_ATW":
                 frames[int(d["frame"])]=d
             elif tag == "A081_COMP_TIMING" and d.get("gpu_duration_valid")=="1" and "gpu_duration_ns" in d and "frame" in d:
                 timing[int(d["frame"])]=int(d["gpu_duration_ns"])/1e6
+            elif tag == "DIRECT_BAND_TIMING":
+                strip_times[int(d["scan"])] = (int(d["producer_ns"])/1e6, int(d["warp_ns"])/1e6)
+            elif tag == "DIRECT_ATW_BAND":
+                bands[int(d["scan"])]=d
             elif tag == "DIRECT_OPENXR":
                 projections[int(d["frame_id"])] = int(d["projection_layers"])
             elif tag == "DIRECT_FRAME":
@@ -80,6 +89,11 @@ def reduce(path):
         # continues. Flip deliveries carry the exact CRTC sequence independently.
         interval=median([(vblanks[b]-vblanks[a])/(b-a) for a,b in zip(ticks,ticks[1:])])
         ticks=range(ticks[0],ticks[-1]+1)
+        if name == "WearerEntryStress":
+            expected = 72 * (hi - lo) / 1e9
+            if (min(vblanks.values()) > lo or max(vblanks.values()) < hi
+                    or not math.floor(expected) - 1 <= len(ticks) <= math.ceil(expected) + 1):
+                raise ValueError("incomplete 72 Hz physical scan interval")
         done=[k for k in ticks if k in flips]
         missed, longest=0,0
         for k in ticks:
@@ -114,6 +128,52 @@ def reduce(path):
             distinct_sources=len({frames[k]["source_frame"] for k in ids}),
             native_frames=modes["scene"],warp_frames=modes["warp"],scan_pose_none=sum(frames[k]["tracked"]=="0" for k in ids),
             reuse_fallback_count=sum(int(frames[k]["reuse_fallback"]) for k in ids) if all("reuse_fallback" in frames[k] for k in ids) else None)
+        if name == "WearerEntryStress":
+            entry = report[name]
+            if len(track["window_poses"]) != 3 or set(track["endpoints"]) != {"dock","system_ui"}:
+                raise ValueError("incomplete three-window replay desktop")
+            if not all(k in visible and k in timing for k in ids):
+                raise ValueError("missing optical draw or GPU timestamp")
+            geometry = track.get("entry_geometry", {})
+            controls = geometry.get("controls", {})
+            loaded = (len(geometry.get("window_normals", [])) == 3
+                      and controls.get("grab") == 3 and controls.get("orb") == 3
+                      and all(controls.get(k, 0) > 0 for k in ("close", "minimize", "curve"))
+                      and any(r > 0 for r in geometry.get("dock_curve_radii_m", []))
+                      and geometry.get("translation_m") == .04
+                      and geometry.get("yaw_speed_deg_s") == 150)
+            strips = sorted(k for k in ids if k in bands)
+            abandoned = sum(
+                bands[a]["source"] != bands[b]["source"] and bands[a]["published"] == "0"
+                for a,b in zip(strips, strips[1:])
+            )
+            companion = any(visible[k]["companion_model"] != "none" for k in ids)
+            peak = max(int(visible[k]["draws"])+int(bands.get(k,{}).get("draws",0)) for k in ids)
+            measured_draws = bool(strips) and all("draws" in bands[k] for k in strips)
+            opaque = any(int(v.get("opaque_cores",0)) or int(v.get("culled_scissor_px",0))
+                         for k in ids for v in (visible[k],bands.get(k,{})))
+            chain = longest_chain = 0
+            for k in ids:
+                chain = chain+1 if frames[k]["reuse_fallback"]=="1" else 0
+                longest_chain = max(longest_chain,chain)
+            strip_gpu = dist([timing[k] for k in strips])
+            split = [strip_times[k] for k in strips if k in strip_times]
+            entry["native_pass_profiled"] = not profiled_frames.isdisjoint(ids)
+            entry["band_gpu"] = dist([producer for producer, _ in split])
+            entry["warp_after_band_gpu"] = dist([warp for _, warp in split])
+            scene_gpu = entry["native_gpu"]["p95_ms"]
+            masks = Counter(frames[k].get("reuse_reject_mask","unavailable") for k in ids)
+            entry.update(native_probe=all(frames[k].get("native_probe")=="1" for k in ids), draws_max=peak, strip_draw_counts_present=measured_draws,
+                         opaque_acceleration=opaque, warp_plus_band_gpu=strip_gpu,
+                         longest_fallback=longest_chain, reject_mask_counts=masks,
+                         companion_present=companion, abandoned_jobs=abandoned,
+                         entry_geometry=geometry, trace_sha256=track.get("trace_sha256"),
+                         renderer_sha256=track.get("renderer_sha256"),
+                         gates=dict(scene_present=loaded and companion, complete_jobs=bool(strips) and abandoned==0,
+                                    draws=measured_draws and peak<=100, opaque=opaque,
+                                    scene_gpu=scene_gpu is not None and scene_gpu<=25,
+                                    warp_band=bool(strips) and strip_gpu["p99_ms"]<13.89,
+                                    no_cascade=longest_chain<2, zero_misses=entry["missed_vblanks"]==0))
     return dict(segments=report, scenario=track.get("scenario", "desktop"),
                 playback=track.get("playback"), video_size=track.get("video_size"),
                 window_coverage=track.get("window_coverage"), fourcc=track.get("fourcc"),trace_onset_uncertainty_ms=round((onset_hi-onset_lo)/1e6,3),
@@ -126,7 +186,55 @@ if __name__=="__main__":
     parser.add_argument("capture",type=Path)
     parser.add_argument("summary",type=Path)
     parser.add_argument("frames",type=Path)
+    parser.add_argument("--require-wearer-entry", metavar="MTF_COMPARISON", type=Path,
+                        help="fail unless the complete wearer stress and all 18 RGB sites pass")
+    parser.add_argument("--native-reference", metavar="CAPTURE", type=Path,
+                        help="independent isolated --replay-native-scenes pass of the same motion")
+    parser.add_argument("--production-reference", metavar="CAPTURE", type=Path,
+                        help="installed production renderer running the same measured entry")
     args=parser.parse_args()
+    if args.require_wearer_entry and not args.native_reference:
+        parser.error("--require-wearer-entry needs a separate --native-reference capture")
     report,rows=reduce(args.capture)
+    if args.production_reference:
+        production = reduce(args.production_reference)[0]["segments"]["WearerEntryStress"]
+        candidate = report["segments"]["WearerEntryStress"]
+        if (production["native_probe"] or not production["gates"]["scene_present"]
+                or not production["renderer_sha256"] or production["renderer_sha256"] == candidate["renderer_sha256"]
+                or not production["trace_sha256"] or production["trace_sha256"] != candidate["trace_sha256"]
+                or production["entry_geometry"] != candidate["entry_geometry"]):
+            raise ValueError("incompatible production comparison capture")
+        report["production_reference"] = production
+    if args.native_reference:
+        sample = reduce(args.native_reference)[0]["segments"]["WearerEntryStress"]
+        active = report["segments"]["WearerEntryStress"]
+        if (sample["native_pass_profiled"] or active["native_probe"] or not sample["native_probe"] or sample["warp_frames"]
+                or any(not active[key] or sample[key] != active[key]
+                       for key in ("renderer_sha256", "trace_sha256"))
+                or sample["entry_geometry"] != active["entry_geometry"]
+                or not sample["gates"]["scene_present"] or not sample["native_frames"]):
+            raise ValueError("incompatible native reference capture")
+        active["native_reference_gpu"] = sample["native_gpu"]
+        active["native_reference_draws_max"] = sample["draws_max"]
+        active["gates"]["draws"] &= sample["draws_max"] <= 100
+        active["gates"]["scene_gpu"] = (sample["native_gpu"]["p95_ms"] <= 25 and
+            (not active["native_frames"] or active["native_gpu"]["p95_ms"] <= 25))
+    if args.require_wearer_entry:
+        entry = report["segments"].get("WearerEntryStress", {})
+        comparison = json.loads(args.require_wearer_entry.read_bytes())["comparison"]
+        sites = {(row["eye"], row["region"], row["channel"]) for row in comparison}
+        expected = {(eye, region, channel) for eye in (0,1)
+                    for region in ("left","center","right") for channel in "RGB"}
+        mtf_ok = sites == expected and len(comparison) == 18 and all(
+            row["passed"] and row["after"] >= row["before"] for row in comparison)
+        if not entry:
+            raise ValueError("missing WearerEntryStress segment")
+        gates = entry["gates"]
+        gates["rgb_mtf50"] = mtf_ok
+        entry["mtf50_compared_sites"] = len(sites)
+        report["passed"] = all(gates.values())
     args.summary.write_text(json.dumps(report,indent=2)+"\n")
     args.frames.write_bytes(gzip.compress(json.dumps(rows,separators=(",",":")).encode(),mtime=0))
+    if args.require_wearer_entry:
+        if not report["passed"]:
+            raise SystemExit("WearerEntryStress failed: " + ", ".join(k for k,v in gates.items() if not v))

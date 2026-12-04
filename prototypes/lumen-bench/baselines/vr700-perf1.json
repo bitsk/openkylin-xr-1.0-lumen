@@ -990,5 +990,170 @@
       "source": "openkylin-xr-integration",
       "commit": "4060e466769ecafe58f43ba2aa0daa19153ae6e2"
     }
+  },
+  "wearer_entry_stress": {
+    "scenario": "Three angled desktop windows and controls, curved dock, companion, 150 deg/s yaw and 0.04 m translation under raster, GPU and cognitive loads; four-second scoring interval.",
+    "method": "Separate normal physical flip and forced-native runs with the same executable and trajectory. Scored runs disable the additional sky-only profiling pass.",
+    "production_band_draw_counts_available": false,
+    "versions": {
+      "installed": "0.3.28+lumen19",
+      "candidate": "0.3.28+lumen20"
+    },
+    "production": {
+      "native_gpu": {
+        "n": 51,
+        "p50_ms": 33.0846,
+        "p95_ms": 72.3666,
+        "p99_ms": 86.8554
+      },
+      "warp_plus_band_gpu": {
+        "n": 121,
+        "p50_ms": 7.5241,
+        "p95_ms": 13.2991,
+        "p99_ms": 30.7389
+      },
+      "missed_vblanks": 115,
+      "physical_vblanks": 288,
+      "draws_max": 553,
+      "abandoned_jobs": 18,
+      "longest_fallback": 2
+    },
+    "candidate": {
+      "native_gpu": {
+        "n": 2,
+        "p50_ms": 6.3363,
+        "p95_ms": 6.9982,
+        "p99_ms": 6.9982
+      },
+      "warp_plus_band_gpu": {
+        "n": 281,
+        "p50_ms": 8.7336,
+        "p95_ms": 11.1312,
+        "p99_ms": 11.3897
+      },
+      "missed_vblanks": 0,
+      "physical_vblanks": 288,
+      "draws_max": 65,
+      "abandoned_jobs": 0,
+      "longest_fallback": 0
+    },
+    "forced_native": {
+      "gpu": {
+        "n": 237,
+        "p50_ms": 15.5206,
+        "p95_ms": 20.3215,
+        "p99_ms": 20.6727
+      },
+      "draws_max": 89,
+      "above_25_ms": 0
+    },
+    "thermal_gate": {
+      "last_30s_mean_gpu_c": [
+        52.1,
+        53.4
+      ],
+      "maximum_per_sensor_30s_window_delta_c": 1,
+      "preconditioning": "Warmup heat clients stopped before scoring. No additional profiling pass in either arm.",
+      "windows_c": {
+        "installed": {
+          "prior_30s": [
+            51.3,
+            51.56333333333333
+          ],
+          "last_30s": [
+            52.17333333333334,
+            52.54333333333334
+          ],
+          "active_gpu_c": [
+            52.67,
+            52.1
+          ]
+        },
+        "candidate": {
+          "prior_30s": [
+            51.25666666666667,
+            51.276666666666664
+          ],
+          "last_30s": [
+            52.123333333333335,
+            52.166666666666664
+          ],
+          "active_gpu_c": [
+            53.13,
+            52.52
+          ]
+        },
+        "forced_native": {
+          "prior_30s": [
+            51.78,
+            51.693333333333335
+          ],
+          "last_30s": [
+            51.92666666666666,
+            52.31333333333333
+          ],
+          "active_gpu_c": [
+            54.08,
+            53.08
+          ]
+        }
+      },
+      "excluded_production_preconditioning_means_c": [
+        54.9067,
+        51.3633,
+        51.4117,
+        54.9633
+      ]
+    },
+    "previous_admitted_production": {
+      "mean_gpu_c": 52.11,
+      "native_gpu": {
+        "n": 31,
+        "p50_ms": 39.7318,
+        "p95_ms": 62.8571,
+        "p99_ms": 67.0735
+      },
+      "warp_plus_band_gpu": {
+        "n": 150,
+        "p50_ms": 7.709,
+        "p95_ms": 16.0974,
+        "p99_ms": 40.6671
+      },
+      "missed_vblanks": 107,
+      "physical_vblanks": 288,
+      "draws_max": 555,
+      "abandoned_jobs": 14,
+      "longest_fallback": 2
+    },
+    "previous_forced_native": {
+      "samples": 214,
+      "p95_ms": 28.1794,
+      "above_25_ms": 18,
+      "above_25_without_cover": 18
+    },
+    "diagnostic": {
+      "historical_native_ms": 35.087967,
+      "matched_phase_offset_ms": 4.727,
+      "historical_visible": 16,
+      "matched_visible": 15,
+      "sky_only_ms": 2.704062,
+      "full_pass_ms": 31.512551,
+      "surface_increment_ms": 28.808489,
+      "method": "Independent GPU pass intervals on the earlier renderer at the closest same-direction pose. The historical trace recorded a single total."
+    },
+    "mtf50_sites": 18,
+    "mtf50_max_absolute_delta": 0,
+    "gates": {
+      "scene_present": true,
+      "complete_jobs": true,
+      "draws": true,
+      "opaque": true,
+      "scene_gpu": true,
+      "warp_band": true,
+      "no_cascade": true,
+      "zero_misses": true,
+      "rgb_mtf50": true
+    },
+    "physical_wearer_retest": false
   }
 }
