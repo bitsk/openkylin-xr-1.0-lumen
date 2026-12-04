@@ -8,6 +8,19 @@ import numpy as np
 from chart import PANEL, SOURCE, REGIONS, SLOPE, edge_crossing
 
 
+def verify_focus_warp(meta, scan):
+    if (scan["mode"] != "warp" or meta["mode"] != "warp"
+            or int(scan["frame"]) != meta["frame"] or int(scan["source_frame"]) != meta["source_frame"]
+            or not 0 <= meta["source_frame"] <= int(scan["completed_frame"]) < meta["frame"]
+            or int(scan["tracked"]) != 1 or meta["source_latch_ns"] >= meta["latch_ns"]
+            or int(scan["latch_ns"]) != meta["latch_ns"] or int(scan["source_latch_ns"]) != meta["source_latch_ns"]
+            or int(scan["focus_original"]) != 1 or meta["focus_direct_eligible"] is not True
+            or min(int(scan[k]) for k in ("focus_core_left_px", "focus_core_right_px")) <= 0
+            or meta["source_positions"] != meta["positions"] or meta["source_rotations"] != meta["rotations"]
+            or float(meta["angle_degrees"]) != 0 or int(scan["scene_revision"]) != int(scan["source_revision"])):
+        raise ValueError("Expected matching static ATW readback and retired original-focus history in both eyes")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("exact", type=Path)
@@ -16,7 +29,12 @@ def main():
     ap.add_argument("--baseline", type=Path, help="compare all 18 sites against a matching baseline report")
     ap.add_argument("--vr700-layout", type=Path,
                     help="front-facing chart surface from the VR700 Direct GetLayout response")
+    ap.add_argument("--atw-focus-scan", type=Path,
+                    help="matching DIRECT_ATW record for a static original-focus warp chart")
     args = ap.parse_args()
+    if args.atw_focus_scan and not args.vr700_layout:
+        ap.error("--atw-focus-scan requires --vr700-layout")
+    capture_mode = "warp" if args.atw_focus_scan else "scene"
     channel_indices = (0, 1, 2)
     origins = [(-.0317, 0., 0.), (.0317, 0., 0.)]
     centre, size = (0., 0., -1.), (1.8, 1.0125)
@@ -24,12 +42,14 @@ def main():
     if args.vr700_layout:
         geometry = json.loads(args.vr700_layout.read_bytes())
         meta = json.loads(args.panel.with_suffix(".json").read_bytes())
-        if (meta["mode"] != "scene" or meta["rotations"] != [[0, 0, 0, 1]] * 2
+        if args.atw_focus_scan:
+            verify_focus_warp(meta, json.loads(args.atw_focus_scan.read_bytes()))
+        if (meta["mode"] != capture_mode or meta["rotations"] != [[0, 0, 0, 1]] * 2
                 or meta["viewports"] != [[0, 0, 1920, 1832], [0, 1832, 1920, 1832]]
                 or geometry["logical_size"] != list(SOURCE)
                 or geometry["right"] != [1, 0, 0] or geometry["down"] != [0, -1, 0]
                 or geometry["curve_radius_m"] != 0):
-            raise ValueError("Expected a native, unrotated full-resolution VR700 chart")
+            raise ValueError("Expected a matching unrotated full-resolution VR700 chart")
         channel_indices = {"BGRA8_SRGB": (2, 1, 0), "RGBA8_SRGB": (0, 1, 2)}[meta["format"]]
         origins, centre, size = meta["positions"], geometry["position_m"], geometry["size_m"]
         half_width = half_height = .0594416876  # qiyu_vr700_profile
@@ -108,8 +128,16 @@ def main():
                 "regions": reports,
             }
         )
+    result["capture_mode"] = capture_mode
+    if args.atw_focus_scan:
+        result["focus_warp"] = {"frame": meta["frame"], "source_frame": meta["source_frame"]}
+        result["chart_geometry"] = {"eye_origins": origins, "centre": centre, "size": size}
     if args.baseline:
         baseline = json.loads(args.baseline.read_bytes())
+        if baseline.get("capture_mode", "scene") != capture_mode:
+            raise ValueError("compare native charts with native charts and focus warps with focus warps")
+        if args.atw_focus_scan and baseline.get("chart_geometry") != result["chart_geometry"]:
+            raise ValueError("focus warp baseline and candidate must use the same eye and chart positions")
         if baseline.get("optical_map_sha256") != result["optical_map_sha256"]:
             raise ValueError("measure the baseline and candidate with the same calibrated map")
         reference = baseline["eyes"]
