@@ -41,11 +41,26 @@ def read_kms(path):
     return vblanks, flips
 
 
+def controller_coverage(frames, events):
+    # Changes can precede the first scored frame. A truncated log cannot establish
+    # the initial state until the renderer has actually reported it.
+    changes = iter(sorted(events.items()))
+    change = next(changes, None)
+    mask = "unknown"
+    coverage = Counter()
+    for frame in sorted(frames):
+        while change is not None and change[0] <= frame:
+            mask = change[1]
+            change = next(changes, None)
+        coverage[mask] += 1
+    return dict(coverage)
+
+
 def reduce(path, refresh_hz=72, perf3=False):
     track = json.loads(path.with_suffix(".json").read_bytes())
     vblanks, flips = read_kms(path.with_suffix(".trace.gz"))
     frames, timing, visible = {}, {}, {}
-    projections = {}
+    projections, controller_events = {}, {}
     bands, strip_times = {}, {}
     profiled_frames = set()
     with gzip.open(path.with_suffix(".direct.gz"), "rt") as log:
@@ -54,13 +69,15 @@ def reduce(path, refresh_hz=72, perf3=False):
             if tag == "DIRECT_NATIVE_TIMING":
                 profiled_frames.add(int(re.search(r"\bframe=(\d+)", line)[1]))
                 continue
-            if tag not in ("DIRECT_ATW","A081_COMP_TIMING","DIRECT_FRAME","DIRECT_OPENXR","DIRECT_ATW_BAND","DIRECT_BAND_TIMING"):
+            if tag not in ("DIRECT_ATW","A081_COMP_TIMING","DIRECT_FRAME","DIRECT_OPENXR","DIRECT_CONTROLLERS","DIRECT_ATW_BAND","DIRECT_BAND_TIMING"):
                 continue
             d = dict(re.findall(r'(\w+)=([^\s]+)',line))
             if tag == "DIRECT_ATW":
                 frames[int(d["frame"])]=d
             elif tag == "A081_COMP_TIMING" and d.get("gpu_duration_valid")=="1" and "gpu_duration_ns" in d and "frame" in d:
                 timing[int(d["frame"])]=int(d["gpu_duration_ns"])/1e6
+            elif tag == "DIRECT_CONTROLLERS":
+                controller_events[int(d["frame"])] = f"{d['hands']}/{d['visuals']}"
             elif tag == "DIRECT_BAND_TIMING":
                 strip_times[int(d["scan"])] = (int(d["producer_ns"])/1e6, int(d["warp_ns"])/1e6)
             elif tag == "DIRECT_ATW_BAND":
@@ -176,6 +193,8 @@ def reduce(path, refresh_hz=72, perf3=False):
                                     warp_band=bool(strips) and strip_gpu["p99_ms"] < (13.89 if refresh_hz == 72 else 1000 / refresh_hz),
                                     no_cascade=longest_chain<2, zero_misses=entry["missed_vblanks"]==0))
             if perf3:
+                entry["controller_coverage"] = controller_coverage(ids, controller_events)
+
                 def p95_ns(samples):
                     ordered = sorted(round(ms * 1e6) for ms in samples)
                     return ordered[(95 * len(ordered) - 1) // 100] if ordered else None
@@ -270,6 +289,11 @@ if __name__=="__main__":
         if args.perf3_wearer_entry:
             control_native = reduce(args.production_native_reference, args.refresh_hz, True)[0]["segments"]["WearerEntryStress"]
             validate_native(production, control_native)
+            hands_a, hands_b = control_native["controller_coverage"], sample["controller_coverage"]
+            report["forced_native_controller_frames"] = {"control": hands_a, "candidate": hands_b}
+            # A renderer that silently loses the replay hands renders a different workload.
+            active["gates"]["forced_native_controller_state"] = (
+                set(hands_a) == set(hands_b) and bool(hands_a) and "unknown" not in hands_a)
             paired = perf3_comparison(production, active, control_native, sample)
             active["gates"].update({key + "_p95_improved": values["passed"] for key, values in paired.items()})
             active["phase1_timing_gates"] = {key: active["gates"].pop(key) for key in ("scene_gpu", "warp_band")}

@@ -53,6 +53,11 @@ class Perf3Test(unittest.TestCase):
         self.assertFalse(paired["forced_native"]["passed"])
         self.assertEqual(paired["forced_native"]["before_ns"], 20200000)
 
+    def test_controller_coverage_uses_latest_actual_state(self):
+        coverage = reducer["controller_coverage"]
+        self.assertEqual(coverage([8, 9, 10], {7: "3/3", 10: "0/3"}), {"3/3": 2, "0/3": 1})
+        self.assertEqual(coverage([8, 9], {9: "3/3"}), {"unknown": 1, "3/3": 1})
+
     def test_missing_split_timing_rejects_comparison(self):
         a = self.sample(4100000, 10900000, 20200000)
         b = self.sample(4000000, 10800000, 20100000)
