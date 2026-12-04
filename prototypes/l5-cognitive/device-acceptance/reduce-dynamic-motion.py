@@ -17,6 +17,17 @@ def dist(values):
         return round(values[math.ceil(p * len(values))-1], 4) if values else None
     return dict(n=len(values), p50_ms=quantile(.5), p95_ms=quantile(.95), p99_ms=quantile(.99))
 
+def gpu_percentile_ns(samples_ms, percentile):
+    ns = sorted(round(ms * 1e6) for ms in samples_ms)
+    return ns[(percentile * len(ns) - 1) // 100] if ns else None
+
+
+def both_hands_rendered(sample):
+    return (sample["native_frames"] > 0
+            and sample["controller_coverage"] == {"3/3": sample["native_frames"]}
+            and sample["isolated_stereo_hands"] == sample["native_frames"])
+
+
 def read_kms(path):
     vblanks, flips, pending = {}, set(), {}
     with gzip.open(path, "rt") as stream:
@@ -60,7 +71,7 @@ def reduce(path, refresh_hz=72, perf3=False):
     track = json.loads(path.with_suffix(".json").read_bytes())
     vblanks, flips = read_kms(path.with_suffix(".trace.gz"))
     frames, timing, visible = {}, {}, {}
-    projections, controller_events = {}, {}
+    projections, controller_events, stereo_events = {}, {}, {}
     bands, strip_times = {}, {}
     profiled_frames = set()
     with gzip.open(path.with_suffix(".direct.gz"), "rt") as log:
@@ -77,7 +88,10 @@ def reduce(path, refresh_hz=72, perf3=False):
             elif tag == "A081_COMP_TIMING" and d.get("gpu_duration_valid")=="1" and "gpu_duration_ns" in d and "frame" in d:
                 timing[int(d["frame"])]=int(d["gpu_duration_ns"])/1e6
             elif tag == "DIRECT_CONTROLLERS":
-                controller_events[int(d["frame"])] = f"{d['hands']}/{d['visuals']}"
+                frame = int(d["frame"])
+                controller_events[frame] = f"{d['hands']}/{d['visuals']}"
+                stereo_events[frame] = (d.get("stereo") == "2" and d.get("source") == "isolated-replay"
+                                        and d["hands"] == "3" and d["visuals"] == "3")
             elif tag == "DIRECT_BAND_TIMING":
                 strip_times[int(d["scan"])] = (int(d["producer_ns"])/1e6, int(d["warp_ns"])/1e6)
             elif tag == "DIRECT_ATW_BAND":
@@ -195,15 +209,17 @@ def reduce(path, refresh_hz=72, perf3=False):
             if perf3:
                 entry["controller_coverage"] = controller_coverage(ids, controller_events)
 
-                def p95_ns(samples):
-                    ordered = sorted(round(ms * 1e6) for ms in samples)
-                    return ordered[(95 * len(ordered) - 1) // 100] if ordered else None
-
-                entry["p95_ns"] = {
-                    "band_before_warp": p95_ns(producer for producer, _ in split),
-                    "warp_plus_band": p95_ns(timing[k] for k in strips),
-                    "forced_native": p95_ns(timing[k] for k in ids if frames[k]["mode"] == "scene"),
+                entry["isolated_stereo_hands"] = controller_coverage(ids, stereo_events).get(True, 0)
+                costs = {
+                    "band_before_warp": [producer for producer, _ in split],
+                    "warp_plus_band": [timing[k] for k in strips],
+                    "forced_native": [timing[k] for k in ids if frames[k]["mode"] == "scene"],
                 }
+                entry["p95_ns"] = {key: gpu_percentile_ns(values, 95) for key, values in costs.items()}
+                entry["p99_ns"] = {key: gpu_percentile_ns(values, 99) for key, values in costs.items()}
+                for key in ("band_before_warp", "warp_plus_band"):
+                    p99 = entry["p99_ns"][key]
+                    entry["gates"][key + "_deadline"] = p99 is not None and p99 < 13_890_000
                 entry["gates"]["full_scan_interval"] = entry["physical_vblanks"] == 288
 
     return dict(segments=report, scenario=track.get("scenario", "desktop"),
@@ -293,9 +309,10 @@ if __name__=="__main__":
             report["forced_native_controller_frames"] = {"control": hands_a, "candidate": hands_b}
             # A renderer that silently loses the replay hands renders a different workload.
             active["gates"]["forced_native_controller_state"] = (
-                set(hands_a) == set(hands_b) and bool(hands_a) and "unknown" not in hands_a)
+                both_hands_rendered(control_native) and both_hands_rendered(sample))
             paired = perf3_comparison(production, active, control_native, sample)
             active["gates"].update({key + "_p95_improved": values["passed"] for key, values in paired.items()})
+            # The PERF3 deadline above uses device nanoseconds before display rounding.
             active["phase1_timing_gates"] = {key: active["gates"].pop(key) for key in ("scene_gpu", "warp_band")}
             compare = runpy.run_path(str(Path(__file__).resolve().parents[2] / "lumen-bench/thermal-pair.py"))["compare"]
             scan_a, scan_b, native_a, native_b = args.perf3_thermals

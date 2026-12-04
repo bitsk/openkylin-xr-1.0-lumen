@@ -58,6 +58,21 @@ class Perf3Test(unittest.TestCase):
         self.assertEqual(coverage([8, 9, 10], {7: "3/3", 10: "0/3"}), {"3/3": 2, "0/3": 1})
         self.assertEqual(coverage([8, 9], {9: "3/3"}), {"unknown": 1, "3/3": 1})
 
+    def test_forced_native_requires_two_rendered_hands_in_every_stereo_frame(self):
+        accepted = reducer["both_hands_rendered"]
+        def sample(coverage, isolated):
+            return dict(native_frames=sum(coverage.values()), controller_coverage=coverage, isolated_stereo_hands=isolated)
+        self.assertTrue(accepted(sample({"3/3": 288}, 288)))
+        for coverage, isolated in [({}, 0), ({"0/3": 288}, 0), ({"3/3": 87, "0/3": 1}, 87),
+                                   ({"unknown": 1, "3/3": 287}, 287), ({"3/3": 288}, 0)]:
+            self.assertFalse(accepted(sample(coverage, isolated)))
+
+    def test_p99_preserves_nanoseconds_at_scan_deadline(self):
+        p99 = reducer["gpu_percentile_ns"]
+        self.assertEqual(p99([4.0] * 98 + [13.889999, 15.0], 99), 13_889_999)
+        self.assertEqual(p99([4.0] * 98 + [13.89, 15.0], 99), 13_890_000)
+        self.assertIsNone(p99([], 99))
+
     def test_missing_split_timing_rejects_comparison(self):
         a = self.sample(4100000, 10900000, 20200000)
         b = self.sample(4000000, 10800000, 20100000)
