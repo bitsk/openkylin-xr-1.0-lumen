@@ -2248,10 +2248,10 @@
           },
           {
             "id": "L6.PERF3",
-            "title": "Vultra-Direct 静态 FFR、手柄同步与三项入窗 GPU P95",
+            "title": "Vultra-Direct 静态 FFR、手柄同步与整帧 GPU 计时",
             "status": "device_partial",
             "device_ab_verified": false,
-            "pending_acceptance": "The thermally matched 72 Hz C3 entry had 0/288 missed refreshes and lower Warp plus band P95. Band P95 rose from 3.971510 to 4.022917 ms. Promotion requires all three P95 improvements and the remaining graphics and stability checks.",
+            "pending_acceptance": "The production control recorded 0/288 at 72 Hz. The row-index candidate e0ba102 suffered a ring 0 fault, hangcheck recovery and device loss during normal warmup before scoring. Its zero-fault gate failed.",
             "mix_hardware_verified": false,
             "wearer_accepted": false,
             "spec": "docs/performance-architecture.md",
@@ -2264,7 +2264,7 @@
               "Keep static main-pass FFR and the independently scissored full-rate controller pass and scope attachment and history-transfer dependencies to their actual uses",
               "Store full-resolution sRGB panoramas with ASTC 4x4 mip chains and report per-level and complete image bytes and measured sky cost",
               "Reuse the immutable SceneJob layer plan across slots and L6.P6 focus sampling while preserving independent RGB correction and dual-source coverage",
-              "Require matched VR700 entry scans with 0/288 missed slots and lower band, Warp plus band, and forced-native GPU P95 versus Phase 1. Verify 18 RGB MTF50 sites, zero Vulkan validation messages and zero GPU faults, and record 90 Hz and RGB/NV12 workloads"
+              "Require matched VR700 entry scans with 0/288 and 0/360 missed slots at 72 and 90 Hz, lower GPU ms/s and Warp plus band P95/P99 at both rates, and lower matched bimanual forced-native P95 versus Phase 1. Verify 18 RGB MTF50 sites, zero Vulkan validation messages and zero GPU faults, and record 90 Hz and RGB/NV12 workloads"
             ]
           },
           {

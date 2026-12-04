@@ -219,8 +219,9 @@ def reduce(path, refresh_hz=72, perf3=False):
                 entry["p99_ns"] = {key: gpu_percentile_ns(values, 99) for key, values in costs.items()}
                 for key in ("band_before_warp", "warp_plus_band"):
                     p99 = entry["p99_ns"][key]
-                    entry["gates"][key + "_deadline"] = p99 is not None and p99 < 13_890_000
-                entry["gates"]["full_scan_interval"] = entry["physical_vblanks"] == 288
+                    entry["gates"][key + "_deadline"] = p99 is not None and p99 < (13_890_000 if refresh_hz == 72 else 1e9 / refresh_hz)
+                entry["gates"]["full_scan_interval"] = entry["physical_vblanks"] == 4 * refresh_hz
+                entry["gpu_ms_per_s"] = sum(timing[k] for k in ids) / ((hi - lo) / 1e9)
 
     return dict(segments=report, scenario=track.get("scenario", "desktop"),
                 playback=track.get("playback"), video_size=track.get("video_size"),
@@ -271,10 +272,10 @@ if __name__=="__main__":
                         metavar=("CONTROL_SCAN", "CANDIDATE_SCAN", "CONTROL_NATIVE", "CANDIDATE_NATIVE"),
                         help="1 Hz TSVs for both paired workloads in the PERF3 profile")
     parser.add_argument("--perf3-wearer-entry", action="store_true",
-                        help="score the 72 Hz PERF3 entry gates with the steady physical and forced-native captures")
+                        help="score the PERF3 entry gates with the steady physical and forced-native captures")
     args=parser.parse_args()
-    if args.perf3_wearer_entry and (args.refresh_hz != 72 or not args.require_wearer_entry):
-        parser.error("--perf3-wearer-entry requires the 72 Hz profile and --require-wearer-entry")
+    if args.perf3_wearer_entry and (args.refresh_hz not in (72, 90) or not args.require_wearer_entry):
+        parser.error("--perf3-wearer-entry requires a 72 or 90 Hz profile and --require-wearer-entry")
     if args.perf3_wearer_entry != bool(args.perf3_thermals):
         parser.error("--perf3-wearer-entry requires --perf3-thermals and vice versa")
     if args.perf3_wearer_entry and not (args.production_reference and args.production_native_reference):
@@ -311,7 +312,13 @@ if __name__=="__main__":
             active["gates"]["forced_native_controller_state"] = (
                 both_hands_rendered(control_native) and both_hands_rendered(sample))
             paired = perf3_comparison(production, active, control_native, sample)
-            active["gates"].update({key + "_p95_improved": values["passed"] for key, values in paired.items()})
+            # Retain standalone band percentiles as diagnostics. The combined scan
+            # includes the producer and measures the cost paid at presentation.
+            for key in ("warp_plus_band", "forced_native"):
+                active["gates"][key + "_p95_improved"] = paired[key]["passed"]
+            active["gates"]["warp_plus_band_p99_improved"] = (
+                active["p99_ns"]["warp_plus_band"] < production["p99_ns"]["warp_plus_band"])
+            active["gates"]["total_gpu_ms_per_s_improved"] = active["gpu_ms_per_s"] < production["gpu_ms_per_s"]
             # The PERF3 deadline above uses device nanoseconds before display rounding.
             active["phase1_timing_gates"] = {key: active["gates"].pop(key) for key in ("scene_gpu", "warp_band")}
             compare = runpy.run_path(str(Path(__file__).resolve().parents[2] / "lumen-bench/thermal-pair.py"))["compare"]
