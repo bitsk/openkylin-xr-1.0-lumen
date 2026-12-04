@@ -24,7 +24,7 @@ def read_kms(path):
                 a,b = map(int, re.search(r": (\d+)/(\d+)",line).groups())
                 if a != b:
                     raise ValueError("kernel trace overwritten")
-            event = re.search(r'^\s*(\S+?)\s+\[\d+\].*? (\d+\.\d+): (\w+): (.+)',line)
+            event = re.search(r'^\s*(\S.*?)\s+\[\d+\].*? (\d+\.\d+): (\w+): (.+)',line)
             if not event:
                 continue
             task, timestamp, tag, fields = event.groups()

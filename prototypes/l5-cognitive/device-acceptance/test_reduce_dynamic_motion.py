@@ -1,0 +1,37 @@
+"""Check KMS ftrace task names, flip pairing and unflipped scan slots."""
+import gzip
+from pathlib import Path
+import runpy
+import tempfile
+import unittest
+
+
+read_kms = runpy.run_path(str(Path(__file__).with_name("reduce-dynamic-motion.py")))["read_kms"]
+
+
+class KmsTraceTest(unittest.TestCase):
+    def test_multiword_and_singleword_tasks(self):
+        lines = [
+            "      scan-4 [001] ..... 1.000000: drm_vblank_event: crtc=0, seq=10, time=1000000000",
+            "      scan-4 [001] ..... 1.000200: dpu_crtc_complete_flip: id=1",
+            "      scan-4 [001] ..... 1.000300: drm_vblank_event_delivered: crtc=0, seq=10",
+            "  eye scan-5 [003] ..... 1.014000: drm_vblank_event: crtc=0, seq=11, time=1014000000",
+            "  eye scan-5 [003] ..... 1.014100: dpu_crtc_complete_flip: id=1",
+            "  app scan-6 [003] ..... 1.014200: drm_vblank_event_delivered: crtc=0, seq=11",
+            "  eye scan-5 [003] ..... 1.015500: drm_vblank_event_delivered: crtc=0, seq=11",
+            "  eye scan-5 [003] ..... 1.028000: drm_vblank_event: crtc=0, seq=12, time=1028000000",
+            "  eye scan-5 [003] ..... 1.028200: dpu_crtc_complete_flip: id=1",
+            "  eye scan-5 [003] ..... 1.028300: drm_vblank_event_delivered: crtc=0, seq=12",
+            "  eye scan-5 [003] ..... 1.042000: drm_vblank_event: crtc=0, seq=13, time=1042000000",
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "capture.trace.gz"
+            with gzip.open(path, "wt") as trace:
+                trace.write("\n".join(lines) + "\n")
+            vblanks, flips = read_kms(path)
+        self.assertEqual(vblanks, {10: 1000000000, 11: 1014000000, 12: 1028000000, 13: 1042000000})
+        self.assertEqual(flips, {10, 12})
+
+
+if __name__ == "__main__":
+    unittest.main()
