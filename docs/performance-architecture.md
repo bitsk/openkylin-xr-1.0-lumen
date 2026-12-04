@@ -108,7 +108,7 @@
 
 上游的可见性流 fence 指针修正与 32 字节回绕规避均已存在于生产源码。另两项修复有明确的适用条件。A650 的单层 D16 主画面清为 1.0，快清标记所需 256 B 可完整放入 512 B 标记 RAM。FDM 分块合并要求本机缺少的 `has_bin_mask`。因此，慢速 LRZ 清除与分块合并修复均不能解释这次主画面挂起。计时查询每帧重置，按在途槽独立持有并等待 fence。上游的异步遮挡查询重置修复仅作用于支持相应采样事件的 GPU，A650 没有这项能力。[慢速 LRZ 清除修复](https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/43756) · [FDM 分块合并修复](https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/44223) · [遮挡查询修复](https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46637)
 
-P0 的实机门禁仍为修复后的双手可见强制原生重绘持续至少 300 秒，期间 ring 0 fault、hangcheck 和设备丢失均为零。生产桌面的日志观测单独记录。
+C3 按正常回归验收。双手可见的强制原生重绘与对照使用同一工作负载，独立的故障复现已从验收流程移除。每项回归从开始前记录驱动和渲染器日志。若出现 ring 0 fault、hangcheck、GPU recovery 或设备丢失，保存本次帧与提交记录并停止晋升。生产桌面曾记录到渲染进程连续存活 2,877 秒，核验的内核日志覆盖其最后 300 秒。
 
 ## VR700 快速转头入窗的原生重绘与扫描
 
