@@ -2249,7 +2249,9 @@
           {
             "id": "L6.PERF3",
             "title": "Vultra-Direct 静态 FFR、手柄同步与三项入窗 GPU P95",
-            "status": "planned",
+            "status": "device_partial",
+            "device_ab_verified": false,
+            "blocker": "The Phase 1 production control lost its Vulkan device on A650 ring 0 during thermal admission of the fully visible bimanual native workload. A matched native pair and final device validation are outstanding.",
             "spec": "docs/performance-architecture.md",
             "repos": [
               "vultra-compositor",
