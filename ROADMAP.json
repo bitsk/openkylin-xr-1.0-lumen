@@ -2288,6 +2288,28 @@
               "Enable zero-copy GLAMOR DMA-BUF for Xwayland where supported and add dirty-widget partial raster caching in xr-shell-raster",
               "Verify 1-frame drop-late low-latency decode queueing in xr-synapse and prune noisy background timers"
             ]
+          },
+          {
+            "id": "L6.PERF5",
+            "title": "空间布局零穿模、PPD 分档窗口分辨率/大字号与原生面板去冗余超采样",
+            "status": "planned",
+            "device_ab_verified": false,
+            "mix_hardware_verified": false,
+            "wearer_accepted": false,
+            "spec": "docs/performance-architecture.md",
+            "repos": [
+              "hyperspace-wm",
+              "xr-wayland",
+              "xr-spatial-kit",
+              "xr-settings",
+              "openkylin-xr-integration"
+            ],
+            "key_deliverables": [
+              "Enforce non-intersecting 3D window placement and drag constraints in hyperspace-wm (default concentric arc slots with >= 3 deg separation; drag-to-reorder on the main arc or snap to a safe foreground depth shell with full 3D bounding-box clearance) so regular desktop scenes never trigger oblique plane splitting or CHECK_RANK per-pixel depth disambiguation",
+              "Apply DeviceCapabilityProfile-driven active high-res 2D window soft caps and background throttling in hyperspace-wm + xr-wayland (3-4 active full-size 2D windows per workspace on ~20 PPD SM8250-class standalone HMDs with overflow auto-shelved to Dock/workspace pills; suspend wl_surface.frame for hidden/shelved windows and throttle unfocused non-video 2D windows to 30 Hz)",
+              "Set ~20 PPD standalone HMD default 2D window sizing to 1280x800-1366x854 (scale=1) paired with 1.15x-1.25x typography/DPI scaling (GTK text-scaling-factor, QT_FONT_DPI=112-120, Xwayland Xft.dpi) to cut 2D pixel bandwidth 30%-36% while increasing physical pixel height per CJK glyph; keep higher-PPD profiles unconstrained via capability detection",
+              "Replace hardcoded 2.0x (max 2048 px) native shell panel supersampling in hyperspace-wm/src/spatial_ui.rs with projected-PPD raster scaling (1.25x-1.4x on ~20 PPD HMDs, 1.5x-2.0x on high-PPD displays), cutting native UI CPU rasterization, upload bytes, and VRAM by 45%-60% while keeping glass chrome in analytical SDF/uniforms with zero pixel repaint during animations"
+            ]
           }
         ]
       },
@@ -2307,6 +2329,7 @@
         "L6.PERF2",
         "L6.PERF3",
         "L6.PERF4",
+        "L6.PERF5",
         "L6.3"
       ]
     }
@@ -2314,6 +2337,7 @@
   "next_task_ids": [
     "L6.PERF3",
     "L6.PERF4",
+    "L6.PERF5",
     "L6.P6",
     "L6.P7",
     "L6.P8",
@@ -2400,14 +2424,37 @@
     "policy": "All active 1.0 repositories live side-by-side in openkylin-xr-1.0/ (evolved 0.x repos on single lumen/main worktree; split and newly created 1.0 repos on standalone main). Temporary feature worktrees must be removed once merged into lumen/main."
   },
   "post_1_0_deferred_apps": {
-    "target_phase": "1.1+ Native Spatial App Ecosystem",
-    "policy": "Not blocking 1.0 GA; 1.0 ships system shell chrome, xr-settings, SDK contracts, 2D app compatibility, and retains L2 zero-copy verification baselines (xr-files, xr-cinema) without expanding product features.",
+    "target_phase": "1.1+ Native Spatial App Ecosystem (Native-First Replacement of Legacy 2D Apps)",
+    "policy": "Not blocking 1.0 GA; 1.0 ships system shell chrome, xr-settings, SDK contracts, 2D app compatibility, and retains L2 zero-copy verification baselines (xr-files, xr-cinema) without expanding product features. Starting in 1.1+, systematically replace high-frequency legacy GTK/Qt/X11/SHM desktop apps with lightweight, PPD-budgeted, zero-copy native spatial apps so daily workflows shed legacy SHM/CPU/RAM taxes while keeping 2D compatibility only for heavy legacy tools.",
+    "native_replacement_strategy": {
+      "objective": "Shift daily spatial workflows from legacy SHM/X11/GTK/Qt apps to native xr-protocols / xr-app-sdk / xr-spatial-kit apps with compact PPD-matched rasterization, zero idle redraw, and analytical SDF glass chrome.",
+      "wave_1_high_frequency_replacements": [
+        "xr-files full spatial file manager (replaces Peony / legacy GTK file managers)",
+        "xr-terminal native frosted-silver spatial terminal (replaces MATE / UKUI X11 terminals)",
+        "xr-cinema full spatial media player & dome theater (replaces legacy 2D media players, keeping V4L2 NV12 DMA-BUF zero-copy)",
+        "xr-gallery 3D spatial photo & image viewer (replaces legacy 2D image viewers)",
+        "xr-reader lightweight native PDF / Markdown / document / code viewer (replaces launching heavy LibreOffice / WPS for routine reading while retaining 2D office compatibility for full editing)"
+      ],
+      "wave_2_system_and_light_productivity": [
+        "xr-monitor spatial task, GPU, and thermal/power monitor (replaces legacy system monitor)",
+        "Standalone Spatial Theme Studio, Notes / Sticky Notes, Calculator, Clock / Pomodoro, and Hardware Self-Check Wizard Apps",
+        "Lightweight DMA-BUF zero-copy spatial web/info viewer shell to reduce heavy full desktop browser residency and SHM fallbacks"
+      ],
+      "ppd_resolution_guardrails": [
+        "All Tier-A (spatial_applet) and Tier-B (xr-app-sdk) native spatial apps must budget raster/render resolution from DeviceCapabilityProfile projected PPD (1.25x-1.4x on ~20 PPD standalone HMDs; ban unconditional 2.0x supersampling)",
+        "Delegate glass backdrop, rounded clipping, border Fresnel highlights, and hover/focus motion to compositor analytical SDF and uniforms so static and animated states avoid full-panel pixel repaints",
+        "Enforce large legible typography and >= 2.2 deg ergonomic hit targets with zero wl_shm full-frame copies and zero Xwayland dependency"
+      ]
+    },
     "deferred_components": [
-      "3D Spatial Gallery (空间相册)",
-      "Full Spatial Media Player / Cinema product expansion (空间播放器完整版)",
-      "xr-terminal (原生雾银透明空间终端; 1.0 uses 2D terminal via xr-wayland)",
-      "xr-monitor (空间任务与能效监视器独立 App)",
-      "Standalone Spatial Theme Studio, Calculator, Clock/Pomodoro, Sticky Notes, Hardware Self-Check Wizard Apps"
+      "Full Spatial File Manager expansion on xr-files (空间文件管理器完整版，替代传统 2D 文件管理器)",
+      "3D Spatial Gallery (空间相册与看图器，替代传统看图应用)",
+      "Full Spatial Media Player / Cinema product expansion (空间播放器完整版，替代传统 2D 播放器)",
+      "xr-terminal (原生雾银透明空间终端，替代传统 X11/2D 终端; 1.0 uses 2D terminal via xr-wayland)",
+      "xr-reader (原生轻量 PDF/Markdown/文档阅读器，替代高频只读场景下启动重型办公套件)",
+      "xr-monitor (空间任务与能效监视器独立 App，替代传统系统监视器)",
+      "Standalone Spatial Theme Studio, Notes/Sticky Notes, Calculator, Clock/Pomodoro, Hardware Self-Check Wizard Apps",
+      "Lightweight DMA-BUF zero-copy Spatial Web/Info Viewer shell (轻量空间网页视图，减少重型桌面浏览器常驻)"
     ]
   },
   "post_1_0_gpu_preemption": {

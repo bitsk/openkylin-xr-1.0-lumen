@@ -34,18 +34,18 @@
 
 ## 3. 原生系统工具（Native Spatial Apps）：1.0 范围收敛与下一期（1.1+）规划
 
-> **1.0 范围边界**：1.0 阶段聚焦空间操作系统核心底座、双层应用 SDK 契约与 `.ctl` 智能体接口。除系统壳层必选组件（`xr-panel-shell`、`xr-ime-keyboard`、`xr-launcher`、`xr-settings`）及 L2 已打通零拷贝验证基线的 `xr-files` / `xr-cinema`（不再扩写新产品功能）外，**其余衍生原生 XR 桌面应用（空间相册、完整产品化空间播放器/影院、`xr-terminal`、`xr-monitor`、计算器/时钟/便签/主题工坊完整 App 等）统一列入 1.1+ 下一期开发**；1.0 阶段日常轻需求通过传统 2D 应用兼容与 DSH A2XRUI 即席微件承接。
+> **1.0 范围边界与 1.1+ 原生替代路线**：1.0 阶段聚焦空间操作系统核心底座、双层应用 SDK 契约与 `.ctl` 智能体接口。除系统壳层必选组件（`xr-panel-shell`、`xr-ime-keyboard`、`xr-launcher`、`xr-settings`）及 L2 已打通零拷贝验证基线的 `xr-files` / `xr-cinema`（不再扩写新产品功能）外，**其余衍生原生 XR 桌面应用统一列入 1.1+ 下一期开发**；1.0 阶段日常轻需求通过传统 2D 应用兼容（20 PPD 一体机按 `1280×800`–`1366×854` + `1.15×–1.25×` 大字号分档）与 DSH A2XRUI 即席微件承接。进入 **1.1+** 后，系统性推进**以轻量、PPD 紧凑分辨率、零 `wl_shm` 拷贝的空间原生应用替代高频传统 GTK/Qt/X11 应用**（第一批：`xr-files` 完整版替代传统文件管理器、`xr-terminal` 替代 X11 终端、`xr-cinema` 完整版替代 2D 播放器、`xr-gallery` 替代看图应用、`xr-reader` 替代高频只读场景下启动重型办公套件；第二批：`xr-monitor`、便签/计算器/时钟/主题工坊/硬件自检向导与轻量 DMA-BUF 空间网页视图），同时保留传统 2D 兼容以承接重度专业桌面软件。
 
 ### 3.1 Tier-A：声明式轻量空间应用（`spatial_applet` 模式 —— 零 GPU 上下文）
 - **1.0 必选交付**：按需系统设置（`xr-settings`，点开秒启、关闭即退、闲时 `0 MB`）与 A2XRUI 即席微件。
-- **移入下一期（1.1+）**：空间任务与能效监视器（`xr-monitor`）、空间主题工坊完整预览器、空间计算器、时钟/番茄钟、空间便签与硬件自检向导独立 App。
-- **机制**：仅链接 `xr-spatial-kit` + `xr-protocols`，直接提交声明式控件树交由 `vultra-compositor` 单遍渲染，自动跟随当前「天象 · Aether」光学主题无缝变色。
+- **移入下一期（1.1+）**：空间任务与能效监视器（`xr-monitor`）、原生轻阅读器（`xr-reader`）、空间主题工坊完整预览器、空间计算器、时钟/番茄钟、空间便签与硬件自检向导独立 App。
+- **机制与分辨率约束**：仅链接 `xr-spatial-kit` + `xr-protocols`，直接提交声明式控件树交由 `vultra-compositor` 单遍渲染，自动跟随当前「天象 · Aether」光学主题无缝变色；面板光栅倍率严格按 `DeviceCapabilityProfile` 投影 PPD 预算（~20 PPD 一体机 `1.25×–1.4×`，高 PPD 设备再按需放宽），玻璃底板与边框交由合成器解析 SDF，禁止盲目 `2.0×` 超采样。
 
 ### 3.2 Tier-B：自定义 GPU 渲染空间应用（`xr-app-sdk` + `DMA-BUF` 零拷贝模式）
 - **1.0 保留与沉淀**：
   1. 将 L2 已验证的 `xr-files` 预乘透明 `DMA-BUF` 零拷贝输出、纯 Rust 字形光栅、NEON/AVX2 SIMD Mipmap、SoA 批量射线求交与径向轮盘沉淀入独立仓库 **`xr-protocols/app-sdk`（`xr-app-sdk`）**；
   2. `xr-files` 与 `xr-cinema` 保留为 L2 零拷贝/V4L2 NV12 硬解参考样板与回归基线，1.0 不展开大型功能扩写。
-- **移入下一期（1.1+）**：**3D 空间相册（Spatial Gallery）**、**完整产品化空间播放器/全景球幕影院新特性**、**原生雾银透明空间终端（`xr-terminal`，1.0 直接通过 `xr-wayland` 跑系统 2D 终端）**。
+- **移入下一期（1.1+ 原生替代主力）**：**`xr-files` 完整空间文件管理器**、**3D 空间相册（`xr-gallery`）**、**完整产品化空间播放器/全景球幕影院（`xr-cinema`）**、**原生雾银透明空间终端（`xr-terminal`）**及**轻量 DMA-BUF 零拷贝空间网页/信息视图壳**；全部按投影 PPD 预算输出缓冲分辨率、静止零提交、零 Xwayland 依赖。
 
 ### 3.3 全系统标配：`xr-app-control.v1`（`.ctl` 结构化智能体接口）
 推广标准化本地控制端点（`$XDG_RUNTIME_DIR/<app>/control.sock`，权限 `0600`），供 **DSH** 自动发现并直接调用原生工具的 `status / search / open / set_view / undo` 事务接口，免除脆弱的屏幕模拟点击。

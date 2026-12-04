@@ -462,7 +462,7 @@ VR700 正式系统已按组件锁 `d480a75` 升级 10 个包，核对了运行�
 
 - 维持 MIX 唯一生产根稳定、安全基线（`recovery_b` 只读不动、隐私媒体零入 Git、NVMe 热区 `<= 20 GiB`）。
 
-### 自底向上全栈性能深优专项（`L6.PERF1–L6.PERF4`，详见 [`docs/performance-architecture.md`](docs/performance-architecture.md)）
+### 自底向上全栈性能深优专项（`L6.PERF1–L6.PERF5`，详见 [`docs/performance-architecture.md`](docs/performance-architecture.md)）
 
 在不依赖特定单一头显（VR700 与 MIX 通用推进、同热稳态 A/B 实测门禁）的前提下，自底向上系统根除调度抢占、时钟爬坡、忙等耗电、多 Pass 带宽与用户态内存拷贝：
 
@@ -472,16 +472,26 @@ VR700 正式系统已按组件锁 `d480a75` 升级 10 个包，核对了运行�
 | **L6.PERF2** | `xr-monado` + `vultra-compositor` + `xr-session-manager` | **帧时序、零忙等 Late-Latch 与 GPU 实时队列抢占**：<br>1. 改造 `comp_direct_prepare_latch()` 忙等自旋循环，改用 `PR_SET_TIMERSLACK(1)` + `clock_nanosleep` 睡至 `target - 150 µs` 再极短自旋；<br>2. 分别实测 Turnip 实时队列授权与 MSM 在长 GPU 提交阻塞期间的硬件抢占边界；<br>3. 优化 VBlank 时间戳精度与唤醒提前量，压低动作到光子尾延迟。 | 锁存精度与 P99 间隔只允许持平或更优，严禁引入额外唤醒气泡。 | 比较主扫描线程 CPU、实际睡眠与读姿超调 P99 并记录样本数。短提交扫描维持 72 Hz；长 draw 记录 ring、抢占中断和等待下界。 |
 | **L6.PERF3** | `vultra-compositor` + `xr-environments` + `xr-monado` | 主 Pass 静态 FFR，保留独立满率手柄 Pass 并收窄附件屏障。使用 ASTC 4×4 sRGB 全景，复用 SceneJob 图层计划和无损焦点采样。 | 独立 RGB、双源透明混合和 18 个 MTF50 测点保持精度。Vulkan Validation 零错误、零警告，GPU 挂起、恢复和设备丢失均为零。 | VR700 同温 72 Hz 入窗 0/288。条带、Warp 加条带、强制重绘三项 GPU P95 均低于 Phase 1，另记录天空、90 Hz 及单 RGB、双 RGB、NV12 工况。 |
 | **L6.PERF4** | `vultra-compositor` + `hyperspace-wm` + `xr-wayland` + `xr-synapse` + `openkylin-xr-integration` | **用户态数据面零拷贝、局部光栅缓存与低延迟流控**：<br>1. 消除 `direct_scan/mod.rs` 对 SHM 表面的每帧全量 `.to_vec()` 堆拷贝（改不可变共享缓冲 + 严格 `damage_rects` 局部上传）；<br>2. 评估并打通 Xwayland GLAMOR DMA-BUF 零拷贝（减少 WPS/终端等 X11 应用 CPU 搬运）；<br>3. 为 `xr-shell-raster` 增加脏节点/脏区局部重绘缓存；<br>4. 核实 `xr-synapse` 单帧 drop-late 低延迟解码队列并精简无用后台定时器。 | 保持全部 2D 应用兼容基准与零 FD/SHM 泄漏门禁。 | 高频滚动/打字/滑块拖动 CPU 峰值明显下降，远端安卓解码零堆积，混合重载长稳无泄漏。 |
+| **L6.PERF5** | `hyperspace-wm` + `xr-wayland` + `xr-spatial-kit` + `xr-settings` + `openkylin-xr-integration` | **空间布局零穿模、PPD 分档分辨率/大字号与原生面板去冗余超采样**：<br>1. `hyperspace-wm` 强制窗口 3D 零物理穿模（默认同弧面 `>= 3°` 排布；拖拽时同层自动让位，拉近/叠放吸附到严格无穿模的前景安全深度层），常规桌面彻底绕开相交平面拆分与 `CHECK_RANK` 软件求交；<br>2. 按 `DeviceCapabilityProfile` 实施活跃高分 2D 窗软上限（~20 PPD SM8250 一体机默认同区 3–4 扇，超限自动收纳至 Dock/工作区胶囊）与后台节流（隐藏窗停发 `wl_surface.frame`，非焦点普通 2D 窗降为 30 Hz）；<br>3. 20 PPD 一体机默认 2D 窗尺寸收紧至 `1280×800`–`1366×854`（`scale=1`）并同步 `1.15×–1.25×` 字号/DPI（GTK `text-scaling-factor`、`QT_FONT_DPI=112–120`、Xwayland `Xft.dpi`）；<br>4. 移除 `spatial_ui.rs` 写死的 `2.0×`（最高 2048 px）超采样，改为按投影 PPD 驱动（20 PPD 一体机 `1.25×–1.4×`，高 PPD 设备 `1.5×–2.0×`），底板/边框交由解析 SDF、动效不重绘像素。 | 严禁硬编码单一设备档位（高 PPD 头显/PC 串流按能力表自动放宽）；严禁通过缩小字号牺牲阅读清晰度；合成器精确拆分路径保留作第三方 3D 混排兜底。 | 常规多窗拖拽零斜角穿模与零平面拆分；原生面板光栅 CPU、上传字节与显存下降 `>= 45%`；20 PPD 一体机 2D 窗上传带宽下降 `>= 30%` 且汉字清晰度与 18 点 RGB MTF50 零退化。 |
 
 **L6.PERF1 / L6.PERF2 已通过 VR700 修订门禁。** 初轮调度 A/B/A 四段合计漏 192/936、2/936、56/936。B3 候选在短提交桌面录得 0/936，在自然热平台的入窗复测中录得 0/288。B3 的 18 个 RGB MTF50 测点与基线逐点相同。当前 A650 单 ring 的长 draw 干扰记录为 145/936 与 58/288。Phase 4 继续监测已出现过一次的硬件挂起。MIX 生产配方已备，实机与佩戴验收保留各自状态。[封口证据与硬件边界](prototypes/lumen-bench/baselines/vr700-perf2.json)。
 
 ## 下一期规划（1.1+ 原生空间应用生态与底层演进，明确移出 1.0 阻塞范围）
 
-以下原生 XR 桌面应用组件基于 1.0 稳定的 `xr-protocols` / `xr-app-sdk` / `spatial_applet` 底座在下一期迭代展开，**不阻塞 1.0 GA 发布**：
-- **3D 空间相册（Spatial Gallery）**
-- **完整产品化空间播放器 / 全景球幕影院新特性**（`xr-cinema` 在 1.0 保持 L2 V4L2 NV12 DMA-BUF 硬解验证基线）
-- **原生雾银透明空间终端（`xr-terminal`）**（1.0 由 `xr-wayland` 跑系统 2D 终端承接）
-- **衍生 Tier-A 独立工具应用**：`xr-monitor`（空间任务监视器）、空间主题工坊完整应用、空间计算器、时钟/番茄钟、独立空间便签、硬件自检向导独立 App（1.0 轻需求由 A2XRUI 即席微件承接）。
+### 1.1+ 空间原生应用替代传统 2D 应用路线（不阻塞 1.0 GA）
+
+传统 Linux 2D 应用（GTK/Qt/X11/重型办公与浏览器）在移动一体机上天然带有 `wl_shm` 内存搬运、鼠标小字排版和重型进程常驻税。1.0 守住 2D 兼容基线后，**1.1+ 系统性推进“用轻量高审美空间原生应用替代高频传统桌面应用”**，全部基于 `xr-protocols` / `xr-app-sdk` / `xr-spatial-kit` 底座并严格遵守 **PPD 分档紧凑分辨率（20 PPD 一体机 `1.25×–1.4×`，禁止盲目 `2.0×` 超采样）、解析 SDF 玻璃底板、大字号高可读与零 SHM 搬运** 铁律（重度传统编辑与专有软件仍保留 2D 兼容）：
+
+- **第一批高频刚需替代（直接砍掉日常 X11/SHM 负载）**：
+  - **`xr-files` 完整版空间文件管理器**（替代 Peony / 传统 GTK 文件管理器）
+  - **`xr-terminal` 原生雾银透明空间终端**（替代 MATE/UKUI X11 终端；1.0 暂由 `xr-wayland` 跑 2D 终端）
+  - **`xr-cinema` 完整产品化空间播放器 / 全景球幕影院**（替代传统 2D 播放器，保持 V4L2 NV12 DMA-BUF 零拷贝）
+  - **`xr-gallery` 3D 空间相册与图像查看器**（替代传统 2D 看图应用）
+  - **`xr-reader` 原生轻量 PDF / Markdown / 文档与代码阅读器**（替代高频只读场景下动辄拉起重型 LibreOffice / WPS）
+- **第二批系统与日常轻办公工具替代**：
+  - **`xr-monitor` 空间任务/GPU/温控监视器**（替代传统系统监视器）
+  - **独立轻工具应用**：空间便签/轻笔记、空间主题工坊完整应用、空间计算器、时钟/番茄钟、硬件自检向导独立 App（1.0 轻需求由 A2XRUI 即席微件承接）
+  - **轻量 DMA-BUF 零拷贝空间网页/信息视图壳**（减少重型完整桌面浏览器常驻与 SHM 回退）
 
 ### 1.1+ 底层驱动与硬件能力演进（独立实验分支推进，不阻塞 1.0 GA）
 

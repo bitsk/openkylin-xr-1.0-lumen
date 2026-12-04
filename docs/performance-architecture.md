@@ -1,4 +1,4 @@
-# openKylin XR 1.0 自底向上全栈性能优化架构与实施蓝图（`L6.PERF1–L6.PERF4`）
+# openKylin XR 1.0 自底向上全栈性能优化架构与实施蓝图（`L6.PERF1–L6.PERF5`）
 
 本文档基于对当前 1.0 代码库的逐层源码审计，从 **SoC 硬件时钟/热控/中断 → 内核调度与 cgroups → Monado 帧时序与 GPU 抢占 → `Vultra-Direct` 渲染管线/GMEM/着色器/ATW → `HyperSpace-WM` / `xr-wayland` / Xwayland / 光栅化 / `xr-synapse` 数据面** 自底向上系统梳理全部真实性能瓶颈与量化优化路径。所有优化均遵循**零偷工减料、零画质糊化、零静默回退、A/B 同热稳态实测验证**四条铁律。
 
@@ -18,7 +18,7 @@
 
 ---
 
-## 2. 分阶段实施路线（`L6.PERF1–L6.PERF4`）
+## 2. 分阶段实施路线（`L6.PERF1–L6.PERF5`）
 
 全部 4 个阶段均可在 **VR700 与 MIX 通用推进**（以当前在线头显实机 A/B 门禁验收，绝不互相阻塞），每阶段必须产出同热稳态 **A（优化前）→ B（优化后）** 量化对照指标（GPU ms/s、帧耗时 P50/P95/P99、漏 VBlank 数、CPU 占用、整机功耗 W 与 18 测点 MTF50 零退化证明）：
 
@@ -34,6 +34,9 @@
 4. **`L6.PERF4`（用户态数据面零拷贝、局部光栅缓存与后台系统瘦身）**
    - 归属：`vultra-compositor` + `hyperspace-wm` + `xr-wayland` + `xr-synapse` + `openkylin-xr-integration`
    - 核心指标：消除 `direct_scan` 全图 `.to_vec()` 拷贝；Xwayland DMA-BUF（或严格局部脏区上传）与脏控件光栅缓存降低 UI/办公滚动 CPU 峰值 `>= 40%`；后台常驻服务与 `zram`/`vm` 调优后完成 30 分钟混合重载长稳摸底。
+5. **`L6.PERF5`（空间布局零穿模、PPD 分档分辨率/大字号与原生面板去冗余超采样）**
+   - 归属：`hyperspace-wm` + `xr-wayland` + `xr-spatial-kit` + `xr-settings` + `openkylin-xr-integration`
+   - 核心指标：常规桌面零斜角窗口物理穿模（避免触发平面拆分与 `CHECK_RANK` 软件求交）；按 `DeviceCapabilityProfile` 为 ~20 PPD 一体机启用同区 3–4 扇活跃大窗软上限、后台窗帧回调节流及 `1280×800`–`1366×854`（`scale=1`）+ `1.15×–1.25×` 字号/DPI 默认配置；将 `spatial_ui.rs` 写死的 `2.0×` 超采样改为按投影 PPD 驱动（~20 PPD 一体机 `1.25×–1.4×`，高 PPD 头显/PC 串流自动放宽至 `1.5×–2.0×`），压低原生面板 CPU 光栅、上传与显存 `>= 45%` 且保持汉字锐度与 18 点 RGB MTF50 零退化。
 
 ## VR700 Phase 1 封口（L6.PERF1、L6.PERF2）
 
@@ -174,6 +177,22 @@ C3 与数据面候选使用同一张 1600×900 CPU Cairo 图卡，分别采集�
 独立深度平面候选 `vultra-compositor@21a90b3` / `hyperspace-wm@f202093` 的反向热稳试验在候选臂中止。仅运行三个 GTK 文档、滚动与滑块、系统 UI、Dock 及回放手柄。在热稳等待期间直显退出，记录到 1 次 ring 0 fault、1 次 hangcheck 恢复、1 次 GPU recovery 和 1 次 `VK_ERROR_DEVICE_LOST`，OOM 与 `RBBM_HANG_DETECT` 均为 0。内核状态字为 `0x00E59485`。最后一条场景提交是帧 4746，当时已退休至 4744。该帧有 19 个可见材质图元、14 个独立深度平面和 83 次 draw。三个文档窗口各自记录到 2,100 次滚动回调。完整的 2,454,911 字节转储已在私下校验。最后记录的帧只能界定时间邻域，不能确定致错的 GPU 命令。故障早于 CPU 计分，该臂没有有效的最终峰值或稳帧结果。首次同温配对也未能在 320 秒内满足候选臂的温差要求。这次自然故障说明，移除合成 GLES 进程仍不足以保证普通办公负载的稳定性。尚不能从本次观测区分驱动或候选的作用。
 
 候选的 Core 与 Sync 验证层在 VR700 上实际加载，终结回调为 0 错误、0 警告。该窗口只记录 533 个扫描帧，窗口服务记录 0 个应用快照，三窗验证覆盖待补。独立热稳故障已中止生产晋升和 30 分钟长稳。
+
+---
+
+## 空间布局预算、PPD 分档分辨率与原生替代策略（`L6.PERF5` & 1.1+）
+
+从物理光学与移动 GPU 带宽看，在 ~18–20 PPD（SM8250 / Adreno 650）一体机上盲目叠加超大 2D 纹理、写死 `2.0×` 原生壳层超采样，以及允许斜角窗口物理穿模，会造成大量人眼无法分辨的冗余像素计算与最贵的相交拆分路径：
+
+1. **布局层零物理穿模（`hyperspace-wm`）**：
+   - 常规窗口默认落在以头显为圆心的弧形轨道上，保持 `>= 3°` 最小角间隙；拖拽时同深度自动让位/换槽，拉近或前景叠放时吸附到严格满足 3D 包围盒净空的安全前置深度层。
+   - 保证所有桌面窗口具备全局确定的前后遮挡序，常规场景 99% 绕开 `optical_tiles.rs` 的相交平面拆分与 `layer_depth.glsl` 的 `CHECK_RANK` 软件深度求交（精确拆分保留作第三方 3D OpenXR 混排与极端边界兜底）。
+2. **高分 2D 窗并发软上限、后台节流与 PPD 黄金字号配比（`hyperspace-wm` + `xr-wayland` + `xr-settings`）**：
+   - 按 `DeviceCapabilityProfile` 分档：~20 PPD 一体机同工作区活跃大窗默认软上限 3–4 扇（超限自动收纳至 Dock/工作区胶囊），不可见窗停发 `wl_surface.frame`，非焦点非视频 2D 窗节流至 30 Hz；高 PPD 设备与 PC 串流自动放宽。
+   - ~20 PPD 一体机默认 2D 窗尺寸由 `1600×1000` 收紧至 `1280×800`–`1366×854`（`scale=1`），同步配合 `1.15×–1.25×` 字号/DPI（GTK `text-scaling-factor`、`QT_FONT_DPI=112–120`、Xwayland `Xft.dpi`）：总像素面积下降 30%–36%，而单个汉字在物理屏上的像素覆盖反而更饱满清晰。
+3. **原生壳层与未来 1.1+ 空间原生应用的紧凑分辨率宪章（`spatial_ui.rs` + `xr-spatial-kit` + `xr-app-sdk`）**：
+   - 将 `hyperspace-wm/src/spatial_ui.rs` 中写死的 `scale = min(2048 / max_edge, 2.0)` 改为按投影 PPD 计算（~20 PPD 一体机 `1.25×–1.4×`，高 PPD 设备 `1.5×–2.0×`），使原生面板光栅面积直降 51%–61%，CPU 光栅、上传字节与显存占用直接腰斩。
+   - 1.1+ 系统性以原生空间应用（`xr-files` 完整版、`xr-terminal`、`xr-cinema` 完整版、`xr-gallery`、`xr-reader`、`xr-monitor`、轻量空间网页视图等）替代高频传统 GTK/Qt/X11 应用，统一执行 PPD 紧凑分辨率、解析 SDF 玻璃底板、动画零重绘与零 `wl_shm` 拷贝，从应用生态根部卸掉传统 2D 桌面税。
 
 ---
 
