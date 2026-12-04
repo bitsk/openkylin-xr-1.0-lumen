@@ -2251,7 +2251,7 @@
             "title": "Vultra-Direct 静态 FFR、手柄同步与整帧 GPU 计时",
             "status": "device_partial",
             "device_ab_verified": false,
-            "pending_acceptance": "The production control recorded 0/288 at 72 Hz. The row-index candidate e0ba102 suffered a ring 0 fault, hangcheck recovery and device loss during normal warmup before scoring. Its zero-fault gate failed.",
+            "pending_acceptance": "C3 is the integration base. The withdrawn row-index experiment and the Phase 1 control share the documented A650 single-ring fingerprint during concurrent synthetic GLES. Production regressions run the XR desktop, applications and media without that process. Stereo skies, bimanual native, RGB/NV12 and sync validation require candidate evidence.",
             "mix_hardware_verified": false,
             "wearer_accepted": false,
             "spec": "docs/performance-architecture.md",
@@ -2270,7 +2270,11 @@
           {
             "id": "L6.PERF4",
             "title": "自底向上性能深优 P4：用户态零拷贝、Xwayland DMA-BUF、局部光栅缓存与流控瘦身",
-            "status": "planned",
+            "status": "device_partial",
+            "pending_acceptance": "Phase 3 office regression on the C3-based candidate recorded a ring 0 fault (0x00E59485), one recovery and device loss in warmup with no synthetic GLES worker. Both original-focus warp and native 18-site Cairo MTF50 comparisons matched C3. Final paired CPU, scan, populated-scene validation and production soak are pending.",
+            "device_ab_verified": false,
+            "mix_hardware_verified": false,
+            "wearer_accepted": false,
             "spec": "docs/performance-architecture.md",
             "repos": [
               "vultra-compositor",
