@@ -1,9 +1,11 @@
 {
   "milestone": "L6.PERF1",
-  "status": "in_progress",
+  "status": "complete",
   "device": "VR700",
   "reference_spec": "646a679",
-  "device_ab_verified": false,
+  "device_ab_verified": true,
+  "closure_evidence": "vr700-perf2.json",
+  "historical_scope": "The measurements, native candidate, packages and gates below describe the original scheduling A/B/A. The subsequent wearer_entry_stress section identifies its renderer pair. Current Phase 1 acceptance and A650 limits are recorded in closure_evidence.",
   "method": {
     "order": [
       "baseline",
