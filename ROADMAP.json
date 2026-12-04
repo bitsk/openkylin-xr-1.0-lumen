@@ -2410,6 +2410,48 @@
       "Standalone Spatial Theme Studio, Calculator, Clock/Pomodoro, Sticky Notes, Hardware Self-Check Wizard Apps"
     ]
   },
+  "post_1_0_gpu_preemption": {
+    "id": "POST1.GPU-PREEMPT",
+    "title": "Adreno 650 (A6xx) 硬件多 Ring GPU 抢占自研攻关（drm/msm + Mesa Turnip/Freedreno）",
+    "target_phase": "1.1+ Platform & Driver Hardening (independent experimental track, non-blocking to 1.0 GA)",
+    "status": "planned",
+    "blocking_1_0_ga": false,
+    "spec": "docs/performance-architecture.md",
+    "repos": [
+      "qiyu-kernel",
+      "xr-kernel",
+      "xr-mesa",
+      "xr-debug-console"
+    ],
+    "prerequisites": [
+      "Close L6.PERF3 and L6.PERF4 production acceptance without destabilizing the 1.0 GA baseline",
+      "Isolate and resolve the existing single-ring A650 ring 0 fault fingerprint (0x00E59005 / 0x00E51005 / 0x00E59485) before introducing multi-ring context switching"
+    ],
+    "baseline_gap": {
+      "current_kernel_behavior": "qiyu-kernel already carries drivers/gpu/drm/msm/adreno/a6xx_preempt.c, but ADRENO_QUIRK_PREEMPTION is only wired for A7xx/A8xx; A650 (0x06050002) remains single-ring (nr_rings = 1) with zero preemption triggers/IRQs.",
+      "measured_long_draw_impact": "In L6.PERF2 VR700 probes under 17.7385-21.2502 ms single SYSMEM draws, single-ring scheduling missed 145/936 flips (S1-S4) and 58/288 flips (WearerEntryStress) despite VK_QUEUE_GLOBAL_PRIORITY_REALTIME_EXT."
+    },
+    "identified_code_gaps": [
+      "qiyu-kernel drivers/gpu/drm/msm/adreno/a6xx_catalog.c: add ADRENO_QUIRK_PREEMPTION and A650-specific preempt_record_size verified against open-source SM8250 KGSL",
+      "qiyu-kernel drivers/gpu/drm/msm/adreno/a6xx_preempt.c & a6xx_gpu.h: decouple A6xx single-CP-thread SMMU info and preemption record layout from hardcoded a7xx_cp_smmu_info / GEN7_CP_SMMU_INFO_MAGIC / bv_rptr_addr",
+      "qiyu-kernel drivers/gpu/drm/msm/adreno/a6xx_gpu.c: wire a6xx_emit_set_pseudo_reg(), MSM_SUBMITQUEUE_ALLOW_PREEMPT-gated CP_SET_MARKER (IB1LIST start/end), and a6xx_flush_yield() into a6xx_submit(), and validate a6xx_cp_init() / GMU IFPC keepalive sequencing with a650_sqe.fw and a650_gmu.bin",
+      "xr-mesa (Turnip Vulkan + Freedreno GLES): verify and enable A650 MSM_SUBMITQUEUE_ALLOW_PREEMPT, CP_SET_MARKER, and CP_PREEMPT_ENABLE_LOCAL critical-section guards across both Vulkan and concurrent GLES clients"
+    ],
+    "phases": [
+      {
+        "id": "phase_a_l0_multi_ring",
+        "title": "Phase A: 内核 A650 L0 多 Ring（submit 边界）抢占原型与硬件验证",
+        "scope": "Port A650 preemption record/SMMU info and a6xx_submit yield sequence in an isolated qiyu-kernel branch against SM8250 KGSL references; start with L0 submit-boundary switching across 4 rings.",
+        "acceptance_gate": "Non-zero hardware preemption trigger/completion IRQs across 4 rings on VR700/MIX, zero preemption timeouts or IFPC deadlocks, zero GPU faults, and unchanged 18-site RGB MTF50."
+      },
+      {
+        "id": "phase_b_l1_draw_gmem",
+        "title": "Phase B: 内核 + Mesa L1 细粒度（draw/bin 边界 + GMEM 保存恢复）抢占闭环",
+        "scope": "Enable L1 preemption with GMEM save/restore in qiyu-kernel and align Turnip + Freedreno GLES command-stream markers and local preemption guards in xr-mesa.",
+        "acceptance_gate": "Re-run the L6.PERF2 17-21 ms long-draw interference benchmark on VR700/MIX and eliminate single-draw scanout blocking (driving missed flips down from 145/936 and 58/288 toward zero) with zero hangcheck/recovery/device loss during 30-minute mixed soak; maintain clean upstreamable patch stack for drm/msm."
+      }
+    ]
+  },
   "aether_asset_generation_policy": {
     "reference_pipeline": "Qingkong 0.1.1 six-direction generated views -> spherical low-frequency color normalization -> linear angular blend into 4096x2048 sRGB equirectangular PNG + SHA-256 lock",
     "generator": "Codex image generation capability",

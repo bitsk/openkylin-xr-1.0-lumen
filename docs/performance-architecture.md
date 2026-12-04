@@ -174,3 +174,19 @@ C3 与数据面候选使用同一张 1600×900 CPU Cairo 图卡，分别采集�
 独立深度平面候选 `vultra-compositor@21a90b3` / `hyperspace-wm@f202093` 的反向热稳试验在候选臂中止。仅运行三个 GTK 文档、滚动与滑块、系统 UI、Dock 及回放手柄。在热稳等待期间直显退出，记录到 1 次 ring 0 fault、1 次 hangcheck 恢复、1 次 GPU recovery 和 1 次 `VK_ERROR_DEVICE_LOST`，OOM 与 `RBBM_HANG_DETECT` 均为 0。内核状态字为 `0x00E59485`。最后一条场景提交是帧 4746，当时已退休至 4744。该帧有 19 个可见材质图元、14 个独立深度平面和 83 次 draw。三个文档窗口各自记录到 2,100 次滚动回调。完整的 2,454,911 字节转储已在私下校验。最后记录的帧只能界定时间邻域，不能确定致错的 GPU 命令。故障早于 CPU 计分，该臂没有有效的最终峰值或稳帧结果。首次同温配对也未能在 320 秒内满足候选臂的温差要求。这次自然故障说明，移除合成 GLES 进程仍不足以保证普通办公负载的稳定性。尚不能从本次观测区分驱动或候选的作用。
 
 候选的 Core 与 Sync 验证层在 VR700 上实际加载，终结回调为 0 错误、0 警告。该窗口只记录 533 个扫描帧，窗口服务记录 0 个应用快照，三窗验证覆盖待补。独立热稳故障已中止生产晋升和 30 分钟长稳。
+
+---
+
+## 后续底层演进路线（不阻塞 1.0 GA）：Adreno 650 硬件多 Ring GPU 抢占（`POST1.GPU-PREEMPT`）
+
+**定位与前置门禁。** `L6.PERF2` 已实测确认：在当前 `qiyu-kernel` 单 ring 0 配置下，即使直显获得 `VK_QUEUE_GLOBAL_PRIORITY_REALTIME_EXT`，面对 17.7–21.3 ms 单 SYSMEM 长 draw 仍会漏帧（S1–S4 `145/936`、入窗 `58/288`），抢占触发与完成中断均为 0。该项规划为 **1.1+ 独立实验分支攻关**，不阻塞 1.0 GA；启动前须先完成 `L6.PERF3/PERF4` 收口并查清当前单 ring 下的 A650 ring 0 故障指纹（`0x00E59005` / `0x00E51005` / `0x00E59485`），避免将驱动基线故障与抢占上下文切换故障混叠。
+
+**源码审计确认的缺口（`qiyu-kernel` + `xr-mesa`）：**
+1. `qiyu-kernel` 已包含面向 A7xx/A8xx 的 `drivers/gpu/drm/msm/adreno/a6xx_preempt.c` 框架，但 `a6xx_catalog.c` 中 A650（`0x06050002`）未启用 `ADRENO_QUIRK_PREEMPTION` 且缺少 A650 专用 `preempt_record_size`。
+2. `a6xx_preempt.c` 与 `a6xx_gpu.h` 当前硬编码了 `struct a7xx_cp_smmu_info`、`GEN7_CP_SMMU_INFO_MAGIC` 及 A7xx 双线程（BR/BV）专用的 `bv_rptr_addr`；需对照高通开源 SM8250 KGSL（`adreno_a6xx_preempt.c`）拆分出 A6xx 单线程 SMMU 信息块与抢占记录布局。
+3. `a6xx_gpu.c` 中 `a7xx_submit()` 已发射 `a6xx_emit_set_pseudo_reg()`、`MSM_SUBMITQUEUE_ALLOW_PREEMPT` 门控的 `CP_SET_MARKER`（`IB1LIST` 起止）与 `a6xx_flush_yield()`，而 `a6xx_submit()` 尚未接入上述序列；`a6xx_cp_init()` 与 GMU IFPC keepalive 时序需针对 `a650_sqe.fw` / `a650_gmu.bin` 实机核验。
+4. `xr-mesa`（Turnip Vulkan 与并发 Freedreno GLES）需核对并补齐 A650 路径的 `MSM_SUBMITQUEUE_ALLOW_PREEMPT`、`CP_SET_MARKER` 及 `CP_PREEMPT_ENABLE_LOCAL` 临界区保护，防止非实时 GLES/Vulkan 客户端在抢占恢复时触发状态串台或硬件挂起。
+
+**两阶段落地与验收门禁：**
+- **Phase A（L0 多 Ring / submit 边界抢占）**：在独立 `qiyu-kernel` 分支落地上述 1–3 项内核补丁，先以 L0 级别在 VR700/MIX 上跑通 4 个 ring 的真实硬件切换；门禁为观测到非零抢占触发/完成中断、零 `preemption timed out`、零 IFPC 死锁、零 GPU fault，且 18 点 RGB MTF50 零退化。
+- **Phase B（L1 draw/bin 边界 + GMEM 保存恢复）**：在 Phase A 稳定后，联合 `qiyu-kernel` 与 `xr-mesa` 打开 L1 抢占与 GMEM 保存恢复；复跑 `L6.PERF2` 17–21 ms 长 draw 干扰压测与 30 分钟混合重载长稳，要求将长 draw 漏帧从 `145/936` 与 `58/288` 显著压低至接近零、全程零 hangcheck / GPU recovery / `VK_ERROR_DEVICE_LOST`，并保持可回馈上游 `drm/msm` 的独立补丁栈。

@@ -475,10 +475,17 @@ VR700 正式系统已按组件锁 `d480a75` 升级 10 个包，核对了运行�
 
 **L6.PERF1 / L6.PERF2 已通过 VR700 修订门禁。** 初轮调度 A/B/A 四段合计漏 192/936、2/936、56/936。B3 候选在短提交桌面录得 0/936，在自然热平台的入窗复测中录得 0/288。B3 的 18 个 RGB MTF50 测点与基线逐点相同。当前 A650 单 ring 的长 draw 干扰记录为 145/936 与 58/288。Phase 4 继续监测已出现过一次的硬件挂起。MIX 生产配方已备，实机与佩戴验收保留各自状态。[封口证据与硬件边界](prototypes/lumen-bench/baselines/vr700-perf2.json)。
 
-## 下一期规划（1.1+ 原生空间应用生态，明确移出 1.0 阻塞范围）
+## 下一期规划（1.1+ 原生空间应用生态与底层演进，明确移出 1.0 阻塞范围）
 
 以下原生 XR 桌面应用组件基于 1.0 稳定的 `xr-protocols` / `xr-app-sdk` / `spatial_applet` 底座在下一期迭代展开，**不阻塞 1.0 GA 发布**：
 - **3D 空间相册（Spatial Gallery）**
 - **完整产品化空间播放器 / 全景球幕影院新特性**（`xr-cinema` 在 1.0 保持 L2 V4L2 NV12 DMA-BUF 硬解验证基线）
 - **原生雾银透明空间终端（`xr-terminal`）**（1.0 由 `xr-wayland` 跑系统 2D 终端承接）
 - **衍生 Tier-A 独立工具应用**：`xr-monitor`（空间任务监视器）、空间主题工坊完整应用、空间计算器、时钟/番茄钟、独立空间便签、硬件自检向导独立 App（1.0 轻需求由 A2XRUI 即席微件承接）。
+
+### 1.1+ 底层驱动与硬件能力演进（独立实验分支推进，不阻塞 1.0 GA）
+
+- **`POST1.GPU-PREEMPT`（Adreno 650 / A6xx 硬件多 Ring GPU 抢占自研攻关，`qiyu-kernel` + `xr-kernel` + `xr-mesa` + `xr-debug-console`）**：
+  - **背景与前提**：`L6.PERF2` 实测确认 A650 在单 ring 0 下面对 17.7–21.3 ms 长 draw 会漏帧（S1–S4 `145/936`、入窗 `58/288`），而 `qiyu-kernel` 内已具备面向 A7xx/A8xx 的 `a6xx_preempt.c` 框架。本项在完成 `L6.PERF3/PERF4` 收口并查清现有单 ring 0 故障指纹（`0x00E59005` / `0x00E51005` / `0x00E59485`）后再独立切实验分支攻关，避免干扰 1.0 基线。
+  - **Phase A（L0 多 Ring / submit 边界抢占）**：对照高通开源 SM8250 KGSL（`adreno_a6xx_preempt.c`），补齐 `a6xx_catalog.c` 的 A650 `ADRENO_QUIRK_PREEMPTION` 与 `preempt_record_size`、将 `a6xx_preempt.c` / `a6xx_gpu.h` 中硬编码的 A7xx `a7xx_cp_smmu_info` / `GEN7_CP_SMMU_INFO_MAGIC` / `bv_rptr_addr` 按 A6xx 单线程架构解耦，并在 `a6xx_submit()` 补齐 `a6xx_emit_set_pseudo_reg()`、`CP_SET_MARKER` 与 `a6xx_flush_yield()`，验证 `a650_sqe.fw` + `a650_gmu.bin` 四 ring 切换无超时、无 IFPC 死锁。
+  - **Phase B（L1 draw/bin 边界 + GMEM 保存恢复）**：联合 `xr-mesa`（Turnip Vulkan 与并发 Freedreno GLES）对齐 `MSM_SUBMITQUEUE_ALLOW_PREEMPT`、`CP_SET_MARKER` 与 `CP_PREEMPT_ENABLE_LOCAL` 临界区保护，复跑 `L6.PERF2` 长 draw 干扰基准与 30 分钟混合重载长稳，并保持可回馈上游 `drm/msm` 的干净补丁栈（详见 [`docs/performance-architecture.md`](docs/performance-architecture.md)）。
