@@ -40,7 +40,7 @@ def read_kms(path):
     return vblanks, flips
 
 
-def reduce(path):
+def reduce(path, refresh_hz=72, perf3=False):
     track = json.loads(path.with_suffix(".json").read_bytes())
     vblanks, flips = read_kms(path.with_suffix(".trace.gz"))
     frames, timing, visible = {}, {}, {}
@@ -90,10 +90,10 @@ def reduce(path):
         interval=median([(vblanks[b]-vblanks[a])/(b-a) for a,b in zip(ticks,ticks[1:])])
         ticks=range(ticks[0],ticks[-1]+1)
         if name == "WearerEntryStress":
-            expected = 72 * (hi - lo) / 1e9
+            expected = refresh_hz * (hi - lo) / 1e9
             if (min(vblanks.values()) > lo or max(vblanks.values()) < hi
                     or not math.floor(expected) - 1 <= len(ticks) <= math.ceil(expected) + 1):
-                raise ValueError("incomplete 72 Hz physical scan interval")
+                raise ValueError(f"incomplete {refresh_hz} Hz physical scan interval")
         done=[k for k in ticks if k in flips]
         missed, longest=0,0
         for k in ticks:
@@ -172,8 +172,17 @@ def reduce(path):
                          gates=dict(scene_present=loaded and companion, complete_jobs=bool(strips) and abandoned==0,
                                     draws=measured_draws and peak<=100, opaque=opaque,
                                     scene_gpu=scene_gpu is not None and scene_gpu<=25,
-                                    warp_band=bool(strips) and strip_gpu["p99_ms"]<13.89,
+                                    warp_band=bool(strips) and strip_gpu["p99_ms"] < (13.89 if refresh_hz == 72 else 1000 / refresh_hz),
                                     no_cascade=longest_chain<2, zero_misses=entry["missed_vblanks"]==0))
+            if perf3:
+                # Use exact nearest ranks before rounding any value for display.
+                native = [timing[k] for k in ids if frames[k]["mode"] == "scene"]
+                band = [timing[k] for k in strips]
+                def within(samples, percentile, limit_ms):
+                    return bool(samples) and sum(t <= limit_ms for t in samples) >= (len(samples)*percentile+99)//100
+                entry["perf3_native_p95_within_16_ms"] = within(native, 95, 16)
+                entry["gates"]["warp_band"] = within(band, 99, 9.5)
+                entry["gates"]["full_scan_interval"] = entry["physical_vblanks"] == 288
     return dict(segments=report, scenario=track.get("scenario", "desktop"),
                 playback=track.get("playback"), video_size=track.get("video_size"),
                 window_coverage=track.get("window_coverage"), fourcc=track.get("fourcc"),trace_onset_uncertainty_ms=round((onset_hi-onset_lo)/1e6,3),
@@ -192,12 +201,18 @@ if __name__=="__main__":
                         help="independent isolated --replay-native-scenes pass of the same motion")
     parser.add_argument("--production-reference", metavar="CAPTURE", type=Path,
                         help="installed production renderer running the same measured entry")
+    parser.add_argument("--refresh-hz", choices=(72, 90), default=72, type=int,
+                        help="requested physical panel mode for the scan count and Warp deadline")
+    parser.add_argument("--perf3-wearer-entry", action="store_true",
+                        help="score the 72 Hz PERF3 entry gates with the steady physical and forced-native captures")
     args=parser.parse_args()
+    if args.perf3_wearer_entry and (args.refresh_hz != 72 or not args.require_wearer_entry):
+        parser.error("--perf3-wearer-entry requires the 72 Hz profile and --require-wearer-entry")
     if args.require_wearer_entry and not args.native_reference:
         parser.error("--require-wearer-entry needs a separate --native-reference capture")
-    report,rows=reduce(args.capture)
+    report,rows=reduce(args.capture, args.refresh_hz, args.perf3_wearer_entry)
     if args.production_reference:
-        production = reduce(args.production_reference)[0]["segments"]["WearerEntryStress"]
+        production = reduce(args.production_reference, args.refresh_hz)[0]["segments"]["WearerEntryStress"]
         candidate = report["segments"]["WearerEntryStress"]
         if (production["native_probe"] or not production["gates"]["scene_present"]
                 or not production["renderer_sha256"] or production["renderer_sha256"] == candidate["renderer_sha256"]
@@ -206,7 +221,7 @@ if __name__=="__main__":
             raise ValueError("incompatible production comparison capture")
         report["production_reference"] = production
     if args.native_reference:
-        sample = reduce(args.native_reference)[0]["segments"]["WearerEntryStress"]
+        sample = reduce(args.native_reference, args.refresh_hz, args.perf3_wearer_entry)[0]["segments"]["WearerEntryStress"]
         active = report["segments"]["WearerEntryStress"]
         if (sample["native_pass_profiled"] or active["native_probe"] or not sample["native_probe"] or sample["warp_frames"]
                 or any(not active[key] or sample[key] != active[key]
@@ -219,6 +234,9 @@ if __name__=="__main__":
         active["gates"]["draws"] &= sample["draws_max"] <= 100
         active["gates"]["scene_gpu"] = (sample["native_gpu"]["p95_ms"] <= 25 and
             (not active["native_frames"] or active["native_gpu"]["p95_ms"] <= 25))
+        if args.perf3_wearer_entry:
+            active["gates"]["forced_native_gpu"] = sample["perf3_native_p95_within_16_ms"]
+            report["wearer_entry_profile"] = "L6.PERF3"
     if args.require_wearer_entry:
         entry = report["segments"].get("WearerEntryStress", {})
         comparison = json.loads(args.require_wearer_entry.read_bytes())["comparison"]
