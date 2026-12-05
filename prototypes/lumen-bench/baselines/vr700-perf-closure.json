@@ -1,0 +1,202 @@
+{
+  "device": "VR700",
+  "baseline": "Phase 1",
+  "production_promoted": false,
+  "ffr_off_regression": {
+    "candidate": {
+      "renderer": "21a90b3",
+      "wm": "f202093",
+      "environments": "8ed2e6c",
+      "integration": "0272558",
+      "lock": "0b3c251"
+    },
+    "setting": "--ffr off",
+    "Entry72": {
+      "physical_vblanks": 288,
+      "missed_vblanks": 0,
+      "physical_hz": 72.001,
+      "warp_plus_band_gpu": {
+        "n": 283,
+        "p50_ms": 8.5566,
+        "p95_ms": 11.6808,
+        "p99_ms": 12.8549
+      },
+      "draws_max": 66,
+      "longest_fallback": 0,
+      "abandoned_jobs": 0,
+      "gates": {
+        "scene_present": true,
+        "complete_jobs": true,
+        "draws": true,
+        "opaque": true,
+        "scene_gpu": true,
+        "warp_band": true,
+        "no_cascade": true,
+        "zero_misses": true
+      },
+      "trace_sha256": "52b274125bc4663ed2a3b62d44cc45ca2d59fc986ad1c8963b8502a5193d3fc6",
+      "thermal_prev_C": [
+        50.61666666666667,
+        50.35333333333333
+      ],
+      "thermal_score_C": [
+        50.71333333333333,
+        50.446666666666665
+      ],
+      "all_frames_gpu_ms_per_s": 588.5706912500007,
+      "over_budget_warp_band": 0,
+      "max_warp_band_ms": 13.527343
+    },
+    "Entry90": {
+      "physical_vblanks": 360,
+      "missed_vblanks": 0,
+      "physical_hz": 89.988,
+      "warp_plus_band_gpu": {
+        "n": 357,
+        "p50_ms": 8.274,
+        "p95_ms": 11.2359,
+        "p99_ms": 12.0597
+      },
+      "draws_max": 66,
+      "longest_fallback": 0,
+      "abandoned_jobs": 0,
+      "gates": {
+        "scene_present": true,
+        "complete_jobs": true,
+        "draws": true,
+        "opaque": true,
+        "scene_gpu": true,
+        "warp_band": false,
+        "no_cascade": true,
+        "zero_misses": true
+      },
+      "trace_sha256": "52b274125bc4663ed2a3b62d44cc45ca2d59fc986ad1c8963b8502a5193d3fc6",
+      "thermal_prev_C": [
+        52.24,
+        51.66
+      ],
+      "thermal_score_C": [
+        52.26,
+        51.83333333333333
+      ],
+      "all_frames_gpu_ms_per_s": 696.831983,
+      "over_budget_warp_band": 19,
+      "max_warp_band_ms": 12.77078
+    },
+    "mtf_scene": {
+      "sites": 18,
+      "equal": 12,
+      "delta_min": 0.0,
+      "delta_max": 0.8172604154749588,
+      "delta": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.4069346127178003,
+        0.38324126181838736,
+        0.3826751196622782,
+        0.8172604154749588,
+        0.6251688532414998,
+        0.6611242075870513,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "mtf_warp": {
+      "sites": 18,
+      "equal": 12,
+      "delta_min": 0.0,
+      "delta_max": 0.8172604154749588,
+      "delta": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.4069346127178003,
+        0.38324126181838736,
+        0.3828343146588107,
+        0.8172604154749588,
+        0.625129496055601,
+        0.6609874579856647,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "driver": {
+      "Office": {
+        "ring_fault": 0,
+        "hangcheck": 0,
+        "oom": 0,
+        "device_lost": 0,
+        "gpu_lockup": 0,
+        "rbbm_hang_detect": 0,
+        "gpu_recovery": 0
+      },
+      "Entry72": {
+        "ring_fault": 0,
+        "hangcheck": 0,
+        "oom": 0,
+        "device_lost": 0,
+        "gpu_lockup": 0,
+        "rbbm_hang_detect": 0,
+        "gpu_recovery": 0
+      },
+      "Entry90": {
+        "ring_fault": 0,
+        "hangcheck": 0,
+        "oom": 0,
+        "device_lost": 0,
+        "gpu_lockup": 0,
+        "rbbm_hang_detect": 0,
+        "gpu_recovery": 0
+      },
+      "Chart": {
+        "ring_fault": 0,
+        "hangcheck": 0,
+        "oom": 0,
+        "device_lost": 0,
+        "gpu_lockup": 0,
+        "rbbm_hang_detect": 0,
+        "gpu_recovery": 0
+      }
+    },
+    "formal_matched_office_ab": false,
+    "synthetic_gles_worker": false
+  },
+  "office_scene_gpu_ms": {
+    "n": 116,
+    "p50_ms": 18.5886,
+    "p95_ms": 19.7336,
+    "p99_ms": 22.0034
+  },
+  "production_criteria": {
+    "refresh_hz": 72,
+    "entry_misses_per_288": 0,
+    "warp_plus_band_max_ms": 13.88888888888889,
+    "minimum_pointwise_mtf50_delta": 0.0,
+    "mixed_soak_minutes": 30
+  },
+  "candidate_verification": {
+    "vr700_driver": "VK_DRIVER_ID_MESA_TURNIP",
+    "device_id": "0x06050002",
+    "policy_cases_passed": 6,
+    "arm64_packages_built": true,
+    "three_window_validation": null,
+    "entry72_smoke": null,
+    "cairo_mtf50_smoke": null,
+    "mixed_soak_minutes_observed": 0
+  }
+}

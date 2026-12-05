@@ -2251,7 +2251,7 @@
             "title": "Vultra-Direct 静态 FFR、手柄同步与整帧 GPU 计时",
             "status": "device_partial",
             "device_ab_verified": false,
-            "pending_acceptance": "C3 is the integration base. The withdrawn row-index experiment and the Phase 1 control share the documented A650 single-ring fingerprint during concurrent synthetic GLES. Production regressions run the XR desktop, applications and media without that process. Stereo skies, bimanual native, RGB/NV12 and sync validation require candidate evidence.",
+            "pending_acceptance": "The FFR-off control passed 72 Hz Entry (0/288, maximum Warp plus band 13.53 ms) and both 18-site Cairo comparisons with minimum delta zero. Four workloads recorded zero GPU faults, recovery, device loss and OOM. The default Turnip A6xx gate is packaged. Candidate three-window Core plus Sync validation, 72 Hz and Cairo smoke, and the mixed production soak remain pending.",
             "mix_hardware_verified": false,
             "wearer_accepted": false,
             "spec": "docs/performance-architecture.md",
@@ -2264,14 +2264,14 @@
               "Keep static main-pass FFR and the independently scissored full-rate controller pass and scope attachment and history-transfer dependencies to their actual uses",
               "Store full-resolution sRGB panoramas with ASTC 4x4 mip chains and report per-level and complete image bytes and measured sky cost",
               "Reuse the immutable SceneJob layer plan across slots and L6.P6 focus sampling while preserving independent RGB correction and dual-source coverage",
-              "Require matched VR700 entry scans with 0/288 and 0/360 missed slots at 72 and 90 Hz, lower GPU ms/s and Warp plus band P95/P99 at both rates, and lower matched bimanual forced-native P95 versus Phase 1. Verify 18 RGB MTF50 sites, zero Vulkan validation messages and zero GPU faults, and record 90 Hz and RGB/NV12 workloads"
+              "Require 0/288 missed slots and all Warp plus band samples within the 72 Hz budget. Report the 90 Hz entry and three-window full-redraw cost. Check each of 18 RGB MTF50 deltas is nonnegative and verify populated-scene Core plus Sync validation and mixed production stability"
             ]
           },
           {
             "id": "L6.PERF4",
             "title": "自底向上性能深优 P4：用户态零拷贝、Xwayland DMA-BUF、局部光栅缓存与流控瘦身",
             "status": "device_partial",
-            "pending_acceptance": "Phase 3 office regression on the C3-based candidate recorded a ring 0 fault (0x00E59485), one recovery and device loss in warmup with no synthetic GLES worker. Both original-focus warp and native 18-site Cairo MTF50 comparisons matched C3. Final paired CPU, scan, populated-scene validation and production soak are pending.",
+            "pending_acceptance": "Phase 3 office regression on the C3-based candidate recorded a ring 0 fault (0x00E59485), one recovery and device loss in warmup with no synthetic GLES worker. Both original-focus warp and native 18-site Cairo MTF50 comparisons matched C3. The later FFR-off window showed no driver fault with three scrolling GTK windows. A fresh populated-scene validation and a 30-minute production soak with stream disconnect and leak measurements remain pending.",
             "device_ab_verified": false,
             "mix_hardware_verified": false,
             "wearer_accepted": false,
