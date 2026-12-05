@@ -564,6 +564,86 @@
       "power_note": "The charger reported Full, zero voltage and zero current while online. Total system input is unavailable.",
       "msm_dump_complete": true,
       "restored_baseline": "Phase 1"
+    },
+    "early_preamble_control": {
+      "duration_s": 554.3316,
+      "passed": false,
+      "ffr_enabled": false,
+      "ir3_shader_debug": "noearlypreamble",
+      "gpu": "A650",
+      "fault_status": "0x00E59005",
+      "faults": {
+        "ring_fault": 1,
+        "hangcheck": 1,
+        "gpu_recovery": 1,
+        "oom": 0,
+        "device_lost": 1
+      },
+      "cluster_contexts": [
+        {
+          "stage": "VS",
+          "context": 0,
+          "value": "0x00104400",
+          "early": false
+        },
+        {
+          "stage": "VS",
+          "context": 1,
+          "value": "0x00104400",
+          "early": false
+        },
+        {
+          "stage": "PS",
+          "context": 0,
+          "value": "0x8540c600",
+          "early": false
+        },
+        {
+          "stage": "PS",
+          "context": 1,
+          "value": "0x8540c600",
+          "early": false
+        }
+      ],
+      "physical_scans": 39913,
+      "physical_flips": 39305,
+      "gpu_ms": {
+        "n": 38759,
+        "p50": 9.01031,
+        "p95": 10.85573,
+        "p99": 15.35146
+      },
+      "office_polls": 28,
+      "ui_intents": 28,
+      "audio_polls": 29,
+      "completed_streams": [
+        {
+          "cycle": 1,
+          "submitted": 179,
+          "released_before_disconnect": 170,
+          "returned": true
+        }
+      ],
+      "tracked_head_packet_counters": 39298,
+      "controller_motion_observed": false,
+      "resource_checkpoints_min": [
+        0
+      ],
+      "phase1_restored_and_verified": true,
+      "lease_released": true,
+      "sm8250_acd": {
+        "runtime_opp_levels": 0,
+        "runtime_gmu_qmp": false,
+        "kernel_disable_acd": false,
+        "candidate_dtbs": [
+          "VR700",
+          "MIX/A081"
+        ],
+        "factory_levels_verified_per_board": 7,
+        "firmware_ack_tested": false,
+        "tested_on_device": false
+      },
+      "production_promoted": false
     }
   }
 }
