@@ -451,6 +451,119 @@
       },
       "hand_motion_verified": false,
       "tracked_packet_counters": 15379
+    },
+    "stream_disconnect_followup": {
+      "cycles": [
+        {
+          "submitted": 177,
+          "released_before_disconnect": 169,
+          "ls_fd_before": 22,
+          "ls_fd_after": 23,
+          "system_dma_buf_after": 26,
+          "server_dma_buf_fd_after": 0
+        },
+        {
+          "submitted": 178,
+          "released_before_disconnect": 168,
+          "ls_fd_before": 23,
+          "ls_fd_after": 23,
+          "system_dma_buf_after": 26,
+          "server_dma_buf_fd_after": 0
+        },
+        {
+          "submitted": 180,
+          "released_before_disconnect": 168,
+          "ls_fd_before": 23,
+          "ls_fd_after": 23,
+          "system_dma_buf_after": 26,
+          "server_dma_buf_fd_after": 0
+        }
+      ],
+      "process_continuity_verified": true,
+      "retained_target": "/memfd:smithay-keymap (deleted)",
+      "retained_object": "One virtual keyboard keymap replaced on later focus, in addition to the original seat keymap. Three successive virtual keymap inodes were distinct.",
+      "transient_target": "/memfd:xr-shm-snapshot (deleted)",
+      "transient_observation": "After the third disconnect, fdinfo captured 24 descriptors, including the SHM upload. The immediately following ls captured 23.",
+      "historical_fd_targets_recorded": false
+    },
+    "phase4_gpu_fault_followup": {
+      "duration_s": 199.496,
+      "physical_scans": 14364,
+      "physical_flips": 14114,
+      "misses": 250,
+      "kms_physical_flip_intervals_ms": {
+        "n": 14113,
+        "p50": 13.8882,
+        "p95": 13.88987,
+        "p99": 27.77607
+      },
+      "frame_latch_intervals_ms": {
+        "n": 14108,
+        "p50": 13.59487,
+        "p95": 24.37623,
+        "p99": 30.02388
+      },
+      "gpu_ms": {
+        "n": 13911,
+        "p50": 9.85078,
+        "p95": 11.56682,
+        "p99": 16.76271
+      },
+      "trace_dropped_or_overwritten": 0,
+      "tracked_head_packet_counters": 14108,
+      "nv12_scans": 380,
+      "env_sample_count": 198,
+      "hands_motion_observed": false,
+      "passed": false,
+      "faults": {
+        "ring_fault": 1,
+        "hangcheck": 1,
+        "gpu_recovery": 1,
+        "device_lost": 1,
+        "oom": 0
+      },
+      "ring_status": "0x00E59005",
+      "offending_process": "xr-shell-direct",
+      "failed_vulkan_operation": "vkWaitForFences(final acquire)",
+      "ffr_enabled_samples": {
+        "off": 14110,
+        "on": 0,
+        "incomplete": 1
+      },
+      "stream_frames_submitted": 178,
+      "stream_frames_released_before_disconnect": 168,
+      "checkpoints_minutes_observed": [
+        0
+      ],
+      "gpu_hz": {
+        "min": 587000000,
+        "max": 587000000,
+        "mean": 587000000
+      },
+      "gpu_top_C": {
+        "min": 57.0,
+        "max": 62.0,
+        "mean": 59.80556
+      },
+      "gpu_bottom_C": {
+        "min": 57.3,
+        "max": 59.9,
+        "mean": 58.53939
+      },
+      "battery_signed_W": {
+        "min": -0.925004125538,
+        "max": -0.38648008723,
+        "mean": -0.57125
+      },
+      "charger_input_W": {
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "total_system_power_valid": false,
+      "power_note": "The charger reported Full, zero voltage and zero current while online. Total system input is unavailable.",
+      "msm_dump_complete": true,
+      "restored_baseline": "Phase 1"
     }
   }
 }
