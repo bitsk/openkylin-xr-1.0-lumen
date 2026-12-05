@@ -194,9 +194,263 @@
     "device_id": "0x06050002",
     "policy_cases_passed": 6,
     "arm64_packages_built": true,
-    "three_window_validation": null,
-    "entry72_smoke": null,
-    "cairo_mtf50_smoke": null,
-    "mixed_soak_minutes_observed": 0
+    "three_window_validation": {
+      "scans": 3200,
+      "mapped_office_snapshots": 408,
+      "visible_upload_frames": 189,
+      "errors": 0,
+      "warnings": 0,
+      "faults": {
+        "ring_fault": 0,
+        "hangcheck": 0,
+        "oom": 0,
+        "device_lost": 0,
+        "gpu_lockup": 0,
+        "rbbm_hang_detect": 0,
+        "gpu_recovery": 0
+      },
+      "passed": true
+    },
+    "entry72_smoke": {
+      "faults": {
+        "ring_fault": 0,
+        "hangcheck": 0,
+        "oom": 0,
+        "device_lost": 0,
+        "gpu_lockup": 0,
+        "rbbm_hang_detect": 0,
+        "gpu_recovery": 0
+      },
+      "physical_vblanks": 288,
+      "missed_vblanks": 0,
+      "physical_hz": 72.0,
+      "warp_plus_band_gpu": {
+        "n": 283,
+        "p50_ms": 8.5519,
+        "p95_ms": 11.7842,
+        "p99_ms": 13.0108
+      },
+      "gates": {
+        "scene_present": true,
+        "complete_jobs": true,
+        "draws": true,
+        "opaque": true,
+        "scene_gpu": true,
+        "warp_band": true,
+        "no_cascade": true,
+        "zero_misses": true
+      },
+      "band_samples": 283,
+      "maximum_ms": 13.627916,
+      "over_budget": 0,
+      "passed": true
+    },
+    "cairo_mtf50_smoke": {
+      "faults": {
+        "ring_fault": 0,
+        "hangcheck": 0,
+        "oom": 0,
+        "device_lost": 0,
+        "gpu_lockup": 0,
+        "rbbm_hang_detect": 0,
+        "gpu_recovery": 0
+      },
+      "scene": {
+        "delta": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.4069346127178003,
+          0.38324126181838736,
+          0.3826751196622782,
+          0.8172604154749588,
+          0.6251688532414998,
+          0.6611242075870513,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "minimum": 0.0,
+        "maximum": 0.8172604154749588
+      },
+      "warp": {
+        "delta": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.4069346127178003,
+          0.38324126181838736,
+          0.3828343146588107,
+          0.8172604154749588,
+          0.625129496055601,
+          0.6609874579856647,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "minimum": 0.0,
+        "maximum": 0.8172604154749588
+      },
+      "passed": true
+    },
+    "mixed_soak_minutes_observed": 3.60697,
+    "monado": "6b07d5cbc09e89a50547b7a6feb37cfeb427f985",
+    "wayland": "cb5b1779051f2abd52884687ba630309a9dbec2a",
+    "lock": "e9537f2b993f29a4693077afd261340776aeb02a",
+    "phase4": {
+      "passed": false,
+      "duration_s": 216.418229205,
+      "target_minutes": 30,
+      "physical_vblanks": 15581,
+      "physical_flips": 15383,
+      "missed_vblanks": 198,
+      "physical_delivery_interval_ms": {
+        "count": 15382,
+        "p50": 13.88986,
+        "p95": 13.8935,
+        "p99": 27.77826
+      },
+      "frame_interval_ms": {
+        "count": 15382,
+        "p50": 13.01563,
+        "p95": 24.41921,
+        "p99": 27.89192
+      },
+      "gpu_ms": {
+        "count": 15200,
+        "p50": 9.43469,
+        "p95": 10.72078,
+        "p99": 14.93969
+      },
+      "incomplete_atw_records": 1,
+      "nv12_scan_frames": 372,
+      "curves": {
+        "n": 214,
+        "gpu_hz": {
+          "min": 490000000,
+          "max": 587000000,
+          "mean": 585186915.8879
+        },
+        "gpu_top_C": {
+          "min": 55.0,
+          "max": 61.6,
+          "mean": 59.3252
+        },
+        "gpu_bottom_C": {
+          "min": 54.9,
+          "max": 59.6,
+          "mean": 58.3089
+        },
+        "input_minus_battery_charge_W": {
+          "min": 4.578387817782,
+          "max": 9.542648148675,
+          "mean": 7.9457
+        },
+        "pm8150b-battery_signed_W": {
+          "min": -0.06156956328,
+          "max": 1.36119337725,
+          "mean": 1.0512
+        },
+        "pm8150b-charger_signed_W": {
+          "min": 5.78865108576,
+          "max": 10.25469093792,
+          "mean": 8.997
+        }
+      },
+      "checkpoints_minutes_missing": [
+        10,
+        20,
+        30
+      ],
+      "fault_events": {
+        "ring_fault": 0,
+        "hangcheck": 0,
+        "gpu_recovery": 0,
+        "device_lost": 0,
+        "oom": 0
+      },
+      "phase1_rollback_verified": true,
+      "stream_cycles": [
+        {
+          "cycle": 1,
+          "submitted": 178,
+          "released_before_disconnect": 170,
+          "returned": false
+        }
+      ],
+      "resource_samples": {
+        "start": {
+          "elapsed_s": 0.0,
+          "system_dma_buf_objects": 26,
+          "xr-synapse": {
+            "rss_kib": 2052,
+            "fd": 5,
+            "dma_buf_fd": 0
+          },
+          "xr-shell-direct": {
+            "rss_kib": 141920,
+            "fd": 20,
+            "dma_buf_fd": 3
+          },
+          "xr-window-server": {
+            "rss_kib": 11412,
+            "fd": 22,
+            "dma_buf_fd": 0
+          }
+        },
+        "pre_connect": {
+          "elapsed_s": 150.459218973,
+          "system_dma_buf_objects": 26,
+          "xr-synapse": {
+            "rss_kib": 2052,
+            "fd": 5,
+            "dma_buf_fd": 0
+          },
+          "xr-shell-direct": {
+            "rss_kib": 249576,
+            "fd": 20,
+            "dma_buf_fd": 3
+          },
+          "xr-window-server": {
+            "rss_kib": 11452,
+            "fd": 22,
+            "dma_buf_fd": 0
+          }
+        },
+        "post_disconnect": {
+          "elapsed_s": 216.418229205,
+          "system_dma_buf_objects": 26,
+          "xr-synapse": {
+            "rss_kib": 2052,
+            "fd": 5,
+            "dma_buf_fd": 0
+          },
+          "xr-shell-direct": {
+            "rss_kib": 248120,
+            "fd": 20,
+            "dma_buf_fd": 3
+          },
+          "xr-window-server": {
+            "rss_kib": 11808,
+            "fd": 24,
+            "dma_buf_fd": 0
+          }
+        }
+      },
+      "hand_motion_verified": false,
+      "tracked_packet_counters": 15379
+    }
   }
 }
