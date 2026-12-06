@@ -464,6 +464,12 @@ VR700 正式系统已按组件锁 `d480a75` 升级 10 个包，核对了运行�
 
 - 维持 MIX 唯一生产根稳定、安全基线（`recovery_b` 只读不动、隐私媒体零入 Git、NVMe 热区 `<= 20 GiB`）。
 
+### 灵犀实体安卓手机互联
+
+Android 16 真机通过 Wi-Fi 发现 MIX 和 VR700，在 TLS 1.3 连接中读回两个实例标识，并分别与两台头显完成一次性六位码挑战。两台原生桌面的设置面板均可连接候选适配器。ARM64 包在每台板上各通过 5 项使用受控对端的协议测试。
+
+实体手机的双向证书登记待佩戴者批准。QQ 投屏与输入、真实通知、双向剪贴板、文件管理器收发、断连资源回收和生产升级仍待实测。[分板验收基线](prototypes/lumen-bench/baselines/android-phone-link.json)
+
 ### 自底向上全栈性能深优专项（`L6.PERF1–L6.PERF5`，详见 [`docs/performance-architecture.md`](docs/performance-architecture.md)）
 
 在不依赖特定单一头显（VR700 与 MIX 通用推进、同热稳态 A/B 实测门禁）的前提下，自底向上系统根除调度抢占、时钟爬坡、忙等耗电、多 Pass 带宽与用户态内存拷贝：

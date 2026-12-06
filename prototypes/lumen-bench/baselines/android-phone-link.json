@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "realm": "phone",
+  "status": "device_partial",
+  "candidate_component_lock": "fcc476c8045fbae0b9590a0c3898978274bfcbe7",
+  "android": {
+    "api_level": 36,
+    "apk_bytes": 70118,
+    "installed_digest_verified": true,
+    "adb_forwards": 0,
+    "adb_reverse": 0,
+    "connection_service_stopped_after_test": true
+  },
+  "real_phone_discovery": {
+    "transport": "Wi-Fi multicast presence, TLS 1.3 discovery metadata",
+    "headset_instances_matched": 2,
+    "physical_pairing_approved": false,
+    "measured_component_lock": "376ee61fbc3eb54f1229de2b28e195a8db62a6c1"
+  },
+  "offline": {
+    "protocol_tests_passed": 5,
+    "protected_actions": 4,
+    "unapproved_dispatches": 0,
+    "replayed_dispatches": 0,
+    "local_otp_fixture": true
+  },
+  "boards": {
+    "MIX": {
+      "real_phone_challenge": true,
+      "unenrolled_before_approval": true,
+      "spatial_settings_connected": true,
+      "arm64_protocol_tests_with_controlled_peers": 5,
+      "production_upgraded": false,
+      "restored_production": {
+        "vblank_hz": 71.974,
+        "tracking_active": true,
+        "original_lease_restored": true
+      }
+    },
+    "VR700": {
+      "real_phone_challenge": true,
+      "unenrolled_before_approval": true,
+      "spatial_settings_connected": true,
+      "arm64_protocol_tests_with_controlled_peers": 5,
+      "production_upgraded": false,
+      "restored_production": {
+        "vblank_hz": 71.993,
+        "tracking_active": true,
+        "original_lease_restored": true
+      }
+    }
+  },
+  "pending": [
+    "Physical approval in Trusted Spatial Gate and reconnect of the pinned phone",
+    "Battery, launcher catalogue, PNG icons and QQ in the Dock",
+    "MediaProjection, Venus NV12 DMA-BUF, phone window at 72 Hz and Vulkan validation",
+    "Ray gestures, navigation and Chinese and English input in the selected app",
+    "Delivery of real Android notifications",
+    "Approved bidirectional clipboard and files, file manager visibility and checksums",
+    "Unpair after a real media session, decoder, sockets, descriptors and Android foreground service cleanup",
+    "Production installation and publication"
+  ]
+}
