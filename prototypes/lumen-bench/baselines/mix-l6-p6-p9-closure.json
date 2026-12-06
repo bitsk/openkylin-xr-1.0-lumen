@@ -1,0 +1,217 @@
+{
+  "component_lock": "1adeb1d91b36be3b512417c819a8c3f69938750f",
+  "requested_base": "602e371b4fc99a8e7571f1b41b939ad3a4fd7da6",
+  "tested_device": "MIX (A081)",
+  "method": "Isolated Direct KMS with replayed head and controller poses. Physical scan counters and GPU timestamps are sampled independently.",
+  "production": {
+    "mix": {
+      "target_packages": 22,
+      "package_set_sha256": "ccf85e5b1208e90e464355aa3f549bb951bf9a3c82e487b474ce4faa9de4be4c",
+      "verified_archive_files": 587,
+      "total_installed_packages": 775,
+      "unrelated_package_version_changes": 0,
+      "package_removals": 0,
+      "vblank_hz": 72.001,
+      "vblank_delta": 301,
+      "fd_counts": {
+        "xr-shell-direct": 20,
+        "xr-window-server": 20,
+        "xr-dock": 5
+      },
+      "fd_counts_stable": true,
+      "desktop_ready": true,
+      "tracking_active": true,
+      "log_active_limit_mib": 8,
+      "log_check_interval_s": 5,
+      "retained_tail_bytes": 262144,
+      "rollback_plan_verified": true,
+      "whole_root_dpkg_verify": {
+        "differences": 195,
+        "categories": {
+          "other": 195
+        },
+        "all_entries_match": false
+      }
+    },
+    "vr700": {
+      "target_packages": 26,
+      "package_set_sha256": "237378f39f42336364bad2a078ebbc674b53bead798618e4a8e6b95f0729d2ba",
+      "verified_archive_files": 5467,
+      "total_installed_packages": 1970,
+      "unrelated_package_version_changes": 0,
+      "package_removals": 0,
+      "vblank_hz": 72.002,
+      "vblank_delta": 304,
+      "fd_counts": {
+        "xr-shell-direct": 20,
+        "xr-window-server": 13,
+        "xr-dock": 5
+      },
+      "fd_counts_stable": true,
+      "desktop_ready": true,
+      "tracking_active": true,
+      "log_active_limit_mib": 8,
+      "log_check_interval_s": 5,
+      "retained_tail_bytes": 262144,
+      "rollback_plan_verified": true,
+      "whole_root_dpkg_verify": {
+        "differences": 9529,
+        "categories": {
+          "configuration": 12,
+          "documentation-or-locales": 30,
+          "other": 9487
+        },
+        "all_entries_match": false
+      },
+      "diagnostic_logs": "Previous opt-in setting archived in the rollback package. Production uses the packaged default."
+    }
+  },
+  "gates": {
+    "L6.P6": {
+      "replay_hz": 72,
+      "scenes": {
+        "single-rgb": {
+          "vblanks": 921,
+          "presents": 921,
+          "missed": 0,
+          "gpu_p50_ms": 10.6511,
+          "gpu_p95_ms": 12.1424
+        },
+        "dual-rgb": {
+          "vblanks": 920,
+          "presents": 920,
+          "missed": 0,
+          "gpu_p50_ms": 12.2668,
+          "gpu_p95_ms": 12.487
+        },
+        "android-nv12": {
+          "vblanks": 920,
+          "presents": 920,
+          "missed": 0,
+          "gpu_p50_ms": 8.4154,
+          "gpu_p95_ms": 8.9201
+        },
+        "cinema": {
+          "vblanks": 461,
+          "presents": 461,
+          "missed": 0,
+          "gpu_p50_ms": 8.4249,
+          "gpu_p95_ms": 8.4355
+        }
+      },
+      "dual_rgb_coverage": 1.0,
+      "mtf50_vs_mix_perf5": {
+        "scene": {
+          "sites": 18,
+          "worst_delta": 0.0
+        },
+        "warp": {
+          "sites": 18,
+          "worst_delta": 0.0
+        }
+      },
+      "cinema": {
+        "immersive_dock_hidden": true,
+        "menu_overlay_visible": true,
+        "exit_restored_desktop": true,
+        "decoded_frames": 264
+      },
+      "vulkan_validation": {
+        "errors": 0,
+        "warnings": 0
+      }
+    },
+    "L6.P7": {
+      "keycap_px": [
+        66,
+        54
+      ],
+      "case_legends": 26,
+      "caps_indicator": true,
+      "grab_translation_m": 0.27666,
+      "grab_pitch_delta_deg": -5.88685,
+      "terminal": "AbcDxe",
+      "held_backspace_and_arrows": true,
+      "sticky_modifiers": [
+        "Ctrl",
+        "Alt"
+      ],
+      "fcitx_commit": "你好",
+      "writer_edit_copy_undo_and_save": [
+        "Abc",
+        "Abx",
+        "AbxAbx",
+        "Abx"
+      ],
+      "android": {
+        "mix_decoder_control_events": 38,
+        "scrcpy_wire_bytes": 532,
+        "wire_sha256": "57316fa19e3d0b814690a5be3cff02bdf9a03e34056f543544f3dd241b0c98dd",
+        "receiver_verified": true,
+        "receiver": "The same 532 bytes from two MIX decoder runs were replayed on a dedicated Android guest. The test launched SearchView on the negotiated 960x640 scrcpy virtual display and read the query and selection from the app.",
+        "query": "zAbXc",
+        "selection": [
+          4,
+          4
+        ]
+      }
+    },
+    "L6.P8": {
+      "panel_drag_m": {
+        "qingkong": {
+          "control": 0.1378,
+          "settings": 0.1361,
+          "zhiwei": 0.1374,
+          "wifi": 0.1368,
+          "notifications": 0.138,
+          "clipboard": 0.1092,
+          "keyboard": 0.1347,
+          "launcher": 0.1379
+        },
+        "xingye": {
+          "control": 0.1378,
+          "settings": 0.1361,
+          "zhiwei": 0.1373,
+          "wifi": 0.1369,
+          "notifications": 0.138,
+          "clipboard": 0.1092,
+          "keyboard": 0.1347,
+          "launcher": 0.138
+        }
+      },
+      "closed_per_theme": 8,
+      "window_picker_drag_m": {
+        "qingkong": 0.1384,
+        "xingye": 0.1384
+      },
+      "window_picker_real_terminals": 2,
+      "notification_count": 4,
+      "notification_actions": [
+        "page",
+        "dismiss",
+        "clear"
+      ]
+    },
+    "L6.P9": {
+      "quick_scan_devices": 10,
+      "settings_scan_devices": 13,
+      "real_bluez_paging": true,
+      "quick_close_stops_discovery": true,
+      "settings_stop_s": 14.79,
+      "quick_drag_m": 0.1375,
+      "settings_drag_m": 0.1361,
+      "simulated_audio_volume_percent": 43,
+      "simulated_hid": "Pointer click and character a delivered to a GTK Wayland client"
+    }
+  },
+  "package_set_digest_format": "UTF-8 rows of package, version and archive SHA-256 separated by spaces, sorted by package, each ending in LF.",
+  "production_fixes": {
+    "openkylin-xr-integration": "7835c176b3bc0a2059ea6fa7d637f15bffcc55a1",
+    "xr-session-manager": "e758ec61d20c85fc627b1ac93866de565eee7271",
+    "xr-synapse": "cd99651c54f617c00fc6cd155b12b3940796914d"
+  },
+  "pending_manual": [
+    "Subjective readability, comfort and motion during wear",
+    "Pair, reconnect and disconnect physical Bluetooth audio and keyboard/mouse peripherals, then confirm audible output and real input"
+  ]
+}

@@ -2000,13 +2000,20 @@
           {
             "id": "L6.P6",
             "title": "大窗口 GPU 性能深优与空间影院沉浸防卡（自动隐藏 Dock/壳层）",
-            "status": "device_partial",
+            "status": "dual_board_automation_verified",
             "offline_evidence": {
               "direct_fifo": "e49dadd80, 1102 assertions across 7 ARM64 pacing cases",
               "direct_api": "54 assertions across 2 ARM64 cases",
               "desktop": "31 WM tests passed, including opaque session, menu selection and restoration",
               "renderer": "23 backend tests passed, 2 ignored; all 51 modules in the installed Direct ELF matched the compiled sources",
               "cinema": "ARM64 binary built; 16 tests passed under emulation, 4 hardware-dependent cases ignored"
+            },
+            "mix_device_acceptance": {
+              "device": "MIX (A081)",
+              "gate": "L6.P6",
+              "evidence": "prototypes/lumen-bench/baselines/mix-l6-p6-p9-closure.json",
+              "production_component_lock": "1adeb1d91b36be3b512417c819a8c3f69938750f",
+              "automation_verified": true
             },
             "device_acceptance": {
               "status": "verified_on_vr700",
@@ -2015,7 +2022,7 @@
               "scenes": ["single-rgb", "dual-rgb", "android-nv12", "cinema"],
               "passed": ["18-site RGB MTF50", "single and dual RGB and NV12 DMA-BUF at 72 Hz", "cinema, overlay, exit and restored Dock", "Vulkan validation 0/0", "in-place upgrade and native cold boot"],
               "single_rgb_tail": "GPU P95 rose from 10.9131 to 12.2561 ms; every scan presented",
-              "pending": ["MIX production root update when available"]
+              "pending": []
             },
             "repos": [
               "vultra-compositor",
@@ -2032,7 +2039,7 @@
           {
             "id": "L6.P7",
             "title": "全功能空间键盘重塑（大写锁定/方向键/修饰与编辑快捷键）",
-            "status": "device_partial",
+            "status": "dual_board_automation_verified",
             "offline_evidence": {
               "keyboard": 6,
               "spatial_kit": 2,
@@ -2041,8 +2048,15 @@
               "component_lock": "aabbe808a603084f2159f33b4f367888fdaed590",
               "arm64_and_architecture_independent_packages": 12
             },
+            "mix_device_acceptance": {
+              "device": "MIX (A081)",
+              "gate": "L6.P7",
+              "evidence": "prototypes/lumen-bench/baselines/mix-l6-p6-p9-closure.json",
+              "production_component_lock": "1adeb1d91b36be3b512417c819a8c3f69938750f",
+              "automation_verified": true
+            },
             "device_acceptance": {
-              "status": "verified_on_vr700",
+              "device": "VR700",
               "input": "isolated virtual 6DoF head and controller rays on native Direct KMS",
               "key_geometry_px": [
                 66,
@@ -2059,9 +2073,7 @@
                 "qingkong",
                 "xingye"
               ],
-              "mix_device_verified": false,
-              "mix_production_root_updated": false,
-              "pending": "MIX isolated device acceptance and production root update when connected."
+              "production_root_updated": true
             },
             "repos": [
               "xr-system-ui",
@@ -2078,7 +2090,7 @@
           {
             "id": "L6.P8",
             "title": "遗留系统面板视觉统一、全局拖动柄与浅色控件边界精修",
-            "status": "device_partial",
+            "status": "dual_board_automation_verified",
             "repos": [
               "xr-spatial-kit",
               "xr-system-ui",
@@ -2097,6 +2109,13 @@
               "arm64_packages": 14,
               "remote_icon": "The running group resolves xr-synapse package identity and the private catalog PNG hash. Regression tested with the launcher closed.",
               "secure_entry": "The shared keyboard edits the component-local field. Tests cover masked vs revealed glyphs, Shift, UTF-8 cursor editing, replacement and dismissal."
+            },
+            "mix_device_acceptance": {
+              "device": "MIX (A081)",
+              "gate": "L6.P8",
+              "evidence": "prototypes/lumen-bench/baselines/mix-l6-p6-p9-closure.json",
+              "production_component_lock": "1adeb1d91b36be3b512417c819a8c3f69938750f",
+              "automation_verified": true
             },
             "device_acceptance": {
               "device": "VR700",
@@ -2128,13 +2147,13 @@
                 "remaining": "The Wayland launcher may report a mapped-window timeout for the native spatial applet."
               },
               "private_stereo_pairs": 12,
-              "production": "VR700 desktop and tracking restored. MIX unavailable for production update and device acceptance."
+              "production": "VR700 desktop and tracking restored."
             }
           },
           {
             "id": "L6.P9",
             "title": "蓝牙设备完整管理与无线音频/键鼠外设联动",
-            "status": "device_partial",
+            "status": "dual_board_automation_verified",
             "repos": [
               "xr-session-manager",
               "xr-system-ui",
@@ -2157,6 +2176,16 @@
               "hid": "A private evdev stream delivered a mouse click and the character a through the native Bluetooth seat, HyperSpace and xr-window-server to a GTK Wayland client.",
               "mix_install_plan": "APT resolved the archived MIX root with nine upgrades, six new packages and zero removals."
             },
+            "mix_device_acceptance": {
+              "device": "MIX (A081)",
+              "gate": "L6.P9",
+              "evidence": "prototypes/lumen-bench/baselines/mix-l6-p6-p9-closure.json",
+              "production_component_lock": "1adeb1d91b36be3b512417c819a8c3f69938750f",
+              "automation_verified": true,
+              "pending_manual": [
+                "Physical Bluetooth audio and keyboard/mouse peripherals"
+              ]
+            },
             "device_acceptance": {
               "device": "VR700",
               "method": "Isolated Direct KMS with virtual head pose and controller ray; independently observed system BlueZ adapter.",
@@ -2169,7 +2198,7 @@
               "private_stereo_pairs": 2,
               "paired_devices": 0,
               "connected_devices": 0,
-              "production": "VR700 native desktop and tracking active after package upgrade. Installed files and live desktop processes verified. MIX unreachable during prior acceptance. Physical headset audio and physical keyboard/mouse input remain open.",
+              "production": "VR700 native desktop and tracking active after package upgrade. Installed files and live desktop processes verified. Physical Bluetooth audio and keyboard/mouse tests remain open.",
               "vr700_production_update": {
                 "component_lock": "d480a75",
                 "installed_packages": 10,
@@ -2340,10 +2369,6 @@
     }
   ],
   "next_task_ids": [
-    "L6.P6",
-    "L6.P7",
-    "L6.P8",
-    "L6.P9",
     "L6.1",
     "L6.2",
     "L6.3"
