@@ -470,6 +470,8 @@ Android 16 真机通过 Wi-Fi 发现 MIX 和 VR700，在 TLS 1.3 连接中读回
 
 MIX 已由佩戴者确认配对与 Android 系统录屏授权。双向 TLS 链路同步了 16 个应用及图标，系统测试通知计数增加 1。QQ 使用 Venus 解码并提交 576×1280 NV12 DMA-BUF，实测面板刷新率 72.007 Hz。佩戴者首次看到黑窗口，切回 QQ 后左眼扫描输出与解码纹理匹配到 23 个特征点。首次启动画面的可重复性、复看、输入与文件等交互门禁，以及 VR700 的实体配对仍待验收。[分板验收基线](prototypes/lumen-bench/baselines/android-phone-link.json)
 
+消费版候选已在 Android 16 安装。MIX 与 VR700 的隔离设置面板均已注册，两机分别通过证书、审批与双路视频分流共六项受控回归。手机已启动 Shizuku。双独立显示、双板完整交互和生产升级仍待实机确认。
+
 ### 自底向上全栈性能深优专项（`L6.PERF1–L6.PERF5`，详见 [`docs/performance-architecture.md`](docs/performance-architecture.md)）
 
 在不依赖特定单一头显（VR700 与 MIX 通用推进、同热稳态 A/B 实测门禁）的前提下，自底向上系统根除调度抢占、时钟爬坡、忙等耗电、多 Pass 带宽与用户态内存拷贝：
