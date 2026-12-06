@@ -1,0 +1,203 @@
+{
+  "milestone": "L6.PERF5",
+  "status": "published_main_dual_board_verified",
+  "published_main_commits": {
+    "hyperspace-wm": "689354029d6c0818e05b79cc9e53c3eafbcb2d55",
+    "xr-wayland": "0bda8fe3f0e0db6c6e5da0e1282c8501165f9324",
+    "vultra-compositor": "bcd98e34dbb0e47335d9167ffffd5a694ccb34dc",
+    "openkylin-xr-integration": "259b1cf9ea0df94dd2c1ac57d862f256785cceb7",
+    "xr-image-tools": "602e371b4fc99a8e7571f1b41b939ad3a4fd7da6"
+  },
+  "offline_tests": {
+    "passed": 99,
+    "failed": 0,
+    "ignored": 6
+  },
+  "wearer_readability": "unverified",
+  "cpu_profile_finding": {
+    "summary": "Projected-PPD native raster scaling (2.0x -> 1.3x) cut native upload bytes by 57.57% and DRM resident VRAM delta by 52.91% on both boards. Whole scene-producer thread CPU on cold Dock open did not drop because xr-shell-raster initializes cosmic_text::FontSystem::new() synchronously across all installed system fonts (640 faces on VR700, 440 on MIX; 96.2% / 84.6% of cold CPU samples). Warm repeated Dock-open thread CPU dropped 14.28% on VR700 (16.40 -> 14.06 ms median) and 27.06% on MIX (32.94 -> 24.03 ms median), where pixel rasterization accounts for only 12.5% (VR700) to ~27% (MIX) of total producer thread samples.",
+    "deferred_follow_up": "Replace eager FontSystem::new() full-system font scan in xr-shell-raster with targeted fontconfig-backed font loading."
+  },
+  "boards": {
+    "vr700": {
+      "windows": {
+        "main": {
+          "pixel_dimensions": [1600, 1000],
+          "mapped": 5,
+          "shelved": 0,
+          "callbacks_hz": {
+            "background_range": [18.33, 18.33],
+            "focus": 18.33
+          },
+          "office": {
+            "scans": 100,
+            "gpu_p95_ms": 17.976,
+            "frame_p95_ms": 93.244,
+            "rate_bytes_s": 179100912,
+            "skipped_refreshes": 139,
+            "refresh_intervals": 220
+          },
+          "entry": {
+            "scans": 34,
+            "gpu_p95_ms": 21.206,
+            "frame_p95_ms": 61.215,
+            "rate_bytes_s": 210616292,
+            "skipped_refreshes": 26,
+            "refresh_intervals": 57
+          }
+        },
+        "candidate": {
+          "pixel_dimensions": [1280, 800],
+          "mapped": 5,
+          "shelved": 2,
+          "callbacks_hz": {
+            "hidden": 0.0,
+            "background": 29.0,
+            "focus": 45.0
+          },
+          "office": {
+            "scans": 138,
+            "gpu_p95_ms": 15.529,
+            "frame_p95_ms": 46.669,
+            "rate_bytes_s": 113321844,
+            "skipped_refreshes": 98,
+            "refresh_intervals": 214
+          },
+          "entry": {
+            "scans": 42,
+            "gpu_p95_ms": 15.099,
+            "frame_p95_ms": 33.99,
+            "rate_bytes_s": 139861337,
+            "skipped_refreshes": 22,
+            "refresh_intervals": 58
+          },
+          "split_draws": 0,
+          "rank_draws": 0
+        },
+        "upload_reduction_pct": {
+          "office": 36.73,
+          "entry": 33.59
+        },
+        "sampled_window_box_min_clearance_m": 0.11715455
+      },
+      "native": {
+        "upload_bytes_main": 1497600,
+        "upload_bytes_candidate": 635440,
+        "upload_reduction_pct": 57.57,
+        "resident_delta_kib_main": 2336,
+        "resident_delta_kib_candidate": 1100,
+        "resident_reduction_pct": 52.91,
+        "cold_cpu_reduction_pct": -3.4,
+        "warm_median_ms_main": 16.404113,
+        "warm_median_ms_candidate": 14.060935,
+        "warm_cpu_reduction_pct": 14.28
+      },
+      "typography": {
+        "gtk_text_scaling_factor": "1.2",
+        "xft_dpi": "116",
+        "qt_font_dpi": "116"
+      },
+      "mtf50_zero_regression_sites": {
+        "scene": 18,
+        "warp": 18
+      },
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "fd_before": 19,
+        "fd_after": 19
+      },
+      "production_handoff_verified": true
+    },
+    "mix_a081": {
+      "windows": {
+        "main": {
+          "pixel_dimensions": [1600, 1000],
+          "mapped": 5,
+          "shelved": 0,
+          "callbacks_hz": {
+            "background_range": [36.66, 38.33],
+            "focus": 37.33
+          },
+          "office": {
+            "scans": 116,
+            "gpu_p95_ms": 17.728,
+            "frame_p95_ms": 75.64,
+            "rate_bytes_s": 177966038,
+            "skipped_refreshes": 114,
+            "refresh_intervals": 215
+          },
+          "entry": {
+            "scans": 24,
+            "gpu_p95_ms": 13.284,
+            "frame_p95_ms": 89.795,
+            "rate_bytes_s": 187965009,
+            "skipped_refreshes": 31,
+            "refresh_intervals": 52
+          }
+        },
+        "candidate": {
+          "pixel_dimensions": [1280, 800],
+          "mapped": 5,
+          "shelved": 2,
+          "callbacks_hz": {
+            "hidden": 0.0,
+            "background": 28.66,
+            "focus": 54.33
+          },
+          "office": {
+            "scans": 135,
+            "gpu_p95_ms": 16.406,
+            "frame_p95_ms": 46.898,
+            "rate_bytes_s": 115348285,
+            "skipped_refreshes": 108,
+            "refresh_intervals": 219
+          },
+          "entry": {
+            "scans": 41,
+            "gpu_p95_ms": 15.389,
+            "frame_p95_ms": 40.121,
+            "rate_bytes_s": 116857719,
+            "skipped_refreshes": 24,
+            "refresh_intervals": 56
+          },
+          "split_draws": 0,
+          "rank_draws": 0
+        },
+        "upload_reduction_pct": {
+          "office": 35.19,
+          "entry": 37.83
+        },
+        "sampled_window_box_min_clearance_m": 0.11715455
+      },
+      "native": {
+        "upload_bytes_main": 1497600,
+        "upload_bytes_candidate": 635440,
+        "upload_reduction_pct": 57.57,
+        "resident_delta_kib_main": 2336,
+        "resident_delta_kib_candidate": 1100,
+        "resident_reduction_pct": 52.91,
+        "cold_cpu_reduction_pct": 4.53,
+        "warm_median_ms_main": 32.940937,
+        "warm_median_ms_candidate": 24.02818,
+        "warm_cpu_reduction_pct": 27.06
+      },
+      "typography": {
+        "gtk_text_scaling_factor": "1.2",
+        "xft_dpi": "116",
+        "qt_font_dpi": "116"
+      },
+      "mtf50_zero_regression_sites": {
+        "scene": 18,
+        "warp": 18
+      },
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "fd_before": 19,
+        "fd_after": 19
+      },
+      "production_handoff_verified": true
+    }
+  }
+}

@@ -2292,10 +2292,13 @@
           {
             "id": "L6.PERF5",
             "title": "空间布局零穿模、PPD 分档窗口分辨率/大字号与原生面板去冗余超采样",
-            "status": "planned",
-            "device_ab_verified": false,
-            "mix_hardware_verified": false,
+            "status": "published_main_dual_board_verified",
+            "device_ab_verified": true,
+            "mix_hardware_verified": true,
             "wearer_accepted": false,
+            "source_lock": "602e371b4fc99a8e7571f1b41b939ad3a4fd7da6",
+            "evidence": "prototypes/lumen-bench/baselines/l6-perf5-dual-board.json",
+            "follow_up_notes": "Dual-board VR700 + MIX/A081 isolated A/B passed 1280x800 compact sizing with 3-window soft cap (5 mapped -> 3 active + 2 shelved), 0 Hz hidden / ~29 Hz background / 45-54 Hz focus frame callbacks, split_draws=0 & rank_draws=0 (min clearance 0.117 m), 2D upload bandwidth drops of 33.59%-37.83%, native upload -57.57% and DRM resident VRAM -52.91%, GTK 1.2 / Xft.dpi 116 / QT_FONT_DPI 116, 18/18 MTF50 zero regression, and Vulkan Validation 0 errors / 0 warnings / 0 FD leak (99/99 offline tests). Whole-thread Dock-open CPU did not hit -45% because cold open is dominated (96.2% VR700 / 84.6% MIX) by eager cosmic_text::FontSystem::new() full-system font scanning (640 / 440 fonts) and warm open (14.06 ms VR700 / 24.03 ms MIX, -14.28% / -27.06%) is mostly fixed producer overhead; targeted font loading and wearer readability check remain tracked as follow-up.",
             "spec": "docs/performance-architecture.md",
             "repos": [
               "hyperspace-wm",
@@ -2335,7 +2338,6 @@
     }
   ],
   "next_task_ids": [
-    "L6.PERF5",
     "L6.P6",
     "L6.P7",
     "L6.P8",
