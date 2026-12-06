@@ -15,7 +15,8 @@
   "real_phone_discovery": {
     "transport": "Wi-Fi multicast presence, TLS 1.3 discovery metadata",
     "headset_instances_matched": 2,
-    "measured_component_lock": "376ee61fbc3eb54f1229de2b28e195a8db62a6c1"
+    "measured_component_lock": "376ee61fbc3eb54f1229de2b28e195a8db62a6c1",
+    "published_equivalent_lock": "a1e1d72ae7dc5f8cd2f96b46440451e7aa19db9a"
   },
   "offline": {
     "protocol_tests_passed": 5,
@@ -79,18 +80,18 @@
     "Vulkan validation for phone streaming",
     "Approved bidirectional clipboard and files, file manager visibility and checksums",
     "Unpair after a real media session, decoder, sockets, descriptors and Android foreground service cleanup",
-    "Production installation and publication"
+    "Production installation and verification on both headsets"
   ],
   "consumer_redesign": {
     "candidate_component_lock": "55343abcc6ca85f2abaf2aaafecc11fcc0393923",
     "status": "isolated_partial",
     "android": {
       "api_level": 36,
-      "installed_apk_bytes": 701101,
+      "installed_apk_bytes": 705197,
       "installed_digest_verified": true,
       "system_share_single_and_multiple_resolved": true,
       "wireless_shizuku_running": true,
-      "authorized_virtual_display_pair_observed": false
+      "authorized_virtual_display_pair_observed": true
     },
     "offline": {
       "tls_and_gate_cases_passed": 6,
@@ -100,7 +101,37 @@
     "mix": {
       "isolated_settings_nodes": 16,
       "matching_candidate_shell_and_dock_verified": true,
-      "arm64_protocol_cases_passed": 6
+      "arm64_protocol_cases_passed": 6,
+      "independent_app_windows": {
+        "component_lock": "cf7cb4ba75fc198989ceaf5ac3fcd78356266648",
+        "acceptance": "isolated_device_telemetry",
+        "android_api": 36,
+        "android_battery_mode": "unrestricted",
+        "transport": "pinned Wi-Fi mTLS",
+        "launched_from_dock": true,
+        "distinct_virtual_displays": 2,
+        "physical_display_kept_companion": true,
+        "simultaneous_venus_decoders": 2,
+        "panel_scanout_hz": 72.01,
+        "tracking_active": true,
+        "frame_sample_seconds": 3,
+        "streams": [
+          {
+            "side": "left",
+            "application": "QQ",
+            "format": "NV12",
+            "dma_buf_fds": 32,
+            "window_frame_advance": 92
+          },
+          {
+            "side": "right",
+            "application": "Files",
+            "format": "NV12",
+            "dma_buf_fds": 32,
+            "window_frame_advance": 79
+          }
+        ]
+      }
     },
     "standard_phone_against_previous_mix_adapter": {
       "pinned_wifi_session": true,
@@ -124,6 +155,8 @@
       "phone_pairing": "pending",
       "production_restored_hz": 72.072,
       "lease_returned": true
-    }
-  }
+    },
+    "published_equivalent_lock": "3da29955962f135c426392587168b22f81898e4d"
+  },
+  "published_equivalent_lock": "c8ae766d47f205148b4064e5e8716f429e8f3d53"
 }
