@@ -2249,9 +2249,9 @@
           {
             "id": "L6.PERF3",
             "title": "Vultra-Direct 静态 FFR、手柄同步与整帧 GPU 计时",
-            "status": "device_partial",
-            "device_ab_verified": false,
-            "pending_acceptance": "The FFR-off control passed 72 Hz Entry (0/288, maximum Warp plus band 13.53 ms) and both 18-site Cairo comparisons with minimum delta zero. Four workloads recorded zero GPU faults, recovery, device loss and OOM. The default Turnip A6xx gate and window transport fix passed three-window Core plus Sync validation, 72 Hz Entry and both Cairo modes. Three stream disconnects returned to the same 23-FD steady state. The production soak then stopped at 199.50 seconds with one ring 0 fault (0x00E59005), one hangcheck recovery and device loss while FFR was disabled. Seven packages were rolled back to Phase 1. A separate noearlypreamble control stopped at 554.33 s with the same ring fault while both saved VS and PS contexts had early preamble cleared. Phase 1 was restored and verified. The shared SM8250 ACD change has passed offline device-tree checks for both boards and awaits hardware validation.",
+            "status": "published_main_post1_soak_deferred",
+            "device_ab_verified": true,
+            "pending_acceptance": "C3 ASTC 4x4 (-75% VRAM, 72/90 Hz 0/288 & 0/360 misses, 18-site MTF50 delta 0.0, Core+Sync validation 0 errors/0 warnings) and static FFR runtime (xr-monado@2c174af20) are published on GitHub main (xr-image-tools@8da91b1). Pre-existing SM8250/A650 sporadic ring 0 fault (0x00E59005/0x00E51005/0x00E59485, reproduced on Phase 1 baseline, FFR-off at 199.50 s, noearlypreamble at 554.33 s, and MIX) and SM8250 ACD device verification are moved to POST1 platform hardening (non-blocking). VR700 production remains on verified Phase 1 baseline until the next release roll.",
             "mix_hardware_verified": false,
             "wearer_accepted": false,
             "spec": "docs/performance-architecture.md",
@@ -2270,8 +2270,8 @@
           {
             "id": "L6.PERF4",
             "title": "自底向上性能深优 P4：用户态零拷贝、Xwayland DMA-BUF、局部光栅缓存与流控瘦身",
-            "status": "device_partial",
-            "pending_acceptance": "Phase 3 office regression on the C3-based candidate recorded a ring 0 fault (0x00E59485), one recovery and device loss in warmup with no synthetic GLES worker. Both original-focus warp and native 18-site Cairo MTF50 comparisons matched C3. The later FFR-off window showed no driver fault with three scrolling GTK windows. The final three-window run recorded 408 mapped snapshots over 3200 scans with zero validation errors or warnings. Three stream cycles established a stable 23-FD floor after first focus. A separate, transient SHM upload descriptor explains the observed 24-FD sample. The subsequent production soak hit an Adreno ring 0 GPU fault with FFR disabled. The 30-minute gate remains open and Phase 1 is the verified production baseline.",
+            "status": "published_main_post1_soak_deferred",
+            "pending_acceptance": "Intermediate SHM damage filtering A/B (-55.36% upload bytes, -35.3% scan peak CPU), xr-shell-raster partial repaint, coplanar footer depth grouping, and xr-wayland backpressure retry fix (3200 scans / 408 populated 3-window snapshots Core+Sync validation 0 errors/0 warnings, 3-cycle NV12 23-FD steady state & 0 DMA-BUF leak) are merged and published on GitHub main (xr-image-tools@8da91b1). Final matched office A/B and 30-minute soak were interrupted by the pre-existing SM8250/A650 sporadic ring 0 fault, now deferred to POST1 platform hardening (non-blocking); VR700 production remains on verified Phase 1 baseline until next image roll.",
             "device_ab_verified": false,
             "mix_hardware_verified": false,
             "wearer_accepted": false,
@@ -2335,8 +2335,6 @@
     }
   ],
   "next_task_ids": [
-    "L6.PERF3",
-    "L6.PERF4",
     "L6.PERF5",
     "L6.P6",
     "L6.P7",

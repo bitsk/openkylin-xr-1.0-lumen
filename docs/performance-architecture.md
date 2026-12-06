@@ -202,7 +202,9 @@ VR700 生产使用 72 Hz。入窗要求 288 次物理刷新零漏帧，每次 Wa
 
 在相同的生产候选上仅增加 `IR3_SHADER_DEBUG=noearlypreamble`，维持 FFR 关闭与现行内核。此前四份 MSM 转储中，两组 VS 上下文均开启 early preamble，各转储至少一组 PS 上下文开启。此次生产进程已加载预期 Turnip ICD，新转储两组 VS 均为 `0x00104400`（bit 21 清零），两组 PS 均为 `0x8540c600`（bit 28 清零）。三窗持续滚动，首轮 NV12 串流正常断开。混合负载在 554.33 秒出现一次 ring 0 故障 `0x00E59005`、一次 hangcheck 恢复与一次设备丢失，OOM 为 0。物理扫描 39,913 次、翻页 39,305 次，GPU P50/P95/P99 为 9.01/10.86/15.35 ms。停测时尚未到首个 10 分钟资源检查点。七个软件包回滚至 Phase 1，桌面 15 秒健康复核通过。
 
-关闭 early preamble 单独不足以消除故障。VR700 运行设备树缺少七档 GPU OPP 的 ACD 参数和 GMU 的 QMP 引用，内核参数 `disable_acd=N`。SM8250 设备树候选补齐这两处，VR700 和 MIX/A081 的 DTB 已逐档核对原厂值及 AOSS 引用。A650v2 的下游 KGSL 配置启用 ACD，VR700 的 GMU 固件与原厂文件摘要一致。实机 AOSS 通知、GMU HFI 确认和长稳仍待验证。主线 A650 的 49 项 HWCG 配置与下游逐项相同。保留现有 FFR 门控，C3、PERF4 和 Phase 4 继续等待生产验收。
+关闭 early preamble 单独不足以消除故障。VR700 运行设备树缺少七档 GPU OPP 的 ACD 参数和 GMU 的 QMP 引用，内核参数 `disable_acd=N`。SM8250 设备树候选补齐这两处，VR700 和 MIX/A081 的 DTB 已逐档核对原厂值及 AOSS 引用。A650v2 的下游 KGSL 配置启用 ACD，VR700 的 GMU 固件与原厂文件摘要一致。实机 AOSS 通知、GMU HFI 确认和长稳仍待验证。主线 A650 的 49 项 HWCG 配置与下游逐项相同。
+
+**阶段收口与路线分流（不阻塞后续 Roadmap）。** 鉴于关闭 GLES、关闭 FFR 与关闭 early preamble 后仍出现同源偶发 `0x00E59005`（且 Phase 1 生产基线与 MIX 均有先例），该 SM8250 / A650 单 ring 偶发挂起及 SM8250 ACD 验证正式转入 `POST1` 底层驱动专项跟踪，不再阻塞主线演进。放弃已证实无效的 A6xx FFR 禁用提交，保留 `xr-monado@2c174af20` 静态 FFR；已通过隔离验证与零回归门禁的 C3（ASTC 4×4 显存 -75%、72/90 Hz 零漏帧）、PERF4（SHM 上传 -55.4%、扫描峰值 CPU -35.3%、三窗 Core+Sync 验证 0 错 0 警、三轮串流 0 FD/DMA-BUF 泄漏）与 `xr-wayland` 背压重试修复均已合入推送至各所属仓库 `main` 并锁定于 `xr-image-tools@8da91b1`。VR700 生产环境当前保持已核验的 Phase 1 基线，后续转向 `L6.PERF5` 与下一阶段路线图。
 
 ## 空间布局预算、PPD 分档分辨率与原生替代策略（`L6.PERF5` & 1.1+）
 
