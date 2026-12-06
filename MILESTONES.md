@@ -468,7 +468,7 @@ VR700 正式系统已按组件锁 `d480a75` 升级 10 个包，核对了运行�
 
 Android 16 真机通过 Wi-Fi 发现 MIX 和 VR700，在 TLS 1.3 连接中读回两个实例标识，并分别与两台头显完成一次性六位码挑战。两台原生桌面的设置面板均可连接候选适配器。ARM64 包在每台板上各通过 5 项使用受控对端的协议测试。
 
-实体手机的双向证书登记待佩戴者批准。QQ 投屏与输入、真实通知、双向剪贴板、文件管理器收发、断连资源回收和生产升级仍待实测。[分板验收基线](prototypes/lumen-bench/baselines/android-phone-link.json)
+MIX 已由佩戴者确认配对与 Android 系统录屏授权。双向 TLS 链路同步了 16 个应用及图标，系统测试通知计数增加 1。QQ 使用 Venus 解码并提交 576×1280 NV12 DMA-BUF，实测面板刷新率 72.007 Hz。佩戴者首次看到黑窗口，切回 QQ 后左眼扫描输出与解码纹理匹配到 23 个特征点。首次启动画面的可重复性、复看、输入与文件等交互门禁，以及 VR700 的实体配对仍待验收。[分板验收基线](prototypes/lumen-bench/baselines/android-phone-link.json)
 
 ### 自底向上全栈性能深优专项（`L6.PERF1–L6.PERF5`，详见 [`docs/performance-architecture.md`](docs/performance-architecture.md)）
 
