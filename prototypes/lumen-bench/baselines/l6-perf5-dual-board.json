@@ -199,5 +199,35 @@
       },
       "production_handoff_verified": true
     }
+  },
+  "production_deployment": {
+    "source_lock": "602e371b4fc99a8e7571f1b41b939ad3a4fd7da6",
+    "native_shell_package": "0.3.28+lumen40",
+    "window_server_package": "0.1.17+lumen1+mix5",
+    "native_shell_sha256": "e0d5977ecf2d3ab1be3d041168af40250695570ee4ba62a61fae331fb489739b",
+    "window_server_sha256": "a62ec956c6779d5b4255a5e119f3eca68a5b805fc4e96e521d507f0008756582",
+    "cpu_reduction_gate": "waived",
+    "boards": {
+      "vr700": {
+        "running_executables_match": true,
+        "desktop_state": "native_ready",
+        "tracking_active": true,
+        "qt_font_dpi": 116,
+        "observed_frame_ids": [
+          1908,
+          2061
+        ]
+      },
+      "mix_a081": {
+        "running_executables_match": true,
+        "desktop_state": "native_ready",
+        "tracking_active": true,
+        "qt_font_dpi": 116,
+        "observed_frame_ids": [
+          829,
+          1020
+        ]
+      }
+    }
   }
 }

@@ -217,10 +217,16 @@ VR700 生产使用 72 Hz。入窗要求 288 次物理刷新零漏帧，每次 Wa
    - 按 `DeviceCapabilityProfile` 分档：~20 PPD 一体机同工作区活跃大窗默认软上限 3–4 扇（超限自动收纳至 Dock/工作区胶囊），不可见窗停发 `wl_surface.frame`，非焦点非视频 2D 窗节流至 30 Hz；高 PPD 设备与 PC 串流自动放宽。
    - ~20 PPD 一体机默认 2D 窗尺寸由 `1600×1000` 收紧至 `1280×800`–`1366×854`（`scale=1`），同步配合 `1.15×–1.25×` 字号/DPI（GTK `text-scaling-factor`、`QT_FONT_DPI=112–120`、Xwayland `Xft.dpi`）：总像素面积下降 30%–36%，而单个汉字在物理屏上的像素覆盖反而更饱满清晰。
 3. **原生壳层与未来 1.1+ 空间原生应用的紧凑分辨率宪章（`spatial_ui.rs` + `xr-spatial-kit` + `xr-app-sdk`）**：
-   - 将 `hyperspace-wm/src/spatial_ui.rs` 中写死的 `scale = min(2048 / max_edge, 2.0)` 改为按投影 PPD 计算（~20 PPD 一体机 `1.25×–1.4×`，高 PPD 设备 `1.5×–2.0×`），使原生面板光栅面积直降 51%–61%，CPU 光栅、上传字节与显存占用直接腰斩。
+   - 将 `hyperspace-wm/src/spatial_ui.rs` 中写死的 `scale = min(2048 / max_edge, 2.0)` 改为按投影 PPD 计算（~20 PPD 一体机 `1.25×–1.4×`，高 PPD 设备 `1.5×–2.0×`），目标是减少原生面板光栅面积、上传字节与显存占用。
    - 1.1+ 系统性以原生空间应用（`xr-files` 完整版、`xr-terminal`、`xr-cinema` 完整版、`xr-gallery`、`xr-reader`、`xr-monitor`、轻量空间网页视图等）替代高频传统 GTK/Qt/X11 应用，统一执行 PPD 紧凑分辨率、解析 SDF 玻璃底板、动画零重绘与零 `wl_shm` 拷贝，从应用生态根部卸掉传统 2D 桌面税。
 
 ---
+
+### 双机实测与生产部署
+
+VR700 与 MIX/A081 已在生产桌面运行同一份直显壳层和 Wayland 服务，实机运行进程的 SHA-256 均与隔离验收包一致。两机桌面均返回窗口快照，直显帧号持续递增，ATW 记录到有效头部跟踪，运行进程继承了 Qt 字体 DPI 116。
+
+在 72 Hz 隔离办公和入窗负载下，两机的 2D 上传带宽下降 33.59%–37.83%。原生面板上传字节下降 57.57%，DRM 常驻显存增量下降 52.91%。热开 Dock 的场景生产线程 CPU 中位耗时在 VR700 上下降 14.28%，在 MIX 上下降 27.06%。本轮豁免 CPU 降幅门槛，保留按需加载字体的后续工作。两机 scene 与 warp 的 18 点 RGB MTF50 均逐点无退化，佩戴者主观可读性待确认。[双机逐项记录](../prototypes/lumen-bench/baselines/l6-perf5-dual-board.json)
 
 ## 后续底层演进路线（不阻塞 1.0 GA）：Adreno 650 硬件多 Ring GPU 抢占（`POST1.GPU-PREEMPT`）
 
