@@ -379,6 +379,10 @@ Synapse 已通过本机真实 Unix 包套接字连接受管 DSH 和 WM。配对�
 
 按需启动的空间设置已在真实 WM socket 上验证五主题、主题保存与恢复、四皮肤、收敛和隐私开关。关闭后前端进程消失，WM 的 FD 和连接分别回到初始的 5 和 0。八个生产 systemd 单元均通过校验。设备页随能力展示网络、蓝牙、音频和电源，当前光学接口可读水平视场角。快照账本保留本次 WM 会话最近 64 个决定。设置回归未改变头显的实体网络、音频或光学校准。[设置和单元验收](prototypes/l5-cognitive/device-acceptance/settings.json)
 
+### L6.2 空间文件中文输入
+
+`xr-files 0.2.5` 已接入 Wayland `text-input-v3`。主机隔离会话使用受控 Shell 消息、实际窗口服务和 Fcitx5，验证直接提交、拼音选词、失焦清空预编辑和中文重命名。先提交“空间”，再键入 `wenjian` 并按空格，搜索词为“空间文件”。重命名前后文件内容一致。主机 22 项测试及 ARM64 QEMU 两项编辑回归通过。组件锁 `1998c93` 可用 `--series lumen --profile files --only xr-files` 打包。协议测试未提交渲染帧，MIX 安装、空间键盘输入、候选窗位置和佩戴验收待测。
+
 ### 三架构离线发行包
 
 通用层在 amd64、arm64、riscv64 均构建 16 个组件、生成 27 个 Debian 包；12 个运行包逐项审查，未发现高通板级硬依赖。MIX 和 VR700 有单独板级配方，QEMU 有独立开发层。签名离线源锁定 42 条包记录，其中两项是单独核验的外部基础包。使用归档 A081 和主机包状态进行 APT 模拟，12 个指定版本在两个基础系统上都解依赖成功。RISC-V 已完成真实 ELF、交叉打包及 QEMU 用户态运行；整机安装、板级镜像启动与穿戴验收仍开放。[矩阵与签名快照](prototypes/l5-cognitive/device-acceptance/l6-matrix.json) · [发布修订](prototypes/l5-cognitive/device-acceptance/published-components.json)

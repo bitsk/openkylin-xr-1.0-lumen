@@ -1838,6 +1838,30 @@
         "physical_settings_controls_accepted": false,
         "evidence": "prototypes/l5-cognitive/device-acceptance/settings.json"
       },
+      "files_text_input": {
+        "task": "L6.2",
+        "status": "spec_and_unit_verified",
+        "version": "0.2.5",
+        "source_commit": "e54b7f77f807bb36409037f967217533a104f44b",
+        "component_lock": "1998c939920ad9c13a86282e28f3c3e7b59f12c0",
+        "arm64_deb_sha256": "c963483ca04f97edccf0f14cf8933a4ca241b1cf6a888091c53b3f9f1ae9e9c9",
+        "host_tests_passed": 22,
+        "qemu_arm64_editor_tests_passed": 2,
+        "host_wayland": {
+          "window_server_commit": "0bda8fe3f0e0db6c6e5da0e1282c8501165f9324",
+          "ime": "Fcitx 5.1.19 with Pinyin",
+          "scope": "Controlled Shell socket, real window server and Files input handlers on an xdg surface without presentation",
+          "passed": [
+            "Direct text commits across refocus",
+            "Pinyin preedit and candidate commit into search",
+            "Focus loss clears unfinished composition",
+            "F2, Chinese text and Enter rename a file without changing contents"
+          ]
+        },
+        "mix_install_verified": false,
+        "headset_input_and_scanout_verified": false,
+        "wearer_accepted": false
+      },
       "debug_workbench_1_0": {
         "status": "device_partial",
         "previous_standalone_evidence": "prototypes/l5-cognitive/device-acceptance/workbench.json",
