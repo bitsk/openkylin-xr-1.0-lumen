@@ -1480,7 +1480,8 @@
           "required": "Timestamped calibrated stereo camera operation and expiry, target cadence, stereo projection swapchains, depth/alpha ordering, joint Wayland/OpenXR lifecycle and simultaneous native client acceptance."
         },
         "L4.5": {
-          "status": "paused_by_user",
+          "status": "partial",
+          "wivrn_status": "paused_by_user",
           "paused_note": "Host 64-frame Intel VAAPI zero-copy H.264/HEVC encoding and upstream WiVRn 26.9 OpenXR preflight are archived; user paused WiVRn/Quest 3 work to prioritize MIX 1.0 image closure and xr-debug-console 1.0 workbench.",
           "ready_for_isolated_development": true,
           "device_gate_open": true,
@@ -1530,6 +1531,81 @@
           "quest3_native_streaming_ready": false,
           "quest3_quickstart": "prototypes/l4-wivrn/QUEST3-QUICKSTART.md",
           "dp_sbs_drm_lease_plan_unit_verified": true,
+          "ar_window": {
+            "profile": "lumen-ar-companion",
+            "target": "ar-window",
+            "host": "amd64, Xwayland, native fullscreen, Vulkan FIFO",
+            "tracking": "USB HID orientation and angular velocity only",
+            "blend": "aether.jingtou, additive",
+            "mode_policy": "Observe the active transport. Do not switch the desktop on entry or exit.",
+            "hardware_trials": [
+              {
+                "glasses": "XREAL Air 2",
+                "imu_hz_approx": 1000,
+                "mode": "mirror",
+                "extent": [
+                  1920,
+                  1080
+                ],
+                "output_hz": 59.96,
+                "tracked_frames": 240,
+                "frames": 240,
+                "frames_with_content": 237
+              },
+              {
+                "glasses": "XREAL Air 2",
+                "mode": "SBS",
+                "extent": [
+                  3840,
+                  1080
+                ],
+                "output_hz": 59.96,
+                "tracked_frames": 150,
+                "frames": 150,
+                "frames_with_both_views": 146
+              },
+              {
+                "glasses": "RayNeo Air 3",
+                "imu_hz_approx": 500,
+                "mode": "mirror",
+                "extent": [
+                  1920,
+                  1080
+                ],
+                "output_hz": 119.93,
+                "tracked_frames": 360,
+                "frames": 360,
+                "frames_with_content": 356
+              },
+              {
+                "glasses": "RayNeo Air 3",
+                "mode": "SBS",
+                "extent": [
+                  3840,
+                  1080
+                ],
+                "output_hz": 59.96,
+                "tracked_frames": 150,
+                "frames": 150,
+                "frames_with_both_views": 145
+              }
+            ],
+            "validation_errors": 0,
+            "validation_warnings": 0,
+            "output_hz_source": "RandR mode timing, independent of application throughput",
+            "rayneo_restored_by_usb": true,
+            "xreal_restore_required_replug": true,
+            "xreal_recenter_and_exit_key_events_observed": true,
+            "xreal_repeat_start_after_imu_stop_verified": false,
+            "package": "openkylin-xr-companion-ar",
+            "package_architecture": "amd64",
+            "package_sha256": "b6d4287a1bf127b75ac731eb14bb9a847cd25dfb2b162ca7dcab045626429fe8",
+            "package_minimum_glibc": "2.43",
+            "package_note": "The four hardware trials preceded the final first-pose gate and XREAL stream-stop handshake.",
+            "exclusive_drm_lease_verified": false,
+            "optics_calibrated_per_wearer": false,
+            "wearer_accepted": false
+          },
           "spatial_pointer_xcb_capture_window_arbitration_verified": true,
           "required": "Actual encoder and remote receiver, or DRM lease, DP optics and HID input on the target device."
         }

@@ -296,6 +296,8 @@ L4.5 的 WiVRn 输出在 Intel GPU 验证双目 SBS、Alpha、AR24 DMA-BUF 导�
 
 **L4.5 连续编码与宿主配对预检**。Intel Vulkan 的双槽 tiled AR24 输入，经 VAAPI VPP 连续输出 H.264、H.265 各 64 帧（11,776 和 6,440 字节）。128 帧均解出双眼有效像素，两种编码的错误、警告及 FD 净增量均为 0，系统调用跟踪中的源 DMA-BUF 映射为 0 字节。上游 WiVRn 26.9 在私有用户总线上启动，OpenXR loader、runtime 和五个桌面程序通过预检。头显连接为 false。原生码流直入服务端、远端 Alpha 与佩戴验收仍开放。[快速联调入口](prototypes/l4-wivrn/QUEST3-QUICKSTART.md)
 
+**L4.5 光学眼镜主机窗口实测**。openKylin XR 1.0 的 `xr-shell-ar` 使用眼镜当前模式、晶透背景和 USB HID 3DoF。XREAL Air 2 同像 240 帧、雷鸟 Air 3 同像 360 帧，两副各测双目 150 帧。四段均有有效朝向，双目分别有 146 和 145 帧左右眼同时绘制桌面，Khronos 验证层均为 0 错误、0 警告。两副双目输出均为 3840×1080、59.96 Hz。刷新率取自显示模式，不代表持续帧率。雷鸟恢复 119.93 Hz 同像。Air 2 切回同像时控制口超时，重新插拔后恢复 59.96 Hz。后续验证了 F12 水平回正和 Esc 退出，连续重启时又遇到控制口超时。已构建等待首个有效姿态、停流后读取回执的 amd64 包，连续启停待复测。独占 DRM 租约、光学校准和真人佩戴仍开放。WiVRn 任务保持暂停。
+
 ### Phase 4 单遍深度、柱面排序与投影混排
 
 MIX 587 MHz 最终候选使用同一 1920×3664 UBWC 图形 Pass 和瞬态 D16 深度附件。27 面桌面从 125 次左右绘制降到双眼合计 82–93 次，GPU P50 从 35.74 ms 降到 25.12 ms，显示 38.40 Hz。OpenXR 深度与 Alpha 投影和活跃 Files 融合后，GPU P50 从短测的 34.45 ms 降到 14.95 ms，最终长测 62.02 秒确认 4,110 个混合帧。自然退出、强杀、重开 Wayland 窗均通过，双端正常退出 validation 为 0/0，未观察到 GPU fault 或候选进程持有的 DMA-BUF、FastRPC、CDSP 残留。[工作负载与逐帧数据](prototypes/l4-direct/phase4/mix-workloads.json) · [Turnip 分阶段计时](prototypes/l4-direct/phase4/mix-turnip-timestamps.json)
