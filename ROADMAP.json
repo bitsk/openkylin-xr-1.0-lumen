@@ -19,7 +19,17 @@
     "hardware_exception": "lumen-ar-companion/xr-monado",
     "verification": {
       "vr700": "isolated_kms_simulated_input_10_stereo_frames",
-      "mix": "shared_arm64_build_device_pending",
+      "mix": {
+        "mode": "isolated_kms_simulated_input",
+        "runs": 2,
+        "stereo_frames_per_run": 10,
+        "same_payload_as_vr700": true,
+        "navigation": "passed",
+        "visual_acceptance": "open",
+        "issue": "Left-eye block artifact above the clock in both network settings captures",
+        "gpu_faults_logged": 0,
+        "original_system_restored": true
+      },
       "ar_companion": "amd64_package_and_isolated_desktop_host",
       "wearer": "not_tested",
       "production_install": false
