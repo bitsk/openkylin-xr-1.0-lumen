@@ -7,6 +7,29 @@
     "branch_prefix": "lumen/"
   },
   "status": "l6_polish_in_progress",
+  "spatial_ui_unification": {
+    "standard": "docs/spatial-ui-standard.md",
+    "implemented": {
+      "UI.P9.1": "HyperSpace window ownership and capability-based placement",
+      "UI.P9.2": "Committed routes, single-step Back and focus restoration",
+      "UI.P9.3": "Spatial Kit panel, Back, confirmation and notice controls"
+    },
+    "shared_lock": "xr-image-tools/components.lock.json",
+    "verified_lock_sha256": "3a746f9de09a4042d0e7f114036758ba3c019ff0fc5922ec5069ebd3746202b0",
+    "hardware_exception": "lumen-ar-companion/xr-monado",
+    "verification": {
+      "vr700": "isolated_kms_simulated_input_10_stereo_frames",
+      "mix": "shared_arm64_build_device_pending",
+      "ar_companion": "amd64_package_and_isolated_desktop_host",
+      "wearer": "not_tested",
+      "production_install": false
+    },
+    "next": [
+      "UI.P9.4 existing native application flows",
+      "UI.P9.5 third-party child windows and dialogs",
+      "UI.P9.6 cross-device visual and navigation review"
+    ]
+  },
   "baseline_0_x_reference": {
     "description": "MIX (SM8250 / Adreno 650) 0.x Alpha measured production path via SteamVR vrcompositor",
     "opaque_desktop_75s_gpu_active_ms_per_s": {
