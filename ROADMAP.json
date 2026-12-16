@@ -14,10 +14,11 @@
       "UI.P9.2": "Committed routes, single-step Back and focus restoration",
       "UI.P9.3": "Spatial Kit panel, Back, confirmation and notice controls",
       "UI.P9.4": "In-place navigation for notifications, clipboard, keyboard, Zhiwei, Files and Cinema",
-      "UI.P9.5": "Wayland and Xwayland transient ownership, placement and focus restoration"
+      "UI.P9.5": "Wayland and Xwayland transient ownership, placement and focus restoration",
+      "UI.P9.6": "Theme and field-of-view matrix, stereo edge regression and no-capture UI presentation on MIX and VR700"
     },
     "shared_lock": "xr-image-tools/components.lock.json",
-    "verified_lock_sha256": "40ba015d959fbb222c84ba200947c201eece138030effb1c8c120398913a8da4",
+    "verified_lock_sha256": "00dc10705c13b06dfdf65f9f8753c3c2d1a803b10b7461bbb879820b9572f4a2",
     "hardware_exception": "lumen-ar-companion/xr-monado",
     "previous_verification": {
       "scope": "UI.P9.1-3",
@@ -39,9 +40,9 @@
       "wearer": "not_tested",
       "production_install": false
     },
-    "verification": {
+    "capture_baseline": {
+      "verified_lock_sha256": "40ba015d959fbb222c84ba200947c201eece138030effb1c8c120398913a8da4",
       "scope": "UI.P9.4-6",
-      "UI.P9.6": "in_progress",
       "host": {
         "gtk_dialog_focus_return": ["wayland", "xwayland"],
         "aether_presets": 5,
@@ -68,10 +69,69 @@
       "production_desktop_and_tracking_restored": true,
       "wearer": "not_tested"
     },
+    "verification": {
+      "scope": "UI.P9.4-6",
+      "UI.P9.6": "passed",
+      "host": {
+        "gtk_dialog_focus_return": ["wayland", "xwayland"],
+        "aether_presets": 5,
+        "fields_of_view_deg": [[38, 22], [100, 90]],
+        "idle_updates_per_combination": 240,
+        "idle_raster_rebuilds": 0
+      },
+      "ar_companion": "amd64_package_and_isolated_desktop_host",
+      "production_install": true,
+      "shared_packages_upgraded": 8,
+      "shell_direct": "0.3.28+lumen46",
+      "mode": "isolated_kms_simulated_input",
+      "headset_presets": ["qingkong", "liuxia", "xingye"],
+      "navigation": "passed",
+      "visual_acceptance": "passed_stereo_readback",
+      "stereo_frames_per_device": 24,
+      "preview_and_confirmation_repetitions_each": 4,
+      "edge_check": "Fixed per-eye black mask from lumen44 captures 6 and 7. Count any RGB channel above 3 for the baseline and above 0 for the final run.",
+      "compositor": "Full native panel mesh for every ATW strip. Internal FFR cuts aligned to four pixels.",
+      "performance_acceptance": "passed_no_capture_kms",
+      "budget_hz": 72,
+      "interval_seconds": 60,
+      "presentation": "CRTC 0 vblank sequences with DPU flip completion and delivery. Includes timewarp. Distinct sources are counted separately.",
+      "capture_events_during_timing": 0,
+      "trace_overruns": 0,
+      "gpu_frame_times": "Valid timestamps only. Budget is 1000/72 ms.",
+      "mix": {
+        "lumen44_preview_edge_pixels_left_right": [2075, 1814],
+        "max_edge_pixels_left_right": [0, 0],
+        "submission_hz_with_capture": 70.617,
+        "replay_tick_misses": 58,
+        "replay_backpressure_drops": 0,
+        "intervals": [
+          {"name": "desktop", "vblank_hz": 72.0, "present_hz": 72.0, "submit_hz": 72.0, "presents": 4320, "missed": 0, "distinct_sources": 168, "gpu": {"n": 4320, "p50_ms": 5.5644, "p95_ms": 5.5725, "p99_ms": 11.8597, "over_72hz": 0}},
+          {"name": "preview", "vblank_hz": 72.0, "present_hz": 72.0, "submit_hz": 72.0, "presents": 4320, "missed": 0, "distinct_sources": 417, "gpu": {"n": 4320, "p50_ms": 5.5631, "p95_ms": 10.5719, "p99_ms": 13.9093, "over_72hz": 50}},
+          {"name": "multiwindow", "vblank_hz": 72.0, "present_hz": 72.0, "submit_hz": 72.0, "presents": 4320, "missed": 0, "distinct_sources": 168, "gpu": {"n": 4320, "p50_ms": 6.8665, "p95_ms": 6.8867, "p99_ms": 12.4466, "over_72hz": 0}},
+          {"name": "multiwindow-motion", "vblank_hz": 72.0, "present_hz": 72.0, "submit_hz": 72.0, "presents": 4320, "missed": 0, "distinct_sources": 2953, "gpu": {"n": 4318, "p50_ms": 12.3019, "p95_ms": 12.9739, "p99_ms": 13.1402, "over_72hz": 0}}
+        ]
+      },
+      "vr700": {
+        "lumen44_preview_edge_pixels_left_right": [11697, 8178],
+        "max_edge_pixels_left_right": [0, 0],
+        "submission_hz_with_capture": 70.535,
+        "replay_tick_misses": 71,
+        "replay_backpressure_drops": 0,
+        "intervals": [
+          {"name": "desktop", "vblank_hz": 71.997, "present_hz": 71.997, "submit_hz": 72.0, "presents": 4320, "missed": 0, "distinct_sources": 168, "gpu": {"n": 4320, "p50_ms": 6.0998, "p95_ms": 6.1216, "p99_ms": 12.2398, "over_72hz": 0}},
+          {"name": "preview", "vblank_hz": 71.998, "present_hz": 71.998, "submit_hz": 72.0, "presents": 4320, "missed": 0, "distinct_sources": 388, "gpu": {"n": 4320, "p50_ms": 4.7949, "p95_ms": 10.8162, "p99_ms": 14.573, "over_72hz": 48}},
+          {"name": "multiwindow", "vblank_hz": 71.998, "present_hz": 71.998, "submit_hz": 72.0, "presents": 4320, "missed": 0, "distinct_sources": 168, "gpu": {"n": 4320, "p50_ms": 7.1034, "p95_ms": 7.1208, "p99_ms": 12.4836, "over_72hz": 0}},
+          {"name": "multiwindow-motion", "vblank_hz": 71.999, "present_hz": 71.999, "submit_hz": 72.0, "presents": 4320, "missed": 0, "distinct_sources": 1359, "gpu": {"n": 4320, "p50_ms": 10.5272, "p95_ms": 12.5681, "p99_ms": 12.9877, "over_72hz": 0}}
+        ]
+      },
+      "gpu_faults_logged": 0,
+      "prior_vr700_hang": "Predates this run on lumen44. Cause unresolved. This UI result does not establish long-term stability.",
+      "production_desktop_and_tracking_restored": true,
+      "wearer": "not_tested"
+    },
     "next": [
-      "UI.P9.6 isolate the stereo edge artifact and repeat the visual review",
-      "UI.P9.6 measure sustained frame pacing without capture overhead",
-      "UI.P9.6 verify optical AR hardware and Cinema hardware decoding"
+      "Investigate the earlier VR700 GPU hang separately",
+      "Verify optical AR hardware and Cinema V4L2 decoding on their respective hardware"
     ]
   },
   "baseline_0_x_reference": {
