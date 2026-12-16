@@ -26,7 +26,8 @@
         "same_payload_as_vr700": true,
         "navigation": "passed",
         "visual_acceptance": "open",
-        "issue": "Left-eye block artifact above the clock in both network settings captures",
+        "issue": "Left-eye block artifact above the clock",
+        "affected_captures": {"network_settings": [1, 2], "bluetooth_quick_page": [2]},
         "gpu_faults_logged": 0,
         "original_system_restored": true
       },
