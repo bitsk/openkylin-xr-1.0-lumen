@@ -2865,7 +2865,7 @@
   "zhiwei_settings_and_tasks": {
     "status": "spec_and_unit_verified",
     "design": "docs/zhiwei.md",
-    "source_lock_commit": "a6868169c5d41e297c2dea3905f0c20c6f3536a3",
+    "source_lock_commit": "f19ab588ec9296e147098c28e73408185232d095",
     "host": "local",
     "default_engine": "dsh",
     "optional_advisers": ["codex", "antigravity"],
@@ -2885,6 +2885,54 @@
       "asr": "sherpa-onnx 2.0.4 / Paraformer Small INT8, CPU, one thread",
       "synthetic_phrases_exact": {"count": 6, "MIX": 4, "VR700": 4},
       "warm_speaker_to_microphone_release_to_draft_ms": {"MIX": 635, "VR700": 778},
+      "voice_conversation": {
+        "capsule": "1.0.0~lumen17",
+        "initial_acoustic_build": "1.0.0~lumen16",
+        "initial_build_lock": "d69c494f8d7e525cd04d5cdb9a101fe48b53af6d",
+        "initial_same_device_speaker_to_mic": {
+          "math_answers_correct_each": 2,
+          "uninterrupted_math_playback_before_pause_fix": {"MIX": 0, "VR700": 2},
+          "draft_exact": {"count": 2, "MIX": 1, "VR700": 1},
+          "consecutive_exact": {"count": 4, "MIX": 2, "VR700": 1},
+          "voice_end": {"MIX": true, "VR700": false},
+          "barge_in": {"MIX": "playback stopped before stimulus", "VR700": "missed"},
+          "ambient_segments_intercepted_in_39_seconds": {"MIX": 1, "VR700": 2}
+        },
+        "resources": "xr-zhiwei-dialog 1.0-2",
+        "speech_chain": ["Silero VAD", "Paraformer Small INT8", "contextual spatial spelling", "Piper Huayan x_low", "PipeWire WebRTC AEC"],
+        "initial_pipewire_interruption_trials": {
+          "count_each": 3,
+          "MIX": {"stopped": 2, "exact": 1},
+          "VR700": {"stopped": 3, "exact": 1}
+        },
+        "deployed_playback_with_microphone": {
+          "preset_replies_each": 3,
+          "completed_each": 3,
+          "same_player_resumed_after_injected_brief_event": true,
+          "unexpected_submissions_each": 0,
+          "additional_pauses_observed": ["MIX"]
+        },
+        "deployed_pipewire_piper_input": {
+          "input_differs_from_initial_fixtures": true,
+          "math_stop_on_first_mismatch": {
+            "MIX": {"attempted": 2, "answered_correctly": 1, "withheld": 1},
+            "VR700": {"attempted": 1, "answered_correctly": 0, "withheld": 1}
+          },
+          "interruption_trials": {
+            "count_each": 3,
+            "MIX": {"stopped": 2, "exact": 1},
+            "VR700": {"stopped": 2, "exact": 0}
+          },
+          "voice_end_and_manual_read_each": true,
+          "private_audio_nodes_remaining_each": 0
+        },
+        "controlled_spatial_fixtures": {"count": 7, "raw_exact_each": 1, "corrected_exact_each": 7, "unrelated_unchanged_each": 8},
+        "automatic_submission": "explicit two-step opt-in, reviewed commands withheld, no audio upload",
+        "sensitive_draft_and_stale_event_rejection": true,
+        "idle_close_seconds": 35,
+        "two_turn_history_limit": 2,
+        "wearer_verified": false
+      },
       "vr700_external_speaker": "command matched, greeting mismatch",
       "draft_edit_cancel_no_autosend": true,
       "credential_encrypt_verify_clear": true,
@@ -2892,7 +2940,7 @@
       "trusted_single_package_upgrade": ["0.2.2-rc.3", "0.2.2-rc.5"],
       "exclusive_lock_refusal_and_postcheck": true
     },
-    "pending": ["wearer_speech_and_controller_input", "independent_adviser_logins", "permanent_release_feed", "device_ab_and_wearer_acceptance"],
+    "pending": ["wearer_speech_and_controller_input", "multiple_speakers_noise_and_media_playback", "independent_adviser_logins", "permanent_release_feed", "device_ab_and_wearer_acceptance"],
     "device_write_performed": true
   },
   "dsh_live_model_evaluation": {
