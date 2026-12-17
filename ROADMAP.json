@@ -2862,6 +2862,26 @@
     "docs/concepts/lumen-a2xrui-component-spec.jpg",
     "docs/concepts/lumen-lingtou-passthrough-synapse.jpg"
   ],
+  "zhiwei_settings_and_tasks": {
+    "status": "spec_and_unit_verified",
+    "design": "docs/zhiwei.md",
+    "source_lock_commit": "17cf055c0316cae9bbb0f38b4ba777f845c35ece",
+    "host": "local",
+    "default_engine": "dsh",
+    "optional_advisers": ["codex", "antigravity"],
+    "host_checks": {
+      "runtime": "0.2.2-rc.3",
+      "profiles": ["deepseek-official", "openai", "anthropic"],
+      "tools_per_profile": 24,
+      "spatial_keyboard_encryption_and_clear": true,
+      "browser_session_override_and_default": true,
+      "pointed_focus_undo_and_ambiguous_comparison_rejection": true,
+      "draft_edit_and_discard": true,
+      "arm64_cross_compiled": ["xr-zhiwei-applet", "xr-settings", "xr-debug-server"]
+    },
+    "pending": ["microphone_and_vosk", "live_provider_requests", "independent_adviser_logins", "trusted_runtime_upgrade", "headset_and_wearer_acceptance"],
+    "device_write_performed": false
+  },
   "dsh_live_model_evaluation": {
     "target_milestone": "L5.4 / L5.5 (not required during offline L5.2/L5.3 wiring)",
     "baseline_model": "DeepSeek V4.1 Flash",
