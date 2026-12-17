@@ -7,6 +7,55 @@
     "branch_prefix": "lumen/"
   },
   "status": "l6_polish_in_progress",
+  "spatial_settings_management": {
+    "evidence": "spec_and_unit_verified",
+    "builder_commit": "6f559f0ba0fdccd2c5bc6edac7cee04f932a42a6",
+    "component_lock_sha256": "42161d12a9e75781b31ee59dbcd16a0ecc0edd3a0d861587f56c377b8082d9d1",
+    "user_surfaces": [
+      "device overview",
+      "release and component versions",
+      "hardware information",
+      "home storage and personal folders",
+      "settings search",
+      "new window size and taskbar",
+      "desktop apps, startup and default handlers"
+    ],
+    "sources": [
+      "installed release manifest",
+      "os-release",
+      "uname",
+      "MemTotal",
+      "statvfs",
+      "dpkg status and linked build inputs",
+      "active display profile",
+      "GIO desktop catalog"
+    ],
+    "host_checks": {
+      "settings_unit": 4,
+      "controller_unit": 6,
+      "bluetooth_private_bus": 3,
+      "image_tools": 20,
+      "spatial_input": true,
+      "spatial_keyboard": true,
+      "wivrn_private_bus": true,
+      "wayland_autostart_and_size": true,
+      "wm_exit_fd_delta": 0,
+      "wm_exit_peer_delta": 0
+    },
+    "arm64_offline": {
+      "packages": [
+        "xr-settings",
+        "xr-lumen-session",
+        "xr-shell",
+        "xr-shell-direct",
+        "xr-window-server"
+      ],
+      "version_rows_checked_from_package_metadata": 6
+    },
+    "device_deployed": false,
+    "display_hardware_verified": false,
+    "wearer_accepted": false
+  },
   "spatial_ui_unification": {
     "standard": "docs/spatial-ui-standard.md",
     "implemented": {
