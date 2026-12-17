@@ -2865,7 +2865,7 @@
   "zhiwei_settings_and_tasks": {
     "status": "spec_and_unit_verified",
     "design": "docs/zhiwei.md",
-    "source_lock_commit": "17cf055c0316cae9bbb0f38b4ba777f845c35ece",
+    "source_lock_commit": "a6868169c5d41e297c2dea3905f0c20c6f3536a3",
     "host": "local",
     "default_engine": "dsh",
     "optional_advisers": ["codex", "antigravity"],
@@ -2879,8 +2879,21 @@
       "draft_edit_and_discard": true,
       "arm64_cross_compiled": ["xr-zhiwei-applet", "xr-settings", "xr-debug-server"]
     },
-    "pending": ["microphone_and_vosk", "live_provider_requests", "independent_adviser_logins", "trusted_runtime_upgrade", "headset_and_wearer_acceptance"],
-    "device_write_performed": false
+    "device_checks": {
+      "targets": ["MIX", "VR700"],
+      "desktop_registration_and_release": ["xr-settings", "xr-zhiwei", "a2xrui-agent"],
+      "asr": "sherpa-onnx 2.0.4 / Paraformer Small INT8, CPU, one thread",
+      "synthetic_phrases_exact": {"count": 6, "MIX": 4, "VR700": 4},
+      "warm_speaker_to_microphone_release_to_draft_ms": {"MIX": 635, "VR700": 778},
+      "vr700_external_speaker": "command matched, greeting mismatch",
+      "draft_edit_cancel_no_autosend": true,
+      "credential_encrypt_verify_clear": true,
+      "online_before_and_after_upgrade": ["deepseek-flash", "deepseek-v4-pro"],
+      "trusted_single_package_upgrade": ["0.2.2-rc.3", "0.2.2-rc.5"],
+      "exclusive_lock_refusal_and_postcheck": true
+    },
+    "pending": ["wearer_speech_and_controller_input", "independent_adviser_logins", "permanent_release_feed", "device_ab_and_wearer_acceptance"],
+    "device_write_performed": true
   },
   "dsh_live_model_evaluation": {
     "target_milestone": "L5.4 / L5.5 (not required during offline L5.2/L5.3 wiring)",
