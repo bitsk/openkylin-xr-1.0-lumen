@@ -52,8 +52,48 @@
       ],
       "version_rows_checked_from_package_metadata": 6
     },
-    "device_deployed": false,
-    "display_hardware_verified": false,
+    "device_deployed": true,
+    "display_hardware_verified": true,
+    "device_checks": {
+      "settings_package_version": "1.0.18",
+      "xr_version": "1.0",
+      "base_release": "openKylin 3.0",
+      "kernel_numeric_release": "7.3.0",
+      "architecture": "aarch64",
+      "payload_files_verified_per_device": 277,
+      "component_versions_per_device": {
+        "installed_packages": 10,
+        "linked_components": 2
+      },
+      "per_eye_viewport_px": [1920, 1832],
+      "capture": "On-device isolated KMS sessions with simulated input, verified against normal desktop services",
+      "mix": {
+        "mem_total_bytes": 8011399168,
+        "home_filesystem_bytes": 150779863040,
+        "profile_horizontal_fov_deg": 92.9,
+        "measured_vblank_hz": 71.986,
+        "stereo_frames": 28,
+        "default_handler_catalog": "Missing MIME index, no candidates for the five types"
+      },
+      "vr700": {
+        "mem_total_bytes": 7951826944,
+        "home_filesystem_bytes": 25185042432,
+        "profile_horizontal_fov_deg": 91.6,
+        "measured_vblank_hz": 72.003,
+        "stereo_frames": 28,
+        "default_handler_catalog": "Candidates for all five types"
+      },
+      "production_desktops_and_tracking_restored": true,
+      "production_controller_entries_per_device": 2,
+      "isolated_controller_management_available": false,
+      "new_gpu_faults": 0,
+      "device_ab_verified": false
+    },
+    "remaining_work": {
+      "phase_1": "Restore the MIX desktop MIME catalog and verify launch associations and preference persistence across login on both devices",
+      "phase_2": "Display, input, audio, notifications, sleep, time, language, permissions, cache and user app management",
+      "phase_3": "Accounts, guest isolation, signed system updates with recovery and scoped resets"
+    },
     "wearer_accepted": false
   },
   "spatial_ui_unification": {
