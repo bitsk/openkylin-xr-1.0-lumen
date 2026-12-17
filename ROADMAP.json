@@ -7,6 +7,67 @@
     "branch_prefix": "lumen/"
   },
   "status": "l6_polish_in_progress",
+  "direct_optical_hand_input": {
+    "evidence": "spec_and_unit_verified",
+    "builder_commit": "0f07fb3587095d2d2bd1034d9ac16a7b99b8492a",
+    "component_lock_sha256": "6b44fe7559233f7b849d553dedcb5c45e2b66f81f29b7f0e1965d5f6a54de1e4",
+    "components": {
+      "xr-hand-tracking": "4118af4df04e76f83c8ce6922fee001ca37f0281",
+      "xr-monado": "58435648f514c7ac031eed3ef5a3eee562435d07",
+      "hyperspace-wm": "acb31a933e4c88862729fc039234a8618e1b3ef2",
+      "vultra-compositor": "f5346f24734e70a6eda5f194125e0061b3760458",
+      "xr-system-ui": "a512fcd640a8508bc8f9e89b07caa405276e0fb0",
+      "xr-session-manager": "7a45c87fc1610dff8b5ed71927ec6904e02db511"
+    },
+    "activation": "Managed live tracking profile with runtime input and private hand assets. Hand recognition remains opt-in.",
+    "gestures": [
+      "index pinch select and drag",
+      "middle pinch vertical scroll or page",
+      "one and two hand window grab",
+      "near button poke",
+      "left palm menu"
+    ],
+    "arbitration": {
+      "controller_idle_ms": 3000,
+      "stable_hand_ms": 300,
+      "palm_dwell_ms": 600,
+      "poke_range_m": 0.45,
+      "trusted_approval": "physical controller only"
+    },
+    "host_checks": {
+      "direct": 9,
+      "window_manager": 41,
+      "direct_backend": 35,
+      "direct_backend_ignored_fixture_exports": 2,
+      "system_ui": 9,
+      "image_tools": 20,
+      "direct_process_handoff": true,
+      "synapse_session": true
+    },
+    "arm64_offline": {
+      "packages_built_per_board": 18,
+      "identical_packages": [
+        "xr-shell-direct",
+        "xr-system-ui",
+        "xr-session-manager",
+        "xr-lumen-session",
+        "xr-hand-tracking"
+      ],
+      "direct_header_sha256": "c34b44694f314747d9962ded260a7f4270c4bc544a36342fe58c79ec3df5481b",
+      "mix_direct_library_sha256": "c6cee0ac859b70214d7e7249f5c9ab6e3a2262d85e2ea8edd26350424b6f97fc",
+      "vr700_direct_library_sha256": "823ca29b8afa6b99700951e2ff0c5ffa3c3314ca03af41e43f5e158155edbc78",
+      "vr700_runtime_members_checked": 5,
+      "vr700_previous_scanout": {
+        "commit": "2c174af20b5e02276cc68747f78d2637cf78d64c",
+        "direct_library_sha256": "53c18a9b50a7c2894e3d0932fee29f5d3eeed481c097d49630823a88825312ba",
+        "direct_header_sha256": "0565d1f169b083df9c967622989f806ca7e6680255d2588aa4842051021cfab0"
+      }
+    },
+    "native_isolated_verified": false,
+    "device_ab_verified": false,
+    "wearer_accepted": false,
+    "device_write_performed": false
+  },
   "spatial_settings_management": {
     "evidence": "spec_and_unit_verified",
     "builder_commit": "6f559f0ba0fdccd2c5bc6edac7cee04f932a42a6",
