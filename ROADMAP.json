@@ -15,10 +15,13 @@
       "UI.P9.3": "Spatial Kit panel, Back, confirmation and notice controls",
       "UI.P9.4": "In-place navigation for notifications, clipboard, keyboard, Zhiwei, Files and Cinema",
       "UI.P9.5": "Wayland and Xwayland transient ownership, placement and focus restoration",
-      "UI.P9.6": "Theme and field-of-view matrix, stereo edge regression and no-capture UI presentation on MIX and VR700"
+      "UI.P9.6": "Theme and field-of-view matrix, stereo edge regression and no-capture UI presentation on MIX and VR700",
+      "UI.P10.1": "Return one route step from the active page or prompt",
+      "UI.P10.2": "Use shared header, content and footer regions for panels and readers",
+      "UI.P10.3": "Share paging, Unicode text scrolling and position controls"
     },
     "shared_lock": "xr-image-tools/components.lock.json",
-    "verified_lock_sha256": "00dc10705c13b06dfdf65f9f8753c3c2d1a803b10b7461bbb879820b9572f4a2",
+    "verified_lock_sha256": "131e3703f34d9b05d8b9f68e7938ee19789bf5a2d6270339d46df572abd160f2",
     "hardware_exception": "lumen-ar-companion/xr-monado",
     "previous_verification": {
       "scope": "UI.P9.1-3",
@@ -69,7 +72,27 @@
       "production_desktop_and_tracking_restored": true,
       "wearer": "not_tested"
     },
+    "p10_verification": {
+      "scope": "UI.P10.1-3",
+      "verified_lock_sha256": "131e3703f34d9b05d8b9f68e7938ee19789bf5a2d6270339d46df572abd160f2",
+      "devices": ["mix", "vr700"],
+      "production_install": true,
+      "shared_packages_upgraded": 7,
+      "shell_direct": "0.3.28+lumen49",
+      "settings": "1.0.17",
+      "mode": "isolated_kms_simulated_input",
+      "passed": ["clipboard", "notifications", "settings", "zhiwei", "keyboard"],
+      "settings_retest": "The three settings captures per device use the final paging and theme-row fixes.",
+      "stereo_frames_per_device": 21,
+      "max_edge_pixels_left_right": [0, 0],
+      "edge_reference": "UI.P9.6 final frames 6 and 7, pixels black in both images for each eye",
+      "new_gpu_faults": 0,
+      "production_desktop_and_tracking_restored": true,
+      "ar_companion": "amd64_package_built",
+      "wearer": "not_tested"
+    },
     "verification": {
+      "verified_lock_sha256": "00dc10705c13b06dfdf65f9f8753c3c2d1a803b10b7461bbb879820b9572f4a2",
       "scope": "UI.P9.4-6",
       "UI.P9.6": "passed",
       "host": {
