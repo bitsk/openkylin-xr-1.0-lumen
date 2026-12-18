@@ -169,10 +169,73 @@
       "new_gpu_faults": 0,
       "device_ab_verified": false
     },
+    "management_pages": {
+      "settings_package_version": "1.0.23",
+      "settings_commit": "6b92ad302280d7771f935be3cd8c7f10052c3d7f",
+      "session_commit": "008018ad5c707093960b659ac1c4f53a014a0454",
+      "wayland_commit": "f45656b177e25a0dd93abdd1668ee352612db05b",
+      "builder_commit": "6ca3dd4bb845f824621d025a2da82e4b9705121a",
+      "component_lock_sha256": "7721da68ab093274c47e8bfb55bde4ad7551f7ce4602cd6892c5f740ae2b3127",
+      "phase_2": [
+        "Reading size, settings distance, motion and home shortcuts",
+        "Input mode and keyboard, available audio routes and microphone mute",
+        "Do Not Disturb and portal decisions for notifications, microphone and camera",
+        "Scoped cache removal and user launcher, AppImage and Flatpak handling",
+        "Idle delay, conditional suspend, preferred language for new applications, clock and time zone"
+      ],
+      "phase_3": [
+        "Current account and a disposable editor with private home, network namespace and message bus on the shared display",
+        "Signed local repository check and install path for provisioned redundant RAUC systems",
+        "Separate confirmations for preferences, desktop layout and the current user’s XR settings"
+      ],
+      "verification": {
+        "input": "Simulated rays on device in temporary profiles",
+        "stereo_frames_per_device": 47,
+        "verified_versions_per_device": 12,
+        "verified_payload_files": {
+          "mix": 303,
+          "vr700": 291
+        },
+        "production_default_candidates": {
+          "mix": {
+            "web": 1,
+            "video": 1,
+            "audio": 1,
+            "image": 1,
+            "pdf": 2
+          },
+          "vr700": {
+            "web": 1,
+            "video": 3,
+            "audio": 3,
+            "image": 2,
+            "pdf": 1
+          }
+        },
+        "default_associations_reopened_in_fresh_process": true,
+        "mp3_opened_and_decoded_with_dummy_output": true,
+        "private_portal_decisions_and_cleanup": true,
+        "temporary_bundle_moved_to_trash": true,
+        "guest_editor_opened_and_closed": true,
+        "preferences_and_layout_restored": true,
+        "current_user_xr_reset_tested_only_in_disposable_profile": true,
+        "mix_signed_catalog_installed_entries_checked": 119,
+        "mix_changed_catalog_rejected": true,
+        "vr700_catalog": "Trust key unavailable",
+        "measured_vblank_hz": {
+          "mix": 71.993,
+          "vr700": 72.01
+        },
+        "production_desktops_and_tracking_restored": true,
+        "new_gpu_faults": 0,
+        "device_ab_verified": false,
+        "wearer_accepted": false
+      }
+    },
     "remaining_work": {
-      "phase_1": "Restore the MIX desktop MIME catalog and verify launch associations and preference persistence across login on both devices",
-      "phase_2": "Display, input, audio, notifications, sleep, time, language, permissions, cache and user app management",
-      "phase_3": "Accounts, guest isolation, signed system updates with recovery and scoped resets"
+      "phase_1": "Verify login-time autostart, persistent associations after a full sign-in and opening the remaining types with real documents",
+      "phase_2": "Verify physical input, audio routing, portal client enforcement, user Flatpak removal and authorized suspend and resume",
+      "phase_3": "Separate OS account sessions, recoverable whole-system upgrades and machine-wide personal data erasure require provisioning and device acceptance"
     },
     "wearer_accepted": false
   },
